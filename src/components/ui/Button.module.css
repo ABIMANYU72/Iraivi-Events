@@ -1,4 +1,5 @@
 .button {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -6,8 +7,9 @@
   min-height: var(--tap);
   min-width: var(--tap);
   padding: 0.65rem 1.25rem;
+  overflow: hidden;
   border: 2px solid transparent;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-family: var(--font-body);
   font-size: 1rem;
   font-weight: 600;
@@ -16,9 +18,11 @@
   text-decoration: none;
   cursor: pointer;
   transition:
-    background-color 0.15s ease,
-    color 0.15s ease,
-    border-color 0.15s ease;
+    background-color var(--dur-fast) ease,
+    color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    box-shadow var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
 }
 
 .button:disabled,
@@ -27,9 +31,36 @@
   cursor: not-allowed;
 }
 
+.arrow,
+.icon {
+  flex: none;
+}
+.arrow {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+/* Lift on hover, press on click; fine pointers only so touch screens never stick in the hover state */
+@media (hover: hover) {
+  .button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lift);
+  }
+  .button:hover:not(:disabled) .arrow {
+    transform: translateX(4px);
+  }
+}
+.button:active:not(:disabled) {
+  transform: scale(0.98);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Primary: solid with a soft gold highlight along the top edge */
 .primary {
   background: var(--btn-primary-bg);
   color: var(--btn-primary-fg);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--color-accent) 65%, transparent),
+    var(--shadow-soft);
 }
 .primary:hover:not(:disabled),
 .primary:active:not(:disabled) {
@@ -37,6 +68,32 @@
   color: var(--btn-primary-hover-fg);
 }
 
+/* One slow light sweep across a primary button the first time it comes into view */
+.primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    color-mix(in srgb, var(--color-accent) 55%, transparent) 50%,
+    transparent 70%
+  );
+  transform: translateX(-130%);
+  pointer-events: none;
+}
+@keyframes sweep {
+  to {
+    transform: translateX(130%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .primary[data-swept="true"]::after {
+    animation: sweep 1.4s var(--ease-in-out) 0.4s 1 both;
+  }
+}
+
+/* Secondary: gold outline */
 .secondary {
   background: transparent;
   border-color: var(--color-accent);
@@ -51,12 +108,27 @@
 .whatsapp {
   background: var(--color-whatsapp);
   color: var(--color-text);
+  box-shadow: var(--shadow-soft);
 }
 .whatsapp:hover:not(:disabled),
 .whatsapp:active:not(:disabled) {
-  filter: brightness(0.92);
+  filter: brightness(0.94);
 }
 
 .full {
   width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .arrow {
+    transition:
+      background-color var(--dur-fast) ease,
+      color var(--dur-fast) ease;
+  }
+  .button:hover:not(:disabled),
+  .button:active:not(:disabled),
+  .button:hover:not(:disabled) .arrow {
+    transform: none;
+  }
 }

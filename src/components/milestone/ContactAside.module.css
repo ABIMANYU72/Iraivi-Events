@@ -3,9 +3,7 @@
   gap: var(--space-3);
 }
 .media {
-  overflow: hidden;
-  border: 2px solid var(--color-accent);
-  border-radius: var(--radius);
+  margin: 14px;
 }
 .media img {
   display: block;

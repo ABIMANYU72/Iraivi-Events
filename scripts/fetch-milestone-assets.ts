@@ -9,6 +9,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
+import { addBlurPlaceholders } from "./add-blur-placeholders.mjs";
 
 const REMOTE_BASE = "https://iraivievents.in/assets/";
 const ROOT = process.cwd();
@@ -131,6 +132,7 @@ async function main() {
   process.stdout.write(
     `Wrote ${Object.keys(sorted).length} entries to ${MANIFEST_PATH}. Missing: ${missing.length ? missing.join(", ") : "none"}\n`,
   );
+  await addBlurPlaceholders();
 }
 
 main().catch((error: unknown) => {

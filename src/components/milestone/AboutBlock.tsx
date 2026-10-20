@@ -30,7 +30,7 @@ export function AboutBlock({
   return (
     <Section variant={variant} labelledBy={heading ? headingId : undefined}>
       <div className={styles.grid}>
-        <div className={styles.media}>
+        <div className={`image-frame ${styles.media}`}>
           <ManifestPicture
             name={image.file}
             alt={image.alt}

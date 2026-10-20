@@ -1,8 +1,11 @@
 import type { ReactNode } from "react";
 import { SkipLink } from "@/components/ui/SkipLink";
 import { AnnouncementBar } from "./AnnouncementBar";
+import { BackToTop } from "./BackToTop";
 import { Footer, type FooterProps } from "./Footer";
 import { FloatingWhatsApp } from "./FloatingWhatsApp";
+import { MotionEnhancer } from "./MotionEnhancer";
+import { PageFade } from "./PageFade";
 import { Navbar, type NavbarProps } from "./Navbar";
 import { StickyCallBar } from "./StickyCallBar";
 import styles from "./SiteShell.module.css";
@@ -12,9 +15,12 @@ export type SiteShellProps = {
   skipLinkLabel: string;
   /** Text of the top bar; the bar is not rendered when this is empty */
   announcement?: string;
+  /** Accessible name of the announcement bar close button */
+  announcementDismissLabel?: string;
+  backToTopLabel?: string;
   navbar: NavbarProps;
   footer: FooterProps;
-  floatingWhatsapp: { href: string; label: string };
+  floatingWhatsapp: { href: string; label: string; tooltip?: string };
   stickyBar: { callLabel: string; whatsappLabel: string };
 };
 
@@ -23,6 +29,8 @@ export function SiteShell({
   children,
   skipLinkLabel,
   announcement,
+  announcementDismissLabel,
+  backToTopLabel,
   navbar,
   footer,
   floatingWhatsapp,
@@ -31,13 +39,15 @@ export function SiteShell({
   return (
     <div className={styles.shell}>
       <SkipLink label={skipLinkLabel} />
-      <AnnouncementBar text={announcement} />
+      <AnnouncementBar text={announcement} dismissLabel={announcementDismissLabel} />
       <Navbar {...navbar} />
       <main id="main-content" tabIndex={-1} className={styles.main}>
-        {children}
+        <PageFade>{children}</PageFade>
       </main>
       <Footer {...footer} />
       <FloatingWhatsApp {...floatingWhatsapp} />
+      {backToTopLabel ? <BackToTop label={backToTopLabel} /> : null}
+      <MotionEnhancer />
       <StickyCallBar
         callLabel={stickyBar.callLabel}
         callHref={navbar.callHref}

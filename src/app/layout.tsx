@@ -16,6 +16,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  // Lets the mobile call bar sit above the home indicator on notched phones
+  viewportFit: "cover",
   themeColor: colors.primary,
 };
 

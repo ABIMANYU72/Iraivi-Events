@@ -51,8 +51,8 @@ export function ServiceGrid({
         {items.map((item) => {
           const Icon = ICONS[item.icon];
           return (
-            <li key={item.title} className={styles.item}>
-              <span className={styles.badge}>
+            <li key={item.title} className={`card-surface ${styles.item}`}>
+              <span className={`card-icon ${styles.badge}`}>
                 <Icon aria-hidden="true" size={24} />
               </span>
               <Heading level={3}>{item.title}</Heading>

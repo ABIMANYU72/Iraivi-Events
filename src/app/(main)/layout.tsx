@@ -16,6 +16,8 @@ export default function MainLayout({ children }: { children: ReactNode }) {
     <div data-zone="main">
       <SiteShell
         skipLinkLabel={t(layoutContent.skipLink)}
+        announcementDismissLabel={t(layoutContent.dismissAnnouncement)}
+        backToTopLabel={t(layoutContent.backToTop)}
         announcement={t(layoutContent.announcement)}
         navbar={{
           items,
@@ -26,6 +28,8 @@ export default function MainLayout({ children }: { children: ReactNode }) {
           callHref: telHref,
           whatsappLabel: t(layoutContent.whatsappButton),
           whatsappHref: waHref,
+          zoneHeading: t(cross.footerHeading),
+          zoneLinks: cross.links.map((link) => ({ label: t(link.label), href: link.href })),
         }}
         footer={{
           tagline: t(footer.tagline),
@@ -38,7 +42,11 @@ export default function MainLayout({ children }: { children: ReactNode }) {
           copyright: footer.copyright.replace("{year}", String(new Date().getFullYear())),
           services: cross.links.map((link) => ({ label: t(link.label), href: link.href })),
         }}
-        floatingWhatsapp={{ href: waHref, label: t(layoutContent.floatingWhatsappLabel) }}
+        floatingWhatsapp={{
+          href: waHref,
+          label: t(layoutContent.floatingWhatsappLabel),
+          tooltip: t(layoutContent.floatingWhatsappTooltip),
+        }}
         stickyBar={{
           callLabel: t(layoutContent.stickyBar.call),
           whatsappLabel: t(layoutContent.stickyBar.whatsapp),

@@ -1,6 +1,7 @@
 import manifest from "@/content/milestone/image-manifest.json";
 
-export type ManifestImage = { src: string; width: number; height: number };
+/** `blur` is a tiny base64 preview used as the next/image placeholder */
+export type ManifestImage = { src: string; width: number; height: number; blur?: string };
 
 const entries = manifest as Record<string, ManifestImage>;
 

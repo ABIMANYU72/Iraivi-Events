@@ -40,7 +40,7 @@ export function ZoneCards({
       <SectionHeader id={id} heading={heading} subheading={subheading} level={headingLevel} />
       <ul className={styles.grid}>
         {cards.map((card) => (
-          <li key={card.href} className={styles.card}>
+          <li key={card.href} className={`card-surface ${styles.card}`}>
             {card.tag ? <p className={styles.tag}>{card.tag}</p> : null}
             <Heading level={headingLevel === 1 ? 2 : 3}>{card.title}</Heading>
             <p>{card.text}</p>

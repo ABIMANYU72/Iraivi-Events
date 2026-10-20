@@ -15,7 +15,7 @@ type NextStepsProps = {
 export function NextSteps({ section, id, heading, steps, numbered = false }: NextStepsProps) {
   if (steps.length === 0) return null;
   return (
-    <aside className={styles.panel} aria-labelledby={id} data-section={section}>
+    <aside className={`card-surface ${styles.panel}`} aria-labelledby={id} data-section={section}>
       <Heading level={3} id={id}>
         {heading}
       </Heading>

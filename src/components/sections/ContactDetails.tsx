@@ -17,8 +17,8 @@ export function ContactDetails({ cards }: { cards: ContactCard[] }) {
   return (
     <ul className={styles.grid}>
       {cards.map((card) => (
-        <li key={card.id} className={styles.card}>
-          <span className={styles.icon}>{card.icon}</span>
+        <li key={card.id} className={`card-surface ${styles.card}`}>
+          <span className={`card-icon ${styles.icon}`}>{card.icon}</span>
           <Heading level={2} size={3}>
             {card.label}
           </Heading>

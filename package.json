@@ -20,6 +20,7 @@
     "assets:brand": "node scripts/generate-brand-assets.mjs",
     "lighthouse": "node scripts/lighthouse.mjs",
     "postbuild": "node scripts/copy-standalone-assets.mjs",
+    "assets:blur": "node scripts/add-blur-placeholders.mjs",
     "assets:fetch-milestone": "tsx scripts/fetch-milestone-assets.ts"
   },
   "dependencies": {

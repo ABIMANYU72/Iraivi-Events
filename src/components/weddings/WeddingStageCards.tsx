@@ -46,7 +46,7 @@ export function WeddingStageCards({
       />
       <ul className={styles.grid}>
         {cards.map((card) => (
-          <li key={card.id} className={styles.card}>
+          <li key={card.id} className={`card-surface ${styles.card}`}>
             <div className={styles.media}>
               <MediaSlot
                 slot={card.media}

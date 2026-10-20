@@ -2,10 +2,10 @@
 .card {
   background: var(--color-background);
   color: var(--color-text);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
   padding: var(--space-6);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-lift);
   text-align: start;
 }
 
@@ -15,30 +15,98 @@
 }
 
 .field {
+  position: relative;
   display: grid;
   gap: var(--space-2);
 }
 
-.field label,
-.consent label {
-  font-weight: 600;
+/* Fields rise in one after another the first time the form scrolls into view */
+.form > * {
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+}
+.card[data-state="hidden"] .form > * {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+}
+.form > :nth-child(2) {
+  transition-delay: 70ms;
+}
+.form > :nth-child(3) {
+  transition-delay: 140ms;
+}
+.form > :nth-child(4) {
+  transition-delay: 210ms;
+}
+.form > :nth-child(5) {
+  transition-delay: 280ms;
+}
+.form > :nth-child(6) {
+  transition-delay: 350ms;
+}
+.form > :nth-child(7) {
+  transition-delay: 420ms;
+}
+.form > :nth-child(n + 8) {
+  transition-delay: 490ms;
 }
 
 .field input,
 .field select,
 .field textarea {
   width: 100%;
-  min-height: var(--tap);
-  padding: 0.6rem 0.75rem;
+  min-height: 3.5rem;
+  padding: 1.5rem 0.85rem 0.5rem;
   background: var(--color-background);
   color: var(--color-text);
   border: 1px solid var(--color-text-muted);
-  border-radius: 0.5rem;
+  border-radius: var(--radius-sm);
   font: inherit;
+  transition:
+    border-color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease;
 }
-
 .field textarea {
   resize: vertical;
+}
+
+/* Floating label: it sits inside the empty field and lifts to the top edge on focus or when filled */
+.field label {
+  position: absolute;
+  top: 1.05rem;
+  left: 0.85rem;
+  max-width: calc(100% - 1.7rem);
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-weight: 500;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transform-origin: left top;
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    color var(--dur-fast) ease;
+  pointer-events: none;
+}
+.field input:focus ~ label,
+.field input:not(:placeholder-shown) ~ label,
+.field textarea:focus ~ label,
+.field textarea:not(:placeholder-shown) ~ label,
+.field select ~ label,
+.field input[type="date"] ~ label {
+  color: var(--color-primary);
+  transform: translateY(-0.7rem) scale(0.78);
+}
+
+/* A clear focus ring on every control */
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 22%, transparent);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
 }
 
 .field input[aria-invalid="true"],
@@ -48,6 +116,9 @@
   border-width: 2px;
 }
 
+.consent label {
+  font-weight: 600;
+}
 .consent {
   display: flex;
   align-items: flex-start;
@@ -94,6 +165,7 @@
 }
 
 .thanks {
+  position: relative;
   display: grid;
   justify-items: start;
   gap: var(--space-3);
@@ -112,22 +184,9 @@
 }
 
 .tick {
-  width: 3rem;
-  height: 3rem;
-}
-
-.tickRing {
-  fill: none;
-  stroke: var(--color-accent);
-  stroke-width: 2;
-}
-
-.tickMark {
-  fill: none;
-  stroke: var(--color-success);
-  stroke-width: 4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  width: 3.5rem;
+  height: 3.5rem;
+  color: var(--color-accent);
 }
 
 .fallbacks {
@@ -147,4 +206,45 @@
   padding: 0;
   margin-bottom: var(--space-2);
   font-weight: 600;
+}
+
+/* Progress shimmer across the submit button while the enquiry is being sent */
+.submit {
+  position: relative;
+}
+.submit[aria-busy="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    color-mix(in srgb, var(--color-accent) 55%, transparent) 50%,
+    transparent 70%
+  );
+  transform: translateX(-130%);
+  pointer-events: none;
+}
+@keyframes progress {
+  to {
+    transform: translateX(130%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .submit[aria-busy="true"]::before {
+    animation: progress 1.2s var(--ease-in-out) infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .form > *,
+  .field label,
+  .field input,
+  .field select,
+  .field textarea {
+    transition: none;
+  }
+  .card[data-state="hidden"] .form > * {
+    transform: none;
+  }
 }

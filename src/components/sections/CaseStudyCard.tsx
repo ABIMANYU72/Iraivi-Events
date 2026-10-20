@@ -32,7 +32,7 @@ export function CaseStudyCard({
   headingLevel = 3,
 }: CaseStudyCardProps) {
   return (
-    <article className={styles.card}>
+    <article className={`card-surface ${styles.card}`}>
       <MediaSlot slot={image} aspectRatio="16 / 10" sizes="(min-width: 64rem) 30vw, 90vw" />
       <div className={styles.body}>
         <p className={styles.meta}>

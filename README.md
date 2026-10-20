@@ -106,6 +106,7 @@ In development, with no SMTP settings, submitting the enquiry form succeeds with
 | `npm run test:e2e`                          | Playwright; builds the app and runs it with a local SMTP sink                                                                                       |
 | `npm run lighthouse -- <baseUrl> <path>...` | Lighthouse (mobile) against a running production server                                                                                             |
 | `npm run assets:fetch-milestone`            | Download the Zone 2 photos and ornaments from the live site into `public/images/milestone/` and rewrite `src/content/milestone/image-manifest.json` |
+| `npm run assets:blur`                       | Add the tiny blurred previews to `src/content/milestone/image-manifest.json` (run after adding photos)                                              |
 | `npm run assets:brand`                      | Regenerate `public/og-default.png` and `src/app/icon.png` from the colour tokens                                                                    |
 | `npm run format`                            | Prettier                                                                                                                                            |
 
@@ -298,6 +299,35 @@ All inline SVG, original, coloured with `currentColor` and token variables, each
 
 Import from `@/components/graphics`. The scenes use the zone's palette automatically, so the same file
 looks gold-and-maroon in Zones 1 and 2 and rose-gold-and-teal in Zone 3.
+
+### Global components (Phase 1)
+
+Phase 1 of `docs/Design_Prompt.md` restyled the parts of the page that every zone shares. They use the
+same components in all three zones; only the tokens (gold or rose gold, maroon or teal) differ.
+
+| Part              | What changed                                                                                                                                                                                                                                                                                                                               | Where                                          |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------- |
+| Announcement bar  | Deep maroon, gold text, lotus; dismiss button (closed for the session, remembered per message); fades in and a soft light passes over the text once                                                                                                                                                                                        | `layout/AnnouncementBar`                       |
+| Navbar            | Sticky, ivory at 90% with a blur; logo, links in the middle, Call and WhatsApp on the right. One gold underline slides to the active link. After 40px of scrolling the bar shrinks from 72 to 56px with a shadow; the header frame stays 72px, so nothing moves                                                                            | `layout/Navbar`, `HeaderShell`, `NavLinks`     |
+| Mobile menu       | Full-height sheet from the right: large serif links that stagger in, the other zones as cards, Call and WhatsApp. Backdrop fades in, focus is trapped, Escape closes                                                                                                                                                                       | `layout/MobileMenu`                            |
+| Buttons           | Primary has a soft gold highlight, secondary a gold outline, WhatsApp the green with an icon. Hover lifts 2px, `arrow` slides 4px, press scales 0.98, and one light sweep crosses each primary button the first time it scrolls into view                                                                                                  | `ui/Button`, `layout/MotionEnhancer`           |
+| Cards             | One shared look (`.card-surface` in `src/styles/surfaces.css`): rounded, thin gold border, soft shadow, a corner ornament, lift and a gentle tilt toward the mouse (desktop only), the icon turns 6 degrees                                                                                                                                | every card component                           |
+| Section headings  | Optional eyebrow, the title rises in word by word, and a short gold rule draws from left to right (Zone 2 keeps its lotus ornaments, Zone 3 its sprig)                                                                                                                                                                                     | `sections/SectionHeader`, `ui/OrnamentHeading` |
+| Floating WhatsApp | Round green button with a "Chat with us" tooltip and a soft ring that pulses every 8 seconds, three times per session                                                                                                                                                                                                                      | `layout/FloatingWhatsApp`                      |
+| Mobile call bar   | Two pill buttons with safe-area padding. Slides up after 400px and away while an enquiry form is on screen                                                                                                                                                                                                                                 | `layout/StickyCallBar`                         |
+| Back to top       | Round gold button after 800px                                                                                                                                                                                                                                                                                                              | `layout/BackToTop`                             |
+| Footer            | Deep maroon, temple border, a faint lotus that drifts slowly, four columns, gold underline that grows on hover                                                                                                                                                                                                                             | `layout/Footer`                                |
+| Enquiry form      | Floating labels, a clear focus ring, fields that rise in one by one, a progress shimmer on the send button, and a thank-you state with a drawn gold tick (plus a short confetti burst in Zone 3 only)                                                                                                                                      | `forms/EnquiryForm`                            |
+| Images            | Rounded, thin gold frame, soft inner shadow, slow zoom on hover (`.image-frame`); Zone 2 feature photos get the scalloped crop, Zone 3 keeps the arch; the Zone 2 hero photo fades in from a blurred preview (lazy photos keep the sandal frame colour; inlining a preview for all of them cost about 40 KB of HTML and Lighthouse points) | `ui/MediaSlot`, `ui/ManifestPicture`           |
+| Page changes      | A 200 ms opacity fade between pages (only the page content, never the header or footer, and not on the first page of a visit)                                                                                                                                                                                                              | `layout/PageFade`                              |
+
+Behaviour that is easy to miss:
+
+- The dismissed announcement bar is stored in `sessionStorage`; the WhatsApp pulse count too. Clear the tab's storage to see them again.
+- Hidden floating controls (back to top, the call bar) are `inert`, so they cannot be tabbed to or read until they appear.
+- With reduced motion: no sweep, no shimmer, no pulse, no tilt, no lift, no marquee, a 100 ms page fade, and the header still shrinks but without a transition.
+- Blur-up previews live in `src/content/milestone/image-manifest.json` and are used for the priority (above the fold) photo only. After adding Zone 2 photos run `npm run assets:blur` (the fetch script does it automatically).
+- The announcement bar text, the tooltip, the "Back to top" label and the dismiss label are in `src/content/main/layout.ts` (and the zone `layout.ts` files for the bar text).
 
 ### Design lab
 

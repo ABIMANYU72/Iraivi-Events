@@ -6,41 +6,63 @@
     display: none;
   }
 }
+
+/* The toggle stays above the sheet, in the same place as in the closed header, so it is the close button too */
 .toggle {
+  position: relative;
+  z-index: 70;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: var(--tap);
   height: var(--tap);
-  background: none;
-  border: 2px solid var(--color-border);
+  transform: translateY(var(--bar-shift, 0px));
+  transition: transform var(--dur-base) var(--ease-out);
+  background: var(--color-background);
+  border: 2px solid var(--card-border);
   border-radius: var(--radius);
   color: var(--color-primary);
   cursor: pointer;
 }
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  padding: 0;
+  background: color-mix(in srgb, var(--color-primary-dark) 55%, transparent);
+  border: 0;
+  cursor: default;
+}
+
 .panel {
   position: fixed;
-  inset: 4.5rem 0 0 0;
-  z-index: 60;
+  inset: 0 0 0 auto;
+  z-index: 65;
+  display: flex;
+  width: min(26rem, 100%);
+  flex-direction: column;
+  gap: var(--space-6);
   overflow-y: auto;
   padding: var(--space-6) var(--space-4) var(--space-8);
   background: var(--color-background);
-  border-top: 1px solid var(--color-border);
+  border-left: 1px solid var(--card-border);
+  box-shadow: var(--shadow-lift);
 }
 .list {
   list-style: none;
-  margin: 0 0 var(--space-6);
+  margin: 0;
   padding: 0;
 }
 .link {
   display: flex;
   align-items: center;
   min-height: 3rem;
-  padding: var(--space-2) var(--space-2);
+  padding: var(--space-2);
   border-bottom: 1px solid var(--color-border);
   color: var(--color-primary);
   font-family: var(--font-heading);
-  font-size: 1.25rem;
+  font-size: 1.5rem;
   font-weight: 600;
   text-decoration: none;
 }
@@ -48,7 +70,77 @@
   color: var(--color-primary-dark);
   border-bottom-color: var(--color-accent);
 }
+
+.zones {
+  display: grid;
+  gap: var(--space-2);
+}
+.zonesHeading {
+  margin: 0;
+  color: var(--color-accent-text);
+  font-size: var(--text-small);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.zoneList {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.zoneCard.zoneCard::before {
+  display: none;
+}
+.zoneCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--tap);
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
 .actions {
   display: grid;
   gap: var(--space-3);
+  margin-top: auto;
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sheet-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes link-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .backdrop {
+    animation: backdrop-in var(--dur-base) var(--ease-out) both;
+  }
+  .panel {
+    animation: sheet-in var(--dur-slow) var(--ease-out) both;
+  }
+  .list li {
+    animation: link-in var(--dur-slow) var(--ease-out) both;
+    animation-delay: calc(150ms + var(--i, 0) * var(--stagger));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toggle {
+    transition: none;
+  }
 }

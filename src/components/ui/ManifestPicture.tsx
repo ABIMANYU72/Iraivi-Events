@@ -17,7 +17,12 @@ type ManifestPictureProps = {
   decorative?: boolean;
 };
 
-/** next/image using the manifest dimensions, or an ornamental block if the file is missing. */
+/**
+ * next/image using the manifest dimensions, or an ornamental block if the file is missing. The
+ * above-the-fold (priority) photo fades in from a blurred preview. Lazy photos keep the sandal
+ * background of their frame instead: inlining a preview for every photo adds about 40 KB of HTML
+ * and slowed the Zone 2 home page's Lighthouse score.
+ */
 export function ManifestPicture({
   name,
   alt,
@@ -38,6 +43,9 @@ export function ManifestPicture({
         priority={priority}
         loading={priority ? undefined : "lazy"}
         sizes={sizes}
+        {...(priority && image.blur
+          ? { placeholder: "blur" as const, blurDataURL: image.blur }
+          : {})}
         className={`${styles.image} ${className ?? ""}`}
       />
     );

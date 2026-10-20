@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { ConfettiBurst } from "@/components/graphics/ConfettiBurst";
+import { DrawPath } from "@/components/motion/DrawPath";
+import { useRevealOnView } from "@/components/motion/useInViewState";
 import { Button } from "@/components/ui/Button";
 import { Heading } from "@/components/ui/Heading";
 import { contact, telHref, whatsappHref } from "@/config/contact";
@@ -33,6 +36,8 @@ export type EnquiryCopyOverrides = {
   submit?: LocalizedString;
   /** Where "Back to home" on the thank-you state goes: the zone's home page. Defaults to "/". */
   homeHref?: string;
+  /** Play a short confetti burst on the thank-you state (Zone 3) */
+  celebrate?: boolean;
 };
 
 type Status = "idle" | "sending" | "success" | "error" | "rate_limited";
@@ -115,6 +120,9 @@ export function EnquiryForm({
     submit: overrides?.submit ?? defaultCopy.submit,
   };
   const homeHref = overrides?.homeHref ?? "/";
+  const celebrate = overrides?.celebrate ?? false;
+  // The fields rise in one after another the first time the form scrolls into view
+  const cardRef = useRevealOnView<HTMLDivElement>();
   const uid = useId();
   const formRef = useRef<HTMLFormElement>(null);
   const thanksRef = useRef<HTMLHeadingElement>(null);
@@ -225,10 +233,15 @@ export function EnquiryForm({
     return (
       <div className={cx(styles.card, "theme-default")}>
         <div className={styles.thanks} role="status" aria-live="polite">
-          <svg className={styles.tick} viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-            <circle cx="24" cy="24" r="22" className={styles.tickRing} />
-            <path d="M14 25l7 7 13-15" className={styles.tickMark} />
-          </svg>
+          {celebrate ? <ConfettiBurst /> : null}
+          <DrawPath
+            viewBox="0 0 48 48"
+            paths={["M24 2a22 22 0 1 0 0 44a22 22 0 1 0 0-44", "M14 25l7 7 13-15"]}
+            strokeWidth={3}
+            seconds={0.9}
+            playOnMount
+            className={styles.tick}
+          />
           <Heading level={3} className={styles.thanksHeading}>
             <span ref={thanksRef} tabIndex={-1}>
               {t(thanks.heading)}
@@ -253,12 +266,12 @@ export function EnquiryForm({
   }
 
   return (
-    <div className={cx(styles.card, "theme-default")}>
+    <div ref={cardRef} data-state="visible" className={cx(styles.card, "theme-default")}>
       <form ref={formRef} onSubmit={onSubmit} noValidate className={styles.form}>
         <div className={styles.field}>
-          <label htmlFor={id("name")}>{t(copy.labels.name)}</label>
           <input
             id={id("name")}
+            placeholder=" "
             name="name"
             type="text"
             autoComplete="name"
@@ -268,13 +281,14 @@ export function EnquiryForm({
             aria-describedby={describedBy("name")}
             disabled={sending}
           />
+          <label htmlFor={id("name")}>{t(copy.labels.name)}</label>
           {fieldError("name")}
         </div>
 
         <div className={styles.field}>
-          <label htmlFor={id("phone")}>{t(copy.labels.phone)}</label>
           <input
             id={id("phone")}
+            placeholder=" "
             name="phone"
             type="tel"
             inputMode="tel"
@@ -284,6 +298,7 @@ export function EnquiryForm({
             aria-describedby={describedBy("phone")}
             disabled={sending}
           />
+          <label htmlFor={id("phone")}>{t(copy.labels.phone)}</label>
           <p id={hintId("phone")} className={styles.hint}>
             {t(copy.hints.phone)}
           </p>
@@ -291,7 +306,6 @@ export function EnquiryForm({
         </div>
 
         <div className={styles.field}>
-          <label htmlFor={id("eventType")}>{t(copy.labels.eventType)}</label>
           <select
             id={id("eventType")}
             name="eventType"
@@ -308,11 +322,11 @@ export function EnquiryForm({
               </option>
             ))}
           </select>
+          <label htmlFor={id("eventType")}>{t(copy.labels.eventType)}</label>
           {fieldError("eventType")}
         </div>
 
         <div className={styles.field}>
-          <label htmlFor={id("preferredDate")}>{t(copy.labels.preferredDate)}</label>
           <input
             id={id("preferredDate")}
             name="preferredDate"
@@ -321,12 +335,12 @@ export function EnquiryForm({
             aria-describedby={describedBy("preferredDate")}
             disabled={sending}
           />
+          <label htmlFor={id("preferredDate")}>{t(copy.labels.preferredDate)}</label>
           {fieldError("preferredDate")}
         </div>
 
         {showGuestCount ? (
           <div className={styles.field}>
-            <label htmlFor={id("guestCount")}>{t(copy.labels.guestCount)}</label>
             <select
               id={id("guestCount")}
               name="guestCount"
@@ -342,13 +356,13 @@ export function EnquiryForm({
                 </option>
               ))}
             </select>
+            <label htmlFor={id("guestCount")}>{t(copy.labels.guestCount)}</label>
             {fieldError("guestCount")}
           </div>
         ) : null}
 
         {showVenueStatus ? (
           <div className={styles.field}>
-            <label htmlFor={id("venueStatus")}>{t(copy.labels.venueStatus)}</label>
             <select
               id={id("venueStatus")}
               name="venueStatus"
@@ -364,6 +378,7 @@ export function EnquiryForm({
                 </option>
               ))}
             </select>
+            <label htmlFor={id("venueStatus")}>{t(copy.labels.venueStatus)}</label>
             {fieldError("venueStatus")}
           </div>
         ) : null}
@@ -389,9 +404,9 @@ export function EnquiryForm({
         ) : null}
 
         <div className={styles.field}>
-          <label htmlFor={id("message")}>{t(copy.labels.message)}</label>
           <textarea
             id={id("message")}
+            placeholder=" "
             name="message"
             rows={4}
             maxLength={MESSAGE_MAX_LENGTH}
@@ -399,6 +414,7 @@ export function EnquiryForm({
             aria-describedby={describedBy("message")}
             disabled={sending}
           />
+          <label htmlFor={id("message")}>{t(copy.labels.message)}</label>
           <p id={hintId("message")} className={styles.hint}>
             {t(copy.hints.message)}
           </p>
@@ -424,7 +440,13 @@ export function EnquiryForm({
         </div>
         {fieldError("consent")}
 
-        <Button type="submit" disabled={sending} fullWidth>
+        <Button
+          type="submit"
+          disabled={sending}
+          aria-busy={sending}
+          className={styles.submit}
+          fullWidth
+        >
           {sending ? t(copy.sending) : t(copy.submit)}
         </Button>
 

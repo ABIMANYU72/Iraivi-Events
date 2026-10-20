@@ -1,3 +1,4 @@
+import { ScallopBorder } from "@/components/graphics/ScallopBorder";
 import { ManifestPicture } from "@/components/ui/ManifestPicture";
 import { contact, telHref } from "@/config/contact";
 import styles from "./ContactAside.module.css";
@@ -9,7 +10,13 @@ export function ContactAside({ image }: ContactAsideProps) {
   return (
     <div className={styles.aside}>
       <div className={styles.media}>
-        <ManifestPicture name={image.file} alt={image.alt} sizes="(min-width: 64rem) 30vw, 100vw" />
+        <ScallopBorder aspectRatio="16 / 9">
+          <ManifestPicture
+            name={image.file}
+            alt={image.alt}
+            sizes="(min-width: 64rem) 30vw, 100vw"
+          />
+        </ScallopBorder>
       </div>
       <p>
         <a href={telHref} className={styles.phone}>

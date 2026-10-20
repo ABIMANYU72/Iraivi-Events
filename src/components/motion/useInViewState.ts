@@ -4,6 +4,8 @@ import { useEffect, useRef, type RefObject } from "react";
 import { prefersReducedMotion } from "./motionPreferences";
 
 type RevealOptions = {
+  /** Play the reveal as soon as the element mounts, even when it is already on screen */
+  immediate?: boolean;
   /** Shrinks the viewport so the reveal starts a little after the element enters */
   rootMargin?: string;
 };
@@ -22,11 +24,25 @@ export function useRevealOnView<T extends HTMLElement | SVGElement>(
   options: RevealOptions = {},
 ): RefObject<T | null> {
   const ref = useRef<T>(null);
-  const { rootMargin = "0px 0px -8% 0px" } = options;
+  const { rootMargin = "0px 0px -8% 0px", immediate = false } = options;
 
   useEffect(() => {
     const element = ref.current;
     if (!element || typeof IntersectionObserver === "undefined" || prefersReducedMotion()) return;
+    if (immediate) {
+      // Hide, wait two frames so the hidden state is painted, then play
+      element.dataset.state = "hidden";
+      let second = 0;
+      const first = requestAnimationFrame(() => {
+        second = requestAnimationFrame(() => {
+          element.dataset.state = "shown";
+        });
+      });
+      return () => {
+        cancelAnimationFrame(first);
+        cancelAnimationFrame(second);
+      };
+    }
     if (element.getBoundingClientRect().top <= window.innerHeight * 0.92) return;
 
     element.dataset.state = "hidden";
@@ -41,7 +57,7 @@ export function useRevealOnView<T extends HTMLElement | SVGElement>(
     );
     observer.observe(element);
     return () => observer.disconnect();
-  }, [rootMargin]);
+  }, [rootMargin, immediate]);
 
   return ref;
 }

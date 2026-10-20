@@ -22,6 +22,17 @@ All notable changes to this project are recorded here. The format follows
   are shared on the call; the price line only shows when the "from" price flag is on.
 - A top announcement bar for each zone (empty text hides it).
 
+### Changed (global components, Phase 1 of `docs/Design_Prompt.md`)
+
+- Announcement bar (dismissible, deep maroon with gold text), sticky blurred navbar with a sliding active
+  underline and a 72 to 56 px shrink that does not shift the page, full-height mobile menu sheet with zone
+  cards, restyled buttons (lift, arrow, light sweep), shared card surface with corner ornament, hover lift and
+  tilt, section headings with a drawn rule, floating WhatsApp with tooltip and three session pulses, mobile call
+  bar that hides over forms, back-to-top button, footer with a drifting lotus watermark, enquiry form with
+  floating labels and a drawn thank-you tick (confetti in Zone 3 only), framed images with a Zone 2 scalloped
+  crop and a blur-up preview on the hero photo, and a 200 ms page fade.
+- New `npm run assets:blur`; `viewportFit: "cover"` so the call bar clears the home indicator on notched phones.
+
 ### Added (design foundations, Phase 0 of `docs/Design_Prompt.md`)
 
 - Motion tokens (`src/styles/motion.css`, mirrored in `src/config/motion.ts`), plus radius and shadow tokens.

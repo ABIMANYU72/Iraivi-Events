@@ -24,5 +24,6 @@ export const weddingsEnquiry = {
     },
     submit: en("Send enquiry"),
     homeHref: WEDDINGS_BASE,
+    celebrate: true,
   } satisfies EnquiryCopyOverrides,
 } as const;

@@ -1,8 +1,43 @@
 .footer {
+  position: relative;
+  overflow: hidden;
   background: var(--color-primary-dark);
   color: var(--color-on-primary);
 }
+
+/* Faint lotus behind the columns */
+.watermark {
+  position: absolute;
+  right: -6rem;
+  bottom: -2rem;
+  width: min(44rem, 120%);
+  color: var(--color-accent);
+  opacity: 0.12;
+  pointer-events: none;
+}
+.lotus {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-2.5rem, -0.75rem, 0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .watermark {
+    animation: drift 40s var(--ease-in-out) infinite alternate;
+  }
+  .watermark[data-active="false"] {
+    animation-play-state: paused;
+  }
+}
 .inner {
+  position: relative;
   display: grid;
   gap: var(--space-8);
   max-width: var(--container);
@@ -43,17 +78,37 @@
   font-style: normal;
 }
 .link {
+  position: relative;
   display: inline-flex;
   align-items: center;
   min-height: var(--tap);
   color: var(--color-on-primary);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration: none;
 }
-.link:hover {
-  text-decoration-thickness: 2px;
+/* Gold underline that grows from the left on hover and focus */
+.link::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0.6rem;
+  left: 0;
+  height: 2px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.link:hover::after,
+.link:focus-visible::after {
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .link::after {
+    transition: none;
+  }
 }
 .bottom {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;

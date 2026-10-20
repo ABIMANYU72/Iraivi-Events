@@ -17,5 +17,5 @@
 .photo {
   margin: calc(var(--space-6) * -1) calc(var(--space-6) * -1) var(--space-4);
   overflow: hidden;
-  border-radius: var(--radius) var(--radius) 0 0;
+  border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
 }

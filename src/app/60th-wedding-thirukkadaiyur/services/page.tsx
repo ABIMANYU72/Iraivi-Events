@@ -113,7 +113,7 @@ export default function MilestoneServicesPage() {
         />
         <ul className={styles.cards}>
           {services.gallery.cards.map((card) => (
-            <li key={card.id} className={styles.card}>
+            <li key={card.id} className={`card-surface ${styles.card}`}>
               <Heading level={3} size={3}>
                 {t(card.title)}
               </Heading>

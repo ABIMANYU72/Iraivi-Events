@@ -21,6 +21,10 @@ export const layoutContent = {
   breadcrumbHome: en("Home"),
   /** Used by the back-to-top button and the hero scroll hint (design Phase 1 and 2) */
   backToTop: en("Back to top"),
+  /** Close button on the announcement bar */
+  dismissAnnouncement: en("Close"),
+  /** Tooltip on the floating WhatsApp button */
+  floatingWhatsappTooltip: en("Chat with us"),
   scrollHint: en("Scroll"),
   navLabel: en("Main navigation"),
   mobileNavLabel: en("Mobile navigation"),

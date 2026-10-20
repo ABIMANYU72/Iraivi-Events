@@ -112,7 +112,7 @@ export function InfoBand({
         {items.length > 0 ? (
           <ol className={styles.items} data-count={items.length} data-numbered={numbered}>
             {items.map((item) => (
-              <li key={item.title} className={styles.item}>
+              <li key={item.title} className={`card-surface ${styles.item}`}>
                 <Heading level={3} size={3}>
                   {item.title}
                 </Heading>
@@ -138,7 +138,7 @@ export function InfoBand({
         {groups.length > 0 ? (
           <div className={styles.groups} data-count={groups.length}>
             {groups.map((group) => (
-              <div key={group.id} className={styles.group} data-group={group.id}>
+              <div key={group.id} className={`card-surface ${styles.group}`} data-group={group.id}>
                 <Heading level={3} size={3}>
                   {group.title}
                 </Heading>

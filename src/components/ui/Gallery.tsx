@@ -80,7 +80,7 @@ export function Gallery({ images, labels, eagerCount = 0 }: GalleryProps) {
           <li key={image.src}>
             <button
               type="button"
-              className={styles.thumb}
+              className={`image-frame ${styles.thumb}`}
               aria-label={`${labels.open}: ${image.alt}`}
               onClick={(event) => {
                 returnFocusRef.current = event.currentTarget;

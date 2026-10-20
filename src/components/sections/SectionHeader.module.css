@@ -4,6 +4,14 @@
 .header[data-align="center"] {
   text-align: center;
 }
+.eyebrow {
+  margin-bottom: var(--space-2);
+  color: var(--color-accent-text);
+  font-size: var(--text-small);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
 .sub {
   max-width: 40rem;
   margin-inline: auto;
@@ -11,4 +19,45 @@
 }
 .header[data-align="start"] .sub {
   margin-inline: 0;
+}
+
+/* The short gold rule: two lines either side of a small mark */
+.rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  color: var(--color-accent);
+}
+.header[data-align="start"] .rule {
+  justify-content: flex-start;
+}
+.line {
+  width: 3rem;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  transform-origin: left center;
+  transition: transform var(--dur-hero) var(--ease-out) 150ms;
+}
+.rule .line:last-child {
+  transition-delay: 450ms;
+}
+.mark {
+  flex: none;
+  transition: opacity var(--dur-slow) var(--ease-out) 300ms;
+}
+.header[data-state="hidden"] .line {
+  transform: scaleX(0);
+}
+.header[data-state="hidden"] .mark {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line,
+  .mark {
+    transition: none;
+  }
 }

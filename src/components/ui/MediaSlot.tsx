@@ -34,7 +34,7 @@ export function MediaSlot({
   }
   if (slot.src) {
     return (
-      <div className={styles.frame} style={{ aspectRatio }}>
+      <div className={`image-frame ${styles.frame}`} style={{ aspectRatio }}>
         <Image
           src={slot.src}
           alt={slot.alt}

@@ -15,8 +15,17 @@
   flex: none;
   color: var(--color-accent);
 }
+.eyebrow {
+  margin-bottom: var(--space-2);
+  color: var(--color-accent-text);
+  font-size: var(--text-small);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
 .rule {
   display: none;
+  transition: transform var(--dur-hero) var(--ease-out) 200ms;
   flex: 1;
   max-width: 6rem;
   height: 1px;
@@ -31,4 +40,20 @@
   max-width: 40rem;
   margin: var(--space-3) auto 0;
   color: var(--sub-color, var(--color-text-muted));
+}
+
+/* The rules draw outward from the title */
+.rule[data-side="left"] {
+  transform-origin: right center;
+}
+.rule[data-side="right"] {
+  transform-origin: left center;
+}
+.wrap[data-state="hidden"] .rule {
+  transform: scaleX(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rule {
+    transition: none;
+  }
 }

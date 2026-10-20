@@ -18,6 +18,7 @@ export { ArchPortal } from "./ArchPortal";
 // Zone 3 (festive)
 export { LeafSprigCorner } from "./LeafSprigCorner";
 export { GarlandLine } from "./GarlandLine";
+export { ConfettiBurst } from "./ConfettiBurst";
 export { ConfettiDots } from "./ConfettiDots";
 export { RingsInterlock } from "./RingsInterlock";
 export { ChampagneGlowBlob } from "./ChampagneGlowBlob";

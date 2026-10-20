@@ -20,6 +20,8 @@ export default function WeddingsLayout({ children }: { children: ReactNode }) {
     <div data-zone="weddings">
       <SiteShell
         skipLinkLabel={t(layoutContent.skipLink)}
+        announcementDismissLabel={t(layoutContent.dismissAnnouncement)}
+        backToTopLabel={t(layoutContent.backToTop)}
         announcement={t(weddingsLayout.announcement)}
         navbar={{
           items,
@@ -30,6 +32,8 @@ export default function WeddingsLayout({ children }: { children: ReactNode }) {
           callHref: telHref,
           whatsappLabel: t(layoutContent.whatsappButton),
           whatsappHref: waHref,
+          zoneHeading: t(cross.footerHeading),
+          zoneLinks: cross.links.map((link) => ({ label: t(link.label), href: link.href })),
           backLink,
         }}
         footer={{
@@ -47,7 +51,11 @@ export default function WeddingsLayout({ children }: { children: ReactNode }) {
           showHours: weddings.showHours,
           copyright: footer.copyright.replace("{year}", String(new Date().getFullYear())),
         }}
-        floatingWhatsapp={{ href: waHref, label: t(layoutContent.floatingWhatsappLabel) }}
+        floatingWhatsapp={{
+          href: waHref,
+          label: t(layoutContent.floatingWhatsappLabel),
+          tooltip: t(layoutContent.floatingWhatsappTooltip),
+        }}
         stickyBar={{
           callLabel: t(layoutContent.stickyBar.call),
           whatsappLabel: t(layoutContent.stickyBar.whatsapp),

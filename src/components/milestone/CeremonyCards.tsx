@@ -37,7 +37,7 @@ export function CeremonyCards({
       <SectionHeader id="ceremonies-heading" heading={heading} subheading={subheading} ornament />
       <ul className={styles.grid}>
         {cards.map((card) => (
-          <li key={card.id} className={styles.card}>
+          <li key={card.id} className={`card-surface ${styles.card}`}>
             <p className={styles.tag}>{card.tag}</p>
             <Heading level={3}>{card.title}</Heading>
             <p>{card.text}</p>

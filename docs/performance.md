@@ -218,3 +218,61 @@ page once).
 | of which the primitives, graphics and lab page                       | about 15 KB gzipped for all of them together (a page that uses only a few pays only for those)                                                                                                     |
 
 `/design-lab` returns 404 in a production build (checked: `curl` gives 404), so none of this reaches visitors.
+
+---
+
+## After the global components (Phase 1)
+
+Run after the announcement bar, navbar, mobile menu, buttons, cards, headings, floating buttons, footer, enquiry
+form, image treatment and page fade were restyled in all three zones. Same method as above (production build,
+`SITE_INDEXABLE=true`, Chrome, mobile emulation, Lighthouse run once per page).
+
+| Page                                     | Performance                  | Accessibility | Best practices | SEO |
+| ---------------------------------------- | ---------------------------- | ------------- | -------------- | --- |
+| `/`                                      | 94                           | 100           | 100            | 100 |
+| `/services`                              | 95                           | 100           | 100            | 100 |
+| `/ourworks`                              | 96                           | 100           | 100            | 100 |
+| `/ourworks/sample-60th-wedding-ceremony` | 95                           | 100           | 100            | 100 |
+| `/aboutus`                               | 95                           | 100           | 100            | 100 |
+| `/contactus`                             | 98                           | 100           | 100            | 100 |
+| `/blog`                                  | 96                           | 100           | 100            | 100 |
+| `/blog/choosing-an-event-planner`        | 96                           | 100           | 100            | 100 |
+| `/faqs`                                  | 95                           | 100           | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur`           | 89 to 96 (see below)         | 100           | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/services`  | 94                           | 100           | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/ourworks`  | 89 to 92 (gallery exception) | 100           | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/aboutus`   | 94                           | 100           | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/contactus` | 95                           | 100           | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/blog`      | 96                           | 100           | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/faqs`      | 94                           | 100           | 100            | 100 |
+| `/weddings`                              | 94                           | 100           | 100            | 100 |
+| `/weddings/services`                     | 95                           | 100           | 100            | 100 |
+| `/weddings/ourworks`                     | 95                           | 100           | 100            | 100 |
+| `/weddings/aboutus`                      | 95                           | 100           | 100            | 100 |
+| `/weddings/contactus`                    | 95                           | 100           | 100            | 100 |
+| `/weddings/blog`                         | 96                           | 100           | 100            | 100 |
+| `/weddings/faqs`                         | 94                           | 100           | 100            | 100 |
+
+Accessibility is 100 on every page. CLS is 0 on the pages measured in detail (the navbar shrink only changes
+transforms inside a fixed 72 px frame, and an e2e test checks that `main` does not move and that layout shift
+stays under 0.05).
+
+Zone 2 home and the Zone 2 gallery sit on the 90 line, as they did before this phase (home 89 to 96 and gallery
+86 to 95 in the earlier reports). Measured on the same machine on the same day with the same method:
+
+| Page                                    | Before Phase 1 | After Phase 1  |
+| --------------------------------------- | -------------- | -------------- |
+| `/`                                     | 94, 94         | 94, 94         |
+| `/60th-wedding-thirukkadaiyur`          | 96, 91         | 96, 89, 88, 89 |
+| `/60th-wedding-thirukkadaiyur/ourworks` | 94, 91         | 92, 89, 89     |
+
+The phase added about 10 KB of gzipped JavaScript (205 KB against 195 KB on `/`; 214 KB against 203 KB on Zone 2
+pages): the client parts of the header, mobile menu, announcement bar, floating buttons, headings and form.
+Two things found while measuring are worth keeping:
+
+- **Do not import the `components/graphics` or `components/motion` index files from site code.** A server page
+  that imports an index file pulls every client component behind it into the page's JavaScript. Import the file
+  you need (`@/components/motion/SplitHeading`). The index files are for the design lab.
+- **Blur previews only on the priority photo.** Inlining a blurred preview for every Zone 2 photo added about
+  40 KB of HTML and took the Zone 2 home from about 96 to 88. Lazy photos now keep the sandal colour of their
+  frame instead.

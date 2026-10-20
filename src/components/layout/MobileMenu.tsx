@@ -1,9 +1,9 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { Button } from "@/components/ui/Button";
 import type { NavItem } from "@/config/navigation";
 import styles from "./MobileMenu.module.css";
@@ -18,10 +18,18 @@ export type MobileMenuProps = {
   whatsappLabel: string;
   whatsappHref: string;
   backLink?: NavItem;
+  /** Heading and links of the other zones, shown as cards at the bottom of the sheet */
+  zoneHeading?: string;
+  zoneLinks?: NavItem[];
 };
 
 const FOCUSABLE = "a[href], button:not([disabled]), [tabindex]:not([tabindex='-1'])";
 
+/**
+ * Full-height sheet from the right: large serif links that stagger in, the other zones as cards,
+ * and the Call and WhatsApp buttons. A dimmed backdrop fades in behind it. Focus is trapped in
+ * the sheet, Escape closes it, and the page behind does not scroll.
+ */
 export function MobileMenu(props: MobileMenuProps) {
   const {
     items,
@@ -33,9 +41,12 @@ export function MobileMenu(props: MobileMenuProps) {
     whatsappLabel,
     whatsappHref,
     backLink,
+    zoneHeading,
+    zoneLinks = [],
   } = props;
   // The menu counts as open only on the page it was opened on, so navigating closes it.
   const [openPath, setOpenPath] = useState<string | null>(null);
+  const [topInset, setTopInset] = useState(72);
   const panelId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -47,6 +58,17 @@ export function MobileMenu(props: MobileMenuProps) {
     setOpen(false);
     toggleRef.current?.focus();
   }, [setOpen]);
+
+  function toggle() {
+    if (open) {
+      close();
+      return;
+    }
+    // Start the sheet's content below the header, wherever the announcement bar has left it
+    const header = toggleRef.current?.closest("header");
+    if (header) setTopInset(Math.max(0, Math.round(header.getBoundingClientRect().bottom)));
+    setOpen(true);
+  }
 
   // Lock scroll and move focus into the panel while open
   useEffect(() => {
@@ -79,8 +101,10 @@ export function MobileMenu(props: MobileMenuProps) {
     }
   }
 
+  const rows = [...items, ...(backLink ? [backLink] : [])];
+
   return (
-    <div className={styles.wrapper}>
+    <div className={styles.wrapper} data-menu="">
       <button
         ref={toggleRef}
         type="button"
@@ -88,52 +112,74 @@ export function MobileMenu(props: MobileMenuProps) {
         aria-expanded={open}
         aria-controls={panelId}
         aria-label={open ? closeLabel : openLabel}
-        onClick={() => (open ? close() : setOpen(true))}
+        onClick={toggle}
       >
         {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
       </button>
       {open ? (
-        <div
-          id={panelId}
-          ref={panelRef}
-          className={styles.panel}
-          role="dialog"
-          aria-modal="true"
-          aria-label={navLabel}
-          onKeyDown={onKeyDown}
-        >
-          <nav aria-label={navLabel}>
-            <ul className={styles.list}>
-              {items.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    className={styles.link}
-                    href={item.href}
-                    aria-current={pathname === item.href ? "page" : undefined}
-                    onClick={() => setOpen(false)}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-              {backLink ? (
-                <li>
-                  <Link className={styles.link} href={backLink.href} onClick={() => setOpen(false)}>
-                    {backLink.label}
-                  </Link>
-                </li>
-              ) : null}
-            </ul>
-          </nav>
-          <div className={styles.actions}>
-            <Button href={callHref} variant="primary" fullWidth>
-              {callLabel}
-            </Button>
-            <Button href={whatsappHref} variant="whatsapp" fullWidth>
-              {whatsappLabel}
-            </Button>
+        <>
+          <button
+            type="button"
+            className={styles.backdrop}
+            tabIndex={-1}
+            aria-hidden="true"
+            onClick={close}
+          />
+          <div
+            id={panelId}
+            ref={panelRef}
+            className={styles.panel}
+            style={{ paddingTop: `${topInset + 16}px` }}
+            role="dialog"
+            aria-modal="true"
+            aria-label={navLabel}
+            onKeyDown={onKeyDown}
+          >
+            <nav aria-label={navLabel}>
+              <ul className={styles.list}>
+                {rows.map((item, index) => (
+                  <li key={item.href} style={{ "--i": index } as CSSProperties}>
+                    <Link
+                      className={styles.link}
+                      href={item.href}
+                      aria-current={pathname === item.href ? "page" : undefined}
+                      onClick={() => setOpen(false)}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            {zoneLinks.length > 0 ? (
+              <section className={styles.zones} aria-label={zoneHeading}>
+                {zoneHeading ? <p className={styles.zonesHeading}>{zoneHeading}</p> : null}
+                <ul className={styles.zoneList}>
+                  {zoneLinks.map((zone) => (
+                    <li key={zone.href}>
+                      <Link
+                        className={`card-surface ${styles.zoneCard}`}
+                        href={zone.href}
+                        onClick={() => setOpen(false)}
+                      >
+                        <span>{zone.label}</span>
+                        <ArrowRight aria-hidden="true" size={18} />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
+            <div className={styles.actions}>
+              <Button href={callHref} variant="primary" fullWidth>
+                {callLabel}
+              </Button>
+              <Button href={whatsappHref} variant="whatsapp" fullWidth>
+                {whatsappLabel}
+              </Button>
+            </div>
           </div>
-        </div>
+        </>
       ) : null}
     </div>
   );

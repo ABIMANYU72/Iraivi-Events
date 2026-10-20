@@ -37,7 +37,7 @@ export function GalleryPreview({
       />
       <ul className={styles.grid}>
         {available.map((file) => (
-          <li key={file} className={styles.item}>
+          <li key={file} className={`image-frame ${styles.item}`}>
             <ManifestPicture
               name={file}
               alt={imageAlt}

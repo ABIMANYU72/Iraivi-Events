@@ -61,7 +61,7 @@ export function MilestoneHero({
             </ul>
           ) : null}
         </div>
-        <div className={styles.media}>
+        <div className={`image-frame ${styles.media}`}>
           <ManifestPicture
             name={image.file}
             alt={image.alt}

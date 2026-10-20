@@ -29,7 +29,7 @@ export function ValuesGrid({
       <SectionHeader divider={divider} ornament={ornament} id={id} heading={heading} />
       <ul className={styles.grid} data-count={items.length}>
         {items.map((item) => (
-          <li key={item.title} className={styles.item}>
+          <li key={item.title} className={`card-surface ${styles.item}`}>
             <Heading level={3}>{item.title}</Heading>
             {item.meta ? <p className={styles.meta}>{item.meta}</p> : null}
             <p>{item.text}</p>

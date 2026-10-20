@@ -5,6 +5,7 @@ import { SocialIcon } from "@/components/ui/SocialIcon";
 import { contact, telHref } from "@/config/contact";
 import { site } from "@/config/site";
 import type { NavItem } from "@/config/navigation";
+import { FooterWatermark } from "./FooterWatermark";
 import styles from "./Footer.module.css";
 
 export type FooterProps = {
@@ -57,6 +58,7 @@ export function Footer(props: FooterProps) {
   return (
     <footer className={`${styles.footer} theme-on-primary`}>
       <TempleBorder />
+      <FooterWatermark />
       <div className={styles.inner}>
         <div className={styles.brand}>
           <Logo tone="light" />

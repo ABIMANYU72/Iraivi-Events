@@ -48,8 +48,8 @@ export function WhyUs({
         {items.map((item) => {
           const Icon = ICONS[item.icon];
           return (
-            <li key={item.title} className={styles.item}>
-              <Icon aria-hidden="true" size={28} className={styles.icon} />
+            <li key={item.title} className={`card-surface ${styles.item}`}>
+              <Icon aria-hidden="true" size={28} className={`card-icon ${styles.icon}`} />
               <Heading level={3}>{item.title}</Heading>
               <p>{item.text}</p>
             </li>

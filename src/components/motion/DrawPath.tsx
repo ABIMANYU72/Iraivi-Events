@@ -15,6 +15,8 @@ type DrawPathProps = {
   seconds?: number;
   /** Extra SVG shapes that stay put, for example markers at the end of a line */
   children?: ReactNode;
+  /** Draw as soon as it appears, even when it is already on screen (for example a success tick) */
+  playOnMount?: boolean;
   className?: string;
 };
 
@@ -29,9 +31,10 @@ export function DrawPath({
   strokeWidth = 2,
   seconds = 1.2,
   children,
+  playOnMount = false,
   className,
 }: DrawPathProps) {
-  const ref = useRevealOnView<SVGSVGElement>();
+  const ref = useRevealOnView<SVGSVGElement>({ immediate: playOnMount });
   return (
     <svg
       ref={ref}

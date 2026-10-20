@@ -17,9 +17,6 @@
   }
 }
 .item {
-  overflow: hidden;
-  border-radius: var(--radius);
-  border: 1px solid var(--color-border);
 }
 .item img {
   display: block;

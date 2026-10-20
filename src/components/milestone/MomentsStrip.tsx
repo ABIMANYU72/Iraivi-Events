@@ -33,7 +33,7 @@ export function MomentsStrip({
       <ul className={styles.strip}>
         {available.map((moment) => (
           <li key={moment.caption} className={styles.item}>
-            <figure className={styles.figure}>
+            <figure className={`image-frame ${styles.figure}`}>
               <ManifestPicture
                 name={moment.file}
                 alt={moment.alt}

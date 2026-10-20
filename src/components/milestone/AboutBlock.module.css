@@ -9,9 +9,6 @@
   }
 }
 .media {
-  overflow: hidden;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
 }
 .media img {
   display: block;

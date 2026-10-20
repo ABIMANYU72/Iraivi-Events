@@ -1,0 +1,46 @@
+.button {
+  position: fixed;
+  left: var(--space-4);
+  /* Above the mobile call bar, level with the WhatsApp button */
+  bottom: calc(var(--sticky-bar-height) + env(safe-area-inset-bottom, 0px) + var(--space-4));
+  z-index: 40;
+  display: inline-grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  background: var(--color-accent);
+  /* Charcoal on gold: 5.8 to 1 (4.1 to 1 on Zone 3 rose gold, fine for an icon) */
+  color: var(--color-text);
+  border: 0;
+  border-radius: 50%;
+  box-shadow: var(--shadow-lift);
+  cursor: pointer;
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+.button[data-state="hidden"] {
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+}
+@media (min-width: 48rem) {
+  .button {
+    left: var(--space-6);
+    bottom: var(--space-6);
+  }
+}
+@media (hover: hover) {
+  .button[data-state="shown"]:hover {
+    transform: translateY(-2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: opacity var(--dur-fast) linear;
+  }
+  .button[data-state="hidden"],
+  .button[data-state="shown"]:hover {
+    transform: none;
+  }
+}

@@ -1,5 +1,6 @@
 import { Heading } from "@/components/ui/Heading";
 import { ManifestPicture } from "@/components/ui/ManifestPicture";
+import { ScallopBorder } from "@/components/graphics/ScallopBorder";
 import { Section } from "@/components/ui/Section";
 import { StatsStrip, type StatItem } from "@/components/ui/StatsStrip";
 import styles from "./TrustBlock.module.css";
@@ -17,11 +18,13 @@ export function TrustBlock({ heading, text, image, stats, showStats }: TrustBloc
     <Section variant="ivory" labelledBy="trust-heading">
       <div className={styles.grid}>
         <div className={styles.media}>
-          <ManifestPicture
-            name={image.file}
-            alt={image.alt}
-            sizes="(min-width: 48rem) 40vw, 100vw"
-          />
+          <ScallopBorder aspectRatio="4 / 3">
+            <ManifestPicture
+              name={image.file}
+              alt={image.alt}
+              sizes="(min-width: 48rem) 40vw, 100vw"
+            />
+          </ScallopBorder>
         </div>
         <div>
           <Heading level={2} id="trust-heading">

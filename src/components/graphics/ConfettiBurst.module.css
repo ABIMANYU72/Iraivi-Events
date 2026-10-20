@@ -1,0 +1,43 @@
+.burst {
+  position: absolute;
+  top: 3.5rem;
+  left: 3.5rem;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.piece {
+  position: absolute;
+  border-radius: 2px;
+  opacity: 0;
+}
+.piece[data-tone="teal"] {
+  background: var(--color-secondary);
+}
+.piece[data-tone="rose"] {
+  background: var(--color-accent);
+}
+.piece[data-tone="maroon"] {
+  background: var(--color-primary);
+}
+
+@keyframes burst {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx), var(--dy), 0) rotate(var(--spin));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .piece {
+    animation: burst 1.5s var(--ease-out) 1 both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .burst {
+    display: none;
+  }
+}

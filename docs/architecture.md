@@ -48,6 +48,12 @@ CSS variables per zone. Components never know their zone: nav items, contact inf
   illustration kit; both use tokens only. Rules: animate only `transform` and `opacity`, declare loops inside
   `(prefers-reduced-motion: no-preference)`, render content visible without JavaScript, pause loops off
   screen. `/design-lab` shows everything and is development only.
+- **Shared surfaces.** `src/styles/surfaces.css` holds the global `.card-surface` and `.image-frame`
+  classes; components add the class and keep only layout in their own CSS Module. `MotionEnhancer` (mounted in
+  `SiteShell`) adds the one-time button sweep and a single delegated listener for card tilt.
+- **Header.** `HeaderShell` keeps the sticky frame at a constant 72 px and shrinks only its background and
+  contents with transforms (`data-scrolled`), so the page never shifts. The mobile menu wrapper is not
+  transformed because it holds a fixed panel.
 - **Lazy `motion`.** The `motion` library is imported dynamically by `Counter` and `Parallax`, so it never
   loads on first paint or on touch devices.
 

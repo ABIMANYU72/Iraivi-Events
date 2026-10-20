@@ -2,7 +2,7 @@
   position: fixed;
   right: var(--space-4);
   /* Sits above the mobile sticky call bar so the two never overlap */
-  bottom: calc(var(--sticky-bar-height) + var(--space-4));
+  bottom: calc(var(--sticky-bar-height) + env(safe-area-inset-bottom, 0px) + var(--space-4));
   z-index: 40;
   display: inline-flex;
   align-items: center;
@@ -12,11 +12,80 @@
   border-radius: 50%;
   background: var(--color-whatsapp);
   color: var(--color-text);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-lift);
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
 }
 @media (min-width: 48rem) {
   .fab {
     bottom: var(--space-6);
     right: var(--space-6);
+  }
+}
+@media (hover: hover) {
+  .fab:hover {
+    transform: translateY(-2px) scale(1.04);
+  }
+}
+
+/* The ring: a copy of the button that grows and fades, three times in all */
+.fab::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--color-whatsapp);
+  opacity: 0;
+  pointer-events: none;
+}
+@keyframes ring {
+  0% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  14%,
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fab[data-pulsing="true"]::before {
+    animation: ring 8s ease-out 2s var(--pulses, 3) both;
+  }
+}
+
+/* Tooltip to the left of the button */
+.tooltip {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + var(--space-3));
+  padding: var(--space-1) var(--space-3);
+  background: var(--color-primary-dark);
+  color: var(--color-on-primary);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-small);
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(8px, -50%);
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+  pointer-events: none;
+}
+.fab:hover .tooltip,
+.fab:focus-visible .tooltip {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fab,
+  .tooltip {
+    transition: opacity var(--dur-fast) linear;
+  }
+  .fab:hover {
+    transform: none;
   }
 }

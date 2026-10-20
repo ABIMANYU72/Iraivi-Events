@@ -3,7 +3,7 @@
   min-height: 100vh;
   flex-direction: column;
   /* Room for the mobile sticky call bar so it never covers content */
-  padding-bottom: var(--sticky-bar-height);
+  padding-bottom: calc(var(--sticky-bar-height) + env(safe-area-inset-bottom, 0px));
 }
 @media (min-width: 48rem) {
   .shell {
