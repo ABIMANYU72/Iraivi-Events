@@ -1,0 +1,29 @@
+import { Section, type SectionVariant } from "@/components/ui/Section";
+import { TestimonialCard } from "@/components/ui/TestimonialCard";
+import { SectionHeader } from "./SectionHeader";
+import styles from "./TestimonialsStrip.module.css";
+
+export type TestimonialData = { quote: string; author: string; context?: string };
+
+type TestimonialsStripProps = {
+  heading: string;
+  items: TestimonialData[];
+  variant?: SectionVariant;
+};
+
+/** Renders nothing while there are no testimonials, so no empty heading appears. */
+export function TestimonialsStrip({ heading, items, variant = "sandal" }: TestimonialsStripProps) {
+  if (items.length === 0) return null;
+  return (
+    <Section variant={variant} labelledBy="testimonials-heading">
+      <SectionHeader id="testimonials-heading" heading={heading} />
+      <ul className={styles.grid}>
+        {items.map((item) => (
+          <li key={`${item.author}-${item.quote.slice(0, 20)}`}>
+            <TestimonialCard {...item} />
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}

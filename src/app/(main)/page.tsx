@@ -1,10 +1,104 @@
-import { Container } from "@/components/ui/Container";
-import { Heading } from "@/components/ui/Heading";
+import type { Metadata } from "next";
+import { CtaBand } from "@/components/sections/CtaBand";
+import { FaqTeaser } from "@/components/sections/FaqTeaser";
+import { Hero } from "@/components/sections/Hero";
+import { ProcessSteps } from "@/components/sections/ProcessSteps";
+import { TestimonialsStrip } from "@/components/sections/TestimonialsStrip";
+import { WhyUs } from "@/components/sections/WhyUs";
+import { WorksPreview } from "@/components/sections/WorksPreview";
+import { ZoneCards } from "@/components/sections/ZoneCards";
+import { telHref, whatsappHref } from "@/config/contact";
+import { enquiryContent } from "@/content/main/enquiry";
+import { faqs } from "@/content/main/faqs";
+import { home } from "@/content/main/home";
+import { media } from "@/content/media";
+import { getVisibleCaseStudies } from "@/lib/caseStudies";
+import { toCaseStudyCard } from "@/lib/caseStudyCards";
+import { buildMetadata } from "@/lib/seo";
+import { t } from "@/lib/utils";
+
+export const metadata: Metadata = buildMetadata({
+  path: "/",
+  title: undefined,
+  description: home.seo.description,
+});
 
 export default function HomePage() {
+  const eventTypeOptions = enquiryContent.eventTypeOptions.map((option) => t(option));
+  const works = getVisibleCaseStudies().slice(0, 3).map(toCaseStudyCard);
+  const featuredFaqs = faqs
+    .filter((faq) => faq.featured)
+    .map((faq) => ({ id: faq.id, question: t(faq.question), answer: t(faq.answer) }));
+
   return (
-    <Container>
-      <Heading level={1}>Iraivi Events</Heading>
-    </Container>
+    <>
+      <Hero
+        eyebrow={t(home.hero.eyebrow)}
+        title={t(home.hero.title)}
+        subline={t(home.hero.subline)}
+        call={{ label: t(home.hero.callLabel), href: telHref }}
+        whatsapp={{ label: t(home.hero.whatsappLabel), href: whatsappHref() }}
+        enquiry={{ label: t(home.hero.enquiryLabel), href: "#enquiry" }}
+        highlights={home.hero.highlights.map((item) => t(item))}
+        media={media.hero}
+      />
+      <ZoneCards
+        id="zones-heading"
+        heading={t(home.zones.heading)}
+        subheading={t(home.zones.subheading)}
+        variant="sandal"
+        cards={home.zones.cards.map((card) => ({
+          title: t(card.title),
+          tag: t(card.tag),
+          text: t(card.text),
+          buttonLabel: t(card.buttonLabel),
+          href: card.href,
+        }))}
+      />
+      <ProcessSteps
+        heading={t(home.process.heading)}
+        variant="ivory"
+        steps={home.process.steps.map((step) => ({ title: t(step.title), text: t(step.text) }))}
+      />
+      <WhyUs
+        heading={t(home.whyUs.heading)}
+        variant="sandal"
+        items={home.whyUs.items.map((item) => ({
+          icon: item.icon,
+          title: t(item.title),
+          text: t(item.text),
+        }))}
+      />
+      <WorksPreview
+        heading={t(home.works.heading)}
+        subheading={t(home.works.subheading)}
+        linkLabel={t(home.works.linkLabel)}
+        href={home.works.href}
+        items={works}
+        variant="ivory"
+      />
+      <TestimonialsStrip
+        heading={t(home.testimonials.heading)}
+        variant="sandal"
+        items={home.testimonials.items.map((item) => ({
+          quote: t(item.quote),
+          author: t(item.author),
+          context: item.context ? t(item.context) : undefined,
+        }))}
+      />
+      <FaqTeaser
+        heading={t(home.faqTeaser.heading)}
+        linkLabel={t(home.faqTeaser.linkLabel)}
+        href={home.faqTeaser.href}
+        items={featuredFaqs}
+        variant="ivory"
+      />
+      <CtaBand
+        heading={t(home.cta.heading)}
+        text={t(home.cta.text)}
+        source={home.cta.source}
+        eventTypeOptions={eventTypeOptions}
+      />
+    </>
   );
 }

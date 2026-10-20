@@ -1,0 +1,17 @@
+import type { CaseStudyCardData } from "@/components/sections/CaseStudyCard";
+import type { CaseStudy } from "@/content/case-studies/types";
+import { ourWorks } from "@/content/main/ourworks";
+import { t } from "@/lib/utils";
+
+/** Maps a case study to the props its card needs, including the ornamental fallback image. */
+export function toCaseStudyCard(study: CaseStudy): CaseStudyCardData {
+  const first = study.images?.[0];
+  return {
+    href: `/ourworks/${study.slug}`,
+    title: t(study.title),
+    eventType: t(study.eventType),
+    summary: t(study.summary),
+    sampleLabel: study.isSample ? t(ourWorks.sampleBadge) : undefined,
+    image: first ? { src: first.src, alt: t(first.alt) } : { src: undefined, alt: t(study.title) },
+  };
+}

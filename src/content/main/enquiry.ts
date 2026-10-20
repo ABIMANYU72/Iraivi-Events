@@ -10,6 +10,13 @@ export const enquiryContent = {
     preferredDate: en("Preferred date (optional)"),
     message: en("Message (optional)"),
   },
+  eventTypeOptions: [
+    en("60th wedding"),
+    en("70th wedding"),
+    en("80th wedding (Sadabishekam)"),
+    en("Wedding"),
+    en("Other"),
+  ],
   selectPlaceholder: en("Select"),
   consent: en("I agree to be contacted about my enquiry."),
   submit: en("Send enquiry"),

@@ -74,6 +74,7 @@ svg {
 /* Theme scopes: buttons and focus rings adapt to the background they sit on */
 :root,
 .theme-default {
+  --sub-color: var(--color-text-muted);
   --focus-color: var(--color-primary);
   --btn-primary-bg: var(--color-primary);
   --btn-primary-fg: var(--color-on-primary);
@@ -84,6 +85,7 @@ svg {
 }
 
 .theme-on-primary {
+  --sub-color: var(--color-on-primary);
   --focus-color: var(--color-on-primary);
   --btn-primary-bg: var(--color-on-primary);
   --btn-primary-fg: var(--color-primary);

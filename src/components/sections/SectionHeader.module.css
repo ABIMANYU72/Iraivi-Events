@@ -1,0 +1,14 @@
+.header {
+  margin-bottom: var(--space-8);
+}
+.header[data-align="center"] {
+  text-align: center;
+}
+.sub {
+  max-width: 40rem;
+  margin-inline: auto;
+  color: var(--sub-color, var(--color-text-muted));
+}
+.header[data-align="start"] .sub {
+  margin-inline: 0;
+}
