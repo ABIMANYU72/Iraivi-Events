@@ -27,6 +27,12 @@ export const ourWorks = {
     arrangementsHeading: en("What we arranged"),
     outcomeHeading: en("The outcome"),
     galleryHeading: en("Gallery"),
+    gallery: {
+      open: en("View larger image"),
+      close: en("Close"),
+      previous: en("Previous image"),
+      next: en("Next image"),
+    },
     backLabel: en("Back to Our Works"),
     cta: {
       heading: en("Planning something similar?"),

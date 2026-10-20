@@ -35,7 +35,7 @@ export function Accordion({
       if (hash && items.some((item) => item.id === hash)) {
         setOpenIds((prev) => new Set(prev).add(hash));
         requestAnimationFrame(() =>
-          document.getElementById(hash)?.scrollIntoView({ block: "start" }),
+          document.getElementById(hash)?.scrollIntoView?.({ block: "start" }),
         );
       }
     };
