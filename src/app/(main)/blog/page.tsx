@@ -34,7 +34,7 @@ export default function BlogIndexPage() {
           subheading={t(blogContent.intro)}
         />
         {posts.length > 0 ? (
-          <PostList posts={posts.map(toPostCard)} />
+          <PostList posts={posts.map((post) => toPostCard(post))} />
         ) : (
           <p className={styles.empty}>{t(blogContent.emptyState)}</p>
         )}

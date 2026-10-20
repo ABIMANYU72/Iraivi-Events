@@ -83,7 +83,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           <Heading level={2} id="related-heading">
             {t(blogContent.relatedHeading)}
           </Heading>
-          <PostList posts={related.map(toPostCard)} />
+          <PostList posts={related.map((post) => toPostCard(post))} />
         </Section>
       ) : null}
     </>

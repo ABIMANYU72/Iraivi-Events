@@ -4,7 +4,16 @@ import matter from "gray-matter";
 import readingTime from "reading-time";
 import { z } from "zod";
 
-export const BLOG_DIR = path.join(process.cwd(), "src", "content", "blog", "main");
+export type BlogZone = "main" | "milestone";
+
+const BLOG_ROOT = path.join(process.cwd(), "src", "content", "blog");
+
+/** Each zone keeps its posts in its own folder: src/content/blog/<zone>/ */
+export function blogDir(zone: BlogZone): string {
+  return path.join(BLOG_ROOT, zone);
+}
+
+export const BLOG_DIR = blogDir("main");
 
 export const blogFrontmatterSchema = z.object({
   title: z.string().min(1),
@@ -78,19 +87,25 @@ export function getRelatedPosts(post: BlogPost, all: BlogPost[], limit = 3): Blo
     .map(({ other }) => other);
 }
 
-let cache: BlogPost[] | undefined;
+const cache = new Map<BlogZone, BlogPost[]>();
 
-/** Reads every post from disk. A malformed post throws, which fails the build. */
-export function getAllPosts(dir: string = BLOG_DIR): BlogPost[] {
-  if (dir === BLOG_DIR && cache && process.env.NODE_ENV === "production") return cache;
+/** Reads and validates every post in a folder. A malformed post throws, which fails the build. */
+export function readPostsFromDir(dir: string): BlogPost[] {
   if (!fs.existsSync(dir)) return [];
   const posts = fs
     .readdirSync(dir)
-    .filter((file) => /\.mdx?$/.test(file))
+    .filter((file) => /.mdx?$/.test(file))
     .map((file) => parsePost(file, fs.readFileSync(path.join(dir, file), "utf8")));
-  const published = selectPublished(posts);
-  if (dir === BLOG_DIR) cache = published;
-  return published;
+  return selectPublished(posts);
+}
+
+/** Published posts for a zone, newest first. */
+export function getAllPosts(zone: BlogZone = "main"): BlogPost[] {
+  const cached = cache.get(zone);
+  if (cached && process.env.NODE_ENV === "production") return cached;
+  const posts = readPostsFromDir(blogDir(zone));
+  cache.set(zone, posts);
+  return posts;
 }
 
 export function getPostBySlug(

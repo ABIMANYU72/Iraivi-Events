@@ -1,8 +1,9 @@
-import type { Faq } from "@/content/main/faqs";
-import { t } from "@/lib/utils";
+import { t, type LocalizedString } from "@/lib/utils";
+
+type FaqLike = { question: LocalizedString; answer: LocalizedString; [key: string]: unknown };
 
 /** schema.org FAQPage built from the FAQ content, so page and structured data never drift. */
-export function buildFaqJsonLd(faqs: Faq[]) {
+export function buildFaqJsonLd(faqs: FaqLike[]) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
