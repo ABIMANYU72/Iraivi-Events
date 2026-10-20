@@ -50,3 +50,10 @@ export function getMilestoneCaseStudies(
     (study) => !study.isSample,
   );
 }
+
+/** Case studies for Zone 3: zone "weddings", consent given, samples only while the flag allows. */
+export function getWeddingsCaseStudies(
+  options: { list?: CaseStudy[]; flags?: CaseStudyFlags } = {},
+): CaseStudy[] {
+  return getVisibleCaseStudies({ ...options, zone: "weddings" });
+}

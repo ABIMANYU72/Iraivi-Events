@@ -11,6 +11,7 @@ type WorksPreviewProps = {
   linkLabel: string;
   href: string;
   items: CaseStudyCardData[];
+  divider?: "ornament" | "sprig";
   variant?: SectionVariant;
 };
 
@@ -21,12 +22,18 @@ export function WorksPreview({
   linkLabel,
   href,
   items,
+  divider,
   variant = "ivory",
 }: WorksPreviewProps) {
   if (items.length === 0) return null;
   return (
     <Section variant={variant} labelledBy="works-heading">
-      <SectionHeader id="works-heading" heading={heading} subheading={subheading} />
+      <SectionHeader
+        divider={divider}
+        id="works-heading"
+        heading={heading}
+        subheading={subheading}
+      />
       <CaseStudyGrid items={items} />
       <div className={styles.more}>
         <Button href={href} variant="secondary">

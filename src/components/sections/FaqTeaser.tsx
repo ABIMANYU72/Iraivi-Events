@@ -11,14 +11,22 @@ type FaqTeaserProps = {
   linkLabel: string;
   href: string;
   items: FaqTeaserItem[];
+  divider?: "ornament" | "sprig";
   variant?: SectionVariant;
 };
 
-export function FaqTeaser({ heading, linkLabel, href, items, variant = "ivory" }: FaqTeaserProps) {
+export function FaqTeaser({
+  heading,
+  linkLabel,
+  href,
+  items,
+  divider,
+  variant = "ivory",
+}: FaqTeaserProps) {
   if (items.length === 0) return null;
   return (
     <Section variant={variant} labelledBy="faq-teaser-heading" narrow>
-      <SectionHeader id="faq-teaser-heading" heading={heading} />
+      <SectionHeader divider={divider} id="faq-teaser-heading" heading={heading} />
       <Accordion
         items={items.map((item) => ({
           id: `teaser-${item.id}`,

@@ -30,6 +30,7 @@ type ServiceGridProps = {
   heading: string;
   subheading?: string;
   items: ServiceItem[];
+  divider?: "ornament" | "sprig";
   variant?: SectionVariant;
 };
 
@@ -39,12 +40,13 @@ export function ServiceGrid({
   heading,
   subheading,
   items,
+  divider,
   variant = "ivory",
 }: ServiceGridProps) {
   if (items.length === 0) return null;
   return (
     <Section variant={variant} labelledBy={id}>
-      <SectionHeader id={id} heading={heading} subheading={subheading} />
+      <SectionHeader divider={divider} id={id} heading={heading} subheading={subheading} />
       <ul className={styles.grid}>
         {items.map((item) => {
           const Icon = ICONS[item.icon];

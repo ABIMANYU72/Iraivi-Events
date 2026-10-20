@@ -16,6 +16,7 @@ type TestimonialsStripProps = {
   items: TestimonialData[];
   subheading?: string;
   ornament?: boolean;
+  divider?: "ornament" | "sprig";
   variant?: SectionVariant;
 };
 
@@ -25,12 +26,14 @@ export function TestimonialsStrip({
   items,
   subheading,
   ornament,
+  divider,
   variant = "sandal",
 }: TestimonialsStripProps) {
   if (items.length === 0) return null;
   return (
     <Section variant={variant} labelledBy="testimonials-heading">
       <SectionHeader
+        divider={divider}
         id="testimonials-heading"
         heading={heading}
         subheading={subheading}

@@ -44,3 +44,15 @@
   border-color: var(--color-secondary);
   color: var(--color-on-secondary);
 }
+
+/* Four steps sit two by two, then four across */
+@media (min-width: 48rem) {
+  .list[data-count="4"] {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 64rem) {
+  .list[data-count="4"] {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

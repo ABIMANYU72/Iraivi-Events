@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ArrangementOptions } from "@/components/milestone/ArrangementOptions";
 import { ContactAside } from "@/components/milestone/ContactAside";
-import { PrefillButton } from "@/components/milestone/PrefillButton";
+import { PrefillButton } from "@/components/ui/PrefillButton";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";

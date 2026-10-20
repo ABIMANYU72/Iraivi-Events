@@ -21,6 +21,7 @@ type WhyUsProps = {
   items: WhyUsItem[];
   subheading?: string;
   ornament?: boolean;
+  divider?: "ornament" | "sprig";
   variant?: SectionVariant;
 };
 
@@ -30,12 +31,19 @@ export function WhyUs({
   items,
   subheading,
   ornament,
+  divider,
   variant = "sandal",
 }: WhyUsProps) {
   if (items.length === 0) return null;
   return (
     <Section variant={variant} labelledBy={id}>
-      <SectionHeader id={id} heading={heading} subheading={subheading} ornament={ornament} />
+      <SectionHeader
+        divider={divider}
+        id={id}
+        heading={heading}
+        subheading={subheading}
+        ornament={ornament}
+      />
       <ul className={styles.grid}>
         {items.map((item) => {
           const Icon = ICONS[item.icon];

@@ -1,6 +1,7 @@
 import { Heading } from "@/components/ui/Heading";
 import { OrnamentHeading } from "@/components/ui/OrnamentHeading";
 import { OrnamentDivider } from "@/components/ui/ornaments/OrnamentDivider";
+import { SprigDivider } from "@/components/ui/ornaments/SprigDivider";
 import styles from "./SectionHeader.module.css";
 
 type SectionHeaderProps = {
@@ -11,6 +12,8 @@ type SectionHeaderProps = {
   align?: "start" | "center";
   /** Zone 2 style: ornament, heading, ornament */
   ornament?: boolean;
+  /** Divider under the heading: lotus/diamond (default) or leaf sprig (Zone 3) */
+  divider?: "ornament" | "sprig";
 };
 
 export function SectionHeader({
@@ -20,6 +23,7 @@ export function SectionHeader({
   level = 2,
   align = "center",
   ornament = false,
+  divider = "ornament",
 }: SectionHeaderProps) {
   if (ornament) {
     return (
@@ -34,7 +38,7 @@ export function SectionHeader({
         {heading}
       </Heading>
       {subheading ? <p className={styles.sub}>{subheading}</p> : null}
-      {align === "center" ? <OrnamentDivider /> : null}
+      {align === "center" ? divider === "sprig" ? <SprigDivider /> : <OrnamentDivider /> : null}
     </header>
   );
 }

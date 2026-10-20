@@ -3,7 +3,8 @@ import { cx } from "@/lib/utils";
 import { Container } from "./Container";
 import styles from "./Section.module.css";
 
-export type SectionVariant = "ivory" | "sandal" | "maroon";
+/** "secondary" is the contrast band: deep teal in Zone 3, maroon elsewhere */
+export type SectionVariant = "ivory" | "sandal" | "maroon" | "secondary";
 
 type SectionProps = {
   children: ReactNode;
@@ -30,7 +31,7 @@ export function Section({
       className={cx(
         styles.section,
         styles[variant],
-        variant === "maroon" && "theme-on-primary",
+        (variant === "maroon" || variant === "secondary") && "theme-on-primary",
         className,
       )}
     >
