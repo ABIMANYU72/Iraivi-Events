@@ -83,7 +83,7 @@ test.describe("seo", () => {
         "/ourworks/sample-80th-wedding-ceremony",
       ]),
     );
-    expect(urls.some((u) => u.startsWith("/weddings") || u.startsWith("/60th"))).toBe(false);
+    expect(urls.some((u) => u.startsWith("/weddings"))).toBe(false);
     for (const url of urls) {
       const response = await request.get(url);
       expect(response.status(), url).toBe(200);

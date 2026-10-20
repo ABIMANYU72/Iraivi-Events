@@ -7,6 +7,21 @@ All notable changes to this project are recorded here. The format follows
 
 ### Added
 
+- Zone 2 (Milestone Weddings, `/60th-wedding-thirukkadaiyur`):
+  - Phase 1: zone shell and navigation, `zoneHref`, flags in `src/config/milestone.ts`, real address and
+    social links in the shared contact config, guest-count field in the enquiry form and API,
+    `OrnamentHeading`, `StatsStrip`, social icons, asset fetch script and committed images with a
+    manifest, and the shared `/privacy-policy` page.
+  - Phase 2: home page with the arrangement selector (radio groups, live summary, pricing flag,
+    enquiry prefill), gallery preview, testimonials with photos and FAQ teaser.
+  - Phase 3: services page with ceremony sections and anchors.
+  - Phase 4: Our Works with accessible Basic / Premium tabs (URL state), captioned lazy gallery with
+    lightbox, testimonials and a case studies block that stays hidden until real ones exist.
+  - Phase 5: About and Contact pages, click-to-load map, LocalBusiness data with the real address.
+  - Phase 6: Zone 2 blog (four posts, per-zone blog library) and 15 FAQs with FAQPage data.
+  - Phase 7: sitemap and structured data for Zone 2, e2e coverage, Lighthouse report, README and
+    architecture notes.
+
 - Phase 1, foundation: Next.js App Router with TypeScript strict and standalone output, design
   tokens, UI primitives and original SVG ornaments, typed config, zod-validated environment, pino
   logging with rotation and redaction, `t()` / `LocalizedString`, `buildMetadata()`, 404 / error /

@@ -44,6 +44,7 @@ export default function MilestoneAboutPage() {
       </Section>
 
       <AboutBlock
+        pointsLevel={2}
         tagline={t(milestoneAbout.tagline)}
         points={milestoneAbout.points.map((point) => ({
           title: t(point.title),

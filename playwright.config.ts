@@ -10,11 +10,13 @@ export default defineConfig({
   testDir: "tests/e2e",
   fullyParallel: true,
   // A cold production server and many parallel browsers can make the first requests slow
-  workers: 4,
+  workers: 3,
+  timeout: 45_000,
   expect: { timeout: 10_000 },
   retries: 0,
   reporter: [["list"]],
-  use: { baseURL, trace: "retain-on-failure" },
+  // Reduced motion keeps smooth-scroll animations from making position assertions flaky
+  use: { baseURL, trace: "retain-on-failure", reducedMotion: "reduce" },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"], channel } },
     { name: "mobile", use: { ...devices["Pixel 5"], channel } },

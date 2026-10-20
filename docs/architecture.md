@@ -42,3 +42,41 @@ CSS variables per zone. Components never know their zone: nav items, contact inf
 2. Add the zone palette override to `src/styles/tokens.css` (the `weddings` override is already stubbed).
 3. Add the zone nav to `src/config/navigation.ts` and a builder to `ZONE_BUILDERS` in `src/lib/sitemap.ts`.
 4. Put its copy in `src/content/<zone>/` and reuse the components in `src/components`.
+
+## Zone 2: Milestone Weddings
+
+Zone 2 lives in `src/app/60th-wedding-thirukkadaiyur/` with its own layout (`data-zone="milestone"`,
+same palette as Zone 1, so no token overrides). It reuses `SiteShell`, the enquiry API and the shared
+UI; everything zone specific arrives through props.
+
+- **Base path.** `MILESTONE_BASE` (`src/config/milestone.ts`) and `zoneHref(zone, path)`
+  (`src/lib/zoneHref.ts`) are the only places that know the path. Components never hardcode it.
+- **Navigation.** `src/config/navigation.ts` is keyed by zone. `getNavItems(zone)` and
+  `isBlogEnabled(zone)` apply the global and the zone blog flags; `backLinks.milestone` is the
+  "Back to Iraivi Events" link, passed to the `Navbar`, `MobileMenu` and `Footer` as a prop.
+- **Shared component changes** (all optional props, Zone 1 unchanged): `Footer` takes `backLink`,
+  `legalLinks`, `description`, `followHeading`, `showHours` and `copyright`, and shows social icons
+  from `contact.social`; `EnquiryForm` takes `showGuestCount`, `prefill` and `copy` overrides;
+  `SectionHeader`, `ProcessSteps`, `WhyUs`, `TestimonialsStrip` and `CtaBand` take `ornament`,
+  `subheading` and (for the CTA band) `aside`; `Gallery` takes captions and `eagerCount`.
+- **Enquiry prefill.** `src/lib/enquiryPrefill.ts` dispatches a window event that the form listens
+  for, so the arrangement selector and the "Plan this ceremony" buttons can fill the form (ceremony,
+  guest count, message), scroll to it and focus it, without sharing React state across server-rendered
+  sections. `onlyIfEmpty` stops the selector overwriting a ceremony the visitor already chose.
+- **Guest count.** An optional field in the shared zod schema (`guestCount`, one of four options),
+  sanitised, included in the email, never logged.
+- **Images.** `scripts/fetch-milestone-assets.ts` downloads the live-site images and writes
+  `image-manifest.json` (width and height). `ManifestPicture` renders `next/image` from the manifest
+  and falls back to an ornament if a file is missing. Files are committed so builds do not depend on
+  the live site.
+- **Blog.** `getAllPosts(zone)` reads `src/content/blog/<zone>/`; each zone has its own index and
+  post pages and its own flag. Posts end with a call-to-action rendered by the page (not written in
+  the MDX), so the link is built with `zoneHref`.
+- **Case studies.** Zone 2 shows only real (non-sample), consented `milestone` case studies. The
+  Zone 1 samples are placeholders for the main site, so none appear in Zone 2 and no detail pages are
+  generated until real ones exist.
+- **Structured data.** `milestoneBusiness` (LocalBusiness with the real street address, no hours, no
+  rating), `milestoneBreadcrumb` (Home, Milestone Weddings, page), FAQPage and Article reuse the
+  shared builders, and `milestoneReviews` is gated by `ENABLE_REVIEW_SCHEMA` (off).
+- **Sitemap.** `buildMilestoneZoneEntries` is registered in `ZONE_BUILDERS`; it lists the zone pages,
+  real case studies and posts, and respects the zone and global blog flags.

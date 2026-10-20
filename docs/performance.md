@@ -62,3 +62,46 @@ Every page is at or above 90 on mobile performance, so no performance exceptions
 Decorative gold (`--color-accent`) is 2.54:1 on ivory and is therefore used only for borders,
 dividers and icons, never for text. White text on the WhatsApp green would fail AA, so WhatsApp
 buttons use charcoal text.
+
+---
+
+## Zone 2 (Milestone Weddings)
+
+Same method, `SITE_INDEXABLE=true`, production build. Scores vary by a few points between runs on
+this machine, so each Zone 2 page was run more than once.
+
+| Page                                                                          | Performance              | Accessibility       | Best practices | SEO |
+| ----------------------------------------------------------------------------- | ------------------------ | ------------------- | -------------- | --- |
+| `/60th-wedding-thirukkadaiyur`                                                | 90 to 96                 | 100                 | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/services`                                       | 98                       | 100                 | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/ourworks`                                       | 86 to 95 (see exception) | 100                 | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/ourworks?service=premium`                       | 86 to 92 (see exception) | 100                 | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/aboutus`                                        | 94                       | 100 (was 99, fixed) | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/contactus`                                      | 95                       | 100                 | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/blog`                                           | 99                       | 100                 | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/blog/plan-60th-wedding-ceremony-thirukkadaiyur` | 96                       | 100                 | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/faqs`                                           | 94                       | 100                 | 100            | 100 |
+| `/privacy-policy`                                                             | 97                       | 100                 | 100            | 100 |
+
+Zone 1 pages re-checked after the shared changes (footer, social icons, address) stayed at 94 to 96.
+
+### Exception: Zone 2 gallery page (`/ourworks`)
+
+The gallery page scored between 86 and 95 across repeated runs (median about 90), so it sits on the
+90 line and dips below it on some runs. The measured (non-simulated) LCP is fast: the first thumbnail
+paints about 120 ms after it arrives. Lighthouse's simulated slow-4G model reports an LCP of about 4 s
+for the first row of thumbnails, because the page loads many small images alongside the shared
+JavaScript bundles. What was tried and did not move the score: `fetchPriority="high"` on the first
+thumbnails and loading only two thumbnails eagerly. The page already uses `next/image`, loads the
+first row eagerly and everything else lazily, loads only the active tab's images, and has no layout
+shift (CLS 0). Real visitors on repeat visits get the optimised images from the cache. If a stricter
+target is needed later, the options are a smaller first row, a lighter lightbox bundle, or fewer
+thumbnails per tab with a "show more" button.
+
+### Notes
+
+- The heading order on the About page was fixed: the three "Our Approach / Commitment /
+  Experience" headings are now `h2` under the page `h1` (they stay `h3` under the home page "About
+  Us" `h2`).
+- The "Learn more" links on the home ceremony cards carry a visually hidden ceremony name, so each
+  link has distinct text.

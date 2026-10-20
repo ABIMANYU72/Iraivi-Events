@@ -16,7 +16,8 @@ export function requestEnquiryPrefill(prefill: EnquiryPrefill, targetId: string 
   window.dispatchEvent(new CustomEvent<EnquiryPrefill>(ENQUIRY_PREFILL_EVENT, { detail: prefill }));
   const target = document.getElementById(targetId);
   if (!target) return;
-  target.scrollIntoView?.({ behavior: "smooth", block: "start" });
+  const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+  target.scrollIntoView?.({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
   target.querySelector<HTMLElement>("input:not([tabindex='-1']), select, textarea")?.focus({
     preventScroll: true,
   });

@@ -12,6 +12,8 @@ type AboutBlockProps = {
   points: Array<{ title: string; text: string }>;
   image: { file: string; alt: string };
   call?: { label: string; href: string };
+  /** Heading level of the three points: 3 under the home "About Us" h2, 2 under the page h1 */
+  pointsLevel?: 2 | 3;
   variant?: SectionVariant;
 };
 
@@ -22,6 +24,7 @@ export function AboutBlock({
   points,
   image,
   call,
+  pointsLevel = 3,
   variant = "ivory",
 }: AboutBlockProps) {
   return (
@@ -43,7 +46,7 @@ export function AboutBlock({
           <p className={styles.tagline}>{tagline}</p>
           {points.map((point) => (
             <div key={point.title}>
-              <Heading level={3} size={3}>
+              <Heading level={pointsLevel} size={3}>
                 {point.title}
               </Heading>
               <p>{point.text}</p>

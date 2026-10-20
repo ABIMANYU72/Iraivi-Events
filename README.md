@@ -3,9 +3,9 @@
 Website for **Iraivi Events**, an event management company in Mayiladuthurai / Thirukkadaiyur,
 Tamil Nadu (milestone wedding ceremonies and weddings). Domain: iraivievents.in.
 
-This repository currently contains **Zone 1, the main site**. Zone 2 (Milestone Weddings,
-`/60th-wedding-thirukkadaiyur/*`) and Zone 3 (Weddings, `/weddings/*`) plug into the same codebase
-later. Until they exist, links to those routes return 404, which is expected. See
+This repository contains **Zone 1, the main site**, and **Zone 2, Milestone Weddings**
+(`/60th-wedding-thirukkadaiyur/*`, see below). Zone 3 (Weddings, `/weddings/*`) plugs into the same
+codebase later; until it exists, links to `/weddings` return 404, which is expected. See
 [docs/architecture.md](docs/architecture.md).
 
 | Route                           | Page                                               |
@@ -31,16 +31,19 @@ later. Until they exist, links to those routes return 404, which is expected. Se
 
 ```
 src/app/(main)/        Zone 1 routes and layout (data-zone="main")
+src/app/60th-wedding-thirukkadaiyur/  Zone 2 routes and layout (data-zone="milestone")
 src/app/api/enquiry/   Enquiry API route
 src/app/               root layout, 404/error/global-error, sitemap.ts, robots.ts
 src/components/ui/     Button, Container, Section, Heading, Card, Accordion, Gallery, Logo, ornaments/ ...
 src/components/layout/ Navbar, MobileMenu, Footer, FloatingWhatsApp, StickyCallBar, TrackingScripts, SiteShell
+src/components/milestone/ Zone 2 sections (hero, arrangement selector, gallery tabs, ...)
 src/components/sections/ page sections (Hero, ZoneCards, ProcessSteps, WhyUs, CtaBand, ...)
 src/components/forms/  EnquiryForm
 src/components/seo/    JsonLd
+src/content/milestone/  Zone 2 copy, gallery, packages, testimonials, image manifest
 src/content/main/      page copy (home, services, about, contact, faqs, ourworks, blog, enquiry, layout)
 src/content/case-studies/  one typed file per case study + index.ts registry
-src/content/blog/main/ MDX posts
+src/content/blog/<zone>/ MDX posts (main, milestone)
 src/content/media.ts   image slots
 src/config/            site, contact, navigation, seo, theme, features
 src/lib/               env, logger, seo (buildMetadata), validators, rateLimit, mailer, blog, caseStudies, sitemap, robots, jsonld/
@@ -87,14 +90,73 @@ browser: `PLAYWRIGHT_CHANNEL=msedge npm run test:e2e` (or `chrome`).
 
 ## Zone 2 (Milestone Weddings)
 
-Lives under `/60th-wedding-thirukkadaiyur` with its own navigation, footer and content. Settings and
-flags are in `src/config/milestone.ts`, copy in `src/content/milestone/`. The full guide ("Zone 2:
-editing content") is added as the zone is built. The downloaded photos are **committed** to the repo
-(`public/images/milestone/`) so builds never depend on the live site; re-run
-`npm run assets:fetch-milestone` only to refresh them.
+Lives under `/60th-wedding-thirukkadaiyur` (zone key `milestone`) with its own navigation, footer and
+content. Zone 1 links to it from `/services` and the footer; Zone 2 has a "Back to Iraivi Events"
+link. It reuses the Zone 1 components, tokens, logger, env validation and enquiry API.
 
-The shared `/privacy-policy` page (`src/content/main/privacy.ts`) is general text; **the owner should
-review it before launch**.
+| Route                                                | Page                                                                                                            |
+| ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `/60th-wedding-thirukkadaiyur`                       | Home (arrangement selector, gallery preview, testimonials, FAQ teaser, enquiry)                                 |
+| `/60th-wedding-thirukkadaiyur/services`              | Three ceremony sections (`#shashtiapthapoorthi`, `#bheema-ratha-shanthi`, `#sadabishekam`), arrangement options |
+| `/60th-wedding-thirukkadaiyur/ourworks`              | Basic / Premium photo gallery tabs (`?service=basic\|premium#gallery`), testimonials, case studies              |
+| `/60th-wedding-thirukkadaiyur/ourworks/[slug]`       | Real milestone case studies (none yet, so none are generated)                                                   |
+| `/60th-wedding-thirukkadaiyur/aboutus`, `/contactus` | About, Contact                                                                                                  |
+| `/60th-wedding-thirukkadaiyur/blog`, `/blog/[slug]`  | Four posts                                                                                                      |
+| `/60th-wedding-thirukkadaiyur/faqs`                  | 15 FAQs in four groups                                                                                          |
+| `/privacy-policy`                                    | Shared privacy page, linked from both zone footers                                                              |
+
+Internal links are built with `zoneHref(zone, path)` (`src/lib/zoneHref.ts`); components never hardcode
+the base path (`MILESTONE_BASE` in `src/config/milestone.ts`).
+
+### Flags and settings (`src/config/milestone.ts`)
+
+| Setting                | Default        | Effect                                                                                                                                                   |
+| ---------------------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SHOW_TRUST_STATS`     | `true`         | "15+ Years, 250+ Ceremonies, 100% Satisfaction" strip (home, About)                                                                                      |
+| `SHOW_GOOGLE_RATING`   | `true`         | "Google 4.8 ★" badge in the hero                                                                                                                         |
+| `ENABLE_REVIEW_SCHEMA` | `false`        | Emits Review markup for the testimonials. Leave off: Google does not show stars for a business's own testimonials. No `AggregateRating` is ever emitted. |
+| `ENABLE_BLOG`          | `true`         | Zone 2 blog on/off (the global `ENABLE_BLOG` in `features.ts` must also be on)                                                                           |
+| `pricing.display`      | `"on-request"` | `"on-request"` shows "Price shared on call"; `"from"` shows "Packages start from ₹90,000..." using `pricing.startingFrom`                                |
+| `showHours`            | `false`        | Hours are not published for Zone 2, so they are hidden                                                                                                   |
+
+### Zone 2: editing content
+
+| To change                                                    | Edit                                                                                                                  |
+| ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| Page text                                                    | `src/content/milestone/*.ts`                                                                                          |
+| Trust numbers, Google rating, pricing display, review schema | `src/config/milestone.ts`                                                                                             |
+| Package options and inclusions                               | `src/content/milestone/packages.ts` (fill `inclusions` and they appear under the selector automatically)              |
+| Gallery photos and captions                                  | `src/content/milestone/gallery.ts` and files in `public/images/milestone/gallery/`                                    |
+| Testimonials                                                 | `src/content/milestone/testimonials.ts`                                                                               |
+| Case studies                                                 | add files in `src/content/case-studies/` with `zone: "milestone"`, `isSample: false`, and register them in `index.ts` |
+| FAQs                                                         | `src/content/milestone/faqs.ts`                                                                                       |
+| Blog                                                         | `src/content/blog/milestone/*.mdx` (same frontmatter rules as the main blog)                                          |
+| Phone, address, social                                       | `src/config/contact.ts`                                                                                               |
+| Privacy text                                                 | `src/content/main/privacy.ts`                                                                                         |
+
+The public Gmail address on the old site is **not** shown; the site shows `hello@iraivievents.in`, so
+make sure that mailbox exists or change `email` in `src/config/contact.ts`. Enquiries are delivered to
+`ENQUIRY_TO_EMAIL`, which can be any private address. Pick one Instagram handle for the whole brand
+when you can. No new environment variables are needed for Zone 2.
+
+### How the asset fetch works
+
+`npm run assets:fetch-milestone` (`scripts/fetch-milestone-assets.ts`) downloads the photos and
+ornaments from `https://iraivievents.in/assets/` into `public/images/milestone/` and
+`public/svg/milestone/`, reads each image's size with `sharp`, and writes
+`src/content/milestone/image-manifest.json`. Components read the size from that manifest, so
+`next/image` always has width and height. If a download fails the script logs a warning and
+continues; a file missing from the manifest renders the ornamental fallback, never a broken image
+(gallery entries without a file are skipped). The downloaded files are **committed** to the repo
+(about 6 MB) so builds never depend on the live site. Re-run the script only to refresh them. Nine
+gallery images listed in the content spec (Basic 16 to 19, Premium 07 and 22 to 25) return 404 on the
+live site, so the gallery shows 15 Basic and 18 Premium photos; drop the missing files into
+`public/images/milestone/gallery/<level>/NN.webp` and add them to the manifest (or re-run the script)
+when they are available.
+
+### Privacy policy
+
+`/privacy-policy` is general text. **The owner should review it before launch.**
 
 ## Environment variables
 
@@ -178,7 +240,7 @@ Always write real `alt` text. Images are served through `next/image` and lazy-lo
 
 ## Enquiry form and API
 
-`POST /api/enquiry` receives enquiries from the shared `EnquiryForm`. It validates with the same zod
+`POST /api/enquiry` receives enquiries from the shared `EnquiryForm`. Zone 2 turns on an optional guest-count field (`Up to 50`, `50 to 100`, `More than 100`, `Not sure yet`) that is validated and sanitised on both sides and included in the email, never in the logs. It validates with the same zod
 schema as the browser (`src/lib/validators.ts`), sanitises the text, checks a hidden honeypot field
 (a filled honeypot gets a silent success and no email), rate limits and then emails the enquiry
 through SMTP (`src/lib/mailer.ts`).
@@ -244,7 +306,7 @@ environment variables.
 | Enquiries do not arrive                                        | Check the SMTP variables, port and `SMTP_SECURE` (`true` for 465, `false` for 587), and `logs/error.*.log` (`enquiry.failed`)                                                                                    |
 | "Too many attempts" while testing                              | The limit is 5 per 10 minutes per IP; restart the server to reset it                                                                                                                                             |
 | Build fails with "Invalid blog frontmatter"                    | Fix the field named in the message in that `.mdx` file                                                                                                                                                           |
-| `/60th-wedding-thirukkadaiyur` or `/weddings` shows 404        | Expected until Zones 2 and 3 are built                                                                                                                                                                           |
+| `/weddings` shows 404                                          | Expected until Zone 3 is built                                                                                                                                                                                   |
 | Build fails with "Module not found ... font/google"            | `next/font/google` downloads the fonts during `npm run build`, so the build needs internet access. It is usually a transient network failure: run the build again (downloaded fonts are cached in `.next/cache`) |
 | Playwright cannot download Chromium                            | Use `PLAYWRIGHT_CHANNEL=msedge` (or `chrome`)                                                                                                                                                                    |
 | `git commit` rejected                                          | Commit messages must follow Conventional Commits, for example `feat: add x`                                                                                                                                      |

@@ -28,6 +28,7 @@ import { galleryPreviewFiles } from "@/content/milestone/gallery";
 import { getConsentedTestimonials, testimonialsCopy } from "@/content/milestone/testimonials";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildMilestoneLocalBusinessJsonLd } from "@/lib/jsonld/milestoneBusiness";
+import { buildReviewJsonLd } from "@/lib/jsonld/milestoneReviews";
 import { buildMetadata } from "@/lib/seo";
 import { t } from "@/lib/utils";
 import { zoneHref } from "@/lib/zoneHref";
@@ -46,11 +47,13 @@ export default function MilestoneHomePage() {
   const featuredFaqs = milestoneFaqs
     .filter((faq) => faq.featured)
     .map((faq) => ({ id: faq.id, question: t(faq.question), answer: t(faq.answer) }));
+  const reviewJsonLd = buildReviewJsonLd(getConsentedTestimonials());
   const stats = milestone.stats.map((stat) => ({ ...stat }));
 
   return (
     <>
       <JsonLd data={buildMilestoneLocalBusinessJsonLd()} />
+      {reviewJsonLd ? <JsonLd data={reviewJsonLd} /> : null}
       <MilestoneHero
         eyebrow={t(home.hero.eyebrow)}
         title={t(home.hero.title)}
