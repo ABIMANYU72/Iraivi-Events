@@ -5,17 +5,19 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "./Gallery.module.css";
 
-export type GalleryImage = { src: string; alt: string };
+export type GalleryImage = { src: string; alt: string; caption?: string };
 
 type GalleryProps = {
   images: GalleryImage[];
   labels: { close: string; previous: string; next: string; open: string };
+  /** Number of leading thumbnails loaded eagerly (the first row); the rest are lazy */
+  eagerCount?: number;
 };
 
 const FOCUSABLE = "button:not([disabled])";
 
 /** Thumbnail grid with a keyboard-accessible lightbox. Thumbnails load lazily. */
-export function Gallery({ images, labels }: GalleryProps) {
+export function Gallery({ images, labels, eagerCount = 0 }: GalleryProps) {
   const [active, setActive] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const returnFocusRef = useRef<HTMLElement | null>(null);
@@ -90,10 +92,11 @@ export function Gallery({ images, labels }: GalleryProps) {
                 alt=""
                 fill
                 sizes="(min-width: 64rem) 25vw, 45vw"
-                loading="lazy"
+                loading={index < eagerCount ? "eager" : "lazy"}
                 className={styles.image}
               />
             </button>
+            {image.caption ? <p className={styles.caption}>{image.caption}</p> : null}
           </li>
         ))}
       </ul>
@@ -121,6 +124,9 @@ export function Gallery({ images, labels }: GalleryProps) {
           ) : null}
           <figure className={styles.figure}>
             <Image src={current.src} alt={current.alt} fill sizes="100vw" className={styles.full} />
+            {current.caption ? (
+              <figcaption className={styles.lightCaption}>{current.caption}</figcaption>
+            ) : null}
           </figure>
           {images.length > 1 ? (
             <button

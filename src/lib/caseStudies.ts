@@ -38,3 +38,15 @@ export function parseZoneFilter(value: string | string[] | undefined): ZoneFilte
   const single = Array.isArray(value) ? value[0] : value;
   return single === "milestone" || single === "weddings" ? single : "all";
 }
+
+/**
+ * Real (non-sample) milestone case studies for Zone 2. The Zone 1 samples are placeholders for the
+ * main site only, so they are never shown here.
+ */
+export function getMilestoneCaseStudies(
+  options: { list?: CaseStudy[]; flags?: CaseStudyFlags } = {},
+): CaseStudy[] {
+  return getVisibleCaseStudies({ ...options, zone: "milestone" }).filter(
+    (study) => !study.isSample,
+  );
+}

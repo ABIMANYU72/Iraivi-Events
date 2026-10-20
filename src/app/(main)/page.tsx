@@ -27,7 +27,9 @@ export const metadata: Metadata = buildMetadata({
 
 export default function HomePage() {
   const eventTypeOptions = enquiryContent.eventTypeOptions.map((option) => t(option));
-  const works = getVisibleCaseStudies().slice(0, 3).map(toCaseStudyCard);
+  const works = getVisibleCaseStudies()
+    .slice(0, 3)
+    .map((study) => toCaseStudyCard(study));
   const featuredFaqs = faqs
     .filter((faq) => faq.featured)
     .map((faq) => ({ id: faq.id, question: t(faq.question), answer: t(faq.answer) }));

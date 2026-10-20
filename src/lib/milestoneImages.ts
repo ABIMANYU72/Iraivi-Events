@@ -15,3 +15,19 @@ export function getManifestImage(
 export function hasManifestImage(name: string): boolean {
   return Boolean(entries[name]);
 }
+
+export type GalleryItem = { src: string; alt: string; caption: string };
+
+/** Gallery entries whose image exists in the manifest; the rest are skipped, never broken. */
+export function buildGalleryItems(
+  items: Array<{ file: string; caption: string }>,
+  altPrefix: string,
+  source: Record<string, ManifestImage> = entries,
+): GalleryItem[] {
+  return items.flatMap((entry) => {
+    const image = source[entry.file];
+    return image
+      ? [{ src: image.src, alt: `${altPrefix}: ${entry.caption}`, caption: entry.caption }]
+      : [];
+  });
+}

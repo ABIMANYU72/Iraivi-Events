@@ -89,3 +89,26 @@ export const galleryPreviewFiles = [
   "gal4.webp",
   "gal5.webp",
 ];
+
+export const milestoneWorks = {
+  seo: {
+    title: "Our Works: Ceremony Photo Gallery",
+    description:
+      "Photos from Shashtiapthapoorthi and Sadabishekam ceremonies arranged by Iraivi Events at Thirukkadaiyur, with Basic and Premium services.",
+  },
+  title: en("Our Gallery"),
+  intro: en(
+    "A collection of beautiful moments from Shashtiapthapoorthi and Sadabishekam ceremonies we've arranged",
+  ),
+  tabsLabel: en("Ceremony photo galleries"),
+  tabs: {
+    basic: en("Basic Service Ceremonies"),
+    premium: en("Premium Service Ceremonies"),
+  },
+  storiesHeading: en("Ceremony stories"),
+  cta: {
+    heading: en("Planning a ceremony for your parents?"),
+    text: en("Tell us the date, guests and traditions, and we will send a personalised plan."),
+    source: "milestone-ourworks",
+  },
+} as const;

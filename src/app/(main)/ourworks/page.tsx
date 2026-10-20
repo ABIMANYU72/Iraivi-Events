@@ -53,7 +53,7 @@ export default async function OurWorksPage({ searchParams }: PageProps) {
           <CaseStudyFilter label={t(ourWorks.filterLabel)} options={options} active={zone} />
         ) : null}
         {shown.length > 0 ? (
-          <CaseStudyGrid items={shown.map(toCaseStudyCard)} headingLevel={2} />
+          <CaseStudyGrid items={shown.map((study) => toCaseStudyCard(study))} headingLevel={2} />
         ) : (
           <p className={styles.empty}>{t(ourWorks.emptyState)}</p>
         )}
