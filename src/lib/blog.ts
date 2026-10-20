@@ -4,7 +4,7 @@ import matter from "gray-matter";
 import readingTime from "reading-time";
 import { z } from "zod";
 
-export type BlogZone = "main" | "milestone";
+export type BlogZone = "main" | "milestone" | "weddings";
 
 const BLOG_ROOT = path.join(process.cwd(), "src", "content", "blog");
 
