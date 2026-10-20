@@ -1,10 +1,12 @@
 import { MILESTONE_BASE } from "@/config/milestone";
+import { WEDDINGS_BASE } from "@/config/weddings";
 
-export type HrefZone = "main" | "milestone";
+export type HrefZone = "main" | "milestone" | "weddings";
 
 const BASES: Record<HrefZone, string> = {
   main: "",
   milestone: MILESTONE_BASE,
+  weddings: WEDDINGS_BASE,
 };
 
 /**

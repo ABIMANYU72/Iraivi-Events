@@ -3,9 +3,11 @@ export const ENQUIRY_PREFILL_EVENT = "iraivi:enquiry-prefill";
 export type EnquiryPrefill = {
   eventType?: string;
   guestCount?: string;
+  venueStatus?: string;
+  serviceInterest?: string[];
   message?: string;
   /** Fields to fill only when the visitor has not already chosen or typed something */
-  onlyIfEmpty?: Array<"eventType" | "guestCount" | "message">;
+  onlyIfEmpty?: Array<"eventType" | "guestCount" | "venueStatus" | "message">;
 };
 
 /**

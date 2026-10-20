@@ -17,6 +17,10 @@ export type EnquiryFormProps = {
   onSuccess?: () => void;
   /** Adds the optional "Number of guests" select (Zone 2) */
   showGuestCount?: boolean;
+  /** Adds the "Venue" select (Zone 3) */
+  showVenueStatus?: boolean;
+  /** Adds the "Services you are interested in" checkbox group (Zone 3) */
+  showServiceInterest?: boolean;
   /** Initial values; the form also listens for prefill requests from other components */
   prefill?: EnquiryPrefill;
   /** Zone-specific wording; anything omitted falls back to the shared copy */
@@ -38,11 +42,15 @@ const FIELD_ORDER: EnquiryField[] = [
   "eventType",
   "preferredDate",
   "guestCount",
+  "venueStatus",
+  "serviceInterest",
   "message",
   "consent",
 ];
 
-function readForm(form: HTMLFormElement, source: string, includeGuestCount: boolean) {
+type ExtraFields = { guestCount: boolean; venueStatus: boolean; serviceInterest: boolean };
+
+function readForm(form: HTMLFormElement, source: string, extra: ExtraFields) {
   const data = new FormData(form);
   const text = (key: string) => String(data.get(key) ?? "");
   return {
@@ -51,11 +59,42 @@ function readForm(form: HTMLFormElement, source: string, includeGuestCount: bool
     eventType: text("eventType"),
     preferredDate: text("preferredDate"),
     message: text("message"),
-    ...(includeGuestCount ? { guestCount: text("guestCount") } : {}),
+    ...(extra.guestCount ? { guestCount: text("guestCount") } : {}),
+    ...(extra.venueStatus ? { venueStatus: text("venueStatus") } : {}),
+    ...(extra.serviceInterest
+      ? { serviceInterest: data.getAll("serviceInterest").map((item) => String(item)) }
+      : {}),
     consent: data.get("consent") === "on",
     website: text("website"),
     source,
   };
+}
+
+/** Writes prefill values into the form's fields; unknown select options are ignored. */
+function applyPrefill(form: HTMLFormElement, values: EnquiryPrefill): void {
+  const only = values.onlyIfEmpty ?? [];
+  const set = (name: "eventType" | "guestCount" | "venueStatus" | "message", value?: string) => {
+    const element = form.elements.namedItem(name);
+    if (!value || !element) return;
+    if (only.includes(name) && "value" in element && element.value) return;
+    if (element instanceof HTMLSelectElement) {
+      if (Array.from(element.options).some((option) => option.value === value)) {
+        element.value = value;
+      }
+    } else if (element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement) {
+      element.value = value;
+    }
+  };
+  set("eventType", values.eventType);
+  set("guestCount", values.guestCount);
+  set("venueStatus", values.venueStatus);
+  set("message", values.message);
+  if (values.serviceInterest) {
+    const boxes = form.querySelectorAll<HTMLInputElement>('input[name="serviceInterest"]');
+    boxes.forEach((box) => {
+      if (values.serviceInterest?.includes(box.value)) box.checked = true;
+    });
+  }
 }
 
 export function EnquiryForm({
@@ -63,6 +102,8 @@ export function EnquiryForm({
   source,
   onSuccess,
   showGuestCount = false,
+  showVenueStatus = false,
+  showServiceInterest = false,
   prefill,
   copy: overrides,
 }: EnquiryFormProps) {
@@ -83,31 +124,9 @@ export function EnquiryForm({
 
   // Other components (for example the arrangement selector) can ask this form to fill fields
   useEffect(() => {
-    function apply(values: EnquiryPrefill) {
-      const form = formRef.current;
-      if (!form) return;
-      const set = (name: string, value: string | undefined) => {
-        const element = form.elements.namedItem(name);
-        if (!value || !element) return;
-        if (
-          values.onlyIfEmpty?.includes(name as "eventType" | "guestCount" | "message") &&
-          "value" in element &&
-          element.value
-        ) {
-          return;
-        }
-        if (element instanceof HTMLSelectElement) {
-          if (Array.from(element.options).some((option) => option.value === value)) {
-            element.value = value;
-          }
-        } else if (element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement) {
-          element.value = value;
-        }
-      };
-      set("eventType", values.eventType);
-      set("guestCount", values.guestCount);
-      set("message", values.message);
-    }
+    const apply = (values: EnquiryPrefill) => {
+      if (formRef.current) applyPrefill(formRef.current, values);
+    };
     apply(prefill ?? {});
     const listener = (event: Event) => apply((event as CustomEvent<EnquiryPrefill>).detail ?? {});
     window.addEventListener(ENQUIRY_PREFILL_EVENT, listener);
@@ -123,7 +142,11 @@ export function EnquiryForm({
     event.preventDefault();
     if (sending) return;
     const form = event.currentTarget;
-    const values = readForm(form, source, showGuestCount);
+    const values = readForm(form, source, {
+      guestCount: showGuestCount,
+      venueStatus: showVenueStatus,
+      serviceInterest: showServiceInterest,
+    });
 
     const parsed = enquirySchema.safeParse(values);
     if (!parsed.success) {
@@ -278,6 +301,48 @@ export function EnquiryForm({
             </select>
             {fieldError("guestCount")}
           </div>
+        ) : null}
+
+        {showVenueStatus ? (
+          <div className={styles.field}>
+            <label htmlFor={id("venueStatus")}>{t(copy.labels.venueStatus)}</label>
+            <select
+              id={id("venueStatus")}
+              name="venueStatus"
+              defaultValue=""
+              aria-invalid={errors.venueStatus ? true : undefined}
+              aria-describedby={describedBy("venueStatus")}
+              disabled={sending}
+            >
+              <option value="">{t(copy.selectPlaceholder)}</option>
+              {copy.venueStatusOptions.map((option) => (
+                <option key={t(option)} value={t(option)}>
+                  {t(option)}
+                </option>
+              ))}
+            </select>
+            {fieldError("venueStatus")}
+          </div>
+        ) : null}
+
+        {showServiceInterest ? (
+          <fieldset
+            className={styles.checkGroup}
+            aria-describedby={describedBy("serviceInterest")}
+            disabled={sending}
+          >
+            <legend>{t(copy.labels.serviceInterest)}</legend>
+            {copy.serviceInterestOptions.map((option) => {
+              const optionId = id(`service-${t(option)}`);
+              return (
+                <div key={t(option)} className={styles.consent}>
+                  <input id={optionId} name="serviceInterest" type="checkbox" value={t(option)} />
+                  <label htmlFor={optionId}>{t(option)}</label>
+                </div>
+              );
+            })}
+            {fieldError("serviceInterest")}
+          </fieldset>
         ) : null}
 
         <div className={styles.field}>

@@ -158,6 +158,13 @@ when they are available.
 
 `/privacy-policy` is general text. **The owner should review it before launch.**
 
+## Zone 3 (Weddings)
+
+Lives under `/weddings` (zone key `weddings`) with rose gold and deep teal accents applied through
+`data-zone="weddings"` (see `src/styles/tokens.css`). Settings are in `src/config/weddings.ts`, copy in
+`src/content/weddings/`. The full guide ("Zone 3: editing content") is added as the zone is built.
+No new environment variables are needed for Zone 3.
+
 ## Environment variables
 
 Documented line by line in [.env.example](.env.example). Never commit `.env`. The environment is

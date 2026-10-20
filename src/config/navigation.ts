@@ -3,7 +3,7 @@ import { features } from "./features";
 import { milestone } from "./milestone";
 
 export type NavItem = { label: string; href: string };
-export type Zone = "main" | "milestone";
+export type Zone = "main" | "milestone" | "weddings";
 
 const navigation: Record<Zone, NavItem[]> = {
   main: [
@@ -24,11 +24,21 @@ const navigation: Record<Zone, NavItem[]> = {
     { label: "FAQs", href: zoneHref("milestone", "/faqs") },
     { label: "Contact", href: zoneHref("milestone", "/contactus") },
   ],
+  weddings: [
+    { label: "Home", href: zoneHref("weddings", "/") },
+    { label: "Services", href: zoneHref("weddings", "/services") },
+    { label: "Our Works", href: zoneHref("weddings", "/ourworks") },
+    { label: "About Us", href: zoneHref("weddings", "/aboutus") },
+    { label: "Blog", href: zoneHref("weddings", "/blog") },
+    { label: "FAQs", href: zoneHref("weddings", "/faqs") },
+    { label: "Contact", href: zoneHref("weddings", "/contactus") },
+  ],
 };
 
 /** The "Back to Iraivi Events" link shown in Zone 2 (and later zones). */
 export const backLinks: Partial<Record<Zone, NavItem>> = {
   milestone: { label: "Back to Iraivi Events", href: "/" },
+  weddings: { label: "Back to Iraivi Events", href: "/" },
 };
 
 /** Whether the blog is on for a zone: the global flag and the zone flag must both allow it. */

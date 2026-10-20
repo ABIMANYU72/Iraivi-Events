@@ -16,8 +16,12 @@ export const colors = {
   whatsapp: "#25D366",
   border: "#E3D3B5",
   onPrimary: "#FFF9EE",
+  /** Falls back to primary (maroon) outside Zone 3 */
+  secondary: "#7A1F2B",
+  onSecondary: "#FFF9EE",
 } as const;
 
+/** Zone 3 overrides; everything else matches the default set. */
 export const weddingsZoneOverrides = {
   accent: "#B76E79",
   accentText: "#8A4650",

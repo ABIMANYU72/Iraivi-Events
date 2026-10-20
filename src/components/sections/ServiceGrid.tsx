@@ -1,0 +1,64 @@
+import {
+  BedDouble,
+  Building2,
+  Camera,
+  CalendarCheck,
+  Sparkles,
+  UtensilsCrossed,
+  type LucideIcon,
+} from "lucide-react";
+import { Heading } from "@/components/ui/Heading";
+import { Section, type SectionVariant } from "@/components/ui/Section";
+import { SectionHeader } from "./SectionHeader";
+import styles from "./ServiceGrid.module.css";
+
+export type ServiceIcon = "venue" | "decoration" | "catering" | "photography" | "stay" | "day";
+
+const ICONS: Record<ServiceIcon, LucideIcon> = {
+  venue: Building2,
+  decoration: Sparkles,
+  catering: UtensilsCrossed,
+  photography: Camera,
+  stay: BedDouble,
+  day: CalendarCheck,
+};
+
+export type ServiceItem = { icon: ServiceIcon; title: string; text: string };
+
+type ServiceGridProps = {
+  id?: string;
+  heading: string;
+  subheading?: string;
+  items: ServiceItem[];
+  variant?: SectionVariant;
+};
+
+/** Icon, title and text cards. Icons are filled with the zone's secondary colour. */
+export function ServiceGrid({
+  id = "services-grid-heading",
+  heading,
+  subheading,
+  items,
+  variant = "ivory",
+}: ServiceGridProps) {
+  if (items.length === 0) return null;
+  return (
+    <Section variant={variant} labelledBy={id}>
+      <SectionHeader id={id} heading={heading} subheading={subheading} />
+      <ul className={styles.grid}>
+        {items.map((item) => {
+          const Icon = ICONS[item.icon];
+          return (
+            <li key={item.title} className={styles.item}>
+              <span className={styles.badge}>
+                <Icon aria-hidden="true" size={24} />
+              </span>
+              <Heading level={3}>{item.title}</Heading>
+              <p>{item.text}</p>
+            </li>
+          );
+        })}
+      </ul>
+    </Section>
+  );
+}

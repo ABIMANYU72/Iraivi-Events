@@ -12,6 +12,9 @@
   --color-whatsapp: #25d366;
   --color-border: #e3d3b5;
   --color-on-primary: #fff9ee;
+  /* Fallback so zone-agnostic components still render in Zones 1 and 2 */
+  --color-secondary: var(--color-primary);
+  --color-on-secondary: #fff9ee;
 
   --font-heading: var(--font-playfair), "Playfair Display", Georgia, serif;
   --font-body: var(--font-inter), Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -40,9 +43,9 @@
   --shadow-card: 0 1px 2px rgb(43 34 32 / 8%), 0 6px 18px rgb(43 34 32 / 6%);
 }
 
-/* Stub for Zone 3 (not used in Zone 1) */
+/* Zone 3 (Weddings): rose gold and deep teal on the same ivory, sandal and maroon base */
 [data-zone="weddings"] {
-  --color-accent: #b76e79;
-  --color-accent-text: #8a4650;
-  --color-secondary: #14575c;
+  --color-accent: #b76e79; /* Rose Gold: ornaments, dividers, borders, icons (decorative only) */
+  --color-accent-text: #8a4650; /* Dark Rose: rose-coloured text on light backgrounds */
+  --color-secondary: #14575c; /* Deep Teal: step numbers, badges, icon fills, one contrast band per page */
 }

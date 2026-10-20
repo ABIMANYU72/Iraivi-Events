@@ -13,6 +13,8 @@ type CtaBandProps = {
   id?: string;
   /** Zone 2: guest count field, wording, ornament heading, and extra content beside the form */
   showGuestCount?: boolean;
+  showVenueStatus?: boolean;
+  showServiceInterest?: boolean;
   copy?: EnquiryCopyOverrides;
   ornament?: boolean;
   aside?: ReactNode;
@@ -25,6 +27,8 @@ export function CtaBand({
   eventTypeOptions,
   id = "enquiry",
   showGuestCount,
+  showVenueStatus,
+  showServiceInterest,
   copy,
   ornament,
   aside,
@@ -35,6 +39,8 @@ export function CtaBand({
       eventTypeOptions={eventTypeOptions}
       source={source}
       showGuestCount={showGuestCount}
+      showVenueStatus={showVenueStatus}
+      showServiceInterest={showServiceInterest}
       copy={copy}
     />
   );

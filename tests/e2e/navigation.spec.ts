@@ -43,10 +43,8 @@ test.describe("navigation", () => {
     await expect(footer.getByText(`© ${new Date().getFullYear()} Iraivi Events`)).toBeVisible();
   });
 
-  test("Zone 3 is not built yet, so /weddings returns 404 while Zone 2 resolves", async ({
-    page,
-  }) => {
-    expect((await page.goto("/weddings"))?.status()).toBe(404);
+  test("both zone routes resolve from Zone 1", async ({ page }) => {
+    expect((await page.goto("/weddings"))?.status()).toBe(200);
     expect((await page.goto("/60th-wedding-thirukkadaiyur"))?.status()).toBe(200);
   });
 

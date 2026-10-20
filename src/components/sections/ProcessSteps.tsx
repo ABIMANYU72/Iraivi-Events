@@ -12,6 +12,8 @@ type ProcessStepsProps = {
   steps: ProcessStep[];
   subheading?: string;
   ornament?: boolean;
+  /** "circle": filled secondary (teal in Zone 3) numbered circles */
+  numberStyle?: "default" | "circle";
   variant?: SectionVariant;
 };
 
@@ -21,13 +23,14 @@ export function ProcessSteps({
   steps,
   subheading,
   ornament,
+  numberStyle = "default",
   variant = "ivory",
 }: ProcessStepsProps) {
   if (steps.length === 0) return null;
   return (
     <Section variant={variant} labelledBy={id}>
       <SectionHeader id={id} heading={heading} subheading={subheading} ornament={ornament} />
-      <ol className={styles.list}>
+      <ol className={`${styles.list} ${numberStyle === "circle" ? styles.circle : ""}`}>
         {steps.map((step) => (
           <li key={step.title} className={styles.step}>
             {step.image ? <div className={styles.image}>{step.image}</div> : null}

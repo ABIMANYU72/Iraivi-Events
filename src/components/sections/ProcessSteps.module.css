@@ -38,3 +38,9 @@
   overflow: hidden;
   border-radius: var(--radius) var(--radius) 0 0;
 }
+
+.circle .step::before {
+  background: var(--color-secondary);
+  border-color: var(--color-secondary);
+  color: var(--color-on-secondary);
+}

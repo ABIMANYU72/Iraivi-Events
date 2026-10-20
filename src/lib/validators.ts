@@ -32,10 +32,17 @@ const messages = {
   eventType: t(enquiryContent.validation.eventType),
   date: t(enquiryContent.validation.date),
   guestCount: t(enquiryContent.validation.guestCount),
+  venueStatus: t(enquiryContent.validation.venueStatus),
+  serviceInterest: t(enquiryContent.validation.serviceInterest),
   message: t(enquiryContent.validation.message),
 };
 
 const GUEST_COUNT_VALUES: string[] = enquiryContent.guestCountOptions.map((option) => t(option));
+
+const VENUE_STATUS_VALUES: string[] = enquiryContent.venueStatusOptions.map((option) => t(option));
+const SERVICE_INTEREST_VALUES: string[] = enquiryContent.serviceInterestOptions.map((option) =>
+  t(option),
+);
 
 const isRealDate = (value: string) => {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
@@ -70,6 +77,21 @@ export const enquirySchema = z.object({
     .optional()
     .transform((v) => sanitizeText(v ?? ""))
     .refine((v) => v === "" || GUEST_COUNT_VALUES.includes(v), messages.guestCount),
+  venueStatus: z
+    .string()
+    .optional()
+    .transform((v) => sanitizeText(v ?? ""))
+    .refine((v) => v === "" || VENUE_STATUS_VALUES.includes(v), messages.venueStatus),
+  /** Checkbox group: every value must be one of the listed services */
+  serviceInterest: z
+    .array(z.string())
+    .max(SERVICE_INTEREST_VALUES.length)
+    .optional()
+    .transform((list) => Array.from(new Set((list ?? []).map((item) => sanitizeText(item)))))
+    .refine(
+      (list) => list.every((item) => SERVICE_INTEREST_VALUES.includes(item)),
+      messages.serviceInterest,
+    ),
   message: z
     .string()
     .optional()
@@ -85,7 +107,15 @@ export type EnquiryInput = z.input<typeof enquirySchema>;
 export type EnquiryData = z.output<typeof enquirySchema>;
 
 export type EnquiryField =
-  "name" | "phone" | "eventType" | "preferredDate" | "guestCount" | "message" | "consent";
+  | "name"
+  | "phone"
+  | "eventType"
+  | "preferredDate"
+  | "guestCount"
+  | "venueStatus"
+  | "serviceInterest"
+  | "message"
+  | "consent";
 
 /** First error message per field, for inline display. */
 export function collectFieldErrors(error: z.ZodError): Partial<Record<EnquiryField, string>> {
