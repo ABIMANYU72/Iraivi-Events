@@ -19,6 +19,7 @@ export const layoutContent = {
     note: en("Call or WhatsApp us to start planning."),
   },
   floatingWhatsappLabel: en("Chat with us on WhatsApp"),
+  breadcrumbHome: en("Home"),
   navLabel: en("Main navigation"),
   mobileNavLabel: en("Mobile navigation"),
 } as const;

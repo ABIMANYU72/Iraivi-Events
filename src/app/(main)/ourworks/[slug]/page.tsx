@@ -45,7 +45,6 @@ export default async function CaseStudyPage({ params }: PageProps) {
     <>
       <JsonLd
         data={buildBreadcrumbJsonLd([
-          { name: "Home", path: "/" },
           { name: t(ourWorks.title), path: "/ourworks" },
           { name: t(study.title), path: `/ourworks/${study.slug}` },
         ])}

@@ -40,12 +40,7 @@ export default async function OurWorksPage({ searchParams }: PageProps) {
 
   return (
     <>
-      <JsonLd
-        data={buildBreadcrumbJsonLd([
-          { name: "Home", path: "/" },
-          { name: t(ourWorks.title), path: "/ourworks" },
-        ])}
-      />
+      <JsonLd data={buildBreadcrumbJsonLd([{ name: t(ourWorks.title), path: "/ourworks" }])} />
       <Section variant="sandal" labelledBy="ourworks-heading">
         <SectionHeader
           id="ourworks-heading"

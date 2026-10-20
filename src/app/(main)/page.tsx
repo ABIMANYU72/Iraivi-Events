@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { FaqTeaser } from "@/components/sections/FaqTeaser";
 import { Hero } from "@/components/sections/Hero";
@@ -12,6 +13,7 @@ import { enquiryContent } from "@/content/main/enquiry";
 import { faqs } from "@/content/main/faqs";
 import { home } from "@/content/main/home";
 import { media } from "@/content/media";
+import { buildLocalBusinessJsonLd } from "@/lib/jsonld/localBusiness";
 import { getVisibleCaseStudies } from "@/lib/caseStudies";
 import { toCaseStudyCard } from "@/lib/caseStudyCards";
 import { buildMetadata } from "@/lib/seo";
@@ -32,6 +34,7 @@ export default function HomePage() {
 
   return (
     <>
+      <JsonLd data={buildLocalBusinessJsonLd()} />
       <Hero
         eyebrow={t(home.hero.eyebrow)}
         title={t(home.hero.title)}

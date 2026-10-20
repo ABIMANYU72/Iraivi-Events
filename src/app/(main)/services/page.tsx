@@ -19,12 +19,7 @@ export const metadata: Metadata = buildMetadata({
 export default function ServicesPage() {
   return (
     <>
-      <JsonLd
-        data={buildBreadcrumbJsonLd([
-          { name: "Home", path: "/" },
-          { name: t(services.title), path: "/services" },
-        ])}
-      />
+      <JsonLd data={buildBreadcrumbJsonLd([{ name: t(services.title), path: "/services" }])} />
       <ZoneCards
         id="services-heading"
         headingLevel={1}

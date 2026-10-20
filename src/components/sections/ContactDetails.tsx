@@ -1,0 +1,28 @@
+import type { ReactNode } from "react";
+import { Heading } from "@/components/ui/Heading";
+import styles from "./ContactDetails.module.css";
+
+export type ContactCard = {
+  id: string;
+  label: string;
+  icon: ReactNode;
+  content: ReactNode;
+};
+
+/** Grid of small contact cards (call, WhatsApp, email, address, hours). */
+export function ContactDetails({ cards }: { cards: ContactCard[] }) {
+  if (cards.length === 0) return null;
+  return (
+    <ul className={styles.grid}>
+      {cards.map((card) => (
+        <li key={card.id} className={styles.card}>
+          <span className={styles.icon}>{card.icon}</span>
+          <Heading level={2} size={3}>
+            {card.label}
+          </Heading>
+          <div className={styles.body}>{card.content}</div>
+        </li>
+      ))}
+    </ul>
+  );
+}
