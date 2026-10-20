@@ -25,7 +25,7 @@ async function renderPage(samples: boolean, zone?: string) {
 describe("Our Works page", () => {
   it("shows Sample badges and the sample note while samples are visible", async () => {
     await renderPage(true);
-    expect(screen.getAllByText("Sample")).toHaveLength(3);
+    expect(screen.getAllByText("Sample")).toHaveLength(5);
     expect(
       screen.getByText(/These are sample entries that show how each celebration is presented/),
     ).toBeInTheDocument();
@@ -33,7 +33,7 @@ describe("Our Works page", () => {
 
   it("filters by zone", async () => {
     await renderPage(true, "weddings");
-    expect(screen.getAllByRole("article")).toHaveLength(1);
+    expect(screen.getAllByRole("article")).toHaveLength(3);
     expect(screen.getByRole("link", { name: "Weddings" })).toHaveAttribute("aria-current", "page");
   });
 
