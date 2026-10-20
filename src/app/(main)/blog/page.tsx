@@ -1,0 +1,44 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { PostList } from "@/components/sections/PostList";
+import { SectionHeader } from "@/components/sections/SectionHeader";
+import { Section } from "@/components/ui/Section";
+import { features } from "@/config/features";
+import { blogContent } from "@/content/main/blog";
+import { getAllPosts } from "@/lib/blog";
+import { buildBreadcrumbJsonLd } from "@/lib/jsonld/breadcrumb";
+import { toPostCard } from "@/lib/postCards";
+import { buildMetadata } from "@/lib/seo";
+import { t } from "@/lib/utils";
+import styles from "./blog.module.css";
+
+export const metadata: Metadata = buildMetadata({
+  title: blogContent.seo.title,
+  description: blogContent.seo.description,
+  path: "/blog",
+});
+
+export default function BlogIndexPage() {
+  if (!features.ENABLE_BLOG) notFound();
+  const posts = getAllPosts();
+
+  return (
+    <>
+      <JsonLd data={buildBreadcrumbJsonLd([{ name: blogContent.seo.title, path: "/blog" }])} />
+      <Section variant="sandal" labelledBy="blog-title">
+        <SectionHeader
+          id="blog-title"
+          level={1}
+          heading={t(blogContent.title)}
+          subheading={t(blogContent.intro)}
+        />
+        {posts.length > 0 ? (
+          <PostList posts={posts.map(toPostCard)} />
+        ) : (
+          <p className={styles.empty}>{t(blogContent.emptyState)}</p>
+        )}
+      </Section>
+    </>
+  );
+}
