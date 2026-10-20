@@ -1,0 +1,136 @@
+import { MapPin, MessageCircle, Phone, Share2 } from "lucide-react";
+import type { Metadata } from "next";
+import { EnquiryForm } from "@/components/forms/EnquiryForm";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { ContactDetails } from "@/components/sections/ContactDetails";
+import { MapEmbed } from "@/components/sections/MapEmbed";
+import { SectionHeader } from "@/components/sections/SectionHeader";
+import { Button } from "@/components/ui/Button";
+import { Section } from "@/components/ui/Section";
+import { SocialIcon } from "@/components/ui/SocialIcon";
+import { contact, telHref, whatsappHref } from "@/config/contact";
+import { WEDDINGS_BASE, weddings } from "@/config/weddings";
+import { weddingsContactPage as page } from "@/content/weddings/contact";
+import { weddingsEnquiry } from "@/content/weddings/enquiry";
+import { buildWeddingsLocalBusinessJsonLd } from "@/lib/jsonld/milestoneBusiness";
+import { buildWeddingsBreadcrumb } from "@/lib/jsonld/weddingsBreadcrumb";
+import { buildMetadata } from "@/lib/seo";
+import { t } from "@/lib/utils";
+import styles from "./contact.module.css";
+
+export const metadata: Metadata = buildMetadata({
+  title: page.seo.title,
+  description: page.seo.description,
+  path: `${WEDDINGS_BASE}/contactus`,
+});
+
+export default function WeddingsContactPage() {
+  const cards = page.cards;
+
+  return (
+    <>
+      <JsonLd
+        data={[
+          buildWeddingsLocalBusinessJsonLd(),
+          buildWeddingsBreadcrumb([{ name: page.seo.title, path: `${WEDDINGS_BASE}/contactus` }]),
+        ]}
+      />
+      <Section variant="sandal" labelledBy="contact-title">
+        <SectionHeader
+          divider="sprig"
+          id="contact-title"
+          level={1}
+          heading={t(page.title)}
+          subheading={t(page.intro)}
+        />
+        <ContactDetails
+          cards={[
+            {
+              id: "call",
+              label: t(cards.call),
+              icon: <Phone aria-hidden="true" size={24} />,
+              content: (
+                <Button href={telHref} variant="primary">
+                  {contact.phoneDisplay}
+                </Button>
+              ),
+            },
+            {
+              id: "whatsapp",
+              label: t(cards.whatsapp),
+              icon: <MessageCircle aria-hidden="true" size={24} />,
+              content: (
+                <Button href={whatsappHref(weddings.whatsappMessage)} variant="whatsapp">
+                  {t(cards.whatsappButton)}
+                </Button>
+              ),
+            },
+          ]}
+        />
+      </Section>
+
+      <Section variant="ivory" labelledBy="contact-form-heading" narrow>
+        <SectionHeader divider="sprig" id="contact-form-heading" heading={t(page.form.heading)} />
+        <EnquiryForm
+          eventTypeOptions={weddingsEnquiry.eventTypeOptions.map((option) => t(option))}
+          source={page.form.source}
+          showGuestCount
+          showVenueStatus
+          showServiceInterest
+          copy={weddingsEnquiry.copy}
+        />
+      </Section>
+
+      <Section variant="sandal">
+        <ContactDetails
+          cards={[
+            {
+              id: "visit",
+              label: t(cards.visit),
+              icon: <MapPin aria-hidden="true" size={24} />,
+              content: (
+                <address className={styles.address}>
+                  {contact.addressLines.map((line) => (
+                    <span key={line}>{line}</span>
+                  ))}
+                </address>
+              ),
+            },
+            {
+              id: "follow",
+              label: t(cards.follow),
+              icon: <Share2 aria-hidden="true" size={24} />,
+              content: (
+                <ul className={styles.social}>
+                  {contact.social.map((item) => (
+                    <li key={item.href}>
+                      <a
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={item.label}
+                        className={styles.socialLink}
+                      >
+                        <SocialIcon label={item.label} />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              ),
+            },
+          ]}
+        />
+      </Section>
+
+      <Section variant="ivory" labelledBy="map-heading">
+        <SectionHeader divider="sprig" id="map-heading" heading={t(page.map.heading)} />
+        <MapEmbed
+          src={contact.mapEmbedUrl}
+          title={t(page.map.title)}
+          buttonLabel={t(page.map.button)}
+          note={t(page.map.note)}
+        />
+      </Section>
+    </>
+  );
+}

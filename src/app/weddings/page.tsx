@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildWeddingsLocalBusinessJsonLd } from "@/lib/jsonld/milestoneBusiness";
 import { WeddingStageCards } from "@/components/weddings/WeddingStageCards";
 import { WeddingsHero } from "@/components/weddings/WeddingsHero";
 import { CtaBand } from "@/components/sections/CtaBand";
@@ -56,6 +58,7 @@ export default function WeddingsHomePage() {
 
   return (
     <>
+      <JsonLd data={buildWeddingsLocalBusinessJsonLd()} />
       <WeddingsHero
         eyebrow={t(home.hero.eyebrow)}
         title={t(home.hero.title)}

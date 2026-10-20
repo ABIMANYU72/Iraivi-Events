@@ -42,3 +42,27 @@ describe("buildMilestoneBreadcrumb()", () => {
     expect(data.itemListElement[1]?.item).toMatch(/\/60th-wedding-thirukkadaiyur$/);
   });
 });
+
+import { buildWeddingsLocalBusinessJsonLd } from "@/lib/jsonld/milestoneBusiness";
+import { buildWeddingsBreadcrumb } from "@/lib/jsonld/weddingsBreadcrumb";
+
+describe("Zone 3 structured data", () => {
+  it("LocalBusiness uses the real address and the weddings URL, with no hours or rating", () => {
+    const data = buildWeddingsLocalBusinessJsonLd();
+    expect(data.url).toMatch(/\/weddings$/);
+    expect(data.areaServed).toEqual(["Mayiladuthurai", "Thirukkadaiyur"]);
+    expect(data.address.streetAddress).toBe("159-A, Pattamangala Street, Next to TRENDS");
+    expect(data.sameAs).toHaveLength(4);
+    expect(Object.keys(data)).not.toContain("openingHours");
+    expect(Object.keys(data)).not.toContain("aggregateRating");
+  });
+
+  it("breadcrumb is Home > Weddings by Iraivi Events > page", () => {
+    const data = buildWeddingsBreadcrumb([{ name: "Our Works", path: "/weddings/ourworks" }]);
+    expect(data.itemListElement.map((i) => i.name)).toEqual([
+      "Home",
+      "Weddings by Iraivi Events",
+      "Our Works",
+    ]);
+  });
+});
