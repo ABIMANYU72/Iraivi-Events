@@ -1,0 +1,56 @@
+.list {
+  --progress: 0;
+  position: relative;
+  display: grid;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0 0 0 3.5rem;
+  list-style: none;
+}
+/* The grey track and the gold fill share the left edge */
+.track {
+  position: absolute;
+  top: 1.25rem;
+  bottom: 1.25rem;
+  left: 1.2rem;
+  width: 3px;
+  background: var(--color-border);
+  border-radius: 3px;
+}
+.fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--color-accent);
+  border-radius: 3px;
+  transform: scaleY(var(--progress));
+  transform-origin: top center;
+}
+.step {
+  position: relative;
+}
+.node {
+  position: absolute;
+  top: 1rem;
+  left: -3.5rem;
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  background: var(--color-background);
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.card {
+  padding: var(--space-6);
+}
+.card > h3 {
+  margin-bottom: var(--space-2);
+}
+.card > p {
+  margin: 0;
+}

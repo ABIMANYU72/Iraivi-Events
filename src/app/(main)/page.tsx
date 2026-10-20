@@ -1,24 +1,25 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { CtaBand } from "@/components/sections/CtaBand";
 import { FaqTeaser } from "@/components/sections/FaqTeaser";
 import { Hero } from "@/components/sections/Hero";
-import { InfoBand } from "@/components/sections/InfoBand";
 import { PhraseStrip } from "@/components/sections/PhraseStrip";
-import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { ServiceGrid } from "@/components/sections/ServiceGrid";
-import { TestimonialsStrip } from "@/components/sections/TestimonialsStrip";
 import { WhyUs } from "@/components/sections/WhyUs";
-import { WorksPreview } from "@/components/sections/WorksPreview";
-import { ZoneCards } from "@/components/sections/ZoneCards";
+import { ZoneCards, type ZoneScene } from "@/components/sections/ZoneCards";
+import { ApproachBlock } from "@/components/zone1/ApproachBlock";
+import { HomeWorks } from "@/components/zone1/HomeWorks";
+import { ProcessTimeline } from "@/components/zone1/ProcessTimeline";
+import { QuoteSlider } from "@/components/zone1/QuoteSlider";
+import { Zone1Cta } from "@/components/zone1/Zone1Cta";
 import { telHref, whatsappHref } from "@/config/contact";
 import { enquiryContent } from "@/content/main/enquiry";
 import { faqs } from "@/content/main/faqs";
 import { home } from "@/content/main/home";
+import { layoutContent } from "@/content/main/layout";
 import { media } from "@/content/media";
 import { buildLocalBusinessJsonLd } from "@/lib/jsonld/localBusiness";
 import { getVisibleCaseStudies } from "@/lib/caseStudies";
-import { toCaseStudyCard } from "@/lib/caseStudyCards";
+import { toCaseStudyCard, withScenes } from "@/lib/caseStudyCards";
 import { buildMetadata } from "@/lib/seo";
 import { t } from "@/lib/utils";
 
@@ -28,14 +29,35 @@ export const metadata: Metadata = buildMetadata({
   description: home.seo.description,
 });
 
+/** Which small illustration each zone card gets (the card data carries only copy). */
+const SCENES: Record<string, ZoneScene> = {
+  "/60th-wedding-thirukkadaiyur": "diya",
+  "/weddings": "mandapam",
+};
+
 export default function HomePage() {
   const eventTypeOptions = enquiryContent.eventTypeOptions.map((option) => t(option));
-  const works = getVisibleCaseStudies()
-    .slice(0, 3)
-    .map((study) => toCaseStudyCard(study));
+  const works = withScenes(
+    getVisibleCaseStudies()
+      .slice(0, 3)
+      .map((study) => toCaseStudyCard(study)),
+  );
   const featuredFaqs = faqs
     .filter((faq) => faq.featured)
     .map((faq) => ({ id: faq.id, question: t(faq.question), answer: t(faq.answer) }));
+  const testimonials = home.testimonials.items.map((item) => ({
+    quote: t(item.quote),
+    author: t(item.author),
+    context: item.context ? t(item.context) : undefined,
+  }));
+  const carousel = layoutContent.carousel;
+  const carouselLabels = {
+    previous: t(carousel.previous),
+    next: t(carousel.next),
+    pause: t(carousel.pause),
+    play: t(carousel.play),
+    goTo: t(carousel.goTo),
+  };
 
   return (
     <>
@@ -53,6 +75,8 @@ export default function HomePage() {
       <PhraseStrip section="z1.home.promise" phrases={home.promise.phrases.map((p) => t(p))} />
       <ZoneCards
         id="zones-heading"
+        section="z1.home.zones"
+        layout="arch"
         heading={t(home.zones.heading)}
         subheading={t(home.zones.subheading)}
         variant="sandal"
@@ -63,24 +87,28 @@ export default function HomePage() {
           list: card.list.map((item) => t(item)),
           buttonLabel: t(card.buttonLabel),
           href: card.href,
+          scene: SCENES[card.href],
         }))}
       />
-      <InfoBand
+      <ApproachBlock
         section="z1.home.approach"
         id="approach-heading"
         heading={t(home.approach.heading)}
         text={t(home.approach.text)}
         notes={home.approach.notes.map((note) => t(note))}
-        variant="ivory"
       />
-      <ProcessSteps
+      <ProcessTimeline
+        section="z1.home.process"
+        id="process-heading"
         heading={t(home.process.heading)}
-        variant="sandal"
+        variant="ivory"
         steps={home.process.steps.map((step) => ({ title: t(step.title), text: t(step.text) }))}
       />
       <WhyUs
+        section="z1.home.why"
+        layout="arch"
         heading={t(home.whyUs.heading)}
-        variant="ivory"
+        variant="sandal"
         items={home.whyUs.items.map((item) => ({
           icon: item.icon,
           title: t(item.title),
@@ -89,45 +117,51 @@ export default function HomePage() {
       />
       <ServiceGrid
         id="cares-heading"
+        section="z1.home.cares"
+        layout="bento"
         heading={t(home.cares.heading)}
         subheading={t(home.cares.subheading)}
-        variant="sandal"
+        variant="ivory"
         items={home.cares.items.map((item) => ({
           icon: item.icon,
           title: t(item.title),
           text: t(item.text),
         }))}
       />
-      <WorksPreview
+      <HomeWorks
+        section="z1.home.works"
         heading={t(home.works.heading)}
         subheading={t(home.works.subheading)}
         linkLabel={t(home.works.linkLabel)}
         href={home.works.href}
         items={works}
+        carouselLabels={carouselLabels}
+        variant="sandal"
+      />
+      <QuoteSlider
+        section="z1.home.testimonials"
+        heading={t(home.testimonials.heading)}
+        items={testimonials}
+        labels={carouselLabels}
         variant="ivory"
       />
-      <TestimonialsStrip
-        heading={t(home.testimonials.heading)}
-        variant="sandal"
-        items={home.testimonials.items.map((item) => ({
-          quote: t(item.quote),
-          author: t(item.author),
-          context: item.context ? t(item.context) : undefined,
-        }))}
-      />
       <FaqTeaser
+        section="z1.home.faq"
+        layout="split"
         heading={t(home.faqTeaser.heading)}
         linkLabel={t(home.faqTeaser.linkLabel)}
         href={home.faqTeaser.href}
         items={featuredFaqs}
-        variant="ivory"
+        variant={testimonials.length > 0 ? "sandal" : "ivory"}
       />
-      <CtaBand
+      <Zone1Cta
+        section="z1.home.cta"
         heading={t(home.cta.heading)}
         text={t(home.cta.text)}
         sideNote={t(home.cta.sideNote)}
         source={home.cta.source}
         eventTypeOptions={eventTypeOptions}
+        edge={testimonials.length > 0 ? "sandal" : "ivory"}
       />
     </>
   );

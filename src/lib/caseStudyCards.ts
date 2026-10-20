@@ -1,6 +1,7 @@
-import type { CaseStudyCardData } from "@/components/sections/CaseStudyCard";
+import type { CaseStudyCardData, CaseStudyScene } from "@/components/sections/CaseStudyCard";
 import type { CaseStudy } from "@/content/case-studies/types";
 import { ourWorks } from "@/content/main/ourworks";
+import { getVisibleCaseStudies } from "@/lib/caseStudies";
 import { t } from "@/lib/utils";
 import { zoneHref, type HrefZone } from "@/lib/zoneHref";
 
@@ -16,4 +17,17 @@ export function toCaseStudyCard(study: CaseStudy, zone: HrefZone = "main"): Case
     readLabel: t(ourWorks.readStory),
     image: first ? { src: first.src, alt: t(first.alt) } : { src: undefined, alt: t(study.title) },
   };
+}
+
+const SCENES: CaseStudyScene[] = ["family", "mandapam", "table"];
+
+/** Gives each card an illustration in turn (family blessing, mandapam, celebration table). */
+export function withScenes(cards: CaseStudyCardData[]): CaseStudyCardData[] {
+  return cards.map((card, index) => ({ ...card, scene: SCENES[index % SCENES.length] }));
+}
+
+/** The illustration for one case study, stable whichever filter or page it is shown on. */
+export function sceneForSlug(slug: string): CaseStudyScene {
+  const index = getVisibleCaseStudies().findIndex((study) => study.slug === slug);
+  return SCENES[Math.max(0, index) % SCENES.length]!;
 }

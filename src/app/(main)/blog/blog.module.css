@@ -2,3 +2,19 @@
   text-align: center;
   font-size: 1.125rem;
 }
+.notebook {
+  display: block;
+  width: min(100%, 13rem);
+  height: auto;
+  margin-inline: auto;
+}
+@keyframes notebook-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .notebook {
+    animation: notebook-in var(--dur-slow) ease 300ms both;
+  }
+}

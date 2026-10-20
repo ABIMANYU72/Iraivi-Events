@@ -4,8 +4,7 @@ test.describe("services page", () => {
   test("shows exactly two cards with one accessible link each", async ({ page }) => {
     await page.goto("/services");
     await expect(page.getByRole("heading", { level: 1, name: "Our Services" })).toBeVisible();
-    const section = page.locator("section[aria-labelledby='services-heading']");
-    const cards = section.locator(":scope > div > ul > li");
+    const cards = page.locator('[data-section="z1.services.cards"] article');
     await expect(cards).toHaveCount(2);
     await expect(cards.nth(0).getByRole("link")).toHaveCount(1);
     await expect(cards.nth(1).getByRole("link")).toHaveCount(1);

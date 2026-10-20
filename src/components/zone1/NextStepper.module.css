@@ -1,0 +1,65 @@
+.panel {
+  --filled: 0;
+  padding: var(--space-6);
+}
+.list {
+  position: relative;
+  display: grid;
+  gap: var(--space-6);
+  margin: var(--space-4) 0 0;
+  padding: 0 0 0 2.5rem;
+  list-style: none;
+}
+.track {
+  position: absolute;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  left: 0.55rem;
+  width: 3px;
+  background: var(--color-border);
+  border-radius: 3px;
+}
+.fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--color-accent);
+  border-radius: 3px;
+  transform: scaleY(var(--filled));
+  transform-origin: top center;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.step {
+  position: relative;
+  font-weight: 500;
+}
+.node {
+  position: absolute;
+  top: 0.2rem;
+  left: -2.5rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  background: var(--color-background);
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  transition:
+    background-color var(--dur-base) ease,
+    transform var(--dur-base) var(--ease-out);
+}
+/* A node lights up once the form is far enough along; the first is always lit */
+.step[data-index="1"] .node,
+.panel[data-stage="1"] .step[data-index="1"] .node,
+.panel[data-stage="2"] .step[data-index="1"] .node,
+.panel[data-stage="2"] .step[data-index="2"] .node,
+.panel[data-stage="3"] .step .node {
+  background: var(--color-accent);
+}
+.panel[data-stage="3"] .step:last-child .node {
+  transform: scale(1.2);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fill,
+  .node {
+    transition: none;
+  }
+}

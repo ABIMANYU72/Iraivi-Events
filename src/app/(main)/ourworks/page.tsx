@@ -2,13 +2,16 @@ import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CaseStudyFilter } from "@/components/sections/CaseStudyFilter";
 import { CaseStudyGrid } from "@/components/sections/CaseStudyGrid";
-import { InfoBand } from "@/components/sections/InfoBand";
-import { SectionHeader } from "@/components/sections/SectionHeader";
+import { PageHero } from "@/components/sections/PageHero";
 import { Section } from "@/components/ui/Section";
+import { NoteBand } from "@/components/zone1/NoteBand";
+import { WorksEmpty } from "@/components/zone1/WorksEmpty";
+import { telHref, whatsappHref } from "@/config/contact";
 import { features } from "@/config/features";
+import { home } from "@/content/main/home";
 import { ourWorks } from "@/content/main/ourworks";
 import { getVisibleCaseStudies, parseZoneFilter } from "@/lib/caseStudies";
-import { toCaseStudyCard } from "@/lib/caseStudyCards";
+import { sceneForSlug, toCaseStudyCard } from "@/lib/caseStudyCards";
 import { buildBreadcrumbJsonLd } from "@/lib/jsonld/breadcrumb";
 import { buildMetadata } from "@/lib/seo";
 import { t } from "@/lib/utils";
@@ -42,30 +45,48 @@ export default async function OurWorksPage({ searchParams }: PageProps) {
   return (
     <>
       <JsonLd data={buildBreadcrumbJsonLd([{ name: t(ourWorks.title), path: "/ourworks" }])} />
-      <Section variant="sandal" labelledBy="ourworks-heading">
-        <SectionHeader
-          id="ourworks-heading"
-          level={1}
-          heading={t(ourWorks.title)}
-          subheading={t(ourWorks.intro)}
-        />
-        {showSampleNote ? <p className={styles.note}>{t(ourWorks.sampleNote)}</p> : null}
+      <PageHero
+        section="z1.works.hero"
+        id="ourworks-heading"
+        title={t(ourWorks.title)}
+        intro={t(ourWorks.intro)}
+        align="start"
+        wave
+      >
         {all.length > 0 ? (
-          <CaseStudyFilter label={t(ourWorks.filterLabel)} options={options} active={zone} />
+          <CaseStudyFilter
+            section="z1.works.filter"
+            label={t(ourWorks.filterLabel)}
+            options={options}
+            active={zone}
+            align="start"
+          />
         ) : null}
+      </PageHero>
+      <Section variant="sandal" dataSection="z1.works.grid">
+        {showSampleNote ? <p className={styles.note}>{t(ourWorks.sampleNote)}</p> : null}
         {shown.length > 0 ? (
-          <CaseStudyGrid items={shown.map((study) => toCaseStudyCard(study))} headingLevel={2} />
+          <CaseStudyGrid
+            key={zone}
+            layout="masonry"
+            items={shown.map((study) => ({
+              ...toCaseStudyCard(study),
+              scene: sceneForSlug(study.slug),
+            }))}
+            headingLevel={2}
+          />
         ) : (
-          <p className={styles.empty}>{t(ourWorks.emptyState)}</p>
+          <WorksEmpty
+            section="z1.works.empty"
+            text={t(ourWorks.emptyState)}
+            actions={[
+              { label: t(home.hero.callLabel), href: telHref, variant: "primary" },
+              { label: t(home.hero.whatsappLabel), href: whatsappHref(), variant: "whatsapp" },
+            ]}
+          />
         )}
       </Section>
-      <InfoBand
-        section="z1.works.process-note"
-        id="process-note"
-        text={t(ourWorks.processNote)}
-        variant="ivory"
-        narrow
-      />
+      <NoteBand section="z1.works.process-note" text={t(ourWorks.processNote)} variant="ivory" />
     </>
   );
 }

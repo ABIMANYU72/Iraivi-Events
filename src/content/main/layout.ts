@@ -17,6 +17,14 @@ export const layoutContent = {
     copyright: "© {year} Iraivi Events. All Rights Reserved.",
     note: en("Call or WhatsApp us to start planning."),
   },
+  /** Buttons of the sliders (works carousel, testimonials) */
+  carousel: {
+    previous: en("Previous"),
+    next: en("Next"),
+    pause: en("Pause"),
+    play: en("Play"),
+    goTo: en("Go to slide {n}"),
+  },
   floatingWhatsappLabel: en("Chat with us on WhatsApp"),
   breadcrumbHome: en("Home"),
   /** Used by the back-to-top button and the hero scroll hint (design Phase 1 and 2) */

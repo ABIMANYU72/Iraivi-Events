@@ -16,3 +16,29 @@
 .prose li {
   margin-bottom: var(--space-2);
 }
+.layout {
+  display: grid;
+  gap: var(--space-8);
+}
+.column {
+  max-width: 44rem;
+}
+/* Phones: the contents list sits above the article */
+.sidebar {
+  order: -1;
+}
+.prose :is(h2, h3) {
+  scroll-margin-top: 6rem;
+}
+@media (min-width: 64rem) {
+  .layout[data-has-toc="true"] {
+    grid-template-columns: 16rem minmax(0, 44rem);
+    justify-content: center;
+    gap: var(--space-12);
+    align-items: start;
+  }
+  .sidebar {
+    position: sticky;
+    top: 6rem;
+  }
+}

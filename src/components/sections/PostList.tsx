@@ -1,3 +1,4 @@
+import { Stagger } from "@/components/motion/Stagger";
 import { PostCard, type PostCardData } from "./PostCard";
 import styles from "./PostList.module.css";
 
@@ -5,9 +6,13 @@ type PostListProps = {
   posts: PostCardData[];
   /** Show the first (newest) post large, above the grid */
   featuredFirst?: boolean;
+  /** Zone 1: rich cards, with the grid cards appearing one after another */
+  rich?: boolean;
+  /** Section IDs from docs/Content.md for the featured post and the list, where the page has them */
+  sections?: { featured?: string; list?: string };
 };
 
-export function PostList({ posts, featuredFirst = false }: PostListProps) {
+export function PostList({ posts, featuredFirst = false, rich = false, sections }: PostListProps) {
   if (posts.length === 0) return null;
   const [first, ...rest] = posts;
   const featured = featuredFirst && first ? first : undefined;
@@ -15,18 +20,28 @@ export function PostList({ posts, featuredFirst = false }: PostListProps) {
   return (
     <>
       {featured ? (
-        <div className={styles.featured} data-section="blog-featured">
-          <PostCard {...featured} featured />
+        <div className={styles.featured} data-section={sections?.featured ?? "blog-featured"}>
+          <PostCard {...featured} featured rich={rich} />
         </div>
       ) : null}
       {grid.length > 0 ? (
-        <ul className={styles.grid}>
-          {grid.map((post) => (
-            <li key={post.href}>
-              <PostCard {...post} />
-            </li>
-          ))}
-        </ul>
+        rich ? (
+          <div data-section={sections?.list}>
+            <Stagger as="ul" itemAs="li" step={120} className={styles.grid}>
+              {grid.map((post) => (
+                <PostCard key={post.href} {...post} rich />
+              ))}
+            </Stagger>
+          </div>
+        ) : (
+          <ul className={styles.grid} data-section={sections?.list}>
+            {grid.map((post) => (
+              <li key={post.href}>
+                <PostCard {...post} />
+              </li>
+            ))}
+          </ul>
+        )
       ) : null}
     </>
   );

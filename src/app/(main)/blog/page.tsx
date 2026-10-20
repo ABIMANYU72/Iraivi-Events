@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { NotebookLotus } from "@/components/graphics/NotebookLotus";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { PageHero } from "@/components/sections/PageHero";
 import { PostList } from "@/components/sections/PostList";
-import { SectionHeader } from "@/components/sections/SectionHeader";
 import { Section } from "@/components/ui/Section";
 import { features } from "@/config/features";
 import { blogContent } from "@/content/main/blog";
@@ -26,15 +27,23 @@ export default function BlogIndexPage() {
   return (
     <>
       <JsonLd data={buildBreadcrumbJsonLd([{ name: blogContent.seo.title, path: "/blog" }])} />
-      <Section variant="sandal" labelledBy="blog-title">
-        <SectionHeader
-          id="blog-title"
-          level={1}
-          heading={t(blogContent.title)}
-          subheading={t(blogContent.intro)}
-        />
+      <PageHero
+        section="z1.blog.hero"
+        id="blog-title"
+        title={t(blogContent.title)}
+        intro={t(blogContent.intro)}
+        align="start"
+        aside={<NotebookLotus className={styles.notebook} />}
+        wave
+      />
+      <Section variant="sandal" dataSection={posts.length > 0 ? undefined : "z1.blog.empty"}>
         {posts.length > 0 ? (
-          <PostList featuredFirst posts={posts.map((post) => toPostCard(post))} />
+          <PostList
+            featuredFirst
+            rich
+            sections={{ featured: "z1.blog.featured", list: "z1.blog.list" }}
+            posts={posts.map((post) => toPostCard(post))}
+          />
         ) : (
           <p className={styles.empty}>{t(blogContent.emptyState)}</p>
         )}

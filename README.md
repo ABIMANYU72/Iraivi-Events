@@ -59,7 +59,8 @@ src/components/weddings/ Zone 3 sections (hero with arch image, stage cards)
 src/components/milestone/ Zone 2 sections (hero, arrangement selector, gallery tabs, ...)
 src/components/sections/ page sections (Hero, ZoneCards, ProcessSteps, WhyUs, CtaBand, InfoBand, ...)
 src/components/motion/ motion primitives (Reveal, Stagger, Counter, Parallax, Tilt, Marquee, DrawPath, ...)
-src/components/graphics/ illustration kit (skyline, diya, scenes, garland, ...)
+src/components/graphics/ illustration kit (skyline, diya, scenes, garland, Tamil Nadu map, pin glow, ...)
+src/components/zone1/ Zone 1 page parts (approach, process timeline and stepper, works carousel, journey, values, contact cards, FAQ groups, ...)
 src/app/design-lab/    /design-lab review page (development only)
 src/components/forms/  EnquiryForm
 src/components/seo/    JsonLd
@@ -228,10 +229,10 @@ The service descriptions and the "Why families choose us" points are written as 
 
 ## Design system
 
-`docs/Design_Prompt.md` describes the redesign in phases. **Phase 0 (foundations) is built**: the
-tokens, the motion primitives, the graphics kit and a review page. The pages themselves are restyled in
-the later phases, so most of the site still looks as it did; nothing below changes how an existing page
-renders.
+`docs/Design_Prompt.md` describes the redesign in phases. **Phase 0 (foundations), Phase 1 (global
+components) and Phase 2 (Zone 1 pages) are built**: the tokens, the motion primitives, the graphics kit, a
+review page, the shared components and every page of the main site. Zones 2 and 3 get their page designs in
+the later phases.
 
 ### Tokens
 
@@ -328,6 +329,45 @@ Behaviour that is easy to miss:
 - With reduced motion: no sweep, no shimmer, no pulse, no tilt, no lift, no marquee, a 100 ms page fade, and the header still shrinks but without a transition.
 - Blur-up previews live in `src/content/milestone/image-manifest.json` and are used for the priority (above the fold) photo only. After adding Zone 2 photos run `npm run assets:blur` (the fetch script does it automatically).
 - The announcement bar text, the tooltip, the "Back to top" label and the dismiss label are in `src/content/main/layout.ts` (and the zone `layout.ts` files for the bar text).
+
+### Zone 1 pages (Phase 2)
+
+Phase 2 redesigned every page of the main site (`/`, `/services`, `/ourworks` and its case studies, `/aboutus`,
+`/contactus`, `/blog` and its posts, `/faqs`). Copy, routes, config and env are unchanged; only layout, graphics
+and motion are new. Every section from `docs/Content.md` is a component or a `data-section` marker with its
+exact ID (for example `z1.about.journey`). Sections that depend on the owner (testimonials, team) still hide
+themselves when empty. No two neighbouring sections share a layout or an animation, and backgrounds alternate
+ivory and sandal with one maroon closing band.
+
+| Page      | Sections and what is new                                                                                                                                                                                                                                                                                                                                                  |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Home      | Hero with the family-blessing scene in an arch (three layers that drift apart), promise strip that lights each phrase in turn, arch zone cards, approach with a line that draws, process timeline, "why us" arches, bento "everything in one place", works carousel, testimonials slider (hidden while empty), split FAQ teaser, maroon CTA with grain and three sparkles |
+| Services  | Hero with two jump chips, two large feature cards (scene one side, ticking bullets the other, alternating), "Which one is right for you?" compare panel, vertical process stepper whose line fills as you scroll, centred CTA with Call and WhatsApp                                                                                                                      |
+| Our Works | Left-aligned hero with a filter whose gold pill slides between options, masonry cards with scene illustrations and a "Sample" ribbon, quote band, empty state with an opening lotus. Case studies: sticky summary and contents list (highlights the section in view), numbered sections, reading progress bar                                                             |
+| About     | Wide three-layer scene under the title, drop-cap story beside an arch with a floating lotus circle, journey timeline whose line fills on scroll, four outline-numeral value cards that open on hover, maroon promise checklist with drawn ticks, team (hidden while empty), "Where we work" map with a pulsing pin                                                        |
+| Contact   | Large tap-to-call number, five contact cards (scroll-snap on phones; Call and WhatsApp larger), form with a "What happens next" stepper that fills as the form is completed, illustrated map card that loads Google Maps on click                                                                                                                                         |
+| Blog      | Hero with a notebook-and-lotus drawing, large featured card and a two-column grid of rich cards (gradient header, tag pills, sliding arrow). Posts: pull-quote lead, sticky contents with the current heading highlighted, progress bar, maroon end-of-post band                                                                                                          |
+| FAQs      | Sticky category list with icons (chips on phones), the questions in accordions with a plus that turns to a cross, and a gold flash on a deep-linked question                                                                                                                                                                                                              |
+
+New components live in `src/components/zone1/` (`ApproachBlock`, `ProcessTimeline`, `ProcessStepper`,
+`HomeWorks`, `WorksCarousel`, `QuoteSlider`, `Zone1Cta`, `ComparePanel`, `NoteBand`, `WorksEmpty`,
+`CaseStudyToc`, `AboutHeroStrip`, `AboutStory`, `JourneyTimeline`, `ValueCards`, `PromisePanel`, `TeamGrid`,
+`AreaBand`, `BigPhone`, `ContactQuick`, `NextStepper`, `MapCard`, `PostSidebarToc`, `FaqCategoryNav`,
+`FaqGroups`) and `src/components/sections/PageHero`. New graphics: `TamilNaduMap`, `PinGlow`, `NotebookLotus`,
+`SparkleDots`. Existing components gained opt-in variants (`ZoneCards layout`, `WhyUs layout`, `ServiceGrid
+layout`, `FaqTeaser layout`, `Accordion plus`, `CaseStudyGrid layout="masonry"`, `PostCard rich`, `Reveal
+direction="flip"`, `SplitHeading animateOnLoad`), so Zones 2 and 3 render exactly as before.
+
+Things worth knowing:
+
+- The two carousels (home works and testimonials) are small CSS scroll-snap components rather than `embla`, to
+  keep the JavaScript budget: arrows, dots and a pause/play button. They advance by themselves (works every 5 s, quotes every 6 s),
+  pause while hovered, focused or off screen, stop for good after any interaction, and never move on their own
+  with reduced motion. Their button labels are in `src/content/main/layout.ts`.
+- The home hero heading only moves (it never fades), so the largest paint is never delayed.
+- The Tamil Nadu outline is a decorative drawing, not a survey map.
+- With reduced motion everything is visible and static: no loops, no travel, lines and ticks are already drawn.
+  A unit test checks that no Zone 1 stylesheet starts an animation outside `prefers-reduced-motion: no-preference`.
 
 ### Design lab
 

@@ -7,6 +7,8 @@ import {
   UtensilsCrossed,
   type LucideIcon,
 } from "lucide-react";
+import { IconBadge } from "@/components/graphics/IconBadge";
+import { Stagger } from "@/components/motion/Stagger";
 import { Heading } from "@/components/ui/Heading";
 import { Section, type SectionVariant } from "@/components/ui/Section";
 import { SectionHeader } from "./SectionHeader";
@@ -32,6 +34,10 @@ type ServiceGridProps = {
   items: ServiceItem[];
   divider?: "ornament" | "sprig";
   variant?: SectionVariant;
+  /** "bento": one wide card, one tall card and four small ones, flipping in from below (Zone 1) */
+  layout?: "grid" | "bento";
+  /** Section ID from docs/Content.md */
+  section?: string;
 };
 
 /** Icon, title and text cards. Icons are filled with the zone's secondary colour. */
@@ -42,10 +48,37 @@ export function ServiceGrid({
   items,
   divider,
   variant = "ivory",
+  layout = "grid",
+  section,
 }: ServiceGridProps) {
   if (items.length === 0) return null;
+  if (layout === "bento") {
+    return (
+      <Section variant={variant} labelledBy={id} dataSection={section}>
+        <SectionHeader divider={divider} id={id} heading={heading} subheading={subheading} />
+        <Stagger
+          as="ul"
+          itemAs="li"
+          step={90}
+          direction="flip"
+          distance={28}
+          className={styles.bento}
+        >
+          {items.map((item, index) => (
+            <div key={item.title} className={`card-surface ${styles.bentoItem}`} data-slot={index}>
+              <span className="card-icon">
+                <IconBadge icon={ICONS[item.icon]} size={index < 2 ? 64 : 52} />
+              </span>
+              <Heading level={3}>{item.title}</Heading>
+              <p>{item.text}</p>
+            </div>
+          ))}
+        </Stagger>
+      </Section>
+    );
+  }
   return (
-    <Section variant={variant} labelledBy={id}>
+    <Section variant={variant} labelledBy={id} dataSection={section}>
       <SectionHeader divider={divider} id={id} heading={heading} subheading={subheading} />
       <ul className={styles.grid}>
         {items.map((item) => {

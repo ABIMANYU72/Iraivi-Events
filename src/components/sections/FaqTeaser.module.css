@@ -2,3 +2,35 @@
   margin-top: var(--space-6);
   text-align: center;
 }
+
+/* Split layout (Zone 1) */
+.split {
+  display: grid;
+  gap: var(--space-8);
+  align-items: start;
+}
+@media (min-width: 56rem) {
+  .split {
+    grid-template-columns: 1fr 1.4fr;
+    gap: var(--space-16);
+  }
+}
+.left {
+  position: relative;
+}
+.left > * {
+  position: relative;
+}
+/* A faint question mark behind the heading */
+.question {
+  position: absolute !important;
+  top: -2rem;
+  left: -1rem;
+  color: var(--color-accent);
+  font-family: var(--font-heading);
+  font-size: 12rem;
+  font-weight: 700;
+  line-height: 1;
+  opacity: 0.1;
+  pointer-events: none;
+}

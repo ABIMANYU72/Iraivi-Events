@@ -1,0 +1,16 @@
+.band {
+  padding-block: var(--space-12);
+  background: var(--color-background);
+  color: var(--color-primary);
+}
+.band[data-variant="sandal"] {
+  background: var(--color-surface);
+}
+.text {
+  margin: var(--space-6) 0;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 1rem + 1.2vw, 1.75rem);
+  font-style: italic;
+  line-height: 1.5;
+}

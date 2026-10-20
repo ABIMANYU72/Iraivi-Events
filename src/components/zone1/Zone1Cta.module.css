@@ -1,0 +1,60 @@
+.wrap {
+  position: relative;
+  background: var(--color-primary);
+}
+.edge {
+  --wave-color: var(--color-background);
+  line-height: 0;
+}
+.wrap[data-edge="sandal"] .edge {
+  --wave-color: var(--color-surface);
+}
+.band {
+  overflow: hidden;
+}
+.lotus {
+  position: absolute;
+  right: -6rem;
+  bottom: -3rem;
+  width: min(34rem, 90%);
+  height: auto;
+  color: var(--color-on-primary);
+  opacity: 0.1;
+  pointer-events: none;
+}
+.content {
+  position: relative;
+  z-index: 1;
+}
+.content[data-layout="split"] {
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
+}
+@media (min-width: 64rem) {
+  .content[data-layout="split"] {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-16);
+  }
+}
+.sideNote {
+  max-width: 30rem;
+  margin: 0;
+  font-size: 1.125rem;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+.actions a {
+  min-height: 3.5rem;
+  padding-inline: 2rem;
+  font-size: 1.125rem;
+}
+.formWrap {
+  max-width: 40rem;
+  margin-inline: auto;
+}

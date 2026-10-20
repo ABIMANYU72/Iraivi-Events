@@ -15,6 +15,11 @@ type SplitHeadingProps = {
   /** Visual size when it should differ from the level */
   size?: 1 | 2 | 3;
   align?: "start" | "center";
+  /**
+   * Page title mode: the words rise into place when the page loads (transform only, the text is
+   * painted from the start, so the largest-text paint is never delayed).
+   */
+  animateOnLoad?: boolean;
   className?: string;
 };
 
@@ -29,6 +34,7 @@ export function SplitHeading({
   id,
   size,
   align = "start",
+  animateOnLoad = false,
   className,
 }: SplitHeadingProps) {
   const ref = useRevealOnView<HTMLHeadingElement>();
@@ -49,6 +55,7 @@ export function SplitHeading({
       )}
       data-state="visible"
       data-split={split ? "words" : "fade"}
+      data-load={animateOnLoad && split ? "true" : undefined}
     >
       {split
         ? words.map((word, index) => (

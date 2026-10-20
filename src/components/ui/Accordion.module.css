@@ -44,3 +44,75 @@
 .panel[hidden] {
   display: none;
 }
+
+/* Plus variant: a plus that turns into a cross, and an answer that slides open */
+.plus {
+  position: relative;
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.plus::before,
+.plus::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  margin: -1px 0 0 -0.55rem;
+  background: var(--color-accent-text);
+  border-radius: 2px;
+}
+.plus::after {
+  transform: rotate(90deg);
+}
+.plus.iconOpen {
+  transform: rotate(45deg);
+}
+.slide {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--dur-base) var(--ease-out),
+    visibility 0s linear var(--dur-base);
+}
+.slide[data-open="true"] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.slideInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* The item opened from a link flashes a gold outline once */
+@keyframes flash {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+  30% {
+    box-shadow: 0 0 0 3px var(--color-accent);
+  }
+}
+.item[data-flash="true"] {
+  border-radius: var(--radius-sm);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .item[data-flash="true"] {
+    animation: flash 1.8s var(--ease-in-out) 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plus,
+  .slide {
+    transition: none;
+  }
+  .item[data-flash="true"] {
+    outline: 2px solid var(--color-accent);
+  }
+}

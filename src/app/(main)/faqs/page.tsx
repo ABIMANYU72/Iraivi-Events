@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { CtaBand } from "@/components/sections/CtaBand";
-import { FaqList } from "@/components/sections/FaqList";
-import { SectionHeader } from "@/components/sections/SectionHeader";
-import { Section } from "@/components/ui/Section";
+import { PageHero } from "@/components/sections/PageHero";
+import { FaqGroups } from "@/components/zone1/FaqGroups";
+import { Zone1Cta } from "@/components/zone1/Zone1Cta";
 import { enquiryContent } from "@/content/main/enquiry";
 import { faqCategories, faqPage, faqs } from "@/content/main/faqs";
 import { buildBreadcrumbJsonLd } from "@/lib/jsonld/breadcrumb";
@@ -34,20 +33,26 @@ export default function FaqsPage() {
           buildBreadcrumbJsonLd([{ name: faqPage.seo.title, path: "/faqs" }]),
         ]}
       />
-      <Section variant="ivory" labelledBy="faqs-title" narrow>
-        <SectionHeader
-          id="faqs-title"
-          level={1}
-          heading={t(faqPage.title)}
-          subheading={t(faqPage.intro)}
-        />
-        <FaqList groups={groups} />
-      </Section>
-      <CtaBand
+      <PageHero
+        section="z1.faqs.hero"
+        id="faqs-title"
+        title={t(faqPage.title)}
+        intro={t(faqPage.intro)}
+        wave={false}
+      />
+      <FaqGroups
+        section="z1.faqs.groups"
+        label={t(faqPage.title)}
+        groups={groups}
+        variant="ivory"
+      />
+      <Zone1Cta
+        section="z1.faqs.cta"
         heading={t(faqPage.cta.heading)}
         text={t(faqPage.cta.text)}
         source={faqPage.cta.source}
         eventTypeOptions={enquiryContent.eventTypeOptions.map((option) => t(option))}
+        edge="ivory"
       />
     </>
   );

@@ -22,6 +22,18 @@ All notable changes to this project are recorded here. The format follows
   are shared on the call; the price line only shows when the "from" price flag is on.
 - A top announcement bar for each zone (empty text hides it).
 
+### Changed (Zone 1 pages, Phase 2 of `docs/Design_Prompt.md`)
+
+- Home, Services, Our Works (and case study pages), About, Contact, Blog (and posts) and FAQs redesigned with
+  per-section layouts, illustrations and motion from `docs/Design_Prompt.md` section 6. Copy, routes, config and
+  env are unchanged; every `docs/Content.md` Zone 1 section ID is present as a component or `data-section`.
+- New `src/components/zone1/` parts, `PageHero`, and the graphics `TamilNaduMap`, `PinGlow`, `NotebookLotus` and
+  `SparkleDots`. Existing components gained opt-in variants only, so Zones 2 and 3 are unaffected.
+- Carousels are dependency-free scroll-snap components with pause/play; their button labels are new UI strings in
+  `src/content/main/layout.ts`.
+- Tests: `tests/unit/phase2.test.tsx` and `tests/e2e/phase2.spec.ts` (section IDs, no horizontal scroll, layout
+  shift under 0.05, reduced motion shows everything and loops nothing).
+
 ### Changed (global components, Phase 1 of `docs/Design_Prompt.md`)
 
 - Announcement bar (dismissible, deep maroon with gold text), sticky blurred navbar with a sliding active

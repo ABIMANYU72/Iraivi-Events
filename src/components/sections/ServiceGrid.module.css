@@ -28,3 +28,58 @@
   border-radius: 50%;
   color: var(--color-on-secondary);
 }
+
+/* Bento (Zone 1): a wide card, a tall card and four small ones */
+.bento {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bento > li {
+  display: flex;
+}
+.bentoItem {
+  flex: 1;
+  padding: var(--space-6);
+}
+.bentoItem h3 {
+  margin: var(--space-3) 0 var(--space-2);
+}
+.bentoItem p {
+  margin: 0;
+}
+@media (min-width: 40rem) {
+  .bento {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .bento > li:nth-child(1) {
+    grid-column: span 2;
+  }
+}
+@media (min-width: 64rem) {
+  .bento {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, auto);
+  }
+  .bento > li:nth-child(1) {
+    grid-column: 1 / span 2;
+  }
+  .bento > li:nth-child(2) {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+  .bento > li:nth-child(3) {
+    grid-column: 4;
+  }
+  .bento > li:nth-child(4) {
+    grid-column: 1;
+  }
+  .bento > li:nth-child(5) {
+    grid-column: 2;
+  }
+  .bento > li:nth-child(6) {
+    grid-column: 4;
+  }
+}

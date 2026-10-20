@@ -15,6 +15,18 @@
   opacity: 0;
 }
 
+/* Page titles: the words settle into place on load. Transform only; the text is visible throughout. */
+@keyframes word-rise {
+  from {
+    transform: translate3d(0, 0.4em, 0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 40.01rem) {
+  .split[data-load="true"] .word {
+    animation: word-rise var(--dur-slow) var(--ease-out) calc(var(--word-index, 0) * 55ms) both;
+  }
+}
+
 /* Small screens: the whole heading fades instead of each word */
 @media (max-width: 40rem) {
   .split[data-split="words"][data-state="hidden"] {

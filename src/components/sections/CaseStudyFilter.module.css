@@ -1,14 +1,21 @@
 .nav {
-  margin-bottom: var(--space-8);
+  margin-top: var(--space-6);
 }
 .list {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: var(--space-2);
   margin: 0;
   padding: 0;
   list-style: none;
+}
+.nav[data-align="center"] .list {
+  justify-content: center;
+}
+.list > li:not(.pill) {
+  position: relative;
+  z-index: 1;
 }
 .link {
   display: inline-flex;
@@ -20,6 +27,7 @@
   color: var(--color-primary);
   font-weight: 600;
   text-decoration: none;
+  transition: color var(--dur-base) ease;
 }
 .link:hover {
   background: var(--color-surface);
@@ -28,4 +36,36 @@
   background: var(--color-primary);
   border-color: var(--color-primary);
   color: var(--color-on-primary);
+}
+
+/*
+ * Once the sliding pill is in place it draws the active fill, so the link itself goes transparent.
+ * The pill sits behind the links (z-index 0) and is as tall as one link.
+ */
+.pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  height: var(--tap);
+  background: var(--color-primary);
+  border-radius: 999px;
+  pointer-events: none;
+  transition:
+    transform var(--dur-slow) var(--ease-out),
+    width var(--dur-slow) var(--ease-out);
+}
+.list[data-ready="true"] .link[aria-current="page"] {
+  background: transparent;
+}
+.list[data-ready="true"] .link:hover:not([aria-current="page"]) {
+  background: transparent;
+  border-color: var(--color-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill,
+  .link {
+    transition: none;
+  }
 }

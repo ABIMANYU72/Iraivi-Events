@@ -1,8 +1,13 @@
 import Link from "next/link";
+import { SceneCelebrationTable } from "@/components/graphics/SceneCelebrationTable";
+import { SceneFamilyBlessing } from "@/components/graphics/SceneFamilyBlessing";
+import { SceneMandapam } from "@/components/graphics/SceneMandapam";
 import { MediaSlot } from "@/components/ui/MediaSlot";
 import { Heading } from "@/components/ui/Heading";
 import type { MediaSlot as MediaSlotData } from "@/content/media";
 import styles from "./CaseStudyCard.module.css";
+
+export type CaseStudyScene = "family" | "mandapam" | "table";
 
 export type CaseStudyCardData = {
   href: string;
@@ -12,6 +17,11 @@ export type CaseStudyCardData = {
   /** Badge text, set only for sample entries */
   sampleLabel?: string;
   image: MediaSlotData;
+  /**
+   * Illustration shown in place of the photo while the case study has none (Zone 1). With a
+   * scene, the "Sample" label is a ribbon across the top corner.
+   */
+  scene?: CaseStudyScene;
   /** Text of the link that opens the case study, for example "Read the story" */
   readLabel: string;
 };
@@ -28,16 +38,27 @@ export function CaseStudyCard({
   summary,
   sampleLabel,
   image,
+  scene,
   readLabel,
   headingLevel = 3,
 }: CaseStudyCardProps) {
+  const useScene = Boolean(scene) && !image.src;
   return (
     <article className={`card-surface ${styles.card}`}>
-      <MediaSlot slot={image} aspectRatio="16 / 10" sizes="(min-width: 64rem) 30vw, 90vw" />
+      {useScene ? (
+        <div className={styles.scene} role="img" aria-label={image.alt} data-scene={scene}>
+          {scene === "family" ? <SceneFamilyBlessing className={styles.sceneSvg} /> : null}
+          {scene === "mandapam" ? <SceneMandapam className={styles.sceneSvg} /> : null}
+          {scene === "table" ? <SceneCelebrationTable className={styles.sceneSvg} /> : null}
+          {sampleLabel ? <span className={styles.ribbon}>{sampleLabel}</span> : null}
+        </div>
+      ) : (
+        <MediaSlot slot={image} aspectRatio="16 / 10" sizes="(min-width: 64rem) 30vw, 90vw" />
+      )}
       <div className={styles.body}>
         <p className={styles.meta}>
           <span>{eventType}</span>
-          {sampleLabel ? <span className={styles.badge}>{sampleLabel}</span> : null}
+          {sampleLabel && !useScene ? <span className={styles.badge}>{sampleLabel}</span> : null}
         </p>
         <Heading level={headingLevel} size={3} className={styles.title}>
           {title}

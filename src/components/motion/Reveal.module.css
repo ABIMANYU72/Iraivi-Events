@@ -10,6 +10,10 @@
 .reveal[data-direction="right"] {
   --reveal-from: translate3d(var(--reveal-distance), 0, 0);
 }
+.reveal[data-direction="flip"] {
+  --reveal-from: perspective(700px) rotateX(-18deg) translate3d(0, var(--reveal-distance), 0);
+  transform-origin: top center;
+}
 .reveal[data-direction="scale"] {
   --reveal-from: scale(0.94);
 }

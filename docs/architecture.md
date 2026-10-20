@@ -133,3 +133,24 @@ pattern as Zone 2: `WEDDINGS_BASE` and `zoneHref("weddings", ...)` are the only 
   Zone 1, "Other services" in Zones 2 and 3) and the "Looking for ..." About block. Layouts and About pages
   read it, so there is no zone-specific logic in components.
 - **Sitemap.** `buildWeddingsZoneEntries` is registered in `ZONE_BUILDERS`.
+
+## Zone 1 page design (Phase 2)
+
+The main site's pages are composed from `src/components/zone1/` (page-specific parts) and
+`src/components/sections/` (shared ones). Rules that keep the structure predictable:
+
+- **One component per section ID.** Each `z1.*` ID in `docs/Content.md` is rendered by a component that takes
+  a `section` prop and writes it to `data-section` (through `Section`'s `dataSection`, or directly). A unit
+  test reads `Content.md` and fails if a Zone 1 ID is missing from the source.
+- **Variants are opt-in.** Shared components (`ZoneCards`, `WhyUs`, `ServiceGrid`, `FaqTeaser`, `Accordion`,
+  `CaseStudyGrid`, `PostCard`, `PostList`, `PostLead`, `PostEndBand`, `CaseStudyFilter`) gained props such as
+  `layout="arch"`, `layout="masonry"` or `rich`. Their defaults are unchanged, so Zones 2 and 3 render as before.
+- **Server by default.** Pages are server components. Client components are small and only where state or
+  observers are needed: the carousels, the filter pill, the scroll-progress lines (`useScrollProgress`), the
+  table-of-contents highlighters, the contact stepper and the map card. Import motion and graphics files
+  directly, never their index files (see `docs/performance.md`).
+- **Motion safety.** Loops and entrance animations are declared only inside
+  `@media (prefers-reduced-motion: no-preference)`; reveal-on-scroll never hides content before hydration.
+  Parallax and tilt are desktop-with-mouse only.
+- **Section data.** Illustration choice for a case study comes from `sceneForSlug()` in
+  `src/lib/caseStudyCards.ts`, so a card and its detail page always show the same scene.

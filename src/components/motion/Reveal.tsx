@@ -5,7 +5,7 @@ import { cx } from "@/lib/utils";
 import styles from "./Reveal.module.css";
 import { useRevealOnView } from "./useInViewState";
 
-export type RevealDirection = "up" | "left" | "right" | "scale";
+export type RevealDirection = "up" | "left" | "right" | "scale" | "flip";
 
 type RevealProps = {
   children: ReactNode;

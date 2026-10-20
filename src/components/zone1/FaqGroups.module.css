@@ -1,0 +1,23 @@
+.layout {
+  display: grid;
+  gap: var(--space-8);
+}
+.main {
+  max-width: 48rem;
+}
+/* Land a deep link or category jump below the sticky navbar */
+.main [id] {
+  scroll-margin-top: 6rem;
+}
+@media (min-width: 64rem) {
+  .layout {
+    grid-template-columns: 14rem minmax(0, 48rem);
+    justify-content: center;
+    gap: var(--space-12);
+    align-items: start;
+  }
+  .side {
+    position: sticky;
+    top: 6rem;
+  }
+}

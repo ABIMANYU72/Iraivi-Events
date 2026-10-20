@@ -9,10 +9,10 @@ import { t } from "@/lib/utils";
 import styles from "./PostParts.module.css";
 
 /** One-sentence lead line shown above the body of a post. */
-export function PostLead({ text }: { text?: string }) {
+export function PostLead({ text, pull = false }: { text?: string; pull?: boolean }) {
   if (!text) return null;
   return (
-    <p className={styles.lead} data-section="post-lead">
+    <p className={`${styles.lead} ${pull ? styles.pull : ""}`} data-section="post-lead">
       {text}
     </p>
   );
@@ -49,10 +49,20 @@ export function PostMdx({ source }: { source: string }) {
 }
 
 /** "Ready to plan? Call ... or send an enquiry." at the end of every post. */
-export function PostEndBand({ enquiryHref }: { enquiryHref: string }) {
+export function PostEndBand({
+  enquiryHref,
+  rich = false,
+}: {
+  enquiryHref: string;
+  rich?: boolean;
+}) {
   const band = blogContent.endBand;
   return (
-    <p className={styles.endBand} data-testid="post-cta" data-section="post-end">
+    <p
+      className={`${styles.endBand} ${rich ? styles.endBandRich : ""}`}
+      data-testid="post-cta"
+      data-section="post-end"
+    >
       {t(band.prefix)} <a href={telHref}>{contact.phoneDisplay}</a> {t(band.middle)}{" "}
       <Link href={enquiryHref}>{t(band.linkLabel)}</Link>
       {t(band.suffix)}

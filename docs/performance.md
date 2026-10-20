@@ -276,3 +276,58 @@ Two things found while measuring are worth keeping:
 - **Blur previews only on the priority photo.** Inlining a blurred preview for every Zone 2 photo added about
   40 KB of HTML and took the Zone 2 home from about 96 to 88. Lazy photos now keep the sandal colour of their
   frame instead.
+
+---
+
+## After the Zone 1 pages (Phase 2)
+
+Run after the Home, Services, Our Works, About, Contact, Blog and FAQs pages of Zone 1 were redesigned. Same
+method as above (production build with `SITE_INDEXABLE=true`, Chrome, mobile emulation, Lighthouse). Two full
+passes over all 23 pages; the table shows both runs as "first, second".
+
+| Page                                     | Performance        | Accessibility | Best practices | SEO |
+| ---------------------------------------- | ------------------ | ------------- | -------------- | --- |
+| `/`                                      | 92, 93             | 100           | 100            | 100 |
+| `/services`                              | 94, 94             | 100           | 100            | 100 |
+| `/ourworks`                              | 95, 95             | 100           | 100            | 100 |
+| `/ourworks/sample-60th-wedding-ceremony` | 92, 92             | 100           | 100            | 100 |
+| `/aboutus`                               | 93, 93             | 100           | 100            | 100 |
+| `/contactus`                             | 95, 95             | 100           | 100            | 100 |
+| `/blog`                                  | 96, 96             | 100           | 100            | 100 |
+| `/blog/choosing-an-event-planner`        | 96, 96             | 100           | 100            | 100 |
+| `/faqs`                                  | 93, 93             | 100           | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur`           | 93, 89 (see below) | 100           | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/services`  | 90, 93             | 100           | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/ourworks`  | 98, 88 (gallery)   | 100           | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/aboutus`   | 88, 94             | 100           | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/contactus` | 87, 95             | 100           | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/blog`      | 95, 96             | 100           | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/faqs`      | 85, 93             | 100           | 100            | 100 |
+| `/weddings`                              | 86, 93             | 100           | 100            | 100 |
+| `/weddings/services`                     | 92, 94             | 100           | 100            | 100 |
+| `/weddings/ourworks`                     | 86, 94             | 100           | 100            | 100 |
+| `/weddings/aboutus`                      | 87, 95             | 100           | 100            | 100 |
+| `/weddings/contactus`                    | 92, 95             | 100           | 100            | 100 |
+| `/weddings/blog`                         | 82, 96             | 100           | 100            | 100 |
+| `/weddings/faqs`                         | 86, 94             | 100           | 100            | 100 |
+
+**Every Zone 1 page is 92 or higher on both runs.** Accessibility, best practices and SEO are 100 everywhere.
+CLS is 0.000 on the pages measured in detail, and an e2e test checks layout shift stays under 0.05 on every Zone 1
+page.
+
+About the Zone 2 and Zone 3 numbers: this phase did not change those pages (shared components only gained
+opt-in variants), but this machine's results come in two bands. Some runs have a first paint of about 1.2 s and
+score 93 to 96, others about 1.8 s and score 82 to 88, with the same page and the same build; in a re-run of the
+low pages the same URLs scored 83 to 95. The lower band hit Zone 2 and Zone 3 pages in the first pass and, in
+the second pass, none of them except the two documented borderline Zone 2 pages (home 89 and the gallery 88,
+which have always sat on the 90 line: see "After the global components (Phase 1)"). I treat the first pass's low
+values as machine noise rather than a regression, but they were not reproduced under a quieter run, so re-measure
+Zone 2 and 3 on a different machine before launch.
+
+What the phase cost in JavaScript and what was done about it:
+
+- No new dependencies. The carousels are CSS scroll-snap with a few lines of script instead of `embla`; the
+  Zone 1 home does not load `motion` except for the hero parallax (desktop with a mouse only, loaded on demand).
+- The hero heading only moves (a transform), it never fades, so the largest paint is never held back.
+- Page-specific client components (`zone1/*`) are imported by the pages that use them, never through an index
+  file.

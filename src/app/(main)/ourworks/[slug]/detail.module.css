@@ -7,6 +7,7 @@
   font-weight: 600;
 }
 .badge {
+  display: inline-block;
   padding: 0.1rem 0.6rem;
   background: var(--color-background);
   border: 1px solid var(--color-accent);
@@ -14,7 +15,94 @@
   color: var(--color-primary);
   font-size: 0.8125rem;
 }
+.scene {
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  margin-top: var(--space-6);
+  background: var(--color-surface);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+}
+.sceneSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.layout {
+  display: grid;
+  gap: var(--space-8);
+}
+.summary {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-6);
+}
+.summaryLabel {
+  margin: 0;
+  color: var(--color-accent-text);
+  font-size: var(--text-small);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.summaryValue {
+  margin: 0;
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+.rule {
+  height: 2px;
+  margin-block: var(--space-3);
+  background: var(--color-accent);
+  border-radius: 2px;
+}
+.body {
+  display: grid;
+  gap: var(--space-8);
+}
+.block {
+  position: relative;
+}
+.block > p {
+  margin: 0;
+}
+.numeral {
+  display: block;
+  margin-bottom: var(--space-1);
+  color: var(--color-accent-text);
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
 .list {
   margin: 0 0 var(--space-4);
   padding-left: 1.25rem;
+}
+
+@media (min-width: 64rem) {
+  .layout {
+    grid-template-columns: 18rem minmax(0, 1fr);
+    gap: var(--space-16);
+    align-items: start;
+  }
+  /* Sticky summary while reading; the first section anchors sit below the sticky navbar */
+  .sidebar {
+    position: sticky;
+    top: 6rem;
+  }
+  .block {
+    scroll-margin-top: 6rem;
+    padding-left: 5rem;
+  }
+  .numeral {
+    position: absolute;
+    top: 0.2rem;
+    left: 0;
+    margin: 0;
+    font-size: 3rem;
+  }
 }

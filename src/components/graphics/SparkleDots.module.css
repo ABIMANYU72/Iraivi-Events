@@ -1,0 +1,30 @@
+.field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.sparkle {
+  position: absolute;
+  color: var(--color-accent);
+  opacity: 0.7;
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.8) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15) rotate(20deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sparkle {
+    animation: twinkle 4.5s var(--ease-in-out) var(--delay, 0s) infinite;
+  }
+  .field[data-active="false"] .sparkle {
+    animation-play-state: paused;
+  }
+}

@@ -1,0 +1,67 @@
+.slider {
+  position: relative;
+  text-align: center;
+}
+/* A giant quotation mark behind the text, at 10% */
+.mark {
+  position: absolute;
+  top: -1.5rem;
+  left: 50%;
+  color: var(--color-accent);
+  font-family: var(--font-heading);
+  font-size: 14rem;
+  line-height: 1;
+  opacity: 0.1;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+/* Every quote sits in the same grid cell, so the box is as tall as the longest one */
+.stack {
+  position: relative;
+  display: grid;
+}
+.quote {
+  grid-area: 1 / 1;
+  margin: 0;
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-in-out);
+}
+.quote[data-active="true"] {
+  opacity: 1;
+}
+.quote blockquote {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 1.05rem + 1vw, 1.75rem);
+  line-height: 1.5;
+}
+.quote figcaption {
+  display: grid;
+  gap: 2px;
+}
+.quote figcaption span {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+.button {
+  display: inline-grid;
+  width: var(--tap);
+  height: var(--tap);
+  place-items: center;
+  background: var(--color-background);
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  .quote {
+    transition: none;
+  }
+}

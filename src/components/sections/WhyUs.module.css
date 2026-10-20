@@ -22,3 +22,40 @@
   margin-bottom: var(--space-3);
   color: var(--color-accent-text);
 }
+
+/* Zone 1: two by two cards with arch-shaped icon badges, over a faint kolam pattern */
+.archWrap {
+  position: relative;
+}
+.archGrid {
+  display: grid;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 48rem) {
+  .archGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.archGrid > li {
+  display: flex;
+}
+.archItem {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  height: 100%;
+  padding: var(--space-6);
+}
+.archItem h3 {
+  margin-bottom: var(--space-2);
+}
+.archItem p {
+  margin: 0;
+}
+.archBadge {
+  flex: none;
+}

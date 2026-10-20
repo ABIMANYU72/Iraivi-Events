@@ -2,13 +2,15 @@ import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import type { Metadata } from "next";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { ContactDetails } from "@/components/sections/ContactDetails";
 import { FormSplit } from "@/components/sections/FormSplit";
-import { MapEmbed } from "@/components/sections/MapEmbed";
-import { NextSteps } from "@/components/sections/NextSteps";
+import { PageHero } from "@/components/sections/PageHero";
 import { SectionHeader } from "@/components/sections/SectionHeader";
 import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
+import { BigPhone } from "@/components/zone1/BigPhone";
+import { ContactQuick } from "@/components/zone1/ContactQuick";
+import { MapCard } from "@/components/zone1/MapCard";
+import { NextStepper } from "@/components/zone1/NextStepper";
 import { contact, telHref, whatsappHref } from "@/config/contact";
 import { contactPage } from "@/content/main/contact";
 import { enquiryContent } from "@/content/main/enquiry";
@@ -36,66 +38,71 @@ export default function ContactPage() {
           buildBreadcrumbJsonLd([{ name: contactPage.seo.title, path: "/contactus" }]),
         ]}
       />
-      <Section variant="sandal" labelledBy="contact-title" dataSection="z1.contact.quick">
-        <SectionHeader
-          id="contact-title"
-          level={1}
-          heading={t(contactPage.title)}
-          subheading={t(contactPage.intro)}
-        />
-        <ContactDetails
-          cards={[
-            {
-              id: "call",
-              label: t(cards.call),
-              hint: t(hints.call),
-              icon: <Phone aria-hidden="true" size={24} />,
-              content: (
-                <Button href={telHref} variant="primary">
-                  {contact.phoneDisplay}
-                </Button>
-              ),
-            },
-            {
-              id: "whatsapp",
-              label: t(cards.whatsapp),
-              hint: t(hints.whatsapp),
-              icon: <MessageCircle aria-hidden="true" size={24} />,
-              content: (
-                <Button href={whatsappHref()} variant="whatsapp">
-                  {t(cards.whatsappButton)}
-                </Button>
-              ),
-            },
-            {
-              id: "email",
-              label: t(cards.email),
-              hint: t(hints.email),
-              icon: <Mail aria-hidden="true" size={24} />,
-              content: <a href={`mailto:${contact.email}`}>{contact.email}</a>,
-            },
-            {
-              id: "visit",
-              label: t(cards.visit),
-              hint: t(hints.visit),
-              icon: <MapPin aria-hidden="true" size={24} />,
-              content: (
-                <address className={styles.address}>
-                  {contact.addressLines.map((line) => (
-                    <span key={line}>{line}</span>
-                  ))}
-                </address>
-              ),
-            },
-            {
-              id: "hours",
-              label: t(cards.hours),
-              icon: <Clock aria-hidden="true" size={24} />,
-              content: <p>{contact.hours}</p>,
-            },
-          ]}
-        />
-      </Section>
+      <PageHero
+        section="z1.contact.hero"
+        id="contact-title"
+        title={t(contactPage.title)}
+        intro={t(contactPage.intro)}
+      >
+        <BigPhone display={contact.phoneDisplay} href={telHref} />
+      </PageHero>
+
+      <ContactQuick
+        section="z1.contact.quick"
+        label={t(contactPage.title)}
+        cards={[
+          {
+            id: "call",
+            label: t(cards.call),
+            hint: t(hints.call),
+            icon: <Phone aria-hidden="true" size={28} />,
+            emphasis: true,
+            content: (
+              <Button href={telHref} variant="primary">
+                {contact.phoneDisplay}
+              </Button>
+            ),
+          },
+          {
+            id: "whatsapp",
+            label: t(cards.whatsapp),
+            hint: t(hints.whatsapp),
+            icon: <MessageCircle aria-hidden="true" size={28} />,
+            emphasis: true,
+            content: (
+              <Button href={whatsappHref()} variant="whatsapp">
+                {t(cards.whatsappButton)}
+              </Button>
+            ),
+          },
+          {
+            id: "email",
+            label: t(cards.email),
+            hint: t(hints.email),
+            icon: <Mail aria-hidden="true" size={24} />,
+            content: <a href={`mailto:${contact.email}`}>{contact.email}</a>,
+          },
+          {
+            id: "visit",
+            label: t(cards.visit),
+            hint: t(hints.visit),
+            icon: <MapPin aria-hidden="true" size={24} />,
+            content: (
+              <address className={styles.address}>
+                {contact.addressLines.map((line) => (
+                  <span key={line}>{line}</span>
+                ))}
+              </address>
+            ),
+          },
+          {
+            id: "hours",
+            label: t(cards.hours),
+            icon: <Clock aria-hidden="true" size={24} />,
+            content: <p>{contact.hours}</p>,
+          },
+        ]}
+      />
 
       <Section variant="ivory" labelledBy="contact-form-heading" dataSection="z1.contact.form">
         <SectionHeader id="contact-form-heading" heading={t(contactPage.form.heading)} />
@@ -107,7 +114,7 @@ export default function ContactPage() {
             />
           }
           aside={
-            <NextSteps
+            <NextStepper
               section="z1.contact.form.next"
               id="next-heading"
               heading={t(contactPage.next.heading)}
@@ -119,7 +126,7 @@ export default function ContactPage() {
 
       <Section variant="sandal" labelledBy="map-heading" dataSection="z1.contact.map">
         <SectionHeader id="map-heading" heading={t(contactPage.map.heading)} />
-        <MapEmbed
+        <MapCard
           src={contact.mapEmbedUrl}
           title={t(contactPage.map.title)}
           buttonLabel={t(contactPage.map.button)}

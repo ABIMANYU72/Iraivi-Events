@@ -1,0 +1,90 @@
+.block {
+  position: relative;
+  padding-bottom: var(--space-16);
+  background: var(--color-background);
+}
+/* A soft wave from the sandal section above */
+.wave {
+  color: var(--color-surface);
+  transform: scaleY(-1);
+  margin-bottom: var(--space-12);
+}
+.grid {
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
+}
+@media (min-width: 56rem) {
+  .grid {
+    grid-template-columns: 1.15fr 1fr;
+    gap: var(--space-16);
+  }
+}
+.quote {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 1.05rem + 1vw, 1.75rem);
+  line-height: 1.5;
+}
+
+.notes {
+  position: relative;
+  display: grid;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0 0 0 4.5rem;
+  list-style: none;
+}
+.note {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 3.5rem;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+.numeral {
+  position: absolute;
+  left: -4.5rem;
+  width: 3.25rem;
+  color: var(--color-accent-text);
+  font-family: var(--font-heading);
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+}
+/* The thin gold line behind the numerals */
+.line {
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 1.6rem;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    var(--color-accent),
+    color-mix(in srgb, var(--color-accent) 30%, transparent)
+  );
+  transform-origin: top center;
+  transition: transform 1.4s var(--ease-in-out);
+}
+.grid[data-state="hidden"] .line {
+  transform: scaleY(0);
+}
+.note {
+  transition:
+    opacity var(--dur-slow) var(--ease-out) calc(300ms + var(--i, 0) * 350ms),
+    transform var(--dur-slow) var(--ease-out) calc(300ms + var(--i, 0) * 350ms);
+}
+.grid[data-state="hidden"] .note {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .line,
+  .note {
+    transition: none;
+  }
+}

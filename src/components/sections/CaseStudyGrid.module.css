@@ -21,3 +21,31 @@
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+/* Masonry: CSS columns, so cards keep their own height instead of stretching to the row */
+.grid[data-layout="masonry"] {
+  display: block;
+  column-gap: var(--space-6);
+}
+.grid[data-layout="masonry"] > li {
+  display: block;
+  break-inside: avoid;
+  margin-bottom: var(--space-6);
+}
+@media (min-width: 40rem) {
+  .grid[data-layout="masonry"] {
+    column-count: 2;
+  }
+}
+@media (min-width: 64rem) {
+  .grid[data-layout="masonry"] {
+    column-count: 3;
+  }
+}
+/* Varied illustration heights give the columns their uneven rhythm */
+.grid[data-layout="masonry"] > li:nth-child(3n + 2) [data-scene] {
+  aspect-ratio: 1 / 1;
+}
+.grid[data-layout="masonry"] > li:nth-child(3n + 3) [data-scene] {
+  aspect-ratio: 5 / 4;
+}

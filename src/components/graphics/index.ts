@@ -22,6 +22,9 @@ export { ConfettiBurst } from "./ConfettiBurst";
 export { ConfettiDots } from "./ConfettiDots";
 export { RingsInterlock } from "./RingsInterlock";
 export { ChampagneGlowBlob } from "./ChampagneGlowBlob";
+export { TamilNaduMap, MAP_PIN } from "./TamilNaduMap";
+export { PinGlow } from "./PinGlow";
+export { NotebookLotus } from "./NotebookLotus";
 // Illustration scenes
 export { SceneFamilyBlessing, type SceneLayer } from "./SceneFamilyBlessing";
 export { SceneMandapam } from "./SceneMandapam";

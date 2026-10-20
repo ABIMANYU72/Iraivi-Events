@@ -1,0 +1,114 @@
+.timeline {
+  position: relative;
+}
+/* The curved path sits above the steps on wide screens and is hidden on small ones */
+.curve {
+  position: relative;
+  display: none;
+  height: 8rem;
+  margin-bottom: var(--space-4);
+  color: var(--color-accent);
+}
+@media (min-width: 48rem) {
+  .curve {
+    display: block;
+  }
+}
+.dots {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.55;
+}
+.line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.marker {
+  position: absolute;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  background: var(--color-background);
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  color: var(--color-primary);
+  transform: translate(-50%, -50%);
+  box-shadow: var(--shadow-soft);
+}
+
+.steps {
+  display: grid;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 48rem) {
+  .steps {
+    grid-template-columns: repeat(3, 1fr);
+    text-align: center;
+  }
+}
+.step > h3 {
+  margin-bottom: var(--space-2);
+}
+.step > p {
+  margin: 0;
+}
+.numeral {
+  display: block;
+  color: var(--color-accent-text);
+  font-family: var(--font-heading);
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 1;
+  opacity: 0.85;
+}
+
+/* On small screens a dotted line runs down the left of the stacked steps */
+@media (max-width: 47.99rem) {
+  .steps {
+    padding-left: var(--space-6);
+    border-left: 3px dotted var(--color-accent);
+  }
+}
+
+/* Reveal: the markers pop, the text rises */
+@keyframes pop {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+  }
+  70% {
+    transform: translate(-50%, -50%) scale(1.15);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+.step {
+  transition:
+    opacity var(--dur-slow) var(--ease-out) calc(500ms + var(--i, 0) * 400ms),
+    transform var(--dur-slow) var(--ease-out) calc(500ms + var(--i, 0) * 400ms);
+}
+.timeline[data-state="hidden"] .step {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+}
+.timeline[data-state="hidden"] .marker {
+  transform: translate(-50%, -50%) scale(0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .timeline[data-state="shown"] .marker {
+    animation: pop 0.55s var(--ease-out) calc(500ms + var(--i, 0) * 450ms) both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .step {
+    transition: none;
+  }
+}
