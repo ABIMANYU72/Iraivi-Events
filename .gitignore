@@ -14,3 +14,4 @@ playwright-report
 test-results
 .lighthouse
 .DS_Store
+.e2e-mail

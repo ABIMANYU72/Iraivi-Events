@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { useFreshIp } from "./helpers";
 
 test.describe("about page", () => {
   test("renders story, values and service area, but no team section", async ({ page }) => {
@@ -44,6 +45,7 @@ test.describe("contact page", () => {
   });
 
   test("submits the enquiry form end to end", async ({ page }) => {
+    await useFreshIp(page);
     await page.goto("/contactus");
     await page.getByLabel("Your name").fill("Asha Kumar");
     await page.getByLabel("Phone number").fill("99628 40408");

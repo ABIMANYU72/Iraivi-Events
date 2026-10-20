@@ -14,6 +14,11 @@ export type CaseStudyCardData = {
   image: MediaSlotData;
 };
 
+type CaseStudyCardProps = CaseStudyCardData & {
+  /** Semantic heading level; 2 when the card follows the page H1 directly, otherwise 3 */
+  headingLevel?: 2 | 3;
+};
+
 export function CaseStudyCard({
   href,
   title,
@@ -21,7 +26,8 @@ export function CaseStudyCard({
   summary,
   sampleLabel,
   image,
-}: CaseStudyCardData) {
+  headingLevel = 3,
+}: CaseStudyCardProps) {
   return (
     <article className={styles.card}>
       <MediaSlot slot={image} aspectRatio="16 / 10" sizes="(min-width: 64rem) 30vw, 90vw" />
@@ -30,7 +36,7 @@ export function CaseStudyCard({
           <span>{eventType}</span>
           {sampleLabel ? <span className={styles.badge}>{sampleLabel}</span> : null}
         </p>
-        <Heading level={3} className={styles.title}>
+        <Heading level={headingLevel} size={3} className={styles.title}>
           <Link href={href} className={styles.link}>
             {title}
           </Link>

@@ -24,7 +24,17 @@ try {
     });
     const categories = result?.lhr.categories ?? {};
     const score = (key) => Math.round((categories[key]?.score ?? 0) * 100);
+    const failed = Object.values(result?.lhr.audits ?? {})
+      .filter(
+        (audit) =>
+          audit.score !== null &&
+          audit.score < 1 &&
+          audit.scoreDisplayMode !== "informative" &&
+          !audit.id.startsWith("lcp"),
+      )
+      .map((audit) => audit.id);
     rows.push({
+      failedAudits: process.env.LH_DETAILS ? failed : undefined,
       path,
       performance: score("performance"),
       accessibility: score("accessibility"),
