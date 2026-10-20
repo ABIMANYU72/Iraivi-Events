@@ -29,13 +29,31 @@ export async function useFreshIp(page: Page): Promise<string> {
   return ip;
 }
 
+type EnquiryLabels = { name: string; phone: string; eventType: string; message: string };
+
+const ZONE1_LABELS: EnquiryLabels = {
+  name: "Your name",
+  phone: "Phone number",
+  eventType: "Type of celebration",
+  message: "Message (optional)",
+};
+
+/** Labels used by the Zone 2 form */
+export const ZONE2_LABELS: EnquiryLabels = {
+  name: "Your Name",
+  phone: "Your Phone Number",
+  eventType: "Ceremony",
+  message: "Your Message",
+};
+
 export async function fillEnquiry(
   page: Page,
   values: { name: string; phone: string; eventType: string; message?: string },
+  labels: EnquiryLabels = ZONE1_LABELS,
 ) {
-  await page.getByLabel("Your name").fill(values.name);
-  await page.getByLabel("Phone number").fill(values.phone);
-  await page.getByLabel("Type of celebration").selectOption(values.eventType);
-  if (values.message) await page.getByLabel("Message (optional)").fill(values.message);
+  await page.getByLabel(labels.name, { exact: true }).fill(values.name);
+  await page.getByLabel(labels.phone, { exact: true }).fill(values.phone);
+  await page.getByLabel(labels.eventType, { exact: true }).selectOption(values.eventType);
+  if (values.message) await page.getByLabel(labels.message, { exact: true }).fill(values.message);
   await page.getByLabel("I agree to be contacted about my enquiry.").check();
 }

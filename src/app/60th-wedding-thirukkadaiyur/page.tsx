@@ -26,6 +26,8 @@ import { milestoneEnquiry } from "@/content/milestone/enquiry";
 import { milestoneFaqs } from "@/content/milestone/faqs";
 import { galleryPreviewFiles } from "@/content/milestone/gallery";
 import { getConsentedTestimonials, testimonialsCopy } from "@/content/milestone/testimonials";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildMilestoneLocalBusinessJsonLd } from "@/lib/jsonld/milestoneBusiness";
 import { buildMetadata } from "@/lib/seo";
 import { t } from "@/lib/utils";
 import { zoneHref } from "@/lib/zoneHref";
@@ -48,6 +50,7 @@ export default function MilestoneHomePage() {
 
   return (
     <>
+      <JsonLd data={buildMilestoneLocalBusinessJsonLd()} />
       <MilestoneHero
         eyebrow={t(home.hero.eyebrow)}
         title={t(home.hero.title)}

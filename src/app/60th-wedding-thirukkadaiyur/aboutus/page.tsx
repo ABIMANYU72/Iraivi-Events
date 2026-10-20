@@ -1,0 +1,121 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { AboutBlock } from "@/components/milestone/AboutBlock";
+import { ContactAside } from "@/components/milestone/ContactAside";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { CtaBand } from "@/components/sections/CtaBand";
+import { SectionHeader } from "@/components/sections/SectionHeader";
+import { WhyUs } from "@/components/sections/WhyUs";
+import { Button } from "@/components/ui/Button";
+import { Section } from "@/components/ui/Section";
+import { StatsStrip } from "@/components/ui/StatsStrip";
+import { MILESTONE_BASE, milestone } from "@/config/milestone";
+import { backLinks } from "@/config/navigation";
+import { milestoneAboutPage as about } from "@/content/milestone/about";
+import { milestoneEnquiry } from "@/content/milestone/enquiry";
+import {
+  milestoneAbout,
+  milestoneCeremonies,
+  milestoneHome,
+  milestoneWhyUs,
+} from "@/content/milestone/home";
+import { buildMilestoneBreadcrumb } from "@/lib/jsonld/milestoneBreadcrumb";
+import { buildMetadata } from "@/lib/seo";
+import { t } from "@/lib/utils";
+import { zoneHref } from "@/lib/zoneHref";
+import styles from "./about.module.css";
+
+export const metadata: Metadata = buildMetadata({
+  title: about.seo.title,
+  description: about.seo.description,
+  path: `${MILESTONE_BASE}/aboutus`,
+});
+
+export default function MilestoneAboutPage() {
+  return (
+    <>
+      <JsonLd
+        data={buildMilestoneBreadcrumb([
+          { name: about.seo.title, path: `${MILESTONE_BASE}/aboutus` },
+        ])}
+      />
+      <Section variant="sandal" labelledBy="about-title" narrow>
+        <SectionHeader id="about-title" level={1} ornament heading={t(about.title)} />
+      </Section>
+
+      <AboutBlock
+        tagline={t(milestoneAbout.tagline)}
+        points={milestoneAbout.points.map((point) => ({
+          title: t(point.title),
+          text: t(point.text),
+        }))}
+        image={{ file: milestoneAbout.image.file, alt: t(milestoneAbout.image.alt) }}
+        variant="ivory"
+      />
+
+      <Section variant="sandal" labelledBy="ceremonies-heading" narrow>
+        <SectionHeader id="ceremonies-heading" ornament heading={t(about.ceremonies.heading)} />
+        <p className={styles.center}>{t(about.ceremonies.text)}</p>
+        <ul className={styles.links}>
+          {milestoneCeremonies.map((ceremony) => (
+            <li key={ceremony.id}>
+              <Link href={zoneHref("milestone", `/services#${ceremony.id}`)}>
+                {t(ceremony.title)} ({t(ceremony.tag)})
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <WhyUs
+        ornament
+        heading={t(milestoneWhyUs.heading)}
+        subheading={t(milestoneWhyUs.subheading)}
+        variant="ivory"
+        items={milestoneWhyUs.items.map((item) => ({
+          icon: item.icon,
+          title: t(item.title),
+          text: t(item.text),
+        }))}
+      />
+
+      {milestone.SHOW_TRUST_STATS ? (
+        <Section variant="sandal">
+          <div className={styles.stats}>
+            <StatsStrip
+              stats={milestone.stats.map((stat) => ({ ...stat }))}
+              enabled={milestone.SHOW_TRUST_STATS}
+            />
+          </div>
+        </Section>
+      ) : null}
+
+      <Section variant="ivory" narrow>
+        <p className={styles.center}>{t(about.backBlock.text)}</p>
+        <p className={styles.center}>
+          <Button href={backLinks.milestone?.href ?? "/"} variant="secondary">
+            {t(about.backBlock.linkLabel)}
+          </Button>
+        </p>
+      </Section>
+
+      <CtaBand
+        ornament
+        showGuestCount
+        copy={milestoneEnquiry.copy}
+        heading={t(about.cta.heading)}
+        text={t(about.cta.text)}
+        source={about.cta.source}
+        eventTypeOptions={milestoneEnquiry.eventTypeOptions.map((option) => t(option))}
+        aside={
+          <ContactAside
+            image={{
+              file: milestoneHome.contact.image.file,
+              alt: t(milestoneHome.contact.image.alt),
+            }}
+          />
+        }
+      />
+    </>
+  );
+}

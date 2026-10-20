@@ -1,0 +1,21 @@
+.center {
+  text-align: center;
+}
+.links {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-weight: 600;
+}
+.stats {
+  display: flex;
+  justify-content: center;
+}
