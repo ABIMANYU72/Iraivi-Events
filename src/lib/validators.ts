@@ -31,8 +31,11 @@ const messages = {
   consent: t(enquiryContent.validation.consent),
   eventType: t(enquiryContent.validation.eventType),
   date: t(enquiryContent.validation.date),
+  guestCount: t(enquiryContent.validation.guestCount),
   message: t(enquiryContent.validation.message),
 };
+
+const GUEST_COUNT_VALUES: string[] = enquiryContent.guestCountOptions.map((option) => t(option));
 
 const isRealDate = (value: string) => {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
@@ -62,6 +65,11 @@ export const enquirySchema = z.object({
     .optional()
     .transform((v) => (v ? v.trim() : ""))
     .refine((v) => v === "" || isRealDate(v), messages.date),
+  guestCount: z
+    .string()
+    .optional()
+    .transform((v) => sanitizeText(v ?? ""))
+    .refine((v) => v === "" || GUEST_COUNT_VALUES.includes(v), messages.guestCount),
   message: z
     .string()
     .optional()
@@ -76,7 +84,8 @@ export const enquirySchema = z.object({
 export type EnquiryInput = z.input<typeof enquirySchema>;
 export type EnquiryData = z.output<typeof enquirySchema>;
 
-export type EnquiryField = "name" | "phone" | "eventType" | "preferredDate" | "message" | "consent";
+export type EnquiryField =
+  "name" | "phone" | "eventType" | "preferredDate" | "guestCount" | "message" | "consent";
 
 /** First error message per field, for inline display. */
 export function collectFieldErrors(error: z.ZodError): Partial<Record<EnquiryField, string>> {

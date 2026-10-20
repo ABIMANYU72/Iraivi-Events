@@ -1,9 +1,11 @@
 "use client";
 
-import { useId, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { contact, telHref, whatsappHref } from "@/config/contact";
-import { enquiryContent as copy, MESSAGE_MAX_LENGTH } from "@/content/main/enquiry";
+import { enquiryContent as defaultCopy, MESSAGE_MAX_LENGTH } from "@/content/main/enquiry";
+import { ENQUIRY_PREFILL_EVENT, type EnquiryPrefill } from "@/lib/enquiryPrefill";
+import type { LocalizedString } from "@/lib/utils";
 import { cx, t } from "@/lib/utils";
 import { collectFieldErrors, enquirySchema, type EnquiryField } from "@/lib/validators";
 import styles from "./EnquiryForm.module.css";
@@ -13,6 +15,18 @@ export type EnquiryFormProps = {
   /** Identifies the page the enquiry came from, for example "main-home" */
   source: string;
   onSuccess?: () => void;
+  /** Adds the optional "Number of guests" select (Zone 2) */
+  showGuestCount?: boolean;
+  /** Initial values; the form also listens for prefill requests from other components */
+  prefill?: EnquiryPrefill;
+  /** Zone-specific wording; anything omitted falls back to the shared copy */
+  copy?: EnquiryCopyOverrides;
+};
+
+export type EnquiryCopyOverrides = {
+  labels?: Partial<Record<keyof typeof defaultCopy.labels, LocalizedString>>;
+  submit?: LocalizedString;
+  success?: LocalizedString;
 };
 
 type Status = "idle" | "sending" | "success" | "error" | "rate_limited";
@@ -23,11 +37,12 @@ const FIELD_ORDER: EnquiryField[] = [
   "phone",
   "eventType",
   "preferredDate",
+  "guestCount",
   "message",
   "consent",
 ];
 
-function readForm(form: HTMLFormElement, source: string) {
+function readForm(form: HTMLFormElement, source: string, includeGuestCount: boolean) {
   const data = new FormData(form);
   const text = (key: string) => String(data.get(key) ?? "");
   return {
@@ -36,13 +51,27 @@ function readForm(form: HTMLFormElement, source: string) {
     eventType: text("eventType"),
     preferredDate: text("preferredDate"),
     message: text("message"),
+    ...(includeGuestCount ? { guestCount: text("guestCount") } : {}),
     consent: data.get("consent") === "on",
     website: text("website"),
     source,
   };
 }
 
-export function EnquiryForm({ eventTypeOptions, source, onSuccess }: EnquiryFormProps) {
+export function EnquiryForm({
+  eventTypeOptions,
+  source,
+  onSuccess,
+  showGuestCount = false,
+  prefill,
+  copy: overrides,
+}: EnquiryFormProps) {
+  const copy = {
+    ...defaultCopy,
+    labels: { ...defaultCopy.labels, ...overrides?.labels },
+    submit: overrides?.submit ?? defaultCopy.submit,
+    success: overrides?.success ?? defaultCopy.success,
+  };
   const uid = useId();
   const formRef = useRef<HTMLFormElement>(null);
   const [status, setStatus] = useState<Status>("idle");
@@ -51,6 +80,32 @@ export function EnquiryForm({ eventTypeOptions, source, onSuccess }: EnquiryForm
   const id = (field: string) => `${uid}-${field}`;
   const errorId = (field: EnquiryField) => `${uid}-${field}-error`;
   const sending = status === "sending";
+
+  // Other components (for example the arrangement selector) can ask this form to fill fields
+  useEffect(() => {
+    function apply(values: EnquiryPrefill) {
+      const form = formRef.current;
+      if (!form) return;
+      const set = (name: string, value: string | undefined) => {
+        const element = form.elements.namedItem(name);
+        if (!value || !element) return;
+        if (element instanceof HTMLSelectElement) {
+          if (Array.from(element.options).some((option) => option.value === value)) {
+            element.value = value;
+          }
+        } else if (element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement) {
+          element.value = value;
+        }
+      };
+      set("eventType", values.eventType);
+      set("guestCount", values.guestCount);
+      set("message", values.message);
+    }
+    apply(prefill ?? {});
+    const listener = (event: Event) => apply((event as CustomEvent<EnquiryPrefill>).detail ?? {});
+    window.addEventListener(ENQUIRY_PREFILL_EVENT, listener);
+    return () => window.removeEventListener(ENQUIRY_PREFILL_EVENT, listener);
+  }, [prefill]);
 
   function focusFirstError(found: FieldErrors) {
     const first = FIELD_ORDER.find((field) => found[field]);
@@ -61,7 +116,7 @@ export function EnquiryForm({ eventTypeOptions, source, onSuccess }: EnquiryForm
     event.preventDefault();
     if (sending) return;
     const form = event.currentTarget;
-    const values = readForm(form, source);
+    const values = readForm(form, source, showGuestCount);
 
     const parsed = enquirySchema.safeParse(values);
     if (!parsed.success) {
@@ -195,6 +250,28 @@ export function EnquiryForm({ eventTypeOptions, source, onSuccess }: EnquiryForm
           />
           {fieldError("preferredDate")}
         </div>
+
+        {showGuestCount ? (
+          <div className={styles.field}>
+            <label htmlFor={id("guestCount")}>{t(copy.labels.guestCount)}</label>
+            <select
+              id={id("guestCount")}
+              name="guestCount"
+              defaultValue=""
+              aria-invalid={errors.guestCount ? true : undefined}
+              aria-describedby={describedBy("guestCount")}
+              disabled={sending}
+            >
+              <option value="">{t(copy.selectPlaceholder)}</option>
+              {copy.guestCountOptions.map((option) => (
+                <option key={t(option)} value={t(option)}>
+                  {t(option)}
+                </option>
+              ))}
+            </select>
+            {fieldError("guestCount")}
+          </div>
+        ) : null}
 
         <div className={styles.field}>
           <label htmlFor={id("message")}>{t(copy.labels.message)}</label>

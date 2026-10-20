@@ -1,0 +1,21 @@
+export const ENQUIRY_PREFILL_EVENT = "iraivi:enquiry-prefill";
+
+export type EnquiryPrefill = {
+  eventType?: string;
+  guestCount?: string;
+  message?: string;
+};
+
+/**
+ * Asks the enquiry form on the page to fill some fields, then scrolls to it and focuses its first
+ * field. Safe to call on pages without a form (nothing happens).
+ */
+export function requestEnquiryPrefill(prefill: EnquiryPrefill, targetId: string = "enquiry"): void {
+  window.dispatchEvent(new CustomEvent<EnquiryPrefill>(ENQUIRY_PREFILL_EVENT, { detail: prefill }));
+  const target = document.getElementById(targetId);
+  if (!target) return;
+  target.scrollIntoView?.({ behavior: "smooth", block: "start" });
+  target.querySelector<HTMLElement>("input:not([tabindex='-1']), select, textarea")?.focus({
+    preventScroll: true,
+  });
+}

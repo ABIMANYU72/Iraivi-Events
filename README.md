@@ -67,22 +67,34 @@ In development, with no SMTP settings, submitting the enquiry form succeeds with
 
 ## Scripts
 
-| Script                                      | Purpose                                                                          |
-| ------------------------------------------- | -------------------------------------------------------------------------------- |
-| `npm run dev`                               | Dev server                                                                       |
-| `npm run build`                             | Production build (standalone output, then copies static assets into it)          |
-| `npm start`                                 | Run the standalone production server (`.env` is loaded if present)               |
-| `npm run start:next`                        | Alternative: `next start`                                                        |
-| `npm run lint`                              | ESLint                                                                           |
-| `npm run typecheck`                         | TypeScript check                                                                 |
-| `npm test`                                  | Unit tests (Vitest)                                                              |
-| `npm run test:e2e`                          | Playwright; builds the app and runs it with a local SMTP sink                    |
-| `npm run lighthouse -- <baseUrl> <path>...` | Lighthouse (mobile) against a running production server                          |
-| `npm run assets:brand`                      | Regenerate `public/og-default.png` and `src/app/icon.png` from the colour tokens |
-| `npm run format`                            | Prettier                                                                         |
+| Script                                      | Purpose                                                                                                                                             |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run dev`                               | Dev server                                                                                                                                          |
+| `npm run build`                             | Production build (standalone output, then copies static assets into it)                                                                             |
+| `npm start`                                 | Run the standalone production server (`.env` is loaded if present)                                                                                  |
+| `npm run start:next`                        | Alternative: `next start`                                                                                                                           |
+| `npm run lint`                              | ESLint                                                                                                                                              |
+| `npm run typecheck`                         | TypeScript check                                                                                                                                    |
+| `npm test`                                  | Unit tests (Vitest)                                                                                                                                 |
+| `npm run test:e2e`                          | Playwright; builds the app and runs it with a local SMTP sink                                                                                       |
+| `npm run lighthouse -- <baseUrl> <path>...` | Lighthouse (mobile) against a running production server                                                                                             |
+| `npm run assets:fetch-milestone`            | Download the Zone 2 photos and ornaments from the live site into `public/images/milestone/` and rewrite `src/content/milestone/image-manifest.json` |
+| `npm run assets:brand`                      | Regenerate `public/og-default.png` and `src/app/icon.png` from the colour tokens                                                                    |
+| `npm run format`                            | Prettier                                                                                                                                            |
 
 For e2e, if Playwright's bundled Chromium is not installed or cannot be downloaded, use an installed
 browser: `PLAYWRIGHT_CHANNEL=msedge npm run test:e2e` (or `chrome`).
+
+## Zone 2 (Milestone Weddings)
+
+Lives under `/60th-wedding-thirukkadaiyur` with its own navigation, footer and content. Settings and
+flags are in `src/config/milestone.ts`, copy in `src/content/milestone/`. The full guide ("Zone 2:
+editing content") is added as the zone is built. The downloaded photos are **committed** to the repo
+(`public/images/milestone/`) so builds never depend on the live site; re-run
+`npm run assets:fetch-milestone` only to refresh them.
+
+The shared `/privacy-policy` page (`src/content/main/privacy.ts`) is general text; **the owner should
+review it before launch**.
 
 ## Environment variables
 

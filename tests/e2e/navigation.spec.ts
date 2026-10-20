@@ -43,11 +43,11 @@ test.describe("navigation", () => {
     await expect(footer.getByText(`© ${new Date().getFullYear()} Iraivi Events`)).toBeVisible();
   });
 
-  test("zone routes that are not built yet return 404", async ({ page }) => {
-    for (const path of ["/weddings", "/60th-wedding-thirukkadaiyur"]) {
-      const response = await page.goto(path);
-      expect(response?.status()).toBe(404);
-    }
+  test("Zone 3 is not built yet, so /weddings returns 404 while Zone 2 resolves", async ({
+    page,
+  }) => {
+    expect((await page.goto("/weddings"))?.status()).toBe(404);
+    expect((await page.goto("/60th-wedding-thirukkadaiyur"))?.status()).toBe(200);
   });
 
   test("the mobile menu closes on Escape and traps focus", async ({ page, isMobile }) => {

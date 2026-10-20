@@ -16,6 +16,7 @@ export const layoutContent = {
       { label: en("Milestone Weddings (60th, 70th, 80th)"), href: "/60th-wedding-thirukkadaiyur" },
       { label: en("Weddings"), href: "/weddings" },
     ],
+    legalPrivacy: en("Privacy Policy"),
     note: en("Call or WhatsApp us to start planning."),
   },
   floatingWhatsappLabel: en("Chat with us on WhatsApp"),

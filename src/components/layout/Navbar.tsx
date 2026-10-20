@@ -14,6 +14,8 @@ export type NavbarProps = {
   callHref: string;
   whatsappLabel: string;
   whatsappHref: string;
+  /** "Back to Iraivi Events" and similar, shown beside the nav */
+  backLink?: NavItem;
 };
 
 export function Navbar(props: NavbarProps) {
@@ -33,6 +35,11 @@ export function Navbar(props: NavbarProps) {
             ))}
           </ul>
         </nav>
+        {props.backLink ? (
+          <Link className={styles.back} href={props.backLink.href}>
+            {props.backLink.label}
+          </Link>
+        ) : null}
         <div className={styles.cta}>
           <Button href={callHref} variant="primary">
             {callLabel}
@@ -50,6 +57,7 @@ export function Navbar(props: NavbarProps) {
           callHref={callHref}
           whatsappLabel={whatsappLabel}
           whatsappHref={whatsappHref}
+          backLink={props.backLink}
         />
       </div>
     </header>

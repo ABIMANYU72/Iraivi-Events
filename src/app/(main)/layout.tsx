@@ -31,6 +31,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
           contactHeading: t(footer.contactHeading),
           servicesHeading: t(footer.servicesHeading),
           quickLinks: items,
+          legalLinks: [{ label: t(footer.legalPrivacy), href: "/privacy-policy" }],
           services: footer.services.map((s) => ({ label: t(s.label), href: s.href })),
         }}
         floatingWhatsapp={{ href: waHref, label: t(layoutContent.floatingWhatsappLabel) }}

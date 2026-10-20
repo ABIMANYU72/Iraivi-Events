@@ -1,0 +1,267 @@
+{
+  "about.webp": {
+    "src": "/images/milestone/about.webp",
+    "width": 611,
+    "height": 583
+  },
+  "contact.webp": {
+    "src": "/images/milestone/contact.webp",
+    "width": 1000,
+    "height": 668
+  },
+  "cover.webp": {
+    "src": "/images/milestone/cover.webp",
+    "width": 1600,
+    "height": 1068
+  },
+  "gal1.webp": {
+    "src": "/images/milestone/gal1.webp",
+    "width": 900,
+    "height": 1350
+  },
+  "gal2.webp": {
+    "src": "/images/milestone/gal2.webp",
+    "width": 900,
+    "height": 1350
+  },
+  "gal3.webp": {
+    "src": "/images/milestone/gal3.webp",
+    "width": 900,
+    "height": 1350
+  },
+  "gal4.webp": {
+    "src": "/images/milestone/gal4.webp",
+    "width": 900,
+    "height": 1350
+  },
+  "gal5.webp": {
+    "src": "/images/milestone/gal5.webp",
+    "width": 900,
+    "height": 1350
+  },
+  "gallery/basic/01.webp": {
+    "src": "/images/milestone/gallery/basic/01.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "gallery/basic/02.webp": {
+    "src": "/images/milestone/gallery/basic/02.webp",
+    "width": 1280,
+    "height": 854
+  },
+  "gallery/basic/03.webp": {
+    "src": "/images/milestone/gallery/basic/03.webp",
+    "width": 1280,
+    "height": 850
+  },
+  "gallery/basic/04.webp": {
+    "src": "/images/milestone/gallery/basic/04.webp",
+    "width": 1280,
+    "height": 853
+  },
+  "gallery/basic/05.webp": {
+    "src": "/images/milestone/gallery/basic/05.webp",
+    "width": 1280,
+    "height": 853
+  },
+  "gallery/basic/06.webp": {
+    "src": "/images/milestone/gallery/basic/06.webp",
+    "width": 1280,
+    "height": 853
+  },
+  "gallery/basic/07.webp": {
+    "src": "/images/milestone/gallery/basic/07.webp",
+    "width": 1280,
+    "height": 850
+  },
+  "gallery/basic/08.webp": {
+    "src": "/images/milestone/gallery/basic/08.webp",
+    "width": 1280,
+    "height": 850
+  },
+  "gallery/basic/09.webp": {
+    "src": "/images/milestone/gallery/basic/09.webp",
+    "width": 1280,
+    "height": 854
+  },
+  "gallery/basic/10.webp": {
+    "src": "/images/milestone/gallery/basic/10.webp",
+    "width": 1280,
+    "height": 850
+  },
+  "gallery/basic/11.webp": {
+    "src": "/images/milestone/gallery/basic/11.webp",
+    "width": 1280,
+    "height": 850
+  },
+  "gallery/basic/12.webp": {
+    "src": "/images/milestone/gallery/basic/12.webp",
+    "width": 1280,
+    "height": 854
+  },
+  "gallery/basic/13.webp": {
+    "src": "/images/milestone/gallery/basic/13.webp",
+    "width": 1280,
+    "height": 853
+  },
+  "gallery/basic/14.webp": {
+    "src": "/images/milestone/gallery/basic/14.webp",
+    "width": 1280,
+    "height": 853
+  },
+  "gallery/basic/15.webp": {
+    "src": "/images/milestone/gallery/basic/15.webp",
+    "width": 1280,
+    "height": 853
+  },
+  "gallery/premium/01.webp": {
+    "src": "/images/milestone/gallery/premium/01.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "gallery/premium/02.webp": {
+    "src": "/images/milestone/gallery/premium/02.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "gallery/premium/03.webp": {
+    "src": "/images/milestone/gallery/premium/03.webp",
+    "width": 1280,
+    "height": 853
+  },
+  "gallery/premium/04.webp": {
+    "src": "/images/milestone/gallery/premium/04.webp",
+    "width": 1280,
+    "height": 853
+  },
+  "gallery/premium/05.webp": {
+    "src": "/images/milestone/gallery/premium/05.webp",
+    "width": 1280,
+    "height": 853
+  },
+  "gallery/premium/06.webp": {
+    "src": "/images/milestone/gallery/premium/06.webp",
+    "width": 1280,
+    "height": 850
+  },
+  "gallery/premium/08.webp": {
+    "src": "/images/milestone/gallery/premium/08.webp",
+    "width": 1280,
+    "height": 854
+  },
+  "gallery/premium/09.webp": {
+    "src": "/images/milestone/gallery/premium/09.webp",
+    "width": 1280,
+    "height": 850
+  },
+  "gallery/premium/10.webp": {
+    "src": "/images/milestone/gallery/premium/10.webp",
+    "width": 1280,
+    "height": 850
+  },
+  "gallery/premium/11.webp": {
+    "src": "/images/milestone/gallery/premium/11.webp",
+    "width": 1280,
+    "height": 854
+  },
+  "gallery/premium/12.webp": {
+    "src": "/images/milestone/gallery/premium/12.webp",
+    "width": 1280,
+    "height": 853
+  },
+  "gallery/premium/13.webp": {
+    "src": "/images/milestone/gallery/premium/13.webp",
+    "width": 1280,
+    "height": 854
+  },
+  "gallery/premium/14.webp": {
+    "src": "/images/milestone/gallery/premium/14.webp",
+    "width": 1280,
+    "height": 854
+  },
+  "gallery/premium/15.webp": {
+    "src": "/images/milestone/gallery/premium/15.webp",
+    "width": 1280,
+    "height": 854
+  },
+  "gallery/premium/16.webp": {
+    "src": "/images/milestone/gallery/premium/16.webp",
+    "width": 1280,
+    "height": 854
+  },
+  "gallery/premium/17.webp": {
+    "src": "/images/milestone/gallery/premium/17.webp",
+    "width": 1280,
+    "height": 1917
+  },
+  "gallery/premium/18.webp": {
+    "src": "/images/milestone/gallery/premium/18.webp",
+    "width": 1280,
+    "height": 854
+  },
+  "gallery/premium/19.webp": {
+    "src": "/images/milestone/gallery/premium/19.webp",
+    "width": 1280,
+    "height": 853
+  },
+  "gallery/premium/20.webp": {
+    "src": "/images/milestone/gallery/premium/20.webp",
+    "width": 1280,
+    "height": 853
+  },
+  "gallery/premium/21.webp": {
+    "src": "/images/milestone/gallery/premium/21.webp",
+    "width": 1280,
+    "height": 853
+  },
+  "ornament.svg": {
+    "src": "/svg/milestone/ornament.svg",
+    "width": 1536,
+    "height": 1024
+  },
+  "step1.webp": {
+    "src": "/images/milestone/step1.webp",
+    "width": 800,
+    "height": 800
+  },
+  "step2.webp": {
+    "src": "/images/milestone/step2.webp",
+    "width": 737,
+    "height": 943
+  },
+  "step3.webp": {
+    "src": "/images/milestone/step3.webp",
+    "width": 800,
+    "height": 533
+  },
+  "test1.webp": {
+    "src": "/images/milestone/test1.webp",
+    "width": 900,
+    "height": 1350
+  },
+  "test2.webp": {
+    "src": "/images/milestone/test2.webp",
+    "width": 900,
+    "height": 1348
+  },
+  "test3.webp": {
+    "src": "/images/milestone/test3.webp",
+    "width": 900,
+    "height": 1348
+  },
+  "test4.webp": {
+    "src": "/images/milestone/test4.webp",
+    "width": 900,
+    "height": 1348
+  },
+  "trust.webp": {
+    "src": "/images/milestone/trust.webp",
+    "width": 1024,
+    "height": 1024
+  },
+  "wave-beige.svg": {
+    "src": "/svg/milestone/wave-beige.svg",
+    "width": 1572,
+    "height": 220
+  }
+}

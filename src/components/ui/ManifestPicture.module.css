@@ -1,0 +1,19 @@
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.fallback {
+  position: relative;
+  display: grid;
+  width: 100%;
+  place-items: center;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+.lotus {
+  position: relative;
+  color: var(--color-accent);
+}

@@ -8,6 +8,7 @@ export const enquiryContent = {
     phone: en("Phone number"),
     eventType: en("Type of celebration"),
     preferredDate: en("Preferred date (optional)"),
+    guestCount: en("Number of guests"),
     message: en("Message (optional)"),
   },
   eventTypeOptions: [
@@ -17,6 +18,7 @@ export const enquiryContent = {
     en("Wedding"),
     en("Other"),
   ],
+  guestCountOptions: [en("Up to 50"), en("50 to 100"), en("More than 100"), en("Not sure yet")],
   selectPlaceholder: en("Select"),
   consent: en("I agree to be contacted about my enquiry."),
   submit: en("Send enquiry"),
@@ -33,6 +35,7 @@ export const enquiryContent = {
     eventType: en("Please choose a celebration type."),
     // Not in the copy deck; kept short and neutral
     date: en("Please enter a valid date."),
+    guestCount: en("Please choose one of the options."),
     message: en("Please keep your message under 1000 characters."),
   },
   callButton: en("Call us"),

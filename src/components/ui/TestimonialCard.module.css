@@ -14,3 +14,8 @@
   color: var(--color-text-muted);
   font-size: var(--text-small);
 }
+.photo {
+  margin: calc(var(--space-6) * -1) calc(var(--space-6) * -1) var(--space-4);
+  overflow: hidden;
+  border-radius: var(--radius) var(--radius) 0 0;
+}

@@ -1,0 +1,34 @@
+.wrap {
+  margin-bottom: var(--space-8);
+  text-align: center;
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+.heading {
+  margin: 0;
+}
+.mark {
+  flex: none;
+  color: var(--color-accent);
+}
+.rule {
+  display: none;
+  flex: 1;
+  max-width: 6rem;
+  height: 1px;
+  background: var(--color-accent);
+}
+@media (min-width: 48rem) {
+  .rule {
+    display: block;
+  }
+}
+.sub {
+  max-width: 40rem;
+  margin: var(--space-3) auto 0;
+  color: var(--sub-color, var(--color-text-muted));
+}

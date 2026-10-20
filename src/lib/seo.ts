@@ -5,6 +5,8 @@ import { site } from "@/config/site";
 type BuildMetadataInput = {
   /** Page title without the site suffix; omit on the home page to use the default title. */
   title?: string;
+  /** A complete title that skips the "%s | Iraivi Events" template */
+  absoluteTitle?: string;
   description?: string;
   /** Path starting with "/" */
   path: string;
@@ -25,13 +27,15 @@ export function absoluteUrl(path: string, base: string = site.url): string {
 
 export function buildMetadata(input: BuildMetadataInput): Metadata {
   const description = input.description ?? seo.defaultDescription;
-  const fullTitle = input.title ? seo.titleTemplate.replace("%s", input.title) : seo.defaultTitle;
+  const fullTitle =
+    input.absoluteTitle ??
+    (input.title ? seo.titleTemplate.replace("%s", input.title) : seo.defaultTitle);
   const canonical = absoluteUrl(input.path);
   const image = absoluteUrl(input.ogImage ?? seo.ogImage);
   const indexable = input.indexable ?? isIndexable();
 
   return {
-    title: input.title ? { absolute: fullTitle } : { absolute: seo.defaultTitle },
+    title: { absolute: fullTitle },
     description,
     alternates: { canonical },
     robots: indexable ? { index: true, follow: true } : { index: false, follow: false },

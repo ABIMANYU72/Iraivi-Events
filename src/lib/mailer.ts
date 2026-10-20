@@ -14,6 +14,7 @@ export function buildEnquiryEmail(data: EnquiryData) {
     ["Phone", data.phone],
     ["Celebration", data.eventType],
     ["Preferred date", data.preferredDate || "Not given"],
+    ...(data.guestCount ? ([["Guests", data.guestCount]] as Array<[string, string]>) : []),
     ["Message", data.message || "None"],
     ["Source", data.source],
   ];

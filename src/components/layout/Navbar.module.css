@@ -50,3 +50,17 @@
   color: var(--color-primary);
   border-bottom-color: var(--color-accent);
 }
+.back {
+  display: none;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--color-accent-text);
+  font-size: var(--text-small);
+  font-weight: 600;
+  white-space: nowrap;
+}
+@media (min-width: 64rem) {
+  .back {
+    display: inline-flex;
+  }
+}

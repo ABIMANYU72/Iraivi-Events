@@ -19,7 +19,8 @@
     "prepare": "husky",
     "assets:brand": "node scripts/generate-brand-assets.mjs",
     "lighthouse": "node scripts/lighthouse.mjs",
-    "postbuild": "node scripts/copy-standalone-assets.mjs"
+    "postbuild": "node scripts/copy-standalone-assets.mjs",
+    "assets:fetch-milestone": "tsx scripts/fetch-milestone-assets.ts"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",
@@ -61,6 +62,7 @@
     "prettier": "^3.9.10",
     "sharp": "^0.35.5",
     "smtp-server": "^3.20.2",
+    "tsx": "^4.23.15",
     "typescript": "5.9",
     "typescript-eslint": "^8.72.0",
     "vitest": "^5.0.5"

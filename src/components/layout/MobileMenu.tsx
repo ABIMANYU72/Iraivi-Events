@@ -17,6 +17,7 @@ export type MobileMenuProps = {
   callHref: string;
   whatsappLabel: string;
   whatsappHref: string;
+  backLink?: NavItem;
 };
 
 const FOCUSABLE = "a[href], button:not([disabled]), [tabindex]:not([tabindex='-1'])";
@@ -31,6 +32,7 @@ export function MobileMenu(props: MobileMenuProps) {
     callHref,
     whatsappLabel,
     whatsappHref,
+    backLink,
   } = props;
   // The menu counts as open only on the page it was opened on, so navigating closes it.
   const [openPath, setOpenPath] = useState<string | null>(null);
@@ -114,6 +116,13 @@ export function MobileMenu(props: MobileMenuProps) {
                   </Link>
                 </li>
               ))}
+              {backLink ? (
+                <li>
+                  <Link className={styles.link} href={backLink.href} onClick={() => setOpen(false)}>
+                    {backLink.label}
+                  </Link>
+                </li>
+              ) : null}
             </ul>
           </nav>
           <div className={styles.actions}>
