@@ -17,12 +17,15 @@ type ArrangementOptionsProps = {
   variant?: SectionVariant;
   /** Heading element level; the Services page nests it under its ceremony sections */
   id?: string;
+  /** Overrides the default heading text */
+  heading?: string;
 };
 
 /** The "Ceremony Arrangement Options" section, shared by the home and services pages. */
 export function ArrangementOptions({
   variant = "sandal",
   id = "arrangements-heading",
+  heading,
 }: ArrangementOptionsProps) {
   const copy = packageCopy;
   const resolvedInclusions = Object.fromEntries(
@@ -33,7 +36,12 @@ export function ArrangementOptions({
 
   return (
     <Section variant={variant} labelledBy={id}>
-      <SectionHeader id={id} heading={t(copy.heading)} subheading={t(copy.subheading)} ornament />
+      <SectionHeader
+        id={id}
+        heading={heading ?? t(copy.heading)}
+        subheading={t(copy.subheading)}
+        ornament
+      />
       <PackageSelector
         guests={guestOptions.map((o) => ({
           id: o.id,

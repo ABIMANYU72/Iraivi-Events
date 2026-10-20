@@ -1,6 +1,7 @@
 import { en } from "@/lib/utils";
 
 export const milestoneLayout = {
+  breadcrumbRoot: en("60th, 70th & 80th Wedding Ceremonies"),
   footer: {
     tagline: en("Thirukkadaiyur Wedding Planner"),
     description: en(
