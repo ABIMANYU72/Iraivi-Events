@@ -1,22 +1,34 @@
 import type { Metadata } from "next";
-import { ArrangementOptions } from "@/components/milestone/ArrangementOptions";
+import { TempleBell } from "@/components/graphics/TempleBell";
 import { AboutBlock } from "@/components/milestone/AboutBlock";
+import { ArrangementOptions } from "@/components/milestone/ArrangementOptions";
 import { CeremonyCards } from "@/components/milestone/CeremonyCards";
-import { ContactAside } from "@/components/milestone/ContactAside";
+import { DiyaProcess } from "@/components/milestone/DiyaProcess";
+import { DistanceRoute } from "@/components/milestone/DistanceRoute";
 import { GalleryPreview } from "@/components/milestone/GalleryPreview";
-import { MomentsStrip, type Moment } from "@/components/milestone/MomentsStrip";
+import { MilestoneCompare, type CompareGroup } from "@/components/milestone/MilestoneCompare";
+import { MilestoneCta } from "@/components/milestone/MilestoneCta";
 import { MilestoneHero } from "@/components/milestone/MilestoneHero";
+import { MomentsStrip, type Moment } from "@/components/milestone/MomentsStrip";
 import { TrustBlock } from "@/components/milestone/TrustBlock";
-import { CtaBand } from "@/components/sections/CtaBand";
 import { FaqTeaser } from "@/components/sections/FaqTeaser";
-import { InfoBand } from "@/components/sections/InfoBand";
-import { ProcessSteps } from "@/components/sections/ProcessSteps";
-import { TestimonialsStrip } from "@/components/sections/TestimonialsStrip";
 import { WhyUs } from "@/components/sections/WhyUs";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { ManifestPicture } from "@/components/ui/ManifestPicture";
-import { WaveBand } from "@/components/ui/ornaments/WaveBand";
+import { QuoteSlider } from "@/components/zone1/QuoteSlider";
 import { telHref, whatsappHref } from "@/config/contact";
 import { MILESTONE_BASE, milestone } from "@/config/milestone";
+import { layoutContent } from "@/content/main/layout";
+import { milestoneFaqs } from "@/content/milestone/faqs";
+import {
+  basicGallery,
+  gallery,
+  galleryAltPrefix,
+  galleryPreviewFiles,
+  premiumGallery,
+  type GalleryEntry,
+  type GalleryLevel,
+} from "@/content/milestone/gallery";
 import {
   ceremonyCustomsNote,
   milestoneAbout,
@@ -28,27 +40,49 @@ import {
   milestoneProcess,
   milestoneWhyUs,
 } from "@/content/milestone/home";
-import { milestoneEnquiry } from "@/content/milestone/enquiry";
-import { milestoneFaqs } from "@/content/milestone/faqs";
-import { gallery, galleryAltPrefix, galleryPreviewFiles } from "@/content/milestone/gallery";
 import { getConsentedTestimonials, testimonialsCopy } from "@/content/milestone/testimonials";
-import { JsonLd } from "@/components/seo/JsonLd";
 import { buildMilestoneLocalBusinessJsonLd } from "@/lib/jsonld/milestoneBusiness";
 import { buildReviewJsonLd } from "@/lib/jsonld/milestoneReviews";
+import { hasManifestImage } from "@/lib/milestoneImages";
 import { buildMetadata } from "@/lib/seo";
 import { t } from "@/lib/utils";
 import { zoneHref } from "@/lib/zoneHref";
-import styles from "./home.module.css";
 
 const home = milestoneHome;
 
 /** Pairs each "Moments" caption with its real gallery photo; unknown captions are dropped. */
 function getMoments(): Moment[] {
   return milestoneMoments.captions.flatMap((caption) => {
-    const entry = gallery.find((item) => t(item.caption) === caption);
+    const entry = gallery.find(
+      (item) => t(item.caption) === caption && hasManifestImage(item.file),
+    );
     if (!entry) return [];
     return [{ file: entry.file, caption, alt: `${t(galleryAltPrefix[entry.level])}: ${caption}` }];
   });
+}
+
+/** Caption chips with the first three real thumbnails of their gallery level. */
+function getCompareGroup(
+  group: typeof milestoneCompare.basic | typeof milestoneCompare.premium,
+  level: GalleryLevel,
+  entries: GalleryEntry[],
+): CompareGroup {
+  const chips = group.chips.map((chip) => ({ label: t(chip) }));
+  const thumbs = chips.flatMap((chip) => {
+    const entry = entries.find((item) => t(item.caption) === chip.label);
+    return entry && hasManifestImage(entry.file)
+      ? [{ file: entry.file, alt: `${t(galleryAltPrefix[level])}: ${chip.label}` }]
+      : [];
+  });
+  return {
+    id: group.id,
+    title: t(group.title),
+    chips,
+    thumbs: thumbs.slice(0, 3),
+    buttonLabel: t(group.buttonLabel),
+    href: zoneHref("milestone", group.path),
+    featured: level === "premium",
+  };
 }
 
 export const metadata: Metadata = buildMetadata({
@@ -58,12 +92,13 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default function MilestoneHomePage() {
-  const eventTypeOptions = milestoneEnquiry.eventTypeOptions.map((option) => t(option));
   const featuredFaqs = milestoneFaqs
     .filter((faq) => faq.featured)
     .map((faq) => ({ id: faq.id, question: t(faq.question), answer: t(faq.answer) }));
-  const reviewJsonLd = buildReviewJsonLd(getConsentedTestimonials());
+  const testimonials = getConsentedTestimonials();
+  const reviewJsonLd = buildReviewJsonLd(testimonials);
   const stats = milestone.stats.map((stat) => ({ ...stat }));
+  const carousel = layoutContent.carousel;
 
   return (
     <>
@@ -111,8 +146,8 @@ export default function MilestoneHomePage() {
         moments={getMoments()}
         variant="ivory"
       />
-      <ProcessSteps
-        ornament
+      <DiyaProcess
+        section="z2.home.process"
         heading={t(milestoneProcess.heading)}
         subheading={t(milestoneProcess.subheading)}
         variant="sandal"
@@ -128,18 +163,15 @@ export default function MilestoneHomePage() {
           ),
         }))}
       />
-      <ArrangementOptions variant="ivory" />
-      <InfoBand
+      <ArrangementOptions section="z2.home.arrangements" variant="ivory" />
+      <MilestoneCompare
         section="z2.home.compare"
         id="compare-heading"
         heading={t(milestoneCompare.heading)}
-        ornament
-        groups={[milestoneCompare.basic, milestoneCompare.premium].map((group) => ({
-          id: group.id,
-          title: t(group.title),
-          chips: group.chips.map((chip) => t(chip)),
-          action: { label: t(group.buttonLabel), href: zoneHref("milestone", group.path) },
-        }))}
+        groups={[
+          getCompareGroup(milestoneCompare.basic, "basic", basicGallery),
+          getCompareGroup(milestoneCompare.premium, "premium", premiumGallery),
+        ]}
         footnote={t(milestoneCompare.footnote)}
         variant="sandal"
       />
@@ -152,20 +184,24 @@ export default function MilestoneHomePage() {
         imageAlt={t(home.gallery.imageAlt)}
         variant="ivory"
       />
-      <TestimonialsStrip
-        ornament
+      <QuoteSlider
+        section="z2.home.testimonials"
         heading={t(testimonialsCopy.heading)}
         subheading={t(testimonialsCopy.subheading)}
+        ornament
+        transition="slide"
         variant="sandal"
-        items={getConsentedTestimonials().map((item) => ({
+        labels={{
+          previous: t(carousel.previous),
+          next: t(carousel.next),
+          pause: t(carousel.pause),
+          play: t(carousel.play),
+        }}
+        items={testimonials.map((item) => ({
           quote: t(item.quote),
           author: t(item.author),
           photo: (
-            <ManifestPicture
-              name={item.photo}
-              alt={t(testimonialsCopy.photoAlt)}
-              sizes="(min-width: 64rem) 25vw, (min-width: 48rem) 45vw, 100vw"
-            />
+            <ManifestPicture name={item.photo} alt={t(testimonialsCopy.photoAlt)} sizes="136px" />
           ),
         }))}
       />
@@ -180,10 +216,9 @@ export default function MilestoneHomePage() {
         call={{ label: t(milestoneAbout.callLink), href: telHref }}
         variant="ivory"
       />
-      <div className={styles.waveWrap} aria-hidden="true">
-        <WaveBand />
-      </div>
       <WhyUs
+        section="z2.home.why"
+        layout="medallion"
         ornament
         heading={t(milestoneWhyUs.heading)}
         subheading={t(milestoneWhyUs.subheading)}
@@ -194,42 +229,35 @@ export default function MilestoneHomePage() {
           text: t(item.text),
         }))}
       />
-      <InfoBand
+      <DistanceRoute
         section="z2.home.distance"
         id="distance-heading"
         heading={t(milestoneDistance.heading)}
-        ornament
         text={t(milestoneDistance.text)}
         steps={milestoneDistance.steps.map((step) => t(step))}
-        actions={[
-          {
-            label: t(milestoneDistance.buttonLabel),
-            href: whatsappHref(milestone.whatsappMessage),
-            variant: "whatsapp",
-          },
-        ]}
+        action={{
+          label: t(milestoneDistance.buttonLabel),
+          href: whatsappHref(milestone.whatsappMessage),
+          variant: "whatsapp",
+        }}
         variant="ivory"
-        narrow
       />
       <FaqTeaser
+        section="z2.home.faq"
+        layout="split"
+        icon={<TempleBell size={52} />}
         heading={t(home.faqTeaser.heading)}
         linkLabel={t(home.faqTeaser.linkLabel)}
         href={zoneHref("milestone", "/faqs")}
         items={featuredFaqs}
         variant="sandal"
       />
-      <CtaBand
-        ornament
-        showGuestCount
-        copy={milestoneEnquiry.copy}
+      <MilestoneCta
+        section="z2.home.contact"
         heading={t(home.contact.heading)}
         text={t(home.contact.text)}
         lead={t(home.contact.lead)}
         source={home.contact.source}
-        eventTypeOptions={eventTypeOptions}
-        aside={
-          <ContactAside image={{ file: home.contact.image.file, alt: t(home.contact.image.alt) }} />
-        }
       />
     </>
   );

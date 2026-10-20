@@ -1,14 +1,20 @@
 "use client";
 
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { prefersReducedMotion } from "@/components/motion/motionPreferences";
 import { SectionHeader } from "@/components/sections/SectionHeader";
 import { Section, type SectionVariant } from "@/components/ui/Section";
 import { KolamTile } from "@/components/graphics/KolamTile";
 import styles from "./QuoteSlider.module.css";
 
-export type Quote = { quote: string; author: string; context?: string };
+export type Quote = {
+  quote: string;
+  author: string;
+  context?: string;
+  /** A round photo of the family beside the words (Zone 2) */
+  photo?: ReactNode;
+};
 
 type QuoteSliderProps = {
   section: string;
@@ -16,6 +22,13 @@ type QuoteSliderProps = {
   items: Quote[];
   labels: { previous: string; next: string; pause: string; play: string };
   variant?: SectionVariant;
+  subheading?: string;
+  /** Zone 2 headings carry lotus ornaments */
+  ornament?: boolean;
+  /** "fade" cross-fades (Zone 1); "slide" moves each quote in from the side (Zone 2) */
+  transition?: "fade" | "slide";
+  /** Section heading id */
+  headingId?: string;
 };
 
 /**
@@ -30,6 +43,10 @@ export function QuoteSlider({
   items,
   labels,
   variant = "sandal",
+  subheading,
+  ornament = false,
+  transition = "fade",
+  headingId = "testimonials-heading",
 }: QuoteSliderProps) {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -56,14 +73,14 @@ export function QuoteSlider({
   };
 
   return (
-    <Section variant={variant} labelledBy="testimonials-heading" dataSection={section} narrow>
+    <Section variant={variant} labelledBy={headingId} dataSection={section} narrow>
       <KolamTile opacity={0.05} />
-      <SectionHeader id="testimonials-heading" heading={heading} />
+      <SectionHeader id={headingId} heading={heading} subheading={subheading} ornament={ornament} />
       <div
         className={styles.slider}
         role="region"
         aria-roledescription="carousel"
-        aria-labelledby="testimonials-heading"
+        aria-labelledby={headingId}
         onMouseEnter={() => (hover.current = true)}
         onMouseLeave={() => (hover.current = false)}
         onFocusCapture={() => (hover.current = true)}
@@ -72,7 +89,11 @@ export function QuoteSlider({
         <span className={styles.mark} aria-hidden="true">
           &ldquo;
         </span>
-        <div className={styles.stack} aria-live={playing ? "off" : "polite"}>
+        <div
+          className={styles.stack}
+          data-transition={transition}
+          aria-live={playing ? "off" : "polite"}
+        >
           {items.map((item, i) => (
             <figure
               key={item.author}
@@ -81,6 +102,12 @@ export function QuoteSlider({
               aria-hidden={i === index ? undefined : true}
               {...(i === index ? {} : { inert: true })}
             >
+              {item.photo ? (
+                <div className={styles.photo}>
+                  <span className={styles.ring} aria-hidden="true" />
+                  {item.photo}
+                </div>
+              ) : null}
               <blockquote>{item.quote}</blockquote>
               <figcaption>
                 <strong>{item.author}</strong>

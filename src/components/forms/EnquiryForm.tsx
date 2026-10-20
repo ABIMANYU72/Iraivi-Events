@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { ConfettiBurst } from "@/components/graphics/ConfettiBurst";
+import { DiyaGlow } from "@/components/graphics/DiyaGlow";
 import { DrawPath } from "@/components/motion/DrawPath";
 import { useRevealOnView } from "@/components/motion/useInViewState";
 import { Button } from "@/components/ui/Button";
@@ -38,6 +39,8 @@ export type EnquiryCopyOverrides = {
   homeHref?: string;
   /** Play a short confetti burst on the thank-you state (Zone 3) */
   celebrate?: boolean;
+  /** Show a lit diya beside the drawn tick on the thank-you state (Zone 2) */
+  diya?: boolean;
 };
 
 type Status = "idle" | "sending" | "success" | "error" | "rate_limited";
@@ -121,6 +124,7 @@ export function EnquiryForm({
   };
   const homeHref = overrides?.homeHref ?? "/";
   const celebrate = overrides?.celebrate ?? false;
+  const diya = overrides?.diya ?? false;
   // The fields rise in one after another the first time the form scrolls into view
   const cardRef = useRevealOnView<HTMLDivElement>();
   const uid = useId();
@@ -242,6 +246,7 @@ export function EnquiryForm({
             playOnMount
             className={styles.tick}
           />
+          {diya ? <DiyaGlow size={64} className={styles.thanksDiya} /> : null}
           <Heading level={3} className={styles.thanksHeading}>
             <span ref={thanksRef} tabIndex={-1}>
               {t(thanks.heading)}

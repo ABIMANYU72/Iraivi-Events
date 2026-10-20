@@ -102,3 +102,10 @@
     animation: soft-pulse 1.6s ease-out 900ms 1 both;
   }
 }
+
+/* Four cards (Zone 2): Call and WhatsApp stay the larger two */
+@media (min-width: 64rem) {
+  .row[data-count="4"] {
+    grid-template-columns: 1.3fr 1.3fr 1fr 1fr;
+  }
+}

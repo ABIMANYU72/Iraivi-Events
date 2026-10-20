@@ -21,5 +21,7 @@ export const milestoneEnquiry = {
     },
     submit: en("Send Message"),
     homeHref: MILESTONE_BASE,
+    /** A lit diya beside the thank-you tick (a design flag, not copy) */
+    diya: true,
   } satisfies EnquiryCopyOverrides,
 } as const;

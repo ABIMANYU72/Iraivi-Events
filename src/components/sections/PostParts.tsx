@@ -6,13 +6,26 @@ import { contact, telHref } from "@/config/contact";
 import { blogContent } from "@/content/main/blog";
 import { extractHeadings } from "@/lib/headings";
 import { t } from "@/lib/utils";
+import { DiyaGlow } from "@/components/graphics/DiyaGlow";
 import styles from "./PostParts.module.css";
 
 /** One-sentence lead line shown above the body of a post. */
-export function PostLead({ text, pull = false }: { text?: string; pull?: boolean }) {
+export function PostLead({
+  text,
+  pull = false,
+  dropCap = false,
+}: {
+  text?: string;
+  pull?: boolean;
+  /** Zone 2: the lead line opens with a large gold initial */
+  dropCap?: boolean;
+}) {
   if (!text) return null;
   return (
-    <p className={`${styles.lead} ${pull ? styles.pull : ""}`} data-section="post-lead">
+    <p
+      className={`${styles.lead} ${pull ? styles.pull : ""} ${dropCap ? styles.dropCap : ""}`}
+      data-section="post-lead"
+    >
       {text}
     </p>
   );
@@ -52,9 +65,12 @@ export function PostMdx({ source }: { source: string }) {
 export function PostEndBand({
   enquiryHref,
   rich = false,
+  diya = false,
 }: {
   enquiryHref: string;
   rich?: boolean;
+  /** Zone 2: a lit diya at the start of the band */
+  diya?: boolean;
 }) {
   const band = blogContent.endBand;
   return (
@@ -63,6 +79,7 @@ export function PostEndBand({
       data-testid="post-cta"
       data-section="post-end"
     >
+      {diya ? <DiyaGlow size={44} className={styles.endDiya} /> : null}
       {t(band.prefix)} <a href={telHref}>{contact.phoneDisplay}</a> {t(band.middle)}{" "}
       <Link href={enquiryHref}>{t(band.linkLabel)}</Link>
       {t(band.suffix)}

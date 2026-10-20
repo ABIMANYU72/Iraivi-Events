@@ -65,3 +65,52 @@
     transition: none;
   }
 }
+
+/* Zone 2: each quote slides in from the side */
+.stack[data-transition="slide"] .quote {
+  transform: translate3d(2.5rem, 0, 0);
+  transition:
+    opacity var(--dur-slow) var(--ease-in-out),
+    transform var(--dur-slow) var(--ease-out);
+}
+.stack[data-transition="slide"] .quote[data-active="true"] {
+  transform: none;
+}
+
+/* A round family photo with a dashed gold ring that turns slowly */
+.photo {
+  position: relative;
+  width: 8.5rem;
+  height: 8.5rem;
+  margin: 0 auto var(--space-4);
+}
+.photo img {
+  position: absolute;
+  inset: 0.6rem;
+  width: calc(100% - 1.2rem);
+  height: calc(100% - 1.2rem);
+  object-fit: cover;
+  border-radius: 50%;
+}
+.ring {
+  position: absolute;
+  inset: 0;
+  border: 2px dashed var(--color-accent);
+  border-radius: 50%;
+}
+@keyframes ring-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .quote[data-active="true"] .ring {
+    animation: ring-turn 40s linear infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stack[data-transition="slide"] .quote {
+    transform: none;
+    transition: none;
+  }
+}

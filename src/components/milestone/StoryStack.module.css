@@ -1,0 +1,55 @@
+.stack {
+  display: grid;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.card {
+  position: relative;
+  padding: var(--space-8) var(--space-6) var(--space-6) var(--space-12);
+}
+.card > h2 {
+  margin-bottom: var(--space-3);
+}
+.card > p {
+  margin: 0;
+  font-size: 1.0625rem;
+}
+/* A gold numeral on the card's left edge */
+.numeral {
+  position: absolute;
+  top: 50%;
+  left: -1.25rem;
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  margin-top: -1.25rem;
+  background: var(--color-accent);
+  border: 3px solid var(--color-background);
+  border-radius: 50%;
+  box-shadow: var(--shadow-soft);
+  color: var(--color-primary-dark);
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* Wide screens: the cards pile up, each sticking a little lower than the last */
+@media (min-width: 64rem) {
+  .stack {
+    gap: 0;
+  }
+  .slot {
+    position: sticky;
+    top: calc(6rem + var(--n, 0) * 1.5rem);
+    padding-bottom: var(--space-16);
+  }
+  .slot:last-child {
+    padding-bottom: 0;
+  }
+  .card {
+    padding-block: var(--space-12);
+  }
+}

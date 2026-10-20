@@ -1,27 +1,53 @@
+/* Bento: the first picture is large, the rest are small. Two columns on phones, four on wide screens */
 .grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: 9.5rem;
   gap: var(--space-3);
   margin: 0;
   padding: 0;
   list-style: none;
 }
-@media (min-width: 40rem) {
-  .grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
+.cell {
+  display: flex;
+  min-height: 0;
+}
+.cell:first-child {
+  grid-column: span 2;
+  grid-row: span 2;
 }
 @media (min-width: 64rem) {
   .grid {
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 11rem;
+    gap: var(--space-4);
   }
 }
 .item {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border: 2px solid var(--color-accent);
 }
 .item img {
   display: block;
-  aspect-ratio: 1;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
+}
+/* A small gold corner ornament, like the one on the cards */
+.corner {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  width: 22px;
+  height: 22px;
+  border-top: 2px solid var(--color-accent);
+  border-right: 2px solid var(--color-accent);
+  border-top-right-radius: 10px;
+  opacity: 0.9;
+  pointer-events: none;
 }
 .more {
   margin-top: var(--space-8);

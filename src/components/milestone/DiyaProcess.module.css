@@ -1,0 +1,151 @@
+.list {
+  --progress: 0;
+  position: relative;
+  display: grid;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0 0 0 4rem;
+  list-style: none;
+}
+.track {
+  position: absolute;
+  top: 2.25rem;
+  bottom: 3rem;
+  left: 0.5rem;
+  width: 2.5rem;
+  container-type: size;
+}
+.rail,
+.fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 1px);
+  width: 2px;
+}
+.rail {
+  background: repeating-linear-gradient(to bottom, var(--color-accent) 0 8px, transparent 8px 16px);
+}
+.fill {
+  background: var(--color-accent);
+  transform: scaleY(var(--progress));
+  transform-origin: top center;
+  opacity: 0.55;
+}
+.diya {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-top: -1rem;
+  transform: translateY(calc(var(--progress) * (100cqh)));
+}
+.step {
+  position: relative;
+}
+.node {
+  position: absolute;
+  top: 1rem;
+  left: -3.5rem;
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  background: var(--color-background);
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 700;
+  transition:
+    background-color var(--dur-slow) ease,
+    transform var(--dur-slow) var(--ease-out);
+}
+[data-lit="true"] > .node {
+  background: var(--color-accent);
+  color: var(--color-primary-dark);
+  transform: scale(1.12);
+}
+.card {
+  overflow: hidden;
+  padding: 0 0 var(--space-6);
+}
+.card > h3,
+.card > p {
+  padding-inline: var(--space-6);
+}
+.card > h3 {
+  margin: var(--space-4) 0 var(--space-2);
+}
+.card > p {
+  margin: 0;
+}
+.image {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--color-surface);
+}
+.image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Wide screens: the line runs across the top, the cards sit under it in a row */
+@media (min-width: 48rem) {
+  .list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+    padding: 5rem 0 0;
+  }
+  .list[data-count="2"] {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .track {
+    top: 1rem;
+    bottom: auto;
+    left: calc(100% / 6);
+    right: calc(100% / 6);
+    width: auto;
+    height: 3rem;
+  }
+  .rail,
+  .fill {
+    top: calc(50% - 1px);
+    bottom: auto;
+    left: 0;
+    width: 100%;
+    height: 2px;
+  }
+  .rail {
+    background: repeating-linear-gradient(
+      to right,
+      var(--color-accent) 0 8px,
+      transparent 8px 16px
+    );
+  }
+  .fill {
+    transform: scaleX(var(--progress));
+    transform-origin: left center;
+  }
+  .diya {
+    top: 50%;
+    margin-top: -1.25rem;
+    margin-left: -1.25rem;
+    transform: translateX(calc(var(--progress) * 100cqw));
+  }
+  .node {
+    top: -3.75rem;
+    left: calc(50% - 1.25rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .node {
+    transition: none;
+  }
+}

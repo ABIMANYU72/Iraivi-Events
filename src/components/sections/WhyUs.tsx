@@ -1,6 +1,8 @@
 import { Armchair, Flower2, MessagesSquare, UserCheck, type LucideIcon } from "lucide-react";
 import { IconBadge } from "@/components/graphics/IconBadge";
 import { KolamTile } from "@/components/graphics/KolamTile";
+import { SunburstMandala } from "@/components/graphics/SunburstMandala";
+import { WaveBand } from "@/components/ui/ornaments/WaveBand";
 import { Stagger } from "@/components/motion/Stagger";
 import { Heading } from "@/components/ui/Heading";
 import { Section, type SectionVariant } from "@/components/ui/Section";
@@ -26,8 +28,11 @@ type WhyUsProps = {
   ornament?: boolean;
   divider?: "ornament" | "sprig";
   variant?: SectionVariant;
-  /** "arch": a two by two grid of cards with arch-shaped icon badges on a kolam pattern (Zone 1) */
-  layout?: "row" | "arch";
+  /**
+   * "medallion" (Zone 2): three overlapping round gold-ringed medallions with a slow sunburst behind
+   * them, a scalloped edge above, and the text in columns below.
+   * "arch": a two by two grid of cards with arch-shaped icon badges on a kolam pattern (Zone 1) */
+  layout?: "row" | "arch" | "medallion";
   /** Section ID from docs/Content.md */
   section?: string;
 };
@@ -53,6 +58,45 @@ export function WhyUs({
       ornament={ornament}
     />
   );
+
+  if (layout === "medallion") {
+    return (
+      <>
+        <div className={styles.medWave} data-variant={variant} aria-hidden="true">
+          <WaveBand variant="scalloped" />
+        </div>
+        <Section
+          variant={variant}
+          labelledBy={id}
+          dataSection={section}
+          className={styles.medSection}
+        >
+          <SunburstMandala opacity={0.09} className={styles.mandala} />
+          <div className={styles.medContent}>
+            {header}
+            <Stagger direction="scale" step={140} className={styles.discs}>
+              {items.map((item) => {
+                const Icon = ICONS[item.icon];
+                return (
+                  <span key={item.title} className={styles.disc} aria-hidden="true">
+                    <Icon size={44} strokeWidth={1.5} />
+                  </span>
+                );
+              })}
+            </Stagger>
+            <ul className={styles.medGrid}>
+              {items.map((item) => (
+                <li key={item.title} className={styles.medItem}>
+                  <Heading level={3}>{item.title}</Heading>
+                  <p>{item.text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Section>
+      </>
+    );
+  }
 
   if (layout === "arch") {
     return (

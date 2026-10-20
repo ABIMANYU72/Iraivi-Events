@@ -1,0 +1,110 @@
+.grid {
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
+}
+@media (min-width: 56rem) {
+  .grid {
+    grid-template-columns: 1fr 1.1fr;
+    gap: var(--space-12);
+  }
+}
+.text p {
+  max-width: 36rem;
+}
+.steps {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-6) 0;
+  padding: 0;
+  list-style: none;
+}
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-weight: 600;
+}
+.number {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  place-items: center;
+  background: var(--color-accent);
+  border-radius: 50%;
+  color: var(--color-primary-dark);
+  font-weight: 700;
+}
+.art {
+  position: relative;
+  width: min(100%, 30rem);
+  aspect-ratio: 2 / 1;
+  margin-inline: auto;
+}
+.route {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  color: var(--color-accent);
+}
+.dot {
+  fill: var(--color-primary);
+  offset-distance: 100%;
+}
+/* The three stops sit over the drawing at the route's own points (percentages of its 480 by 240 box) */
+.stop {
+  position: absolute;
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  margin: -1.5rem 0 0 -1.5rem;
+  background: var(--color-background);
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  box-shadow: var(--shadow-soft);
+  color: var(--color-primary);
+}
+.stop[data-stop="from"] {
+  left: calc(44 / 480 * 100%);
+  top: calc(178 / 240 * 100%);
+}
+.stop[data-stop="middle"] {
+  left: 50%;
+  top: 50%;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.stop[data-stop="to"] {
+  left: calc(436 / 480 * 100%);
+  top: calc(70 / 240 * 100%);
+}
+
+@keyframes travel {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+@keyframes pulse-once {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 60%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 1.1rem transparent;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* One trip along the route once it has started drawing, then the dot rests at the temple */
+  .grid:not([data-state="hidden"]) .dot {
+    animation: travel 4.5s var(--ease-in-out) 0.4s 1 both;
+  }
+  .grid[data-state="shown"] .action a {
+    animation: pulse-once 1.6s ease-out 1.8s 1 both;
+  }
+}

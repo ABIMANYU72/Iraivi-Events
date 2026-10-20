@@ -1,0 +1,96 @@
+.list {
+  position: relative;
+  display: grid;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0 0 0 4.5rem;
+  list-style: none;
+}
+.line {
+  position: absolute;
+  top: 1.5rem;
+  bottom: 1.5rem;
+  left: 1.75rem;
+  width: 2px;
+  background: repeating-linear-gradient(to bottom, var(--color-accent) 0 8px, transparent 8px 16px);
+  transform-origin: top center;
+}
+.point {
+  position: relative;
+}
+.lamp {
+  position: absolute;
+  top: -0.25rem;
+  left: -4.5rem;
+  display: block;
+  width: 3.5rem;
+  height: 3.5rem;
+}
+.point > h3 {
+  margin-bottom: var(--space-2);
+}
+.point > p {
+  margin: 0;
+}
+
+@media (min-width: 48rem) {
+  .list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+    padding: 5.5rem 0 0;
+    text-align: center;
+  }
+  .list[data-count="2"] {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .line {
+    top: 3.5rem;
+    bottom: auto;
+    right: calc(100% / 6);
+    left: calc(100% / 6);
+    width: auto;
+    height: 2px;
+    background: repeating-linear-gradient(
+      to right,
+      var(--color-accent) 0 8px,
+      transparent 8px 16px
+    );
+    transform-origin: left center;
+  }
+  .lamp {
+    top: -5.25rem;
+    left: calc(50% - 1.75rem);
+  }
+  .point > p {
+    margin-inline: auto;
+    max-width: 22rem;
+  }
+}
+
+/* The lamps start unlit; the diyas come on one after another */
+.lamp {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .list[data-state="hidden"] .line {
+    transform: scaleX(0);
+  }
+  .list[data-state="shown"] .line,
+  .list[data-state="visible"] .line {
+    transition: transform 1.4s var(--ease-in-out);
+  }
+  .list[data-state="hidden"] .lamp {
+    opacity: 0.2;
+    filter: grayscale(1);
+  }
+  .list[data-state="shown"] .lamp {
+    transition:
+      opacity var(--dur-slow) ease calc(0.5s + var(--i) * 0.55s),
+      filter var(--dur-slow) ease calc(0.5s + var(--i) * 0.55s);
+  }
+  @media (max-width: 47.99rem) {
+    .list[data-state="hidden"] .line {
+      transform: scaleY(0);
+    }
+  }
+}

@@ -24,3 +24,10 @@
 .socialLink:hover {
   background: var(--color-surface);
 }
+
+/* The diya glows above the large phone number */
+.heroPhone {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+}

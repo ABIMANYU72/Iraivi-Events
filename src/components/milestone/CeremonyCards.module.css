@@ -5,20 +5,52 @@
   padding: 0;
   list-style: none;
 }
-@media (min-width: 48rem) {
-  .grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
+.item {
+  display: flex;
+  isolation: isolate;
 }
 .card {
+  position: relative;
   display: flex;
+  flex: 1;
   flex-direction: column;
-  padding: var(--space-6);
+  align-items: center;
+  padding: var(--space-12) var(--space-6) var(--space-8);
+  background: var(--color-background);
+  border: 2px solid var(--color-accent);
+  /* A temple doorway: round top, softly squared bottom */
+  border-radius: 999px 999px var(--radius-xl) var(--radius-xl);
+  box-shadow:
+    inset 0 0 0 6px var(--color-background),
+    inset 0 0 0 7px color-mix(in srgb, var(--color-accent) 55%, transparent),
+    var(--shadow-card);
+  text-align: center;
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
 }
-.note {
-  margin: var(--space-4) 0 0;
-  color: var(--color-text-muted);
-  font-size: var(--text-small);
+/* The warm glow that rises behind a hovered card */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 10% -6% -4%;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    color-mix(in srgb, var(--color-accent) 55%, transparent),
+    transparent 70%
+  );
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity var(--dur-slow) ease;
+}
+.lotus {
+  display: block;
+  margin-bottom: var(--space-3);
+}
+.title {
+  margin-bottom: var(--space-3);
+  font-size: clamp(1.625rem, 1.3rem + 1vw, 2.125rem);
 }
 .tag {
   margin-bottom: var(--space-2);
@@ -28,10 +60,54 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
+.note {
+  margin: var(--space-4) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
 .link {
   display: inline-flex;
   align-items: center;
   min-height: var(--tap);
   margin-top: auto;
+  color: var(--color-primary);
   font-weight: 600;
+}
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-6px);
+  }
+  .card:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Phones: a row of cards to swipe through */
+@media (max-width: 47.99rem) {
+  .grid {
+    grid-auto-flow: column;
+    grid-auto-columns: min(82%, 20rem);
+    margin-inline: calc(-1 * var(--space-4));
+    padding: var(--space-2) var(--space-4) var(--space-6);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--space-4);
+    scrollbar-width: thin;
+  }
+  .item {
+    scroll-snap-align: center;
+  }
+}
+@media (min-width: 48rem) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+    padding-top: var(--space-4);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card::before {
+    transition: none;
+  }
 }

@@ -9,6 +9,10 @@ type OtherServicesBlockProps = {
   buttonLabel: string;
   href: string;
   variant?: SectionVariant;
+  /** Zone 2: a soft sandal card with an arrow on the button */
+  soft?: boolean;
+  /** Section ID from docs/Content.md, for example "z2.about.backlink" */
+  section?: string;
 };
 
 /** A short pointer to another zone's service. Copy and target come from config and content. */
@@ -18,15 +22,17 @@ export function OtherServicesBlock({
   buttonLabel,
   href,
   variant = "ivory",
+  soft = false,
+  section,
 }: OtherServicesBlockProps) {
   return (
-    <Section variant={variant} labelledBy="other-services-heading" narrow>
-      <div className={styles.block}>
+    <Section variant={variant} labelledBy="other-services-heading" dataSection={section} narrow>
+      <div className={`${styles.block} ${soft ? styles.soft : ""}`}>
         <Heading level={2} size={3} id="other-services-heading">
           {heading}
         </Heading>
         {text ? <p>{text}</p> : null}
-        <Button href={href} variant="secondary">
+        <Button href={href} variant="secondary" arrow={soft}>
           {buttonLabel}
         </Button>
       </div>

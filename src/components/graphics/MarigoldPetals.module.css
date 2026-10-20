@@ -50,3 +50,10 @@
     display: none;
   }
 }
+
+/* Phones: half the petals, which is plenty and keeps the first screen light */
+@media (max-width: 47.99rem) {
+  .petal:nth-child(n + 8) {
+    display: none;
+  }
+}

@@ -22,6 +22,20 @@ All notable changes to this project are recorded here. The format follows
   are shared on the call; the price line only shows when the "from" price flag is on.
 - A top announcement bar for each zone (empty text hides it).
 
+### Changed (Zone 2 pages, Phase 3 of `docs/Design_Prompt.md`)
+
+- Home, Services, Our Works (gallery), About, Contact, Blog and FAQs of the Milestone Weddings zone redesigned with
+  the per-section layouts, real-photo treatments and slow, light-based motion from section 7. Copy, routes, config
+  and env are unchanged; every Zone 2 section ID in `docs/Content.md` is present.
+- New `src/components/milestone/` parts, `CurtainWipe`, `useScrollProgress` (moved to `motion`), a `tilt` Reveal
+  direction and opt-in variants on shared components (medallion "why us", masonry gallery with a richer lightbox,
+  counting stats, slide-in testimonials with photos, drop-cap post lead, diya post band, icon sets for FAQ
+  categories). The services page gained an FAQ teaser (`z2.services.faq`).
+- Priority photos use `fetchPriority="high"` with eager loading (Next 16's recommendation); Zone 2 pages use
+  `content-visibility: auto` for sections far below the first screen.
+- Tests: `tests/unit/phase3.test.tsx` and `tests/e2e/phase3.spec.ts`; older specs updated for counting stat figures,
+  the large phone number on Contact and the new trust-photo frame structure.
+
 ### Changed (Zone 1 pages, Phase 2 of `docs/Design_Prompt.md`)
 
 - Home, Services, Our Works (and case study pages), About, Contact, Blog (and posts) and FAQs redesigned with

@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import { ContactAside } from "@/components/milestone/ContactAside";
+import { GopuramSkyline } from "@/components/graphics/GopuramSkyline";
+import { FamilyQuotes } from "@/components/milestone/FamilyQuotes";
 import { GalleryTabs } from "@/components/milestone/GalleryTabs";
+import { MilestoneCta } from "@/components/milestone/MilestoneCta";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CaseStudyGrid } from "@/components/sections/CaseStudyGrid";
-import { CtaBand } from "@/components/sections/CtaBand";
+import { PageHero } from "@/components/sections/PageHero";
 import { SectionHeader } from "@/components/sections/SectionHeader";
-import { TestimonialsStrip } from "@/components/sections/TestimonialsStrip";
 import { Gallery } from "@/components/ui/Gallery";
 import { ManifestPicture } from "@/components/ui/ManifestPicture";
 import { Section } from "@/components/ui/Section";
 import { MILESTONE_BASE } from "@/config/milestone";
-import { milestoneHome } from "@/content/milestone/home";
-import { milestoneEnquiry } from "@/content/milestone/enquiry";
+import { ourWorks } from "@/content/main/ourworks";
 import {
   basicGallery,
   galleryAltPrefix,
@@ -20,13 +20,13 @@ import {
   type GalleryEntry,
 } from "@/content/milestone/gallery";
 import { getConsentedTestimonials, testimonialsCopy } from "@/content/milestone/testimonials";
-import { ourWorks } from "@/content/main/ourworks";
 import { getMilestoneCaseStudies } from "@/lib/caseStudies";
 import { toCaseStudyCard } from "@/lib/caseStudyCards";
 import { buildMilestoneBreadcrumb } from "@/lib/jsonld/milestoneBreadcrumb";
 import { buildGalleryItems } from "@/lib/milestoneImages";
 import { buildMetadata } from "@/lib/seo";
 import { t } from "@/lib/utils";
+import styles from "./works.module.css";
 
 // The canonical stays on the plain path whatever ?service= is set to.
 export const metadata: Metadata = buildMetadata({
@@ -66,15 +66,21 @@ export default async function MilestoneOurWorksPage({ searchParams }: PageProps)
           { name: milestoneWorks.seo.title, path: `${MILESTONE_BASE}/ourworks` },
         ])}
       />
-      <Section variant="sandal" id="gallery" labelledBy="gallery-title">
-        <SectionHeader
-          id="gallery-title"
-          level={1}
-          ornament
-          heading={t(milestoneWorks.title)}
-          subheading={t(milestoneWorks.intro)}
-        />
+      <PageHero
+        section="z2.works.hero"
+        id="gallery-title"
+        title={t(milestoneWorks.title)}
+        intro={t(milestoneWorks.intro)}
+        decor="kolam"
+        strip={
+          <div className={styles.skyline} aria-hidden="true">
+            <GopuramSkyline layer={2} />
+          </div>
+        }
+      />
+      <Section variant="sandal" id="gallery" dataSection="z2.works.tabs" className={styles.tabs}>
         <GalleryTabs
+          sticky
           label={t(milestoneWorks.tabsLabel)}
           initialId={service}
           tabs={[
@@ -84,6 +90,9 @@ export default async function MilestoneOurWorksPage({ searchParams }: PageProps)
               intro: t(milestoneWorks.tabIntros.basic),
               panel: (
                 <Gallery
+                  layout="masonry"
+                  numbered
+                  lightbox="rich"
                   images={toItems(basicGallery, "basic")}
                   labels={labels}
                   eagerCount={service === "basic" ? EAGER_COUNT : 0}
@@ -96,6 +105,9 @@ export default async function MilestoneOurWorksPage({ searchParams }: PageProps)
               intro: t(milestoneWorks.tabIntros.premium),
               panel: (
                 <Gallery
+                  layout="masonry"
+                  numbered
+                  lightbox="rich"
                   images={toItems(premiumGallery, "premium")}
                   labels={labels}
                   eagerCount={service === "premium" ? EAGER_COUNT : 0}
@@ -106,46 +118,31 @@ export default async function MilestoneOurWorksPage({ searchParams }: PageProps)
         />
       </Section>
 
-      <TestimonialsStrip
-        ornament
+      <FamilyQuotes
+        section="z2.works.families"
         heading={t(testimonialsCopy.worksHeading)}
         variant="ivory"
         items={testimonials.map((item) => ({
           quote: t(item.quote),
           author: t(item.author),
           photo: (
-            <ManifestPicture
-              name={item.photo}
-              alt={t(testimonialsCopy.photoAlt)}
-              sizes="(min-width: 64rem) 25vw, (min-width: 48rem) 45vw, 100vw"
-            />
+            <ManifestPicture name={item.photo} alt={t(testimonialsCopy.photoAlt)} sizes="88px" />
           ),
         }))}
       />
 
       {caseStudies.length > 0 ? (
-        <Section variant="sandal" labelledBy="stories-heading">
+        <Section variant="sandal" labelledBy="stories-heading" dataSection="z2.works.stories">
           <SectionHeader id="stories-heading" ornament heading={t(milestoneWorks.storiesHeading)} />
           <CaseStudyGrid items={caseStudies.map((study) => toCaseStudyCard(study, "milestone"))} />
         </Section>
       ) : null}
 
-      <CtaBand
-        ornament
-        showGuestCount
-        copy={milestoneEnquiry.copy}
+      <MilestoneCta
+        section="z2.works.cta"
         heading={t(milestoneWorks.cta.heading)}
         text={t(milestoneWorks.cta.text)}
         source={milestoneWorks.cta.source}
-        eventTypeOptions={milestoneEnquiry.eventTypeOptions.map((option) => t(option))}
-        aside={
-          <ContactAside
-            image={{
-              file: milestoneHome.contact.image.file,
-              alt: t(milestoneHome.contact.image.alt),
-            }}
-          />
-        }
       />
     </>
   );

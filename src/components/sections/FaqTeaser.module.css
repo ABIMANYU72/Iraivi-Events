@@ -34,3 +34,7 @@
   opacity: 0.1;
   pointer-events: none;
 }
+
+.iconSlot {
+  margin-bottom: var(--space-3);
+}

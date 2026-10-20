@@ -84,3 +84,35 @@
     transform: scale(1.04);
   }
 }
+
+/*
+ * Zone 2: the sections far below the first screen are only rendered when they get close, which saves
+ * style, layout and paint work on a phone. `auto` in the size hint makes the browser remember each
+ * section's real height once it has been drawn, so the scrollbar and anchors stay steady. The first
+ * sections of each page, the sticky ones and the small bands are left out.
+ */
+[data-zone="milestone"]
+  :is(
+    [data-section^="z2.home."]:not([data-section="z2.home.hero"]):not(
+        [data-section="z2.home.trust"]
+      ):not([data-section="z2.home.ceremonies"]),
+    [data-section="z2.services.care"],
+    [data-section="z2.services.stay"],
+    [data-section="z2.services.options"],
+    [data-section="z2.services.gallery-cards"],
+    [data-section="z2.services.process"],
+    [data-section="z2.services.faq"],
+    [data-section="z2.services.cta"],
+    [data-section="z2.works.families"],
+    [data-section="z2.works.stories"],
+    [data-section="z2.works.cta"],
+    [data-section="z2.about.ceremonies"],
+    [data-section="z2.about.values"],
+    [data-section="z2.about.why"],
+    [data-section="z2.about.cta"],
+    [data-section="z2.contact.map"],
+    [data-section="z2.faqs.cta"]
+  ) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 40rem;
+}

@@ -6,7 +6,7 @@ import { SectionHeader } from "@/components/sections/SectionHeader";
 import { Heading } from "@/components/ui/Heading";
 import { Section, type SectionVariant } from "@/components/ui/Section";
 import styles from "./JourneyTimeline.module.css";
-import { useScrollProgress } from "./useScrollProgress";
+import { useScrollProgress } from "@/components/motion/useScrollProgress";
 
 type Step = { title: string; text: string };
 

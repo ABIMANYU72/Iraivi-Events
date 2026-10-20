@@ -285,12 +285,13 @@ test.describe("cards, headings and images", () => {
     await expect(
       page.locator('[data-section="z2.home.moments"] .image-frame').first(),
     ).toBeVisible();
-    // The trust photo's scalloped frame: four decorative strips around the image
+    // The trust photo's scalloped frame: four decorative strips around the image. The picture sits in a
+    // curtain wrapper inside the frame's inner box, so the strips are siblings of the second div up.
     const trust = page.getByRole("img", { name: "Trusted for 60th and 80th ceremonies" });
     await expect(trust).toBeVisible();
     expect(
       await trust
-        .locator("xpath=ancestor::div[1]/following-sibling::*[local-name()='svg']")
+        .locator("xpath=ancestor::div[2]/following-sibling::*[local-name()='svg']")
         .count(),
     ).toBe(4);
   });

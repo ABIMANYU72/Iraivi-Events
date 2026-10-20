@@ -1,0 +1,8 @@
+.band {
+  padding-block: var(--space-8);
+  overflow: hidden;
+}
+.inner {
+  position: relative;
+  z-index: 1;
+}

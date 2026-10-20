@@ -154,3 +154,19 @@ The main site's pages are composed from `src/components/zone1/` (page-specific p
   Parallax and tilt are desktop-with-mouse only.
 - **Section data.** Illustration choice for a case study comes from `sceneForSlug()` in
   `src/lib/caseStudyCards.ts`, so a card and its detail page always show the same scene.
+
+## Zone 2 page design (Phase 3)
+
+Zone 2 pages are composed from `src/components/milestone/` (page-specific parts) plus shared sections, following
+the same rules as Zone 1 (one component per section ID with a `section` prop, opt-in variants on shared
+components, server components by default). Zone 2 specifics:
+
+- **Real photos through the manifest.** Photos come from `src/content/milestone/image-manifest.json` through
+  `ManifestPicture`; a gallery caption can exist in both levels, so pages pick the first entry whose photo is in the
+  manifest and skip the rest.
+- **One closing band.** `MilestoneCta` replaces the old `CtaBand` + `ContactAside` pair on every Zone 2 page (form on
+  the right, phone and address on the left, the contact photo as a soft overlay).
+- **Scroll-linked parts share a hook.** `useScrollProgress` (in `motion`) drives the Zone 1 stepper and timeline and the
+  Zone 2 diya process; reduced motion sets the progress to 1 so everything is simply lit.
+- **Deferred rendering.** Sections far below the first screen carry `content-visibility: auto` (a global rule keyed on
+  `data-section`, so a section can be added to or removed from the list without touching its component).

@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useState, type CSSProperties } from "react";
 import { Button } from "@/components/ui/Button";
 import { requestEnquiryPrefill } from "@/lib/enquiryPrefill";
 import styles from "./PackageSelector.module.css";
@@ -28,6 +28,8 @@ type PackageSelectorProps = {
   messagePrefix: string;
   /** Value to select in the enquiry form when the visitor has not chosen a ceremony yet */
   fallbackEventType: string;
+  /** The Services page gives the selector more room */
+  wide?: boolean;
 };
 
 export function fillSummary(
@@ -52,7 +54,19 @@ function RadioGroup({ name, legend, options, value, onChange }: GroupProps) {
   return (
     <fieldset className={styles.group}>
       <legend className={styles.legend}>{legend}</legend>
-      <div className={styles.options}>
+      <div
+        className={styles.options}
+        style={
+          {
+            "--count": options.length,
+            "--index": Math.max(
+              0,
+              options.findIndex((option) => option.id === value),
+            ),
+          } as CSSProperties
+        }
+      >
+        <span className={styles.slider} aria-hidden="true" />
         {options.map((option) => (
           <label key={option.id} className={styles.option}>
             <input
@@ -97,59 +111,69 @@ export function PackageSelector(props: PackageSelectorProps) {
   }
 
   return (
-    <div className={styles.selector}>
-      <RadioGroup
-        name={`${uid}-guests`}
-        legend={props.groupLabels.guests}
-        options={props.guests}
-        value={guestId}
-        onChange={setGuestId}
-      />
-      <RadioGroup
-        name={`${uid}-kaalam`}
-        legend={props.groupLabels.kaalam}
-        options={props.kaalam}
-        value={kaalamId}
-        onChange={setKaalamId}
-      />
-      <RadioGroup
-        name={`${uid}-service`}
-        legend={props.groupLabels.service}
-        options={props.services}
-        value={serviceId}
-        onChange={setServiceId}
-      />
+    <div className={styles.selector} data-wide={props.wide ? "true" : "false"}>
+      <div className={styles.groups}>
+        <RadioGroup
+          name={`${uid}-guests`}
+          legend={props.groupLabels.guests}
+          options={props.guests}
+          value={guestId}
+          onChange={setGuestId}
+        />
+        <RadioGroup
+          name={`${uid}-kaalam`}
+          legend={props.groupLabels.kaalam}
+          options={props.kaalam}
+          value={kaalamId}
+          onChange={setKaalamId}
+        />
+        <RadioGroup
+          name={`${uid}-service`}
+          legend={props.groupLabels.service}
+          options={props.services}
+          value={serviceId}
+          onChange={setServiceId}
+        />
+      </div>
 
-      <div className={styles.result}>
-        {props.resultHeading ? <p className={styles.resultHeading}>{props.resultHeading}</p> : null}
-        <p
-          className={styles.summary}
-          role="status"
-          aria-live="polite"
-          data-testid="package-summary"
-        >
-          {summary}
-        </p>
-        {props.resultBody ? <p className={styles.resultBody}>{props.resultBody}</p> : null}
-        {props.pricingLine ? (
-          <p className={styles.price} data-testid="package-price">
-            {props.pricingLine}
+      <div className={styles.ticket}>
+        <div className={styles.result}>
+          {/* A brief gold glow each time the selection changes */}
+          <span key={summary} className={styles.glow} aria-hidden="true" />
+          {props.resultHeading ? (
+            <p className={styles.resultHeading}>{props.resultHeading}</p>
+          ) : null}
+          <p
+            className={styles.summary}
+            role="status"
+            aria-live="polite"
+            data-testid="package-summary"
+          >
+            <span key={summary} className={styles.fade}>
+              {summary}
+            </span>
           </p>
-        ) : null}
-        {inclusionList.length > 0 ? (
-          <div>
-            {props.inclusionsHeading ? (
-              <p className={styles.incHeading}>{props.inclusionsHeading}</p>
-            ) : null}
-            <ul className={styles.inclusions}>
-              {inclusionList.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-        ) : null}
-        <Button onClick={onAsk}>{props.buttonLabel}</Button>
-        <p className={styles.footnote}>{props.footnote}</p>
+          {props.resultBody ? <p className={styles.resultBody}>{props.resultBody}</p> : null}
+          {props.pricingLine ? (
+            <p className={styles.price} data-testid="package-price">
+              {props.pricingLine}
+            </p>
+          ) : null}
+          {inclusionList.length > 0 ? (
+            <div>
+              {props.inclusionsHeading ? (
+                <p className={styles.incHeading}>{props.inclusionsHeading}</p>
+              ) : null}
+              <ul className={styles.inclusions}>
+                {inclusionList.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+          <Button onClick={onAsk}>{props.buttonLabel}</Button>
+          <p className={styles.footnote}>{props.footnote}</p>
+        </div>
       </div>
     </div>
   );

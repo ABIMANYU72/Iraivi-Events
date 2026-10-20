@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Accordion } from "@/components/ui/Accordion";
 import { Button } from "@/components/ui/Button";
 import { Section, type SectionVariant } from "@/components/ui/Section";
@@ -17,6 +18,8 @@ type FaqTeaserProps = {
   layout?: "stacked" | "split";
   /** Section ID from docs/Content.md */
   section?: string;
+  /** Drawn above the heading in the split layout instead of the question mark (Zone 2 uses a temple bell) */
+  icon?: ReactNode;
 };
 
 export function FaqTeaser({
@@ -28,6 +31,7 @@ export function FaqTeaser({
   variant = "ivory",
   layout = "stacked",
   section,
+  icon,
 }: FaqTeaserProps) {
   if (items.length === 0) return null;
   const accordion = (
@@ -46,9 +50,13 @@ export function FaqTeaser({
       <Section variant={variant} labelledBy="faq-teaser-heading" dataSection={section}>
         <div className={styles.split}>
           <div className={styles.left}>
-            <span className={styles.question} aria-hidden="true">
-              ?
-            </span>
+            {icon ? (
+              <div className={styles.iconSlot}>{icon}</div>
+            ) : (
+              <span className={styles.question} aria-hidden="true">
+                ?
+              </span>
+            )}
             <SectionHeader id="faq-teaser-heading" heading={heading} align="start" />
             <Button href={href} variant="secondary" arrow>
               {linkLabel}

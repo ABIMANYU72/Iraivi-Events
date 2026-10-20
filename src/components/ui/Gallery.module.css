@@ -78,3 +78,94 @@
   color: var(--color-on-primary);
   text-align: center;
 }
+
+/* Masonry: columns, with the crop heights varied so the rows do not line up */
+.grid[data-layout="masonry"] {
+  display: block;
+  column-count: 2;
+  column-gap: var(--space-3);
+}
+@media (min-width: 48rem) {
+  .grid[data-layout="masonry"] {
+    column-count: 3;
+  }
+}
+@media (min-width: 64rem) {
+  .grid[data-layout="masonry"] {
+    column-count: 4;
+  }
+}
+.grid[data-layout="masonry"] > li {
+  break-inside: avoid;
+  margin-bottom: var(--space-4);
+}
+.grid[data-layout="masonry"] .thumb {
+  aspect-ratio: 3 / 2;
+}
+.grid[data-layout="masonry"] > li:nth-child(5n + 2) .thumb {
+  aspect-ratio: 4 / 5;
+}
+.grid[data-layout="masonry"] > li:nth-child(5n + 4) .thumb {
+  aspect-ratio: 1 / 1;
+}
+.grid[data-layout="masonry"] > li:nth-child(5n) .thumb {
+  aspect-ratio: 4 / 5;
+}
+
+/* Number badge in the corner of a thumbnail (a sibling of the button, so the button's name stays its label) */
+.grid > li {
+  position: relative;
+}
+.badge {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  display: grid;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  padding-inline: 0.4rem;
+  place-items: center;
+  background: var(--color-accent);
+  border-radius: 999px;
+  color: var(--color-primary-dark);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.counter {
+  position: absolute;
+  top: var(--space-4);
+  left: var(--space-4);
+  margin: 0;
+  padding: 0.15rem 0.8rem;
+  background: var(--color-background);
+  border-radius: 999px;
+  color: var(--color-primary);
+  font-size: var(--text-small);
+  font-weight: 700;
+}
+
+/* The picture grows from its thumbnail (transform only), and the overlay fades in */
+@keyframes lightbox-grow {
+  from {
+    transform: translate3d(var(--from-x, 0), var(--from-y, 0), 0) scale(var(--from-scale, 0.9));
+    opacity: 0.4;
+  }
+}
+@keyframes lightbox-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .overlay {
+    animation: lightbox-fade var(--dur-base) ease both;
+  }
+  .figure[data-grow="true"] {
+    animation: lightbox-grow var(--dur-slow) var(--ease-out) both;
+  }
+}
+.figure {
+  touch-action: pan-y;
+}

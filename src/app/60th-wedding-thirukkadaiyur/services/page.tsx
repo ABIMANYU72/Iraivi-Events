@@ -1,21 +1,31 @@
 import type { Metadata } from "next";
+import { GopuramSkyline } from "@/components/graphics/GopuramSkyline";
+import { TempleBell } from "@/components/graphics/TempleBell";
 import { ArrangementOptions } from "@/components/milestone/ArrangementOptions";
-import { ContactAside } from "@/components/milestone/ContactAside";
-import { PrefillButton } from "@/components/ui/PrefillButton";
+import { CareTimeline } from "@/components/milestone/CareTimeline";
+import { CeremonyBlock } from "@/components/milestone/CeremonyBlock";
+import { DiyaProcess } from "@/components/milestone/DiyaProcess";
+import { GalleryCards } from "@/components/milestone/GalleryCards";
+import { MilestoneCta } from "@/components/milestone/MilestoneCta";
+import { StayMosaic } from "@/components/milestone/StayMosaic";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { CtaBand } from "@/components/sections/CtaBand";
-import { InfoBand } from "@/components/sections/InfoBand";
-import { ProcessSteps } from "@/components/sections/ProcessSteps";
-import { SectionHeader } from "@/components/sections/SectionHeader";
-import { Button } from "@/components/ui/Button";
-import { Heading } from "@/components/ui/Heading";
+import { FaqTeaser } from "@/components/sections/FaqTeaser";
+import { PageHero } from "@/components/sections/PageHero";
 import { ManifestPicture } from "@/components/ui/ManifestPicture";
-import { Section } from "@/components/ui/Section";
+import { PrefillButton } from "@/components/ui/PrefillButton";
 import { MILESTONE_BASE } from "@/config/milestone";
+import { milestoneFaqs } from "@/content/milestone/faqs";
+import {
+  basicGallery,
+  gallery,
+  galleryAltPrefix,
+  premiumGallery,
+  type GalleryEntry,
+} from "@/content/milestone/gallery";
 import { milestoneCeremonies, milestoneHome, milestoneProcess } from "@/content/milestone/home";
-import { milestoneEnquiry } from "@/content/milestone/enquiry";
 import { milestoneServices as services } from "@/content/milestone/services";
 import { buildMilestoneBreadcrumb } from "@/lib/jsonld/milestoneBreadcrumb";
+import { hasManifestImage } from "@/lib/milestoneImages";
 import { buildMetadata } from "@/lib/seo";
 import { t } from "@/lib/utils";
 import { zoneHref } from "@/lib/zoneHref";
@@ -27,7 +37,36 @@ export const metadata: Metadata = buildMetadata({
   path: `${MILESTONE_BASE}/services`,
 });
 
+/** The gallery photo shown in the arch for each ceremony (chosen for the look, not for the caption). */
+const CEREMONY_PHOTOS: Record<string, string> = {
+  shashtiapthapoorthi: "gallery/premium/03.webp",
+  "bheema-ratha-shanthi": "gallery/premium/08.webp",
+  sadabishekam: "gallery/basic/12.webp",
+};
+
+function altFor(entry: GalleryEntry): string {
+  return `${t(galleryAltPrefix[entry.level])}: ${t(entry.caption)}`;
+}
+
 export default function MilestoneServicesPage() {
+  const featuredFaqs = milestoneFaqs
+    .filter((faq) => faq.featured)
+    .map((faq) => ({ id: faq.id, question: t(faq.question), answer: t(faq.answer) }));
+
+  // Stay and meals: each chip is a real gallery caption, shown with its own photo
+  const stayTiles = services.stay.chips.flatMap((chip) => {
+    const label = t(chip);
+    // A caption can appear in both levels; use the first one whose photo is available
+    const entry = gallery.find((item) => t(item.caption) === label && hasManifestImage(item.file));
+    return entry ? [{ file: entry.file, alt: altFor(entry), label }] : [];
+  });
+
+  const collage = (entries: GalleryEntry[]) =>
+    entries
+      .filter((entry) => hasManifestImage(entry.file))
+      .slice(0, 3)
+      .map((entry) => ({ file: entry.file, alt: altFor(entry), caption: t(entry.caption) }));
+
   return (
     <>
       <JsonLd
@@ -35,99 +74,98 @@ export default function MilestoneServicesPage() {
           { name: services.seo.title, path: `${MILESTONE_BASE}/services` },
         ])}
       />
-      <Section variant="sandal" labelledBy="services-title" narrow>
-        <SectionHeader
-          id="services-title"
-          level={1}
-          ornament
-          heading={t(services.title)}
-          subheading={t(services.intro)}
-        />
-      </Section>
+      <PageHero
+        section="z2.services.hero"
+        id="services-title"
+        title={t(services.title)}
+        intro={t(services.intro)}
+        decor="kolam"
+        chips={milestoneCeremonies.map((ceremony) => ({
+          label: t(ceremony.tag),
+          href: `#${ceremony.id}`,
+        }))}
+        strip={
+          <div className={styles.skyline} aria-hidden="true">
+            <div>
+              <GopuramSkyline layer={2} />
+            </div>
+          </div>
+        }
+      />
 
-      {milestoneCeremonies.map((ceremony, index) => (
-        <Section
-          key={ceremony.id}
-          id={ceremony.id}
-          variant={index % 2 === 0 ? "ivory" : "sandal"}
-          labelledBy={`${ceremony.id}-heading`}
-          narrow
-        >
-          <p className={styles.tag}>{t(ceremony.tag)}</p>
-          <Heading level={2} id={`${ceremony.id}-heading`}>
-            {t(ceremony.title)}
-          </Heading>
-          <p>{t(ceremony.text)}</p>
-          <Heading level={3} size={3}>
-            {t(services.coversHeading)}
-          </Heading>
-          <ul className={styles.list}>
-            {services.covers.map((item) => (
-              <li key={t(item)}>{t(item)}</li>
-            ))}
-          </ul>
-          <p>{t(services.customsLine)}</p>
-          <PrefillButton
-            label={t(services.planButton)}
-            prefill={{ eventType: t(ceremony.eventType) }}
+      {milestoneCeremonies.map((ceremony, index) => {
+        const file = CEREMONY_PHOTOS[ceremony.id];
+        const entry = file ? gallery.find((item) => item.file === file) : undefined;
+        return (
+          <CeremonyBlock
+            key={ceremony.id}
+            id={ceremony.id}
+            tag={t(ceremony.tag)}
+            title={t(ceremony.title)}
+            text={t(ceremony.text)}
+            coversHeading={t(services.coversHeading)}
+            covers={services.covers.map((item) => t(item))}
+            customsLine={t(services.customsLine)}
+            action={
+              <PrefillButton
+                label={t(services.planButton)}
+                prefill={{ eventType: t(ceremony.eventType) }}
+              />
+            }
+            image={
+              entry && hasManifestImage(entry.file)
+                ? { file: entry.file, alt: altFor(entry) }
+                : undefined
+            }
+            imageFirst={index % 2 === 1}
+            variant={index % 2 === 0 ? "ivory" : "sandal"}
           />
-        </Section>
-      ))}
+        );
+      })}
 
-      <InfoBand
+      <CareTimeline
         section="z2.services.care"
         id="care-heading"
         heading={t(services.care.heading)}
-        ornament
         items={services.care.items.map((item) => ({ title: t(item.title), text: t(item.text) }))}
         variant="sandal"
       />
 
-      <InfoBand
+      <StayMosaic
         section="z2.services.stay"
         id="stay-heading"
         heading={t(services.stay.heading)}
-        ornament
         text={t(services.stay.text)}
-        chips={services.stay.chips.map((chip) => t(chip))}
+        tiles={stayTiles}
         variant="ivory"
-        narrow
       />
 
       <ArrangementOptions
+        section="z2.services.options"
+        wide
         variant="sandal"
         id="arrangement-heading"
         heading={t(services.arrangementHeading)}
       />
 
-      <Section
+      <GalleryCards
+        section="z2.services.gallery-cards"
+        id="gallery-block-heading"
+        heading={t(services.gallery.heading)}
+        text={t(services.gallery.text)}
         variant="ivory"
-        labelledBy="gallery-block-heading"
-        dataSection="z2.services.gallery-cards"
-      >
-        <SectionHeader
-          id="gallery-block-heading"
-          ornament
-          heading={t(services.gallery.heading)}
-          subheading={t(services.gallery.text)}
-        />
-        <ul className={styles.cards}>
-          {services.gallery.cards.map((card) => (
-            <li key={card.id} className={`card-surface ${styles.card}`}>
-              <Heading level={3} size={3}>
-                {t(card.title)}
-              </Heading>
-              <p>{t(card.text)}</p>
-              <Button href={zoneHref("milestone", card.path)} variant="secondary">
-                {t(card.linkLabel)}
-              </Button>
-            </li>
-          ))}
-        </ul>
-      </Section>
+        cards={services.gallery.cards.map((card) => ({
+          id: card.id,
+          title: t(card.title),
+          text: t(card.text),
+          linkLabel: t(card.linkLabel),
+          href: zoneHref("milestone", card.path),
+          thumbs: collage(card.id === "premium" ? premiumGallery : basicGallery),
+        }))}
+      />
 
-      <ProcessSteps
-        ornament
+      <DiyaProcess
+        section="z2.services.process"
         heading={t(milestoneProcess.heading)}
         subheading={t(milestoneProcess.subheading)}
         variant="sandal"
@@ -143,22 +181,23 @@ export default function MilestoneServicesPage() {
           ),
         }))}
       />
-      <CtaBand
-        ornament
-        showGuestCount
-        copy={milestoneEnquiry.copy}
+
+      <FaqTeaser
+        section="z2.services.faq"
+        layout="split"
+        icon={<TempleBell size={52} />}
+        heading={t(milestoneHome.faqTeaser.heading)}
+        linkLabel={t(milestoneHome.faqTeaser.linkLabel)}
+        href={zoneHref("milestone", "/faqs")}
+        items={featuredFaqs}
+        variant="ivory"
+      />
+
+      <MilestoneCta
+        section="z2.services.cta"
         heading={t(services.cta.heading)}
         text={t(services.cta.text)}
         source={services.cta.source}
-        eventTypeOptions={milestoneEnquiry.eventTypeOptions.map((option) => t(option))}
-        aside={
-          <ContactAside
-            image={{
-              file: milestoneHome.contact.image.file,
-              alt: t(milestoneHome.contact.image.alt),
-            }}
-          />
-        }
       />
     </>
   );

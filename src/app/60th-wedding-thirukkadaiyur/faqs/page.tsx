@@ -1,18 +1,16 @@
 import type { Metadata } from "next";
-import { ContactAside } from "@/components/milestone/ContactAside";
+import { GopuramSkyline } from "@/components/graphics/GopuramSkyline";
+import { MilestoneCta } from "@/components/milestone/MilestoneCta";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { CtaBand } from "@/components/sections/CtaBand";
-import { FaqList } from "@/components/sections/FaqList";
-import { SectionHeader } from "@/components/sections/SectionHeader";
-import { Section } from "@/components/ui/Section";
+import { PageHero } from "@/components/sections/PageHero";
+import { DEVOTIONAL_ICONS } from "@/components/zone1/FaqCategoryNav";
+import { FaqGroups } from "@/components/zone1/FaqGroups";
 import { MILESTONE_BASE } from "@/config/milestone";
-import { milestoneEnquiry } from "@/content/milestone/enquiry";
 import {
   milestoneFaqCategories,
   milestoneFaqPage as faqPage,
   milestoneFaqs,
 } from "@/content/milestone/faqs";
-import { milestoneHome } from "@/content/milestone/home";
 import { buildFaqJsonLd } from "@/lib/jsonld/faq";
 import { buildMilestoneBreadcrumb } from "@/lib/jsonld/milestoneBreadcrumb";
 import { buildMetadata } from "@/lib/seo";
@@ -41,32 +39,30 @@ export default function MilestoneFaqsPage() {
           buildMilestoneBreadcrumb([{ name: faqPage.seo.title, path: `${MILESTONE_BASE}/faqs` }]),
         ]}
       />
-      <Section variant="ivory" labelledBy="faqs-title" narrow>
-        <SectionHeader
-          id="faqs-title"
-          level={1}
-          ornament
-          heading={t(faqPage.title)}
-          subheading={t(faqPage.intro)}
-        />
-        <FaqList groups={groups} />
-      </Section>
-      <CtaBand
-        ornament
-        showGuestCount
-        copy={milestoneEnquiry.copy}
+      <PageHero
+        section="z2.faqs.hero"
+        id="faqs-title"
+        title={t(faqPage.title)}
+        intro={t(faqPage.intro)}
+        decor="kolam"
+        strip={
+          <div aria-hidden="true">
+            <GopuramSkyline layer={2} />
+          </div>
+        }
+      />
+      <FaqGroups
+        section="z2.faqs.groups"
+        label={t(faqPage.title)}
+        groups={groups}
+        icons={DEVOTIONAL_ICONS}
+        variant="ivory"
+      />
+      <MilestoneCta
+        section="z2.faqs.cta"
         heading={t(faqPage.cta.heading)}
         text={t(faqPage.cta.text)}
         source={faqPage.cta.source}
-        eventTypeOptions={milestoneEnquiry.eventTypeOptions.map((option) => t(option))}
-        aside={
-          <ContactAside
-            image={{
-              file: milestoneHome.contact.image.file,
-              alt: t(milestoneHome.contact.image.alt),
-            }}
-          />
-        }
       />
     </>
   );

@@ -1,0 +1,70 @@
+.grid {
+  display: grid;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.item {
+  display: flex;
+}
+.card {
+  position: relative;
+  display: grid;
+  flex: 1;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-2) var(--space-4);
+  align-items: start;
+  margin: 0;
+  padding: var(--space-6);
+  overflow: hidden;
+}
+.mark {
+  position: absolute;
+  top: -0.5rem;
+  right: var(--space-4);
+  color: var(--color-accent);
+  font-family: var(--font-heading);
+  font-size: 7rem;
+  line-height: 1;
+  opacity: 0.25;
+  pointer-events: none;
+}
+.photo {
+  grid-row: span 2;
+  width: 5.5rem;
+  height: 5.5rem;
+  overflow: hidden;
+  border: 3px solid var(--color-accent);
+  border-radius: 50%;
+}
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.card blockquote {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+.card figcaption {
+  grid-column: 2;
+  color: var(--color-primary);
+  font-weight: 700;
+}
+@media (min-width: 48rem) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-8) var(--space-6);
+  }
+  /* Two rows, the second column a little lower */
+  .item:nth-child(even) {
+    margin-top: var(--space-8);
+  }
+  .grid {
+    padding-bottom: var(--space-8);
+  }
+}

@@ -59,3 +59,77 @@
 .archBadge {
   flex: none;
 }
+
+/* Zone 2: medallions over a slow sunburst, scalloped edge above */
+.medWave {
+  background: var(--color-background);
+  color: var(--color-surface);
+  line-height: 0;
+}
+.medWave[data-variant="ivory"] {
+  background: var(--color-surface);
+  color: var(--color-background);
+}
+.medSection {
+  overflow: hidden;
+}
+.mandala {
+  inset: auto 0 -22rem;
+  top: auto;
+  bottom: -22rem;
+  height: 44rem;
+  color: var(--color-accent);
+}
+.medContent {
+  position: relative;
+  z-index: 1;
+}
+.discs {
+  display: flex;
+  justify-content: center;
+  margin-block: var(--space-8);
+}
+.disc {
+  display: grid;
+  width: 7.5rem;
+  height: 7.5rem;
+  flex: none;
+  place-items: center;
+  margin-inline: -0.9rem;
+  background: var(--color-background);
+  border: 3px solid var(--color-accent);
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 5px var(--color-surface),
+    inset 0 0 0 7px var(--color-accent),
+    var(--shadow-soft);
+  color: var(--color-primary);
+}
+@media (min-width: 40rem) {
+  .disc {
+    width: 9.5rem;
+    height: 9.5rem;
+    margin-inline: -1.5rem;
+  }
+}
+.medGrid {
+  display: grid;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+@media (min-width: 48rem) {
+  .medGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-8);
+  }
+}
+.medItem > h3 {
+  margin-bottom: var(--space-2);
+}
+.medItem > p {
+  max-width: 22rem;
+  margin: 0 auto;
+}

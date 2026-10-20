@@ -30,7 +30,7 @@ export function ContactQuick({ section, label, cards }: ContactQuickProps) {
   if (cards.length === 0) return null;
   return (
     <Section variant="sandal" dataSection={section} className={styles.section}>
-      <ul className={styles.row} aria-label={label}>
+      <ul className={styles.row} aria-label={label} data-count={cards.length}>
         {cards.map((card) => (
           <li
             key={card.id}

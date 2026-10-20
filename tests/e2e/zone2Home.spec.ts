@@ -38,7 +38,8 @@ test.describe("zone 2 home", () => {
     );
     await expect(page.getByText("Google 4.8 ★")).toBeVisible();
     for (const text of ["15+", "250+", "100%"]) {
-      await expect(page.getByText(text, { exact: true })).toBeVisible();
+      // each figure is in the page twice: the counting one and the full value for screen readers
+      await expect(page.getByText(text, { exact: true }).first()).toBeVisible();
     }
   });
 

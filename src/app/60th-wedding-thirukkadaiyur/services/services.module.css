@@ -1,33 +1,17 @@
-.tag {
-  margin-bottom: var(--space-2);
-  color: var(--color-accent-text);
-  font-size: var(--text-small);
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+/* The skyline under the title rises 20px as the page loads (transform only) */
+.skyline {
+  width: min(100%, 72rem);
+  margin-inline: auto;
+  overflow: hidden;
 }
-.list {
-  margin: 0 0 var(--space-6);
-  padding-left: 1.25rem;
-}
-.cards {
-  display: grid;
-  gap: var(--space-6);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-@media (min-width: 48rem) {
-  .cards {
-    grid-template-columns: repeat(2, 1fr);
+@keyframes rise {
+  from {
+    transform: translate3d(0, 20px, 0);
+    opacity: 0.6;
   }
 }
-.card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: var(--space-6);
-}
-.card > :last-child {
-  margin-top: auto;
+@media (prefers-reduced-motion: no-preference) {
+  .skyline > div {
+    animation: rise var(--dur-hero) var(--ease-out) both;
+  }
 }

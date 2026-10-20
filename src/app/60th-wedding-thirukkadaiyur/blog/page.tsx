@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { GopuramSkyline } from "@/components/graphics/GopuramSkyline";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { PageHero } from "@/components/sections/PageHero";
 import { PostList } from "@/components/sections/PostList";
-import { SectionHeader } from "@/components/sections/SectionHeader";
 import { Section } from "@/components/ui/Section";
 import { MILESTONE_BASE } from "@/config/milestone";
 import { isBlogEnabled } from "@/config/navigation";
@@ -31,16 +32,26 @@ export default function MilestoneBlogIndexPage() {
           { name: milestoneBlog.seo.title, path: `${MILESTONE_BASE}/blog` },
         ])}
       />
-      <Section variant="sandal" labelledBy="blog-title">
-        <SectionHeader
-          id="blog-title"
-          level={1}
-          ornament
-          heading={t(milestoneBlog.title)}
-          subheading={t(milestoneBlog.intro)}
-        />
+      <PageHero
+        section="z2.blog.hero"
+        id="blog-title"
+        title={t(milestoneBlog.title)}
+        intro={t(milestoneBlog.intro)}
+        decor="kolam"
+        strip={
+          <div aria-hidden="true">
+            <GopuramSkyline layer={2} />
+          </div>
+        }
+      />
+      <Section variant="sandal">
         {posts.length > 0 ? (
-          <PostList posts={posts.map((post) => toPostCard(post, "milestone"))} />
+          <PostList
+            featuredFirst
+            rich
+            sections={{ featured: "z2.blog.featured", list: "z2.blog.list" }}
+            posts={posts.map((post) => toPostCard(post, "milestone"))}
+          />
         ) : (
           <p className={styles.empty}>{t(milestoneBlog.emptyState)}</p>
         )}

@@ -63,3 +63,31 @@
     transition: none;
   }
 }
+
+/* Zone 2: numbered nodes, and a diya beside the last step that comes alight when the form is complete */
+.panel[data-numbered="true"] .node {
+  display: grid;
+  place-items: center;
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.lamp {
+  position: absolute;
+  top: -0.35rem;
+  right: 0;
+  opacity: 0.35;
+  filter: grayscale(1);
+  transition:
+    opacity var(--dur-slow) ease,
+    filter var(--dur-slow) ease;
+}
+.panel[data-stage="3"] .lamp {
+  opacity: 1;
+  filter: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lamp {
+    transition: none;
+  }
+}

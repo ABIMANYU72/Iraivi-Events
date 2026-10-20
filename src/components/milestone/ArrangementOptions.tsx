@@ -19,6 +19,10 @@ type ArrangementOptionsProps = {
   id?: string;
   /** Overrides the default heading text */
   heading?: string;
+  /** Section ID from docs/Content.md, for example "z2.home.arrangements" */
+  section?: string;
+  /** The Services page gives the selector more room */
+  wide?: boolean;
 };
 
 /** The "Ceremony Arrangement Options" section, shared by the home and services pages. */
@@ -26,6 +30,8 @@ export function ArrangementOptions({
   variant = "sandal",
   id = "arrangements-heading",
   heading,
+  section,
+  wide = false,
 }: ArrangementOptionsProps) {
   const copy = packageCopy;
   const resolvedInclusions = Object.fromEntries(
@@ -35,7 +41,7 @@ export function ArrangementOptions({
   const fallback = options[options.length - 1];
 
   return (
-    <Section variant={variant} labelledBy={id}>
+    <Section variant={variant} labelledBy={id} dataSection={section}>
       <SectionHeader
         id={id}
         heading={heading ?? t(copy.heading)}
@@ -43,6 +49,7 @@ export function ArrangementOptions({
         ornament
       />
       <PackageSelector
+        wide={wide}
         guests={guestOptions.map((o) => ({
           id: o.id,
           label: t(o.label),

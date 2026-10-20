@@ -1,0 +1,28 @@
+.wipe {
+  position: relative;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--color-surface);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform var(--dur-hero) var(--ease-in-out);
+  pointer-events: none;
+}
+.wipe[data-direction="up"] .curtain {
+  transform: scaleY(0);
+  transform-origin: top center;
+}
+.wipe[data-state="hidden"] .curtain {
+  transform: scale(1);
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .curtain {
+    display: none;
+  }
+}

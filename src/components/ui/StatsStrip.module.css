@@ -24,3 +24,19 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
+
+/* Slim band: the three figures spread across the width and centred */
+.strip[data-layout="band"] {
+  justify-content: space-around;
+  margin: 0;
+  text-align: center;
+}
+.strip[data-layout="band"] .item {
+  align-items: center;
+}
+.strip[data-layout="band"] .value {
+  color: var(--color-on-primary);
+}
+.strip[data-layout="band"] .label {
+  color: var(--color-accent);
+}

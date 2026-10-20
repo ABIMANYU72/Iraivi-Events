@@ -331,3 +331,69 @@ What the phase cost in JavaScript and what was done about it:
 - The hero heading only moves (a transform), it never fades, so the largest paint is never held back.
 - Page-specific client components (`zone1/*`) are imported by the pages that use them, never through an index
   file.
+
+---
+
+## After the Zone 2 pages (Phase 3)
+
+Run after the Zone 2 (Milestone Weddings) pages were redesigned: home, services, our works (gallery), about,
+contact, blog and FAQs. Same method as above (production build with `SITE_INDEXABLE=true`, Chrome, mobile
+emulation, Lighthouse). Two full passes over all 23 pages on the final build; the table shows both runs as
+"first, second".
+
+| Page                                     | Performance | Accessibility | Best practices | SEO |
+| ---------------------------------------- | ----------- | ------------- | -------------- | --- |
+| `/`                                      | 92, 93      | 100           | 100            | 100 |
+| `/services`                              | 92, 92      | 100           | 100            | 100 |
+| `/ourworks`                              | 94, 94      | 100           | 100            | 100 |
+| `/ourworks/sample-60th-wedding-ceremony` | 93, 93      | 100           | 100            | 100 |
+| `/aboutus`                               | 93, 93      | 100           | 100            | 100 |
+| `/contactus`                             | 95, 95      | 100           | 100            | 100 |
+| `/blog`                                  | 96, 96      | 100           | 100            | 100 |
+| `/blog/choosing-an-event-planner`        | 96, 96      | 100           | 100            | 100 |
+| `/faqs`                                  | 92, 93      | 100           | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur`           | 87, 89      | 100           | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/services`  | 95, 92      | 100           | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/ourworks`  | 90, 91      | 100           | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/aboutus`   | 90, 89      | 100           | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/contactus` | 95, 95      | 100           | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/blog`      | 96, 96      | 100           | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/faqs`      | 93, 93      | 100           | 100            | 100 |
+| `/weddings`                              | 92, 93      | 100           | 100            | 100 |
+| `/weddings/services`                     | 94, 94      | 100           | 100            | 100 |
+| `/weddings/ourworks`                     | 94, 94      | 100           | 100            | 100 |
+| `/weddings/aboutus`                      | 95, 95      | 100           | 100            | 100 |
+| `/weddings/contactus`                    | 95, 95      | 100           | 100            | 100 |
+| `/weddings/blog`                         | 96, 96      | 100           | 100            | 100 |
+| `/weddings/faqs`                         | 94, 92      | 100           | 100            | 100 |
+
+Every Zone 1 and Zone 3 page is 92 or higher on both runs, accessibility, best practices and SEO are 100 on every
+page, and CLS is 0.000 where it was measured in detail (an e2e test also keeps layout shift under 0.05 on every
+Zone 2 page). **Two Zone 2 pages are below 90 on mobile in at least one run: the home page (87 and 89) and About
+(90 and 89).** The gallery (90 and 91), services, contact, blog and FAQs are at or above 90.
+
+These are the pages that were already on the line before this phase (home 89 to 96 and the gallery 86 to 95 in
+the Phase 1 report), and this phase made the home page heavier. On the home page the largest paint is the hero
+photo and is slow in Lighthouse's throttled model (about 3.5 s) while first paint, blocking time (under 80 ms),
+layout shift (0.000) and speed index are all good. Removing every section below the trust band left the home
+page's largest paint at about 3.2 s, so most of it comes from the hero and the page's stylesheets (about 19 KB of
+CSS, which Lighthouse counts as render blocking), not from the sections lower down.
+
+What was done to keep them as high as possible:
+
+- `content-visibility: auto` on the sections far below the first screen of every Zone 2 page
+  (`src/styles/surfaces.css`). On the home page this cut the transferred weight in the Lighthouse run from about
+  1060 KB to about 490 KB and the style and layout work from about 1040 ms to about 685 ms.
+- The hero photo (and the About photo) now ask for `fetchPriority="high"` with eager loading, which is what Next 16
+  recommends (the older `priority` prop only adds a preload, and Lighthouse reported the photo as a low-priority
+  request). Lighthouse's "LCP request discovery" check passes now; the gallery went from 87 to 90 and above.
+- Half the marigold petals on phones, the sunburst hidden on phones, parallax and tilt desktop-only (as before),
+  and the hero photo's slow zoom is a single 20 s run, not a loop.
+- Every image except the hero is lazy; the gallery's first row (four pictures) is eager and the rest lazy, as
+  an e2e test checks. The gallery's number badges sit outside the picture buttons so a button's name is its label.
+- No new dependency; the tabs, sticky stack, ticket, ribbons and timelines are CSS and a few small client
+  components.
+
+Ideas if every Zone 2 page must be above 90 (not done, because each changes more than this phase's brief): inline
+the page CSS (a `next.config` option), cut the hero photo's file size further, or simplify the photo ribbons (they
+repeat their pictures for a seamless loop, which adds markup and about 94 KB of inline page data).

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { DiyaGlow } from "@/components/graphics/DiyaGlow";
 import { Heading } from "@/components/ui/Heading";
 import styles from "./NextStepper.module.css";
 
@@ -9,8 +10,10 @@ type NextStepperProps = {
   section: string;
   id: string;
   heading: string;
-  /** Steps as written in the content file (they carry their own numbers) */
+  /** Steps as written in the content file (Zone 1 steps carry their own numbers) */
   steps: string[];
+  /** Zone 2: show the step number inside each node, and a small diya at the end of the line */
+  numbered?: boolean;
 };
 
 const FIELDS =
@@ -21,7 +24,7 @@ const FIELDS =
  * fills in the enquiry form beside it, the gold line fills and the nodes light up, as a small
  * progress hint. It only reads the form; it never changes it.
  */
-export function NextStepper({ section, id, heading, steps }: NextStepperProps) {
+export function NextStepper({ section, id, heading, steps, numbered = false }: NextStepperProps) {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -56,6 +59,7 @@ export function NextStepper({ section, id, heading, steps }: NextStepperProps) {
       aria-labelledby={id}
       data-section={section}
       data-stage="0"
+      data-numbered={numbered}
     >
       <Heading level={3} id={id}>
         {heading}
@@ -66,7 +70,14 @@ export function NextStepper({ section, id, heading, steps }: NextStepperProps) {
         </li>
         {steps.map((step, index) => (
           <li key={step} className={styles.step} data-index={index + 1}>
-            <span className={styles.node} aria-hidden="true" />
+            <span className={styles.node} aria-hidden="true">
+              {numbered ? index + 1 : null}
+            </span>
+            {numbered && index === steps.length - 1 ? (
+              <span className={styles.lamp} aria-hidden="true">
+                <DiyaGlow size={34} />
+              </span>
+            ) : null}
             <span>{step}</span>
           </li>
         ))}

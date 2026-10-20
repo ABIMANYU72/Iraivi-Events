@@ -248,3 +248,9 @@
     transform: none;
   }
 }
+
+/* Zone 2: a lit diya above the drawn tick on the thank-you state */
+.thanksDiya {
+  display: block;
+  margin: var(--space-2) auto 0;
+}

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { GradientMesh } from "@/components/graphics/GradientMesh";
+import { KolamTile } from "@/components/graphics/KolamTile";
 import { LotusLine } from "@/components/graphics/LotusLine";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { WaveBand } from "@/components/ui/ornaments/WaveBand";
@@ -26,6 +27,8 @@ type PageHeroProps = {
   strip?: ReactNode;
   /** Draw a soft wave along the bottom edge in the colour of the next section */
   wave?: boolean;
+  /** The faint drawing behind the title: a large lotus (default) or kolam patches in the top corners (Zone 2) */
+  decor?: "lotus" | "kolam";
 };
 
 /**
@@ -45,11 +48,23 @@ export function PageHero({
   children,
   strip,
   wave = false,
+  decor = "lotus",
 }: PageHeroProps) {
   return (
     <section className={styles.hero} aria-labelledby={id} data-section={section}>
       <GradientMesh tone="maroon" />
-      <LotusLine className={styles.lotus} />
+      {decor === "kolam" ? (
+        <>
+          <div className={styles.kolamLeft} aria-hidden="true">
+            <KolamTile opacity={0.16} />
+          </div>
+          <div className={styles.kolamRight} aria-hidden="true">
+            <KolamTile opacity={0.16} />
+          </div>
+        </>
+      ) : (
+        <LotusLine className={styles.lotus} />
+      )}
       <div className={styles.inner} data-align={align} data-aside={aside ? "true" : "false"}>
         <div className={styles.copy}>
           {eyebrow ? <p className={styles.eyebrow}>{eyebrow}</p> : null}

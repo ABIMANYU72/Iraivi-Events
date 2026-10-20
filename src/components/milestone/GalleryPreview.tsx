@@ -1,7 +1,8 @@
+import { Stagger } from "@/components/motion/Stagger";
+import { SectionHeader } from "@/components/sections/SectionHeader";
 import { Button } from "@/components/ui/Button";
 import { ManifestPicture } from "@/components/ui/ManifestPicture";
 import { Section, type SectionVariant } from "@/components/ui/Section";
-import { SectionHeader } from "@/components/sections/SectionHeader";
 import { hasManifestImage } from "@/lib/milestoneImages";
 import styles from "./GalleryPreview.module.css";
 
@@ -15,7 +16,11 @@ type GalleryPreviewProps = {
   variant?: SectionVariant;
 };
 
-/** A five-image strip. Files missing from the manifest are skipped; hides when none are left. */
+/**
+ * A bento photo grid: one large picture and four small ones in gold frames with corner ornaments.
+ * The pictures appear one after another and zoom a little on hover. Files missing from the
+ * manifest are skipped; the section hides when none are left.
+ */
 export function GalleryPreview({
   heading,
   subheading,
@@ -28,24 +33,34 @@ export function GalleryPreview({
   const available = files.filter(hasManifestImage);
   if (available.length === 0) return null;
   return (
-    <Section variant={variant} labelledBy="gallery-preview-heading">
+    <Section variant={variant} labelledBy="gallery-preview-heading" dataSection="z2.home.gallery">
       <SectionHeader
         id="gallery-preview-heading"
         heading={heading}
         subheading={subheading}
         ornament
       />
-      <ul className={styles.grid}>
-        {available.map((file) => (
-          <li key={file} className={`image-frame ${styles.item}`}>
+      <Stagger
+        as="ul"
+        itemAs="li"
+        step={90}
+        direction="scale"
+        className={styles.grid}
+        itemClassName={styles.cell}
+      >
+        {available.map((file, index) => (
+          <div key={file} className={`image-frame ${styles.item}`} data-large={index === 0}>
             <ManifestPicture
               name={file}
               alt={imageAlt}
-              sizes="(min-width: 64rem) 20vw, (min-width: 40rem) 33vw, 50vw"
+              sizes={
+                index === 0 ? "(min-width: 64rem) 50vw, 100vw" : "(min-width: 64rem) 25vw, 50vw"
+              }
             />
-          </li>
+            <span className={styles.corner} aria-hidden="true" />
+          </div>
         ))}
-      </ul>
+      </Stagger>
       <div className={styles.more}>
         <Button href={href} variant="secondary">
           {buttonLabel}

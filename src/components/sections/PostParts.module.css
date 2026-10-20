@@ -68,3 +68,18 @@
   text-decoration-color: var(--color-accent);
   text-underline-offset: 0.25em;
 }
+
+/* Zone 2: a gold drop cap on the lead line */
+.dropCap::first-letter {
+  float: left;
+  margin: 0.05em 0.12em 0 0;
+  color: var(--color-accent-text);
+  font-size: 4rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 0.85;
+}
+.endDiya {
+  float: left;
+  margin: -0.4rem var(--space-4) 0 0;
+}

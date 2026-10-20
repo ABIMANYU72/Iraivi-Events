@@ -1,18 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ContactAside } from "@/components/milestone/ContactAside";
+import { MilestoneCta } from "@/components/milestone/MilestoneCta";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { CtaBand } from "@/components/sections/CtaBand";
 import { Gallery } from "@/components/ui/Gallery";
 import { Heading } from "@/components/ui/Heading";
 import { MediaSlot } from "@/components/ui/MediaSlot";
 import { Section } from "@/components/ui/Section";
 import { MILESTONE_BASE } from "@/config/milestone";
 import { ourWorks } from "@/content/main/ourworks";
-import { milestoneEnquiry } from "@/content/milestone/enquiry";
 import { milestoneWorks } from "@/content/milestone/gallery";
-import { milestoneHome } from "@/content/milestone/home";
 import { getMilestoneCaseStudies } from "@/lib/caseStudies";
 import { buildMilestoneBreadcrumb } from "@/lib/jsonld/milestoneBreadcrumb";
 import { buildMetadata } from "@/lib/seo";
@@ -109,22 +106,11 @@ export default async function MilestoneCaseStudyPage({ params }: PageProps) {
           />
         </Section>
       ) : null}
-      <CtaBand
-        ornament
-        showGuestCount
-        copy={milestoneEnquiry.copy}
+      <MilestoneCta
+        section="z2.works.cta"
         heading={t(milestoneWorks.cta.heading)}
         text={t(milestoneWorks.cta.text)}
         source={milestoneWorks.cta.source}
-        eventTypeOptions={milestoneEnquiry.eventTypeOptions.map((option) => t(option))}
-        aside={
-          <ContactAside
-            image={{
-              file: milestoneHome.contact.image.file,
-              alt: t(milestoneHome.contact.image.alt),
-            }}
-          />
-        }
       />
     </>
   );

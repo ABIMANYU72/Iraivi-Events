@@ -115,3 +115,22 @@
     transition: none;
   }
 }
+
+/* Zone 2: kolam patches fading out from the two top corners */
+.kolamLeft,
+.kolamRight {
+  position: absolute;
+  top: 0;
+  width: 14rem;
+  height: 10rem;
+  color: var(--color-primary);
+  pointer-events: none;
+}
+.kolamLeft {
+  left: 0;
+  mask-image: radial-gradient(circle at 0 0, var(--color-text), transparent 70%);
+}
+.kolamRight {
+  right: 0;
+  mask-image: radial-gradient(circle at 100% 0, var(--color-text), transparent 70%);
+}

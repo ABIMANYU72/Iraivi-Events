@@ -114,7 +114,8 @@ describe("StatsStrip", () => {
   const stats = [{ value: "15+", label: "Years" }];
   it("renders stats when enabled", () => {
     render(<StatsStrip stats={stats} enabled />);
-    expect(screen.getByText("15+")).toBeInTheDocument();
+    // The figure counts up for sighted visitors (aria-hidden) and is always read out in full
+    expect(screen.getAllByText("15+")).toHaveLength(2);
     expect(screen.getByText("Years")).toBeInTheDocument();
   });
   it("renders nothing when the flag is off or there are no stats", () => {

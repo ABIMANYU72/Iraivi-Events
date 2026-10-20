@@ -1,3 +1,12 @@
 .block {
   text-align: center;
 }
+
+/* Zone 2: a soft card on the sandal band */
+.soft {
+  padding: var(--space-8) var(--space-6);
+  background: var(--color-background);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}

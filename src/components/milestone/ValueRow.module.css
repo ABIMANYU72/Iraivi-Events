@@ -1,0 +1,43 @@
+.row {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cell {
+  padding-block: var(--space-6);
+  border-top: 1px solid var(--color-accent);
+}
+.cell:first-child {
+  border-top: 0;
+}
+.item {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding-inline: var(--space-4);
+  text-align: center;
+}
+.item > p {
+  max-width: 16rem;
+  margin: 0;
+}
+.item > h3 {
+  margin: var(--space-2) 0 0;
+}
+
+/* Wide screens: one row with a hairline between each pair */
+@media (min-width: 48rem) {
+  .row {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .cell {
+    padding-block: 0;
+    border-top: 0;
+    border-left: 1px solid var(--color-accent);
+  }
+  .cell:first-child {
+    border-left: 0;
+  }
+}

@@ -1,0 +1,9 @@
+.skyline {
+  width: min(100%, 72rem);
+  margin-inline: auto;
+  overflow: hidden;
+}
+/* The sticky tab bar needs the section to be taller than the bar; no clipping here */
+.tabs {
+  overflow: visible;
+}

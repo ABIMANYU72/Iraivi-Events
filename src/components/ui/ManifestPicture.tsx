@@ -40,8 +40,11 @@ export function ManifestPicture({
         width={image.width}
         height={image.height}
         alt={decorative ? "" : alt}
-        priority={priority}
-        loading={priority ? undefined : "lazy"}
+        // The photo at the top of the page is the largest paint: ask for it first. Next 16 recommends
+        // fetchPriority="high" with eager loading over its older `priority` (preload only) switch.
+        {...(priority
+          ? { fetchPriority: "high" as const, loading: "eager" as const }
+          : { loading: "lazy" as const })}
         sizes={sizes}
         {...(priority && image.blur
           ? { placeholder: "blur" as const, blurDataURL: image.blur }

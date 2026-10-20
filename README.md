@@ -60,6 +60,7 @@ src/components/milestone/ Zone 2 sections (hero, arrangement selector, gallery t
 src/components/sections/ page sections (Hero, ZoneCards, ProcessSteps, WhyUs, CtaBand, InfoBand, ...)
 src/components/motion/ motion primitives (Reveal, Stagger, Counter, Parallax, Tilt, Marquee, DrawPath, ...)
 src/components/graphics/ illustration kit (skyline, diya, scenes, garland, Tamil Nadu map, pin glow, ...)
+src/components/milestone/ Zone 2 page parts (hero with arch window, ceremony cards, moments ribbons, diya process, arrangement ticket, compare, ceremony blocks, care timeline, stay mosaic, ...)
 src/components/zone1/ Zone 1 page parts (approach, process timeline and stepper, works carousel, journey, values, contact cards, FAQ groups, ...)
 src/app/design-lab/    /design-lab review page (development only)
 src/components/forms/  EnquiryForm
@@ -230,9 +231,8 @@ The service descriptions and the "Why families choose us" points are written as 
 ## Design system
 
 `docs/Design_Prompt.md` describes the redesign in phases. **Phase 0 (foundations), Phase 1 (global
-components) and Phase 2 (Zone 1 pages) are built**: the tokens, the motion primitives, the graphics kit, a
-review page, the shared components and every page of the main site. Zones 2 and 3 get their page designs in
-the later phases.
+components), Phase 2 (Zone 1 pages) and Phase 3 (Zone 2 pages) are built**: the tokens, the motion primitives, the graphics kit, a
+review page, the shared components and every page of the main site. Zone 3 gets its page designs in the next phase.
 
 ### Tokens
 
@@ -368,6 +368,46 @@ Things worth knowing:
 - The Tamil Nadu outline is a decorative drawing, not a survey map.
 - With reduced motion everything is visible and static: no loops, no travel, lines and ticks are already drawn.
   A unit test checks that no Zone 1 stylesheet starts an animation outside `prefers-reduced-motion: no-preference`.
+
+### Zone 2 pages (Phase 3)
+
+Phase 3 redesigned every page of the Milestone Weddings zone (`/60th-wedding-thirukkadaiyur` and its services, our
+works gallery, about, contact, blog and FAQs). Copy, routes, config and env are unchanged; every Zone 2 section ID
+in `docs/Content.md` is a component or a `data-section` marker. The real photos from `public/images/milestone/`
+are used throughout; where a gallery photo is missing from the manifest the tile or slide is skipped, never broken.
+The feel is devotional: temple arches, scalloped frames, diyas and slow gold light, with no playful motion on
+ritual objects.
+
+| Page          | Sections and what is new                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Home          | Hero (photo in an arched window, full-bleed under a maroon wash on phones; sunburst, marigold petals, three-layer temple skyline, a diya beside the buttons), trust band with counting figures, three arch ceremony cards with their own lotus, two opposite-direction photo ribbons, a three-step process with a diya that travels as you scroll, the arrangement selector as a ticket with sliding gold pills, Basic/Premium compare cards with real thumbnails, a bento gallery, testimonials that slide with a round family photo, About as tabs, three overlapping medallions, a route from another city to the temple town, a bell FAQ and a maroon contact band with the photo as a soft overlay |
+| Services      | Hero with the skyline and three jump chips, three ceremony blocks with a large outline numeral, a temple-arch photo (a curtain slides off it) and lotus bullets, a Before / On the day / After timeline with a diya at each point, a stay-and-meals photo mosaic, the wider arrangement ticket, Basic/Premium collages that fan out, the process, an FAQ teaser and the contact band                                                                                                                                                                                                                                                                                                                    |
+| Our Works     | "Our Gallery" with a sticky tab bar (a gold pill slides between Basic and Premium), masonry photos with number badges, a lightbox with a counter, keyboard arrows, swipe and a picture that grows from its thumbnail, quote cards from the families in two staggered rows, case studies (hidden while empty)                                                                                                                                                                                                                                                                                                                                                                                            |
+| About         | Wide arched crop of the ceremony photo, three cards that stack as you scroll (CSS sticky), three numbered medallions that link to the services, four icon values, medallions again for "Why", a slim maroon stats band, a soft backlink card and the contact band                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Contact       | Large phone number with a diya, four cards (Call and WhatsApp larger), the form with a numbered "What happens next" stepper that fills as you type and lights a diya at the end, the illustrated map card                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Blog and FAQs | Skyline headers, a featured post and rich cards, posts with a gold drop-cap lead, a sticky contents list, a progress bar and a diya closing band, FAQs with a temple-bell and lotus category list                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+
+New components live in `src/components/milestone/` (`DiyaProcess`, `MilestoneCompare`, `DistanceRoute`,
+`MilestoneCta`, `CeremonyBlock`, `CareTimeline`, `StayMosaic`, `GalleryCards`, `FamilyQuotes`, `AboutTabs`,
+`AboutArchHero`, `StoryStack`, `CeremonyMedallions`, `ValueRow`, `StatsBand`, and rewritten `MilestoneHero`,
+`TrustBlock`, `CeremonyCards`, `MomentsStrip`, `GalleryPreview`, `AboutBlock`, `PackageSelector`, `GalleryTabs`)
+plus `motion/CurtainWipe`, `motion/useScrollProgress` and a `tilt` direction for `Reveal`. Shared components gained
+opt-in variants only (`WhyUs layout="medallion"`, `Gallery layout="masonry" numbered lightbox="rich"`,
+`QuoteSlider` photo and slide transition, `StatsStrip` counters, `PostCard rich`, `PostLead dropCap`,
+`PostEndBand diya`, `FaqCategoryNav` icon sets, `OtherServicesBlock soft`, `PageHero decor="kolam"`), so Zones 1
+and 3 are unchanged.
+
+Things worth knowing:
+
+- Zone 2 uses `content-visibility: auto` on the sections far below the first screen (`src/styles/surfaces.css`),
+  which cut the style and layout work by about a third and the transferred weight by about half in the Lighthouse run; see `docs/performance.md` for the scores. Two Zone 2 pages (home and
+  About) are still borderline for the 90 line there.
+- The hero and About photos are asked for first (`fetchPriority="high"`), which is Next 16's recommended way; the
+  older `priority` prop now only adds a preload.
+- "Seen in our gallery" is not in `docs/Content.md`, so the Premium compare card has a gem ribbon with no words.
+- The home gallery preview has no captions on hover because those five photos have no captions in the content.
+- The services page now shows an FAQ teaser, because `z2.services.faq` is in `docs/Content.md`.
+- `diya: true` in `src/content/milestone/enquiry.ts` turns on the lit diya on the thank-you state (a flag, not copy).
 
 ### Design lab
 

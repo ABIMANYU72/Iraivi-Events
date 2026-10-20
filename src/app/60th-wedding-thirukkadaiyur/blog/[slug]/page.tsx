@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ScrollProgress } from "@/components/motion/ScrollProgress";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PostList } from "@/components/sections/PostList";
-import { PostEndBand, PostLead, PostMdx, PostToc } from "@/components/sections/PostParts";
+import { PostEndBand, PostLead, PostMdx } from "@/components/sections/PostParts";
 import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
+import { PostSidebarToc } from "@/components/zone1/PostSidebarToc";
 import { isBlogEnabled } from "@/config/navigation";
 import { blogContent } from "@/content/main/blog";
 import { milestoneBlog } from "@/content/milestone/blog";
 import { formatPostDate, getAllPosts, getPostBySlug, getRelatedPosts } from "@/lib/blog";
+import { extractHeadings } from "@/lib/headings";
 import { buildArticleJsonLd } from "@/lib/jsonld/article";
 import { buildMilestoneBreadcrumb } from "@/lib/jsonld/milestoneBreadcrumb";
 import { toPostCard } from "@/lib/postCards";
@@ -50,6 +53,7 @@ export default async function MilestoneBlogPostPage({ params }: PageProps) {
   if (!post) notFound();
 
   const related = getRelatedPosts(post, posts);
+  const headings = extractHeadings(post.content);
 
   return (
     <>
@@ -62,6 +66,7 @@ export default async function MilestoneBlogPostPage({ params }: PageProps) {
           ]),
         ]}
       />
+      <ScrollProgress />
       <Section variant="sandal" labelledBy="post-title" narrow>
         <p>
           <Link href={blogBase}>{t(blogContent.backLabel)}</Link>
@@ -77,20 +82,26 @@ export default async function MilestoneBlogPostPage({ params }: PageProps) {
           {post.readingMinutes} {t(blogContent.readingTime)}
         </p>
       </Section>
-      <Section variant="ivory" narrow>
-        <PostLead text={post.lead} />
-        <PostToc source={post.content} />
-        <article className={styles.prose}>
-          <PostMdx source={post.content} />
-        </article>
-        <PostEndBand enquiryHref={zoneHref("milestone", "#enquiry")} />
+      <Section variant="ivory">
+        <div className={styles.layout} data-has-toc={headings.length > 0}>
+          <aside className={styles.sidebar}>
+            <PostSidebarToc label={t(blogContent.tocHeading)} headings={headings} />
+          </aside>
+          <div className={styles.column}>
+            <PostLead text={post.lead} dropCap />
+            <article className={styles.prose}>
+              <PostMdx source={post.content} />
+            </article>
+            <PostEndBand enquiryHref={zoneHref("milestone", "#enquiry")} rich diya />
+          </div>
+        </div>
       </Section>
       {related.length > 0 ? (
         <Section variant="sandal" labelledBy="related-heading">
           <Heading level={2} id="related-heading">
             {t(blogContent.relatedHeading)}
           </Heading>
-          <PostList posts={related.map((post) => toPostCard(post, "milestone"))} />
+          <PostList rich posts={related.map((post) => toPostCard(post, "milestone"))} />
         </Section>
       ) : null}
     </>

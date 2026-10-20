@@ -23,7 +23,7 @@ test.describe("zone 2 about", () => {
       page.getByRole("link", { name: /Sadabishekam \(80th wedding ceremony\)/ }),
     ).toHaveAttribute("href", `${base}/services#sadabishekam`);
     await expect(page.getByRole("heading", { name: "Why Families Trust Us" })).toBeVisible();
-    await expect(page.getByText("250+", { exact: true })).toBeVisible();
+    await expect(page.getByText("250+", { exact: true }).first()).toBeVisible();
     await expect(page.getByText("Looking for general event planning or weddings?")).toBeVisible();
     await expect(page.getByRole("link", { name: "Visit Iraivi Events" })).toHaveAttribute(
       "href",
@@ -40,7 +40,8 @@ test.describe("zone 2 contact", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Contact Us" })).toBeVisible();
     await expect(page).toHaveTitle("Contact Iraivi Events, Thirukkadaiyur | Iraivi Events");
     const main = page.locator("main");
-    const call = main.getByRole("link", { name: "+91 99628 40408" });
+    // the number is both the large hero link and the Call card button; the hero one comes first
+    const call = main.getByRole("link", { name: "+91 99628 40408" }).first();
     await expect(call).toHaveAttribute("href", "tel:+919962840408");
     const wa = main.getByRole("link", { name: "Chat on WhatsApp" });
     expect(decodeURIComponent((await wa.getAttribute("href")) ?? "")).toContain(

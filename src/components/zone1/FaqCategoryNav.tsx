@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarCheck, CircleHelp, Flower2, type LucideIcon } from "lucide-react";
+import { Bell, CalendarCheck, CircleHelp, Flower2, type LucideIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import styles from "./FaqCategoryNav.module.css";
 
@@ -8,6 +8,8 @@ type FaqCategoryNavProps = {
   /** Names the navigation, for example the page title */
   label: string;
   categories: Array<{ id: string; label: string }>;
+  /** Zone 2 uses a temple bell and lotus for its categories */
+  icons?: Record<string, LucideIcon>;
 };
 
 const ICONS: Record<string, LucideIcon> = {
@@ -16,11 +18,19 @@ const ICONS: Record<string, LucideIcon> = {
   general: CircleHelp,
 };
 
+/** Zone 2: temple bell, lotus and the calendar for booking questions */
+export const DEVOTIONAL_ICONS: Record<string, LucideIcon> = {
+  booking: CalendarCheck,
+  ceremonies: Bell,
+  arrangements: Flower2,
+  general: CircleHelp,
+};
+
 /**
  * The FAQ categories as a list of links with an icon each: sticky beside the questions on wide
  * screens, a row of chips above them on phones. The category being read is highlighted.
  */
-export function FaqCategoryNav({ label, categories }: FaqCategoryNavProps) {
+export function FaqCategoryNav({ label, categories, icons = ICONS }: FaqCategoryNavProps) {
   const [current, setCurrent] = useState(categories[0]?.id ?? "");
 
   useEffect(() => {
@@ -46,7 +56,7 @@ export function FaqCategoryNav({ label, categories }: FaqCategoryNavProps) {
     <nav aria-label={label} className={styles.nav}>
       <ul className={styles.list}>
         {categories.map((category) => {
-          const Icon = ICONS[category.id] ?? CircleHelp;
+          const Icon = icons[category.id] ?? CircleHelp;
           return (
             <li key={category.id}>
               <a

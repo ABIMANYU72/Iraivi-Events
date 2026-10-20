@@ -1,11 +1,26 @@
+.bar {
+  margin-bottom: var(--space-8);
+}
+/* Sticky: stays under the 4.5rem header while the pictures scroll */
+.bar[data-sticky="true"] {
+  position: sticky;
+  top: 4.5rem;
+  z-index: 5;
+  margin-inline: calc(-1 * var(--space-4));
+  padding: var(--space-3) var(--space-4);
+  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+  backdrop-filter: blur(8px);
+}
 .list {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: var(--space-2);
-  margin-bottom: var(--space-8);
 }
 .tab {
+  position: relative;
+  z-index: 1;
   min-height: var(--tap);
   padding: 0 var(--space-6);
   background: transparent;
@@ -15,6 +30,7 @@
   font: inherit;
   font-weight: 600;
   cursor: pointer;
+  transition: color var(--dur-base) ease;
 }
 .tab:hover {
   background: var(--color-surface);
@@ -24,10 +40,61 @@
   border-color: var(--color-primary);
   color: var(--color-on-primary);
 }
+/* Once the sliding pill is measured it draws the selected fill, so the tab itself turns transparent */
+.pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  height: var(--tap);
+  background: var(--color-primary);
+  border-radius: 999px;
+  pointer-events: none;
+  transition:
+    transform var(--dur-slow) var(--ease-out),
+    width var(--dur-slow) var(--ease-out);
+}
+.list[data-ready="true"] .tab[aria-selected="true"] {
+  background: transparent;
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.list[data-ready="true"] .tab:hover:not([aria-selected="true"]) {
+  background: transparent;
+  border-color: var(--color-primary);
+}
 .panel[hidden] {
   display: none;
 }
 .intro {
   margin: 0 0 var(--space-4);
   color: var(--color-text-muted);
+  text-align: center;
+}
+
+/* Switching tab: the grid fades in and its pictures rise one after another (the first twelve) */
+@keyframes panel-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes item-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .panel[data-fresh="true"]:not([hidden]) {
+    animation: panel-in var(--dur-base) ease both;
+  }
+  .panel[data-fresh="true"]:not([hidden]) li {
+    animation: item-in var(--dur-slow) var(--ease-out) calc(min(var(--i, 0), 12) * 45ms) both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pill,
+  .tab {
+    transition: none;
+  }
 }
