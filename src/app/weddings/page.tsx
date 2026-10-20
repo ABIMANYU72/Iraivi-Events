@@ -12,7 +12,7 @@ import { TestimonialsStrip } from "@/components/sections/TestimonialsStrip";
 import { WhyUs } from "@/components/sections/WhyUs";
 import { WorksPreview } from "@/components/sections/WorksPreview";
 import { telHref, whatsappHref } from "@/config/contact";
-import { MILESTONE_BASE } from "@/config/milestone";
+import { getCrossZone } from "@/config/crossZone";
 import { WEDDINGS_BASE, weddings } from "@/config/weddings";
 import { media } from "@/content/media";
 import { weddingsEnquiry } from "@/content/weddings/enquiry";
@@ -22,7 +22,6 @@ import {
   weddingServices,
   weddingStages,
   weddingsHome as home,
-  weddingsOtherServices,
 } from "@/content/weddings/home";
 import { getConsentedWeddingsTestimonials } from "@/content/weddings/testimonials";
 import { getWeddingsCaseStudies } from "@/lib/caseStudies";
@@ -44,6 +43,7 @@ const stageMedia = {
 } as const;
 
 export default function WeddingsHomePage() {
+  const otherServices = getCrossZone("weddings").aboutBlock;
   const works = getWeddingsCaseStudies()
     .slice(0, 3)
     .map((study) => toCaseStudyCard(study, "weddings"));
@@ -137,13 +137,15 @@ export default function WeddingsHomePage() {
         items={featuredFaqs}
         variant="sandal"
       />
-      <OtherServicesBlock
-        variant="secondary"
-        heading={t(weddingsOtherServices.heading)}
-        text={t(weddingsOtherServices.text)}
-        buttonLabel={t(weddingsOtherServices.buttonLabel)}
-        href={MILESTONE_BASE}
-      />
+      {otherServices ? (
+        <OtherServicesBlock
+          variant="secondary"
+          heading={t(otherServices.heading)}
+          text={otherServices.text ? t(otherServices.text) : undefined}
+          buttonLabel={t(otherServices.buttonLabel)}
+          href={otherServices.href}
+        />
+      ) : null}
       <CtaBand
         showGuestCount
         showVenueStatus

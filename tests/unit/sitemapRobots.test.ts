@@ -49,6 +49,8 @@ function paths(flags: Flags, milestoneBlogEnabled = flags.ENABLE_BLOG) {
     posts: [post("p1")],
     milestonePosts: [post("m1")],
     milestoneBlogEnabled,
+    weddingsPosts: [post("w1")],
+    weddingsBlogEnabled: milestoneBlogEnabled,
     base,
   }).map((e) => e.url.replace(base, ""));
 }
@@ -130,16 +132,70 @@ describe("buildSitemap(): Zone 2", () => {
     expect(off.some((p) => p.startsWith(`${z}/blog`))).toBe(false);
   });
 
-  it("has no duplicates and no routes of Zone 3, which does not exist yet", () => {
+  it("has no duplicate URLs across the three zones", () => {
     const list = paths(on);
     expect(new Set(list).size).toBe(list.length);
-    expect(list.some((p) => p.startsWith("/weddings"))).toBe(false);
   });
 
   it("uses the real posts on disk by default", () => {
     const list = buildSitemap({ base }).map((e) => e.url.replace(base, ""));
     expect(list).toContain(`${z}/blog/plan-60th-wedding-ceremony-thirukkadaiyur`);
     expect(list).toContain("/blog/choosing-an-event-planner");
+  });
+});
+
+describe("buildSitemap(): Zone 3", () => {
+  const w = "/weddings";
+
+  it("lists the Zone 3 pages, wedding case studies and posts", () => {
+    const list = paths(on);
+    for (const route of [
+      w,
+      `${w}/services`,
+      `${w}/ourworks`,
+      `${w}/aboutus`,
+      `${w}/contactus`,
+      `${w}/faqs`,
+      `${w}/blog`,
+      `${w}/blog/w1`,
+      `${w}/ourworks/real-wedding`,
+    ]) {
+      expect(list).toContain(route);
+    }
+  });
+
+  it("lists only weddings, consented case studies", () => {
+    const list = paths(on);
+    expect(list).not.toContain(`${w}/ourworks/real`);
+    expect(list).not.toContain(`${w}/ourworks/private`);
+    expect(list).toContain(`${w}/ourworks/real-wedding`);
+  });
+
+  it("omits hidden samples, and the empty ourworks page that is noindex", () => {
+    const onlySamples = [study({ slug: "s", zone: "weddings", isSample: true })];
+    const list = buildSitemap({
+      flags: { ENABLE_BLOG: true, SHOW_SAMPLE_CONTENT: false },
+      caseStudies: onlySamples,
+      milestonePosts: [],
+      weddingsPosts: [],
+      posts: [],
+      base,
+    }).map((e) => e.url.replace(base, ""));
+    expect(list).not.toContain(`${w}/ourworks/s`);
+    expect(list).not.toContain(`${w}/ourworks`);
+    expect(list).toContain(`${w}/services`);
+  });
+
+  it("omits the Zone 3 blog when the blog is off", () => {
+    expect(paths(on, false).some((p) => p.startsWith(`${w}/blog`))).toBe(false);
+    const off = paths({ ENABLE_BLOG: false, SHOW_SAMPLE_CONTENT: true });
+    expect(off.some((p) => p.startsWith(`${w}/blog`))).toBe(false);
+  });
+
+  it("uses the real posts on disk by default", () => {
+    const list = buildSitemap({ base }).map((e) => e.url.replace(base, ""));
+    expect(list).toContain(`${w}/blog/wedding-planning-timeline`);
+    expect(list).toContain(`${w}/ourworks/sample-traditional-wedding`);
   });
 });
 

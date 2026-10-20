@@ -11,11 +11,6 @@ export const layoutContent = {
     tagline: en("Event management in Mayiladuthurai and Thirukkadaiyur, Tamil Nadu."),
     quickLinksHeading: en("Quick links"),
     contactHeading: en("Contact"),
-    servicesHeading: en("Our services"),
-    services: [
-      { label: en("Milestone Weddings (60th, 70th, 80th)"), href: "/60th-wedding-thirukkadaiyur" },
-      { label: en("Weddings"), href: "/weddings" },
-    ],
     legalPrivacy: en("Privacy Policy"),
     note: en("Call or WhatsApp us to start planning."),
   },

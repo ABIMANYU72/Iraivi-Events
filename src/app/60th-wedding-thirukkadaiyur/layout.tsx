@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { telHref, whatsappHref } from "@/config/contact";
+import { getCrossZone } from "@/config/crossZone";
 import { milestone } from "@/config/milestone";
 import { backLinks, getNavItems } from "@/config/navigation";
 import { layoutContent } from "@/content/main/layout";
@@ -12,6 +13,7 @@ export default function MilestoneLayout({ children }: { children: ReactNode }) {
   const items = getNavItems("milestone");
   const footer = milestoneLayout.footer;
   const waHref = whatsappHref(milestone.whatsappMessage);
+  const cross = getCrossZone("milestone");
   const backLink = backLinks.milestone;
 
   return (
@@ -36,6 +38,8 @@ export default function MilestoneLayout({ children }: { children: ReactNode }) {
           quickLinksHeading: t(footer.quickLinksHeading),
           contactHeading: t(footer.contactHeading),
           followHeading: t(footer.followHeading),
+          servicesHeading: t(cross.footerHeading),
+          services: cross.links.map((link) => ({ label: t(link.label), href: link.href })),
           quickLinks: items,
           backLink,
           legalLinks: [{ label: t(footer.legalPrivacy), href: "/privacy-policy" }],

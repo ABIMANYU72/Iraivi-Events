@@ -80,3 +80,35 @@ UI; everything zone specific arrives through props.
   shared builders, and `milestoneReviews` is gated by `ENABLE_REVIEW_SCHEMA` (off).
 - **Sitemap.** `buildMilestoneZoneEntries` is registered in `ZONE_BUILDERS`; it lists the zone pages,
   real case studies and posts, and respects the zone and global blog flags.
+
+## Zone 3: Weddings
+
+Zone 3 lives in `src/app/weddings/` with its own layout (`data-zone="weddings"`). It follows the same
+pattern as Zone 2: `WEDDINGS_BASE` and `zoneHref("weddings", ...)` are the only places that know the path,
+`getNavItems("weddings")` and `backLinks.weddings` feed the shell, and copy lives in
+`src/content/weddings/`.
+
+- **Theme.** `tokens.css` defines a default `--color-secondary` (maroon) and `--color-on-secondary` on
+  `:root`, and the `[data-zone="weddings"]` block overrides only accent, accent-text and secondary. A
+  `secondary` section variant is the single teal contrast band per page (maroon elsewhere). A Vitest
+  contrast test guards both palettes.
+- **Decoration.** `SprigDivider`, `SprigMark` and `ArchFrame` (with `ArchFallback`) replace the temple and
+  kolam ornaments here. `MediaSlot shape="arch"` renders the arch frame and falls back to the sprig motif
+  when a slot has no photo. `SectionHeader` and the sections that use it take a `divider` prop
+  (`"ornament"` or `"sprig"`).
+- **Shared components with new optional props.** `EnquiryForm` (`showVenueStatus`,
+  `showServiceInterest`, plus `copy` and `prefill` for the new fields), `ProcessSteps`
+  (`numberStyle="circle"`, four steps lay out two by two then four across), `CtaBand`, `ValuesGrid`,
+  `OtherServicesBlock` (text optional) and the new `ServiceGrid`.
+- **Enquiry fields.** `venueStatus` and `serviceInterest` live in the shared zod schema. Allowed values
+  come from `src/content/main/enquiry.ts`; unknown values are rejected; they appear in the email and
+  never in the logs.
+- **Case studies.** `getWeddingsCaseStudies()` returns consented `weddings` entries, with samples only
+  while `SHOW_SAMPLE_CONTENT` is on. The Our Works page is `noindex` (and left out of the sitemap) when it
+  has nothing to show.
+- **Blog.** `getAllPosts("weddings")` reads `src/content/blog/weddings/`; the global `ENABLE_BLOG` flag
+  controls it.
+- **Cross-zone links.** `src/config/crossZone.ts` lists, per zone, the footer column ("Our services" in
+  Zone 1, "Other services" in Zones 2 and 3) and the "Looking for ..." About block. Layouts and About pages
+  read it, so there is no zone-specific logic in components.
+- **Sitemap.** `buildWeddingsZoneEntries` is registered in `ZONE_BUILDERS`.

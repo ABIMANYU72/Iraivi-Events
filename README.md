@@ -18,6 +18,23 @@ codebase later; until it exists, links to `/weddings` return 404, which is expec
 | `/blog`, `/blog/[slug]`         | Blog (can be switched off)                         |
 | `/faqs`                         | FAQs                                               |
 
+## Three zones
+
+One codebase, three sections of the site. Each has its own navigation, footer and content folder, and they
+share the components, tokens, enquiry API, logger and tests. Internal links are always built with
+`zoneHref(zone, path)` (`src/lib/zoneHref.ts`).
+
+| Zone                 | Path                           | What it is                                       | Settings                            | Content                  |
+| -------------------- | ------------------------------ | ------------------------------------------------ | ----------------------------------- | ------------------------ |
+| 1 Main site          | `/`                            | Brand, general queries, the two service cards    | `src/config/site.ts`, `features.ts` | `src/content/main/`      |
+| 2 Milestone Weddings | `/60th-wedding-thirukkadaiyur` | 60th, 70th and 80th ceremonies at Thirukkadaiyur | `src/config/milestone.ts`           | `src/content/milestone/` |
+| 3 Weddings           | `/weddings`                    | Weddings, engagements and receptions             | `src/config/weddings.ts`            | `src/content/weddings/`  |
+
+Zones link to each other through `src/config/crossZone.ts` (the "Other services" footer column and the
+"Looking for ..." blocks on the About pages), and every zone 2 and 3 page has a "Back to Iraivi Events"
+link. Zone 3 turns on rose gold and deep teal accents with `data-zone="weddings"`; Zones 1 and 2 keep the
+gold palette. Before launch, follow [docs/launch-checklist.md](docs/launch-checklist.md).
+
 ## Stack
 
 - Next.js (App Router), React, TypeScript (strict), `output: "standalone"`
@@ -32,14 +49,17 @@ codebase later; until it exists, links to `/weddings` return 404, which is expec
 ```
 src/app/(main)/        Zone 1 routes and layout (data-zone="main")
 src/app/60th-wedding-thirukkadaiyur/  Zone 2 routes and layout (data-zone="milestone")
+src/app/weddings/      Zone 3 routes and layout (data-zone="weddings")
 src/app/api/enquiry/   Enquiry API route
 src/app/               root layout, 404/error/global-error, sitemap.ts, robots.ts
 src/components/ui/     Button, Container, Section, Heading, Card, Accordion, Gallery, Logo, ornaments/ ...
 src/components/layout/ Navbar, MobileMenu, Footer, FloatingWhatsApp, StickyCallBar, TrackingScripts, SiteShell
+src/components/weddings/ Zone 3 sections (hero with arch image, stage cards)
 src/components/milestone/ Zone 2 sections (hero, arrangement selector, gallery tabs, ...)
 src/components/sections/ page sections (Hero, ZoneCards, ProcessSteps, WhyUs, CtaBand, ...)
 src/components/forms/  EnquiryForm
 src/components/seo/    JsonLd
+src/content/weddings/  Zone 3 copy, FAQs, gallery, testimonials
 src/content/milestone/  Zone 2 copy, gallery, packages, testimonials, image manifest
 src/content/main/      page copy (home, services, about, contact, faqs, ourworks, blog, enquiry, layout)
 src/content/case-studies/  one typed file per case study + index.ts registry
@@ -160,10 +180,46 @@ when they are available.
 
 ## Zone 3 (Weddings)
 
-Lives under `/weddings` (zone key `weddings`) with rose gold and deep teal accents applied through
-`data-zone="weddings"` (see `src/styles/tokens.css`). Settings are in `src/config/weddings.ts`, copy in
-`src/content/weddings/`. The full guide ("Zone 3: editing content") is added as the zone is built.
-No new environment variables are needed for Zone 3.
+Lives under `/weddings` (zone key `weddings`). Rose gold (`--color-accent`, decorative only), dark rose
+(`--color-accent-text`, for text) and deep teal (`--color-secondary`, step numbers, badges, icon fills and
+one contrast band per page) are applied through `data-zone="weddings"` in `src/styles/tokens.css`.
+Outside Zone 3, `--color-secondary` falls back to maroon. No new environment variables are needed.
+
+| Route                                             | Page                                                                                                      |
+| ------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `/weddings`                                       | Home (stage cards that prefill the form, service grid, steps, why us, works preview, FAQ teaser, enquiry) |
+| `/weddings/services`                              | Three planning modes, Engagement / Wedding / Reception sections (`#engagement`, `#wedding`, `#reception`) |
+| `/weddings/ourworks`, `/weddings/ourworks/[slug]` | Wedding case studies (three samples for now) and an optional gallery                                      |
+| `/weddings/aboutus`, `/weddings/contactus`        | About, Contact                                                                                            |
+| `/weddings/blog`, `/weddings/blog/[slug]`         | Four posts                                                                                                |
+| `/weddings/faqs`                                  | 15 FAQs in four groups                                                                                    |
+
+What Zone 3 deliberately does **not** have: testimonials (the section appears when you add real ones),
+ratings, prices (`pricing.display` is `"on-request"`), statistics or client names. Every image slot shows an
+arch-shaped fallback until you add photos.
+
+The enquiry form in Zone 3 adds a venue select and a "services you are interested in" checkbox group (plus
+the guest count from Zone 2). They are validated against the allowed values on the client and the server,
+sanitised, included in the email and never logged.
+
+### Zone 3: editing content
+
+| To change                                        | Edit                                                                                                                  |
+| ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| Page text                                        | `src/content/weddings/*.ts`                                                                                           |
+| Pricing display, review schema, WhatsApp message | `src/config/weddings.ts`                                                                                              |
+| Rose gold and teal colours                       | `src/config/theme.ts` and `src/styles/tokens.css`                                                                     |
+| Photos                                           | files in `public/images/` and paths in `src/content/media.ts` (`weddings.hero`, `weddings.about`, `weddings.stage.*`) |
+| Gallery                                          | `src/content/weddings/gallery.ts`                                                                                     |
+| Testimonials                                     | `src/content/weddings/testimonials.ts` (section appears automatically)                                                |
+| Case studies                                     | files in `src/content/case-studies/` with `zone: "weddings"` (set `isSample: false`) and register them in `index.ts`  |
+| FAQs                                             | `src/content/weddings/faqs.ts`                                                                                        |
+| Blog                                             | `src/content/blog/weddings/*.mdx`                                                                                     |
+| Phone, address, social                           | `src/config/contact.ts`                                                                                               |
+| Cross-zone links                                 | `src/config/crossZone.ts`                                                                                             |
+
+The service descriptions and the "Why families choose us" points are written as plausible commitments.
+**The owner must check each one is true to how the business works before launch.**
 
 ## Environment variables
 

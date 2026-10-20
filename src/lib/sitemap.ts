@@ -1,10 +1,15 @@
 import type { MetadataRoute } from "next";
 import { features } from "@/config/features";
 import { MILESTONE_BASE } from "@/config/milestone";
+import { WEDDINGS_BASE } from "@/config/weddings";
 import { isBlogEnabled } from "@/config/navigation";
 import { allCaseStudies } from "@/content/case-studies";
 import type { CaseStudy } from "@/content/case-studies/types";
-import { getMilestoneCaseStudies, getVisibleCaseStudies } from "@/lib/caseStudies";
+import {
+  getMilestoneCaseStudies,
+  getVisibleCaseStudies,
+  getWeddingsCaseStudies,
+} from "@/lib/caseStudies";
 import { getAllPosts, type BlogPost } from "@/lib/blog";
 import { absoluteUrl } from "@/lib/seo";
 
@@ -18,6 +23,10 @@ type SitemapSources = {
   milestonePosts?: BlogPost[];
   /** Zone 2 flag override for tests; defaults to config */
   milestoneBlogEnabled?: boolean;
+  /** Zone 3 posts; defaults to the posts on disk */
+  weddingsPosts?: BlogPost[];
+  /** Zone 3 flag override for tests; defaults to config */
+  weddingsBlogEnabled?: boolean;
   base?: string;
 };
 
@@ -31,7 +40,7 @@ const MAIN_STATIC_ROUTES = [
   "/privacy-policy",
 ];
 
-const MILESTONE_STATIC_ROUTES = ["", "/services", "/ourworks", "/aboutus", "/contactus", "/faqs"];
+const ZONE_STATIC_ROUTES = ["", "/services", "/ourworks", "/aboutus", "/contactus", "/faqs"];
 
 /**
  * Zone 1 entries. Zones 2 and 3 add their own builder to ZONE_BUILDERS when they exist, so the
@@ -71,7 +80,7 @@ export function buildMilestoneZoneEntries(sources: SitemapSources = {}): Sitemap
     ...(lastModified ? { lastModified } : {}),
   });
 
-  const entries = MILESTONE_STATIC_ROUTES.map((path) => entry(path));
+  const entries = ZONE_STATIC_ROUTES.map((path) => entry(path));
 
   const caseStudies = getMilestoneCaseStudies({
     list: sources.caseStudies ?? allCaseStudies,
@@ -88,9 +97,40 @@ export function buildMilestoneZoneEntries(sources: SitemapSources = {}): Sitemap
   return entries;
 }
 
+/**
+ * Zone 3 (Weddings): its pages, consented case studies (samples only while the flag allows) and
+ * posts. The ourworks page is left out while it has nothing to show, because it is noindex then.
+ */
+export function buildWeddingsZoneEntries(sources: SitemapSources = {}): SitemapEntry[] {
+  const flags = sources.flags ?? features;
+  const toUrl = (path: string) => absoluteUrl(`${WEDDINGS_BASE}${path}`, sources.base);
+  const entry = (path: string, lastModified?: string): SitemapEntry => ({
+    url: toUrl(path),
+    ...(lastModified ? { lastModified } : {}),
+  });
+
+  const caseStudies = getWeddingsCaseStudies({
+    list: sources.caseStudies ?? allCaseStudies,
+    flags,
+  });
+  const entries = ZONE_STATIC_ROUTES.filter(
+    (path) => path !== "/ourworks" || caseStudies.length > 0,
+  ).map((path) => entry(path));
+  entries.push(...caseStudies.map((study) => entry(`/ourworks/${study.slug}`)));
+
+  const blogOn = sources.weddingsBlogEnabled ?? isBlogEnabled("weddings", flags);
+  if (blogOn) {
+    entries.push(entry("/blog"));
+    const posts = sources.weddingsPosts ?? getAllPosts("weddings");
+    entries.push(...posts.map((post) => entry(`/blog/${post.slug}`, post.date)));
+  }
+  return entries;
+}
+
 const ZONE_BUILDERS: Array<(sources?: SitemapSources) => SitemapEntry[]> = [
   buildMainZoneEntries,
   buildMilestoneZoneEntries,
+  buildWeddingsZoneEntries,
 ];
 
 export function buildSitemap(sources?: SitemapSources): SitemapEntry[] {

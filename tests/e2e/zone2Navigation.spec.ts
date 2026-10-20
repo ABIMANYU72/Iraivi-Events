@@ -158,7 +158,7 @@ test.describe("zone 2 seo", () => {
     ]) {
       expect(urls, route).toContain(route);
     }
-    expect(urls.some((u) => u.startsWith("/weddings"))).toBe(false);
+    expect(urls).toContain("/weddings");
     for (const url of urls) {
       expect((await request.get(url)).status(), url).toBe(200);
     }

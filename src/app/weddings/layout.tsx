@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { telHref, whatsappHref } from "@/config/contact";
+import { getCrossZone } from "@/config/crossZone";
 import { backLinks, getNavItems } from "@/config/navigation";
 import { weddings } from "@/config/weddings";
 import { layoutContent } from "@/content/main/layout";
@@ -12,6 +13,7 @@ export default function WeddingsLayout({ children }: { children: ReactNode }) {
   const items = getNavItems("weddings");
   const footer = weddingsLayout.footer;
   const waHref = whatsappHref(weddings.whatsappMessage);
+  const cross = getCrossZone("weddings");
   const backLink = backLinks.weddings;
 
   return (
@@ -36,6 +38,8 @@ export default function WeddingsLayout({ children }: { children: ReactNode }) {
           quickLinksHeading: t(footer.quickLinksHeading),
           contactHeading: t(footer.contactHeading),
           followHeading: t(footer.followHeading),
+          servicesHeading: t(cross.footerHeading),
+          services: cross.links.map((link) => ({ label: t(link.label), href: link.href })),
           quickLinks: items,
           backLink,
           legalLinks: [{ label: t(footer.legalPrivacy), href: "/privacy-policy" }],

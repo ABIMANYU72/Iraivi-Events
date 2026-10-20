@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { contact, telHref, whatsappHref } from "@/config/contact";
+import { getCrossZone } from "@/config/crossZone";
 import { getNavItems } from "@/config/navigation";
 import { layoutContent } from "@/content/main/layout";
 import { t } from "@/lib/utils";
@@ -9,6 +10,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
   const items = getNavItems("main");
   const waHref = whatsappHref(contact.whatsappDefaultMessage);
   const footer = layoutContent.footer;
+  const cross = getCrossZone("main");
 
   return (
     <div data-zone="main">
@@ -29,10 +31,10 @@ export default function MainLayout({ children }: { children: ReactNode }) {
           note: t(footer.note),
           quickLinksHeading: t(footer.quickLinksHeading),
           contactHeading: t(footer.contactHeading),
-          servicesHeading: t(footer.servicesHeading),
+          servicesHeading: t(cross.footerHeading),
           quickLinks: items,
           legalLinks: [{ label: t(footer.legalPrivacy), href: "/privacy-policy" }],
-          services: footer.services.map((s) => ({ label: t(s.label), href: s.href })),
+          services: cross.links.map((link) => ({ label: t(link.label), href: link.href })),
         }}
         floatingWhatsapp={{ href: waHref, label: t(layoutContent.floatingWhatsappLabel) }}
         stickyBar={{

@@ -5,7 +5,7 @@ import styles from "./OtherServicesBlock.module.css";
 
 type OtherServicesBlockProps = {
   heading: string;
-  text: string;
+  text?: string;
   buttonLabel: string;
   href: string;
   variant?: SectionVariant;
@@ -25,7 +25,7 @@ export function OtherServicesBlock({
         <Heading level={2} size={3} id="other-services-heading">
           {heading}
         </Heading>
-        <p>{text}</p>
+        {text ? <p>{text}</p> : null}
         <Button href={href} variant="secondary">
           {buttonLabel}
         </Button>

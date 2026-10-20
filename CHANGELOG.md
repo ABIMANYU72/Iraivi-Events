@@ -7,6 +7,21 @@ All notable changes to this project are recorded here. The format follows
 
 ### Added
 
+- Zone 3 (Weddings, `/weddings`):
+  - Phase 1: zone shell and navigation, rose gold and deep teal tokens with a maroon fallback for
+    `--color-secondary`, a WCAG contrast test for both palettes, sprig and arch ornaments, `ServiceGrid`,
+    numbered teal `StepList`, and venue status and service interest fields in the shared enquiry form
+    and API.
+  - Phase 2: home page with stage cards that prefill the form, service grid, steps, why us, works preview,
+    FAQ teaser, teal contrast band and enquiry form.
+  - Phase 3: services page (planning modes and Engagement, Wedding and Reception sections).
+  - Phase 4: Our Works with two new sample case studies, detail pages, optional gallery, noindex when empty.
+  - Phase 5: About and Contact pages with LocalBusiness structured data.
+  - Phase 6: Zone 3 blog (four posts) and 15 FAQs with FAQPage data.
+  - Phase 7: Zone 3 sitemap routes, config-driven cross-zone links (`src/config/crossZone.ts`) in every
+    footer and About page, e2e coverage across all three zones, a Lighthouse run of every page,
+    `docs/launch-checklist.md`, and a "Three zones" overview in the README.
+
 - Zone 2 (Milestone Weddings, `/60th-wedding-thirukkadaiyur`):
   - Phase 1: zone shell and navigation, `zoneHref`, flags in `src/config/milestone.ts`, real address and
     social links in the shared contact config, guest-count field in the enquiry form and API,

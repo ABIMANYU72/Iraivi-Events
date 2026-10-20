@@ -105,3 +105,62 @@ thumbnails per tab with a "show more" button.
   Us" `h2`).
 - The "Learn more" links on the home ceremony cards carry a visually hidden ceremony name, so each
   link has distinct text.
+
+---
+
+## All three zones (final run)
+
+Production build with `SITE_INDEXABLE=true`, every page of every zone, mobile. Scores move by a few
+points between runs on this machine.
+
+| Page                                                                          | Performance                | Accessibility | Best practices | SEO |
+| ----------------------------------------------------------------------------- | -------------------------- | ------------- | -------------- | --- |
+| `/`                                                                           | 94                         | 100           | 100            | 100 |
+| `/services`                                                                   | 95                         | 100           | 100            | 100 |
+| `/ourworks`                                                                   | 96                         | 100           | 100            | 100 |
+| `/ourworks/sample-60th-wedding-ceremony`                                      | 95                         | 100           | 100            | 100 |
+| `/aboutus`                                                                    | 96                         | 100           | 100            | 100 |
+| `/contactus`                                                                  | 94                         | 100           | 100            | 100 |
+| `/blog`                                                                       | 99                         | 100           | 100            | 100 |
+| `/blog/choosing-an-event-planner`                                             | 99                         | 100           | 100            | 100 |
+| `/faqs`                                                                       | 95                         | 100           | 100            | 100 |
+| `/privacy-policy`                                                             | 99                         | 100           | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur`                                                | 89 to 96                   | 100           | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/services`                                       | 95                         | 100           | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/ourworks`                                       | 86 to 95 (exception above) | 100           | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/aboutus`                                        | 93                         | 100           | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/contactus`                                      | 95                         | 100           | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/blog`                                           | 96                         | 100           | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/blog/plan-60th-wedding-ceremony-thirukkadaiyur` | 96                         | 100           | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/faqs`                                           | 95                         | 100           | 100            | 100 |
+| `/weddings`                                                                   | 94 to 97                   | 100           | 100            | 100 |
+| `/weddings/services`                                                          | 95                         | 100           | 100            | 100 |
+| `/weddings/ourworks`                                                          | 95                         | 100           | 100            | 100 |
+| `/weddings/ourworks/sample-traditional-wedding`                               | 95                         | 100           | 100            | 100 |
+| `/weddings/aboutus`                                                           | 95                         | 100           | 100            | 100 |
+| `/weddings/contactus`                                                         | 95                         | 100           | 100            | 100 |
+| `/weddings/blog`                                                              | 99                         | 100           | 100            | 100 |
+| `/weddings/blog/wedding-planning-timeline`                                    | 96                         | 100           | 100            | 100 |
+| `/weddings/faqs`                                                              | 95                         | 100           | 100            | 100 |
+
+- Every Zone 1 and Zone 3 page is at 94 or above. Zone 2 is at or above 90 except the gallery exception
+  described above (Our Works: 86 to 95) and the Zone 2 home, which ranged from 89 to 96 across runs.
+- The earlier `/services` best-practices note (a console 404 for the `/weddings` link) no longer applies:
+  both zone routes exist now (best practices is 100).
+- Zone 3 has no photos yet, so its image slots are inline fallbacks with no image requests, which is why its
+  pages are consistently fast. Re-run Lighthouse after adding real photos (use `next/image`, which the
+  slots already do, and keep the hero image `priority`).
+
+## Colour contrast, Zone 3 token set
+
+The contrast test (`tests/unit/contrast.test.ts`) checks the main text and background pairs for both the
+default and the weddings token sets and fails below 4.5:1. Extra Zone 3 pairs:
+
+| Pair                                                               | Ratio |
+| ------------------------------------------------------------------ | ----- |
+| Dark rose text (`--color-accent-text`) on ivory                    | 6.52  |
+| Dark rose text on sandal                                           | 5.69  |
+| Ivory on deep teal (`--color-on-secondary` on `--color-secondary`) | 7.87  |
+| Deep teal on ivory                                                 | 7.87  |
+
+Rose gold (`--color-accent`) is decorative only (borders, dividers, icons) and is never used for text.

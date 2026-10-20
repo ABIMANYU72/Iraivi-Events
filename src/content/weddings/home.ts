@@ -86,12 +86,6 @@ export const weddingProcess = {
   ],
 } as const;
 
-export const weddingsOtherServices = {
-  heading: en("Planning a 60th, 70th or 80th wedding ceremony?"),
-  text: en("Our Milestone Weddings service is designed for these ceremonies at Thirukkadaiyur."),
-  buttonLabel: en("Visit Milestone Weddings"),
-} as const;
-
 export const weddingsHome = {
   seo: {
     title: "Wedding Planner in Mayiladuthurai & Thirukkadaiyur | Iraivi Events",

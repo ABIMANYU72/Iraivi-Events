@@ -6,11 +6,10 @@ import { SectionHeader } from "@/components/sections/SectionHeader";
 import { StoryBlock } from "@/components/sections/StoryBlock";
 import { ValuesGrid } from "@/components/sections/ValuesGrid";
 import { Section } from "@/components/ui/Section";
-import { MILESTONE_BASE } from "@/config/milestone";
+import { getCrossZone } from "@/config/crossZone";
 import { WEDDINGS_BASE } from "@/config/weddings";
 import { weddingsAbout as about } from "@/content/weddings/about";
 import { weddingsEnquiry } from "@/content/weddings/enquiry";
-import { weddingsOtherServices } from "@/content/weddings/home";
 import { buildWeddingsBreadcrumb } from "@/lib/jsonld/weddingsBreadcrumb";
 import { buildMetadata } from "@/lib/seo";
 import { t } from "@/lib/utils";
@@ -22,6 +21,7 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default function WeddingsAboutPage() {
+  const otherServices = getCrossZone("weddings").aboutBlock;
   return (
     <>
       <JsonLd
@@ -62,13 +62,15 @@ export default function WeddingsAboutPage() {
         paragraphs={[t(about.area.text)]}
         variant="sandal"
       />
-      <OtherServicesBlock
-        variant="secondary"
-        heading={t(weddingsOtherServices.heading)}
-        text={t(weddingsOtherServices.text)}
-        buttonLabel={t(weddingsOtherServices.buttonLabel)}
-        href={MILESTONE_BASE}
-      />
+      {otherServices ? (
+        <OtherServicesBlock
+          variant="secondary"
+          heading={t(otherServices.heading)}
+          text={otherServices.text ? t(otherServices.text) : undefined}
+          buttonLabel={t(otherServices.buttonLabel)}
+          href={otherServices.href}
+        />
+      ) : null}
       <CtaBand
         showGuestCount
         showVenueStatus

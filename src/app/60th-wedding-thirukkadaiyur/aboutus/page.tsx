@@ -3,14 +3,14 @@ import Link from "next/link";
 import { AboutBlock } from "@/components/milestone/AboutBlock";
 import { ContactAside } from "@/components/milestone/ContactAside";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { OtherServicesBlock } from "@/components/sections/OtherServicesBlock";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { SectionHeader } from "@/components/sections/SectionHeader";
 import { WhyUs } from "@/components/sections/WhyUs";
-import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
 import { StatsStrip } from "@/components/ui/StatsStrip";
 import { MILESTONE_BASE, milestone } from "@/config/milestone";
-import { backLinks } from "@/config/navigation";
+import { getCrossZone } from "@/config/crossZone";
 import { milestoneAboutPage as about } from "@/content/milestone/about";
 import { milestoneEnquiry } from "@/content/milestone/enquiry";
 import {
@@ -32,6 +32,7 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default function MilestoneAboutPage() {
+  const otherServices = getCrossZone("milestone").aboutBlock;
   return (
     <>
       <JsonLd
@@ -91,14 +92,15 @@ export default function MilestoneAboutPage() {
         </Section>
       ) : null}
 
-      <Section variant="ivory" narrow>
-        <p className={styles.center}>{t(about.backBlock.text)}</p>
-        <p className={styles.center}>
-          <Button href={backLinks.milestone?.href ?? "/"} variant="secondary">
-            {t(about.backBlock.linkLabel)}
-          </Button>
-        </p>
-      </Section>
+      {otherServices ? (
+        <OtherServicesBlock
+          variant="ivory"
+          heading={t(otherServices.heading)}
+          text={otherServices.text ? t(otherServices.text) : undefined}
+          buttonLabel={t(otherServices.buttonLabel)}
+          href={otherServices.href}
+        />
+      ) : null}
 
       <CtaBand
         ornament
