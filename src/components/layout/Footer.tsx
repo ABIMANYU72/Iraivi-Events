@@ -20,7 +20,7 @@ export type FooterProps = {
 export function Footer(props: FooterProps) {
   const year = props.year ?? new Date().getFullYear();
   return (
-    <footer className={styles.footer} data-on-primary="">
+    <footer className={`${styles.footer} theme-on-primary`}>
       <TempleBorder />
       <div className={styles.inner}>
         <div className={styles.brand}>

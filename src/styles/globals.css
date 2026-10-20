@@ -67,13 +67,30 @@ svg {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--focus-color);
   outline-offset: 2px;
 }
 
-/* Focus ring must stay visible on maroon backgrounds */
-[data-on-primary] :focus-visible {
-  outline-color: var(--color-on-primary);
+/* Theme scopes: buttons and focus rings adapt to the background they sit on */
+:root,
+.theme-default {
+  --focus-color: var(--color-primary);
+  --btn-primary-bg: var(--color-primary);
+  --btn-primary-fg: var(--color-on-primary);
+  --btn-primary-hover-bg: var(--color-primary-dark);
+  --btn-primary-hover-fg: var(--color-on-primary);
+  --btn-secondary-fg: var(--color-primary);
+  --btn-secondary-hover-bg: var(--color-surface);
+}
+
+.theme-on-primary {
+  --focus-color: var(--color-on-primary);
+  --btn-primary-bg: var(--color-on-primary);
+  --btn-primary-fg: var(--color-primary);
+  --btn-primary-hover-bg: var(--color-surface);
+  --btn-primary-hover-fg: var(--color-primary-dark);
+  --btn-secondary-fg: var(--color-on-primary);
+  --btn-secondary-hover-bg: var(--color-primary-dark);
 }
 
 main:focus {

@@ -34,3 +34,20 @@ npm run dev
 See `.env.example`; every variable is documented there.
 
 _(More sections are added as the build progresses.)_
+
+## Enquiry form and API
+
+`POST /api/enquiry` receives enquiries from the shared `EnquiryForm`. It validates with the same zod
+schema as the browser (`src/lib/validators.ts`), sanitises the text, checks a hidden honeypot field
+(a filled honeypot gets a silent success and no email), rate limits and then emails the enquiry
+through SMTP (`src/lib/mailer.ts`).
+
+- **SMTP.** `SMTP_*` and `ENQUIRY_*` variables in `.env` (see `.env.example`). They are required when
+  `NODE_ENV=production`. In development with no SMTP the API skips sending, logs `enquiry.dev_skip`
+  (no personal data) and returns success.
+- **Rate limiting.** 5 submissions per IP per 10 minutes, held in process memory
+  (`src/lib/enquiryLimiter.ts`). **Limitation:** the counters reset when the server restarts and are
+  not shared between processes, so this only protects a single-process Node deployment (which is how
+  Hostinger runs the app). Behind a proxy the client IP is read from `X-Forwarded-For`.
+- **Logging.** Only the outcome and the form `source` are logged. Phone, email, name and message
+  fields are also redacted by the logger as a safety net.

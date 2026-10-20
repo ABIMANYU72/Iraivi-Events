@@ -1,0 +1,33 @@
+import { en } from "@/lib/utils";
+
+export const MESSAGE_MAX_LENGTH = 1000;
+
+export const enquiryContent = {
+  labels: {
+    name: en("Your name"),
+    phone: en("Phone number"),
+    eventType: en("Type of celebration"),
+    preferredDate: en("Preferred date (optional)"),
+    message: en("Message (optional)"),
+  },
+  selectPlaceholder: en("Select"),
+  consent: en("I agree to be contacted about my enquiry."),
+  submit: en("Send enquiry"),
+  sending: en("Sending..."),
+  success: en(
+    "Thank you. We have received your enquiry and will get back to you. You can also call or WhatsApp us.",
+  ),
+  error: en("Something went wrong. Please call or WhatsApp us instead."),
+  rateLimit: en("Too many attempts. Please wait a few minutes or call us."),
+  validation: {
+    name: en("Please enter your name."),
+    phone: en("Please enter a valid 10-digit mobile number."),
+    consent: en("Please tick the consent box."),
+    eventType: en("Please choose a celebration type."),
+    // Not in the copy deck; kept short and neutral
+    date: en("Please enter a valid date."),
+    message: en("Please keep your message under 1000 characters."),
+  },
+  callButton: en("Call us"),
+  whatsappButton: en("WhatsApp us"),
+} as const;

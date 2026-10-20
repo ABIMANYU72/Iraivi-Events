@@ -22,6 +22,6 @@
 .maroon h3 {
   color: var(--color-on-primary);
 }
-.maroon a {
+.maroon p a {
   color: var(--color-on-primary);
 }

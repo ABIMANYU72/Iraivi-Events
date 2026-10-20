@@ -27,8 +27,12 @@ export function Section({
     <section
       id={id}
       aria-labelledby={labelledBy}
-      className={cx(styles.section, styles[variant], className)}
-      {...(variant === "maroon" ? { "data-on-primary": "" } : {})}
+      className={cx(
+        styles.section,
+        styles[variant],
+        variant === "maroon" && "theme-on-primary",
+        className,
+      )}
     >
       <Container narrow={narrow}>{children}</Container>
     </section>

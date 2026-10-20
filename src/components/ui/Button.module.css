@@ -28,23 +28,23 @@
 }
 
 .primary {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
 }
 .primary:hover:not(:disabled),
 .primary:active:not(:disabled) {
-  background: var(--color-primary-dark);
-  color: var(--color-on-primary);
+  background: var(--btn-primary-hover-bg);
+  color: var(--btn-primary-hover-fg);
 }
 
 .secondary {
   background: transparent;
   border-color: var(--color-accent);
-  color: var(--color-primary);
+  color: var(--btn-secondary-fg);
 }
 .secondary:hover:not(:disabled),
 .secondary:active:not(:disabled) {
-  background: var(--color-surface);
+  background: var(--btn-secondary-hover-bg);
 }
 
 /* Dark text on WhatsApp green: white on this green fails AA */
@@ -59,20 +59,4 @@
 
 .full {
   width: 100%;
-}
-
-/* On maroon bands the buttons flip to ivory */
-:global([data-on-primary]) .secondary {
-  color: var(--color-on-primary);
-}
-:global([data-on-primary]) .secondary:hover:not(:disabled) {
-  background: var(--color-primary-dark);
-}
-:global([data-on-primary]) .primary {
-  background: var(--color-on-primary);
-  color: var(--color-primary);
-}
-:global([data-on-primary]) .primary:hover:not(:disabled) {
-  background: var(--color-surface);
-  color: var(--color-primary-dark);
 }
