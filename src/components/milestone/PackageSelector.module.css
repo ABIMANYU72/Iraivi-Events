@@ -1,0 +1,94 @@
+.selector {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 44rem;
+  margin-inline: auto;
+  padding: var(--space-6);
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+.group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.legend {
+  padding: 0;
+  margin-bottom: var(--space-2);
+  color: var(--color-accent-text);
+  font-size: var(--text-small);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.option {
+  position: relative;
+  display: inline-flex;
+}
+/* Native radios stay in the DOM for keyboard and screen reader use, visually replaced by the pill */
+.radio {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0 var(--space-4);
+  border: 2px solid var(--color-accent);
+  border-radius: 999px;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+.radio:checked + .pill {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.radio:focus-visible + .pill {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+.result {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+.summary {
+  margin: 0;
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+.price {
+  margin: 0;
+  font-weight: 600;
+}
+.incHeading {
+  margin: 0 0 var(--space-2);
+  font-weight: 600;
+}
+.inclusions {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+.footnote {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}

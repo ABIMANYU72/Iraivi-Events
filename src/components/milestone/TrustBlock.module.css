@@ -1,0 +1,18 @@
+.grid {
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
+}
+@media (min-width: 48rem) {
+  .grid {
+    grid-template-columns: 1fr 1.2fr;
+  }
+}
+.media {
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+}
+.media img {
+  display: block;
+}

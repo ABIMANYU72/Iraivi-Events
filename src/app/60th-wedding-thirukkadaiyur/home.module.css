@@ -1,0 +1,6 @@
+/* Ivory strip so the sandal wave rises out of the section above */
+.waveWrap {
+  margin-bottom: -1px;
+  background: var(--color-background);
+  line-height: 0;
+}

@@ -89,6 +89,13 @@ export function EnquiryForm({
       const set = (name: string, value: string | undefined) => {
         const element = form.elements.namedItem(name);
         if (!value || !element) return;
+        if (
+          values.onlyIfEmpty?.includes(name as "eventType" | "guestCount" | "message") &&
+          "value" in element &&
+          element.value
+        ) {
+          return;
+        }
         if (element instanceof HTMLSelectElement) {
           if (Array.from(element.options).some((option) => option.value === value)) {
             element.value = value;

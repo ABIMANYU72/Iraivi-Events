@@ -1,0 +1,25 @@
+.aside {
+  display: grid;
+  gap: var(--space-3);
+}
+.media {
+  overflow: hidden;
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius);
+}
+.media img {
+  display: block;
+}
+.phone {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--color-on-primary);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.address {
+  display: flex;
+  flex-direction: column;
+  font-style: normal;
+}

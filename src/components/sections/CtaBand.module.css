@@ -2,3 +2,16 @@
   max-width: 40rem;
   margin-inline: auto;
 }
+.split {
+  display: grid;
+  gap: var(--space-8);
+  align-items: start;
+}
+@media (min-width: 64rem) {
+  .split {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.aside {
+  min-width: 0;
+}

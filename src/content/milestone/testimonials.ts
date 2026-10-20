@@ -53,6 +53,7 @@ export const testimonialsCopy = {
   heading: en("Client Testimonials"),
   subheading: en("Trusted experiences shared by families we've served"),
   worksHeading: en("Families' experiences"),
+  photoAlt: en("Photo of the family named in the testimonial"),
 } as const;
 
 /** Only testimonials with client consent are ever shown. */

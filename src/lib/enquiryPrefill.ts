@@ -4,6 +4,8 @@ export type EnquiryPrefill = {
   eventType?: string;
   guestCount?: string;
   message?: string;
+  /** Fields to fill only when the visitor has not already chosen or typed something */
+  onlyIfEmpty?: Array<"eventType" | "guestCount" | "message">;
 };
 
 /**
