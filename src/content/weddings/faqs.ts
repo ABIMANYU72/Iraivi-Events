@@ -127,7 +127,7 @@ export const weddingsFaqs: WeddingsFaq[] = [
     category: "families",
     question: en("Will you follow our families' customs?"),
     answer: en(
-      "Yes. Your customs and your priest's timings guide the ceremony. We arrange everything around them.",
+      "Yes. Your customs and your priest's timings guide the ceremony, and we arrange everything around them.",
     ),
   },
   {
@@ -162,5 +162,17 @@ export const weddingsFaqs: WeddingsFaq[] = [
       "Yes. Our Milestone Weddings service plans these ceremonies at Thirukkadaiyur. You can find it from the link on this site.",
     ),
     link: { label: en("Visit Milestone Weddings"), zone: "milestone" },
+  },
+  {
+    id: "q-full-or-part",
+    category: "services",
+    question: en("Can you help with only part of the wedding?"),
+    answer: en("Yes. You can choose full planning, selected services or day-of coordination."),
+  },
+  {
+    id: "q-venue-help",
+    category: "services",
+    question: en("Can you help us find a venue?"),
+    answer: en("Yes. Tell us your guest count, area and budget and we will suggest options."),
   },
 ];

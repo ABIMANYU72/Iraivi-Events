@@ -91,10 +91,9 @@ describe("EnquiryForm in Zone 2 mode", () => {
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
     const body = JSON.parse((fetchMock.mock.calls[0] as [string, RequestInit])[1].body as string);
     expect(body).toMatchObject({ guestCount: "50 to 100", source: "milestone-home" });
+    expect(await screen.findByText("Thank you.")).toBeInTheDocument();
     expect(
-      await screen.findByText(
-        "Thank you. We have received your details and will get back to you soon. You can also call or WhatsApp us.",
-      ),
+      screen.getByText("We have received your details and will get back to you soon."),
     ).toBeInTheDocument();
   });
 

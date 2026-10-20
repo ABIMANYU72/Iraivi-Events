@@ -90,7 +90,7 @@ test.describe("zone 2 contact", () => {
     );
     await page.getByLabel("Number of guests", { exact: true }).selectOption("Up to 50");
     await page.getByRole("button", { name: "Send Message" }).click();
-    await expect(page.getByText(/Thank you\. We have received your details/)).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Thank you." })).toBeVisible();
     await expect.poll(() => readMails().some((m) => m.text.includes(marker))).toBe(true);
     const mail = readMails().find((m) => m.text.includes(marker));
     expect(mail?.text).toContain("Guests: Up to 50");

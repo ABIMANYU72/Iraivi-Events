@@ -33,6 +33,10 @@ export const packageCopy = {
   summaryTemplate: "{guests} · {kaalam} · {service}",
   button: en("Ask about this arrangement"),
   footnote: en("Exact inclusions are confirmed in your personalised plan."),
+  resultHeading: en("Your selection"),
+  resultBody: en(
+    "We will share what this arrangement includes and the cost when we talk. Call or send your details.",
+  ),
   inclusionsHeading: en("What is included"),
   /** Used to pre-fill the enquiry message */
   messagePrefix: en("I would like to ask about this arrangement:"),

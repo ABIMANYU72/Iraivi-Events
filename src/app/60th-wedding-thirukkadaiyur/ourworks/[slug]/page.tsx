@@ -69,7 +69,6 @@ export default async function MilestoneCaseStudyPage({ params }: PageProps) {
         <Heading level={1} id="case-title">
           {t(study.title)}
         </Heading>
-        <p>{t(study.summary)}</p>
         <MediaSlot
           slot={
             images[0]
@@ -81,6 +80,8 @@ export default async function MilestoneCaseStudyPage({ params }: PageProps) {
         />
       </Section>
       <Section variant="ivory" narrow>
+        <Heading level={2}>{t(detail.occasionHeading)}</Heading>
+        <p>{t(study.summary)}</p>
         <Heading level={2}>{t(detail.challengeHeading)}</Heading>
         <p>{t(study.challenge)}</p>
         <Heading level={2}>{t(detail.arrangementsHeading)}</Heading>

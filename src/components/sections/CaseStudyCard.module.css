@@ -35,15 +35,18 @@
   margin-bottom: var(--space-2);
 }
 .link {
-  color: inherit;
-  text-decoration: none;
+  margin-top: auto;
+  padding-top: var(--space-3);
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: underline;
 }
-/* Whole card is clickable through the single title link */
+/* Whole card is clickable through the single "Read the story" link */
 .link::after {
   content: "";
   position: absolute;
   inset: 0;
 }
 .link:hover {
-  text-decoration: underline;
+  color: var(--color-primary-dark);
 }

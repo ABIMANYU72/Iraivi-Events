@@ -13,6 +13,7 @@ export function toCaseStudyCard(study: CaseStudy, zone: HrefZone = "main"): Case
     eventType: t(study.eventType),
     summary: t(study.summary),
     sampleLabel: study.isSample ? t(ourWorks.sampleBadge) : undefined,
+    readLabel: t(ourWorks.readStory),
     image: first ? { src: first.src, alt: t(first.alt) } : { src: undefined, alt: t(study.title) },
   };
 }

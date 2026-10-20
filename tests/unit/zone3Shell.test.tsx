@@ -217,7 +217,7 @@ describe("EnquiryForm in Zone 3 mode", () => {
 
   it("shows the Zone 3 labels, the venue select and the six service checkboxes", () => {
     renderZone3();
-    expect(screen.getByLabelText("Wedding date (optional)")).toBeInTheDocument();
+    expect(screen.getByLabelText("Preferred date (optional)")).toBeInTheDocument();
     expect(screen.getByLabelText("Number of guests")).toBeInTheDocument();
     expect(screen.getByRole("combobox", { name: "Venue" })).toBeInTheDocument();
     const group = screen.getByRole("group", { name: "Services you are interested in" });
@@ -250,10 +250,9 @@ describe("EnquiryForm in Zone 3 mode", () => {
       serviceInterest: ["Catering", "Full wedding planning"],
       source: "weddings-home",
     });
+    expect(await screen.findByText("Thank you.")).toBeInTheDocument();
     expect(
-      await screen.findByText(
-        "Thank you. We have received your details and will get back to you soon. You can also call or WhatsApp us.",
-      ),
+      screen.getByText("We have received your details and will get back to you soon."),
     ).toBeInTheDocument();
   });
 

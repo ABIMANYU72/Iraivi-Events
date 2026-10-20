@@ -91,7 +91,7 @@ test.describe("zone 3 contact", () => {
     await page.getByRole("checkbox", { name: "Accommodation for guests" }).check();
     await page.getByLabel("I agree to be contacted about my enquiry.").check();
     await page.getByRole("button", { name: "Send enquiry" }).click();
-    await expect(page.getByText(/Thank you\. We have received your details/)).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Thank you." })).toBeVisible();
     await expect.poll(() => readMails().some((m) => m.text.includes(marker))).toBe(true);
     const mail = readMails().find((m) => m.text.includes(marker));
     expect(mail?.text).toContain("Venue: We have a venue");

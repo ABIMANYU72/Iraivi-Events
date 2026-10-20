@@ -12,7 +12,45 @@ export const milestoneServices = {
   ),
   coversHeading: en("What your plan covers"),
   covers: [en("Venue options"), en("Rituals"), en("All arrangements")],
+  customsLine: en(
+    "Your family's customs and your priest's guidance shape the ceremony. We arrange around them.",
+  ),
   planButton: en("Plan this ceremony"),
+  care: {
+    heading: en("We look after the whole ceremony"),
+    items: [
+      {
+        title: en("Before"),
+        text: en(
+          "Planning with you, your priest and your guest list; venue and stay options; a clear plan and quote.",
+        ),
+      },
+      {
+        title: en("On the day"),
+        text: en(
+          "Coordinating the arrangements, welcoming guests and keeping the day calm for the couple and elders.",
+        ),
+      },
+      {
+        title: en("After"),
+        text: en("Seeing guests off and making sure nothing is left for your family to manage."),
+      },
+    ],
+  },
+  stay: {
+    heading: en("Stay and meals for your guests"),
+    text: en(
+      "Our gallery shows guest rooms, clean washrooms, a dining hall and traditional South Indian meals. Tell us how many guests are travelling and we will plan accordingly.",
+    ),
+    chips: [
+      en("Guest Room"),
+      en("Twin Bed Room"),
+      en("Clean Washroom Facility"),
+      en("Dining Hall"),
+      en("Traditional Lunch"),
+      en("South Indian Meals"),
+    ],
+  },
   arrangementHeading: en("Arrangement options"),
   gallery: {
     heading: en("What our arrangements look like"),

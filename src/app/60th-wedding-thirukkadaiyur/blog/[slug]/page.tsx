@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { MDXRemote } from "next-mdx-remote/rsc";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PostList } from "@/components/sections/PostList";
+import { PostEndBand, PostLead, PostMdx, PostToc } from "@/components/sections/PostParts";
 import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
-import { contact, telHref } from "@/config/contact";
 import { isBlogEnabled } from "@/config/navigation";
 import { blogContent } from "@/content/main/blog";
 import { milestoneBlog } from "@/content/milestone/blog";
@@ -51,7 +50,6 @@ export default async function MilestoneBlogPostPage({ params }: PageProps) {
   if (!post) notFound();
 
   const related = getRelatedPosts(post, posts);
-  const cta = milestoneBlog.cta;
 
   return (
     <>
@@ -80,13 +78,12 @@ export default async function MilestoneBlogPostPage({ params }: PageProps) {
         </p>
       </Section>
       <Section variant="ivory" narrow>
+        <PostLead text={post.lead} />
+        <PostToc source={post.content} />
         <article className={styles.prose}>
-          <MDXRemote source={post.content} />
+          <PostMdx source={post.content} />
         </article>
-        <p className={styles.cta} data-testid="post-cta">
-          {t(cta.prefix)} <a href={telHref}>{contact.phoneDisplay}</a> {t(cta.middle)}{" "}
-          <Link href={zoneHref("milestone", "#enquiry")}>{t(cta.linkLabel)}</Link> {t(cta.suffix)}
-        </p>
+        <PostEndBand enquiryHref={zoneHref("milestone", "#enquiry")} />
       </Section>
       {related.length > 0 ? (
         <Section variant="sandal" labelledBy="related-heading">

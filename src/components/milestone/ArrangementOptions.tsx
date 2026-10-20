@@ -56,7 +56,11 @@ export function ArrangementOptions({
           service: t(copy.groupLabels.service),
         }}
         summaryTemplate={copy.summaryTemplate}
-        pricingLine={getPricingLine(milestone.pricing)}
+        pricingLine={
+          milestone.pricing.display === "from" ? getPricingLine(milestone.pricing) : undefined
+        }
+        resultHeading={t(copy.resultHeading)}
+        resultBody={t(copy.resultBody)}
         buttonLabel={t(copy.button)}
         footnote={t(copy.footnote)}
         inclusions={resolvedInclusions}

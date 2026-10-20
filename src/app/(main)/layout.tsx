@@ -16,6 +16,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
     <div data-zone="main">
       <SiteShell
         skipLinkLabel={t(layoutContent.skipLink)}
+        announcement={t(layoutContent.announcement)}
         navbar={{
           items,
           navLabel: t(layoutContent.navLabel),
@@ -34,6 +35,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
           servicesHeading: t(cross.footerHeading),
           quickLinks: items,
           legalLinks: [{ label: t(footer.legalPrivacy), href: "/privacy-policy" }],
+          copyright: footer.copyright.replace("{year}", String(new Date().getFullYear())),
           services: cross.links.map((link) => ({ label: t(link.label), href: link.href })),
         }}
         floatingWhatsapp={{ href: waHref, label: t(layoutContent.floatingWhatsappLabel) }}

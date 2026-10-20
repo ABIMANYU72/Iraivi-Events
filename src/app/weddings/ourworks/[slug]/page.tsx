@@ -70,7 +70,6 @@ export default async function WeddingsCaseStudyPage({ params }: PageProps) {
         <Heading level={1} id="case-title">
           {t(study.title)}
         </Heading>
-        <p className={styles.summary}>{t(study.summary)}</p>
         <MediaSlot
           shape="arch"
           aspectRatio="4 / 3"
@@ -83,6 +82,8 @@ export default async function WeddingsCaseStudyPage({ params }: PageProps) {
         />
       </Section>
       <Section variant="ivory" narrow>
+        <Heading level={2}>{t(detail.occasionHeading)}</Heading>
+        <p>{t(study.summary)}</p>
         <Heading level={2}>{t(detail.challengeHeading)}</Heading>
         <p>{t(study.challenge)}</p>
         <Heading level={2}>{t(detail.arrangementsHeading)}</Heading>

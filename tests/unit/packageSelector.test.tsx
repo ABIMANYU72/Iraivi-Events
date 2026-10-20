@@ -148,7 +148,14 @@ describe("ArrangementOptions", () => {
     expect(
       screen.getByText("Exact inclusions are confirmed in your personalised plan."),
     ).toBeInTheDocument();
-    expect(screen.getByTestId("package-price")).toHaveTextContent("Price shared on call");
+    expect(screen.getByText("Your selection")).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "We will share what this arrangement includes and the cost when we talk. Call or send your details.",
+      ),
+    ).toBeInTheDocument();
+    // The "price shared on call" line is replaced by the result card text
+    expect(screen.queryByTestId("package-price")).not.toBeInTheDocument();
   });
 });
 

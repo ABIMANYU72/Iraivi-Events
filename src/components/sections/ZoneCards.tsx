@@ -12,6 +12,8 @@ export type ZoneCardData = {
   href: string;
   /** Optional bullet list (used on the Services page) */
   list?: string[];
+  /** Optional one-line "Best for" note under the list */
+  bestFor?: string;
 };
 
 type ZoneCardsProps = {
@@ -49,6 +51,7 @@ export function ZoneCards({
                 ))}
               </ul>
             ) : null}
+            {card.bestFor ? <p className={styles.bestFor}>{card.bestFor}</p> : null}
             <div className={styles.action}>
               <Button href={card.href} variant="primary">
                 {card.buttonLabel}

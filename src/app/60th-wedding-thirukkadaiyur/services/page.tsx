@@ -4,6 +4,7 @@ import { ContactAside } from "@/components/milestone/ContactAside";
 import { PrefillButton } from "@/components/ui/PrefillButton";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { InfoBand } from "@/components/sections/InfoBand";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { SectionHeader } from "@/components/sections/SectionHeader";
 import { Button } from "@/components/ui/Button";
@@ -65,6 +66,7 @@ export default function MilestoneServicesPage() {
               <li key={t(item)}>{t(item)}</li>
             ))}
           </ul>
+          <p>{t(services.customsLine)}</p>
           <PrefillButton
             label={t(services.planButton)}
             prefill={{ eventType: t(ceremony.eventType) }}
@@ -72,13 +74,37 @@ export default function MilestoneServicesPage() {
         </Section>
       ))}
 
-      <ArrangementOptions
+      <InfoBand
+        section="z2.services.care"
+        id="care-heading"
+        heading={t(services.care.heading)}
+        ornament
+        items={services.care.items.map((item) => ({ title: t(item.title), text: t(item.text) }))}
+        variant="sandal"
+      />
+
+      <InfoBand
+        section="z2.services.stay"
+        id="stay-heading"
+        heading={t(services.stay.heading)}
+        ornament
+        text={t(services.stay.text)}
+        chips={services.stay.chips.map((chip) => t(chip))}
         variant="ivory"
+        narrow
+      />
+
+      <ArrangementOptions
+        variant="sandal"
         id="arrangement-heading"
         heading={t(services.arrangementHeading)}
       />
 
-      <Section variant="sandal" labelledBy="gallery-block-heading">
+      <Section
+        variant="ivory"
+        labelledBy="gallery-block-heading"
+        dataSection="z2.services.gallery-cards"
+      >
         <SectionHeader
           id="gallery-block-heading"
           ornament
@@ -104,7 +130,7 @@ export default function MilestoneServicesPage() {
         ornament
         heading={t(milestoneProcess.heading)}
         subheading={t(milestoneProcess.subheading)}
-        variant="ivory"
+        variant="sandal"
         steps={milestoneProcess.steps.map((step) => ({
           title: t(step.title),
           text: t(step.text),

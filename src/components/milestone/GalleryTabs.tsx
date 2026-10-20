@@ -3,7 +3,7 @@
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import styles from "./GalleryTabs.module.css";
 
-export type GalleryTab = { id: string; label: string; panel: ReactNode };
+export type GalleryTab = { id: string; label: string; panel: ReactNode; intro?: string };
 
 type GalleryTabsProps = {
   tabs: GalleryTab[];
@@ -88,6 +88,7 @@ export function GalleryTabs({
           hidden={tab.id !== activeId}
           className={styles.panel}
         >
+          {tab.intro ? <p className={styles.intro}>{tab.intro}</p> : null}
           {tab.panel}
         </div>
       ))}

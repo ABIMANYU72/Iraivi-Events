@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { InfoBand } from "@/components/sections/InfoBand";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { ZoneCards } from "@/components/sections/ZoneCards";
 import { enquiryContent } from "@/content/main/enquiry";
@@ -30,13 +31,23 @@ export default function ServicesPage() {
           title: t(card.title),
           text: t(card.text),
           list: card.list.map((item) => t(item)),
+          bestFor: t(card.bestFor),
           buttonLabel: t(card.buttonLabel),
           href: card.href,
         }))}
       />
+      <InfoBand
+        section="z1.services.compare"
+        id="compare-heading"
+        heading={t(services.compare.heading)}
+        notes={[t(services.compare.left), t(services.compare.right)]}
+        footnote={t(services.compare.footer)}
+        variant="ivory"
+        narrow
+      />
       <ProcessSteps
         heading={t(home.process.heading)}
-        variant="ivory"
+        variant="sandal"
         steps={home.process.steps.map((step) => ({ title: t(step.title), text: t(step.text) }))}
       />
       <CtaBand

@@ -9,6 +9,13 @@
   border-radius: var(--radius);
   box-shadow: var(--shadow-card);
 }
+.featured {
+  padding: var(--space-8);
+  background: var(--color-surface);
+}
+.featured .title {
+  font-size: var(--text-h2);
+}
 .meta {
   margin-bottom: var(--space-2);
   color: var(--color-text-muted);

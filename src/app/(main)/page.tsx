@@ -3,7 +3,10 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { FaqTeaser } from "@/components/sections/FaqTeaser";
 import { Hero } from "@/components/sections/Hero";
+import { InfoBand } from "@/components/sections/InfoBand";
+import { PhraseStrip } from "@/components/sections/PhraseStrip";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
+import { ServiceGrid } from "@/components/sections/ServiceGrid";
 import { TestimonialsStrip } from "@/components/sections/TestimonialsStrip";
 import { WhyUs } from "@/components/sections/WhyUs";
 import { WorksPreview } from "@/components/sections/WorksPreview";
@@ -47,6 +50,7 @@ export default function HomePage() {
         highlights={home.hero.highlights.map((item) => t(item))}
         media={media.hero}
       />
+      <PhraseStrip section="z1.home.promise" phrases={home.promise.phrases.map((p) => t(p))} />
       <ZoneCards
         id="zones-heading"
         heading={t(home.zones.heading)}
@@ -56,19 +60,39 @@ export default function HomePage() {
           title: t(card.title),
           tag: t(card.tag),
           text: t(card.text),
+          list: card.list.map((item) => t(item)),
           buttonLabel: t(card.buttonLabel),
           href: card.href,
         }))}
       />
+      <InfoBand
+        section="z1.home.approach"
+        id="approach-heading"
+        heading={t(home.approach.heading)}
+        text={t(home.approach.text)}
+        notes={home.approach.notes.map((note) => t(note))}
+        variant="ivory"
+      />
       <ProcessSteps
         heading={t(home.process.heading)}
-        variant="ivory"
+        variant="sandal"
         steps={home.process.steps.map((step) => ({ title: t(step.title), text: t(step.text) }))}
       />
       <WhyUs
         heading={t(home.whyUs.heading)}
-        variant="sandal"
+        variant="ivory"
         items={home.whyUs.items.map((item) => ({
+          icon: item.icon,
+          title: t(item.title),
+          text: t(item.text),
+        }))}
+      />
+      <ServiceGrid
+        id="cares-heading"
+        heading={t(home.cares.heading)}
+        subheading={t(home.cares.subheading)}
+        variant="sandal"
+        items={home.cares.items.map((item) => ({
           icon: item.icon,
           title: t(item.title),
           text: t(item.text),
@@ -101,6 +125,7 @@ export default function HomePage() {
       <CtaBand
         heading={t(home.cta.heading)}
         text={t(home.cta.text)}
+        sideNote={t(home.cta.sideNote)}
         source={home.cta.source}
         eventTypeOptions={eventTypeOptions}
       />

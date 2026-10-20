@@ -14,8 +14,11 @@ type PackageSelectorProps = {
   groupLabels: { guests: string; kaalam: string; service: string };
   /** For example "{guests} · {kaalam} · {service}" */
   summaryTemplate: string;
-  /** Already resolved from the pricing flag */
-  pricingLine: string;
+  /** Shown only when set, for example when a starting price is switched on */
+  pricingLine?: string;
+  /** Heading and body of the result card ("Your selection") */
+  resultHeading?: string;
+  resultBody?: string;
   buttonLabel: string;
   footnote: string;
   /** Optional inclusion lists keyed by service option id; rendered only when present */
@@ -118,6 +121,7 @@ export function PackageSelector(props: PackageSelectorProps) {
       />
 
       <div className={styles.result}>
+        {props.resultHeading ? <p className={styles.resultHeading}>{props.resultHeading}</p> : null}
         <p
           className={styles.summary}
           role="status"
@@ -126,9 +130,12 @@ export function PackageSelector(props: PackageSelectorProps) {
         >
           {summary}
         </p>
-        <p className={styles.price} data-testid="package-price">
-          {props.pricingLine}
-        </p>
+        {props.resultBody ? <p className={styles.resultBody}>{props.resultBody}</p> : null}
+        {props.pricingLine ? (
+          <p className={styles.price} data-testid="package-price">
+            {props.pricingLine}
+          </p>
+        ) : null}
         {inclusionList.length > 0 ? (
           <div>
             {props.inclusionsHeading ? (

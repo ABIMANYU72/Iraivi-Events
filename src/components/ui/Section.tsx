@@ -14,6 +14,8 @@ type SectionProps = {
   labelledBy?: string;
   narrow?: boolean;
   className?: string;
+  /** Section ID from docs/Content.md (for example z2.home.hero), rendered as data-section */
+  dataSection?: string;
 };
 
 export function Section({
@@ -23,10 +25,12 @@ export function Section({
   labelledBy,
   narrow,
   className,
+  dataSection,
 }: SectionProps) {
   return (
     <section
       id={id}
+      data-section={dataSection}
       aria-labelledby={labelledBy}
       className={cx(
         styles.section,

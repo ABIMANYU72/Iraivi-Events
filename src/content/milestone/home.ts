@@ -108,6 +108,81 @@ export const milestoneCeremonies = [
   },
 ] as const;
 
+/** Footer line on each ceremony card and service block */
+export const ceremonyCustomsNote = en(
+  "Customs differ by family. Your priest guides the ceremony and we arrange around it.",
+);
+
+/** Shown on the home page "Moments" strip. Each caption is looked up in the real gallery. */
+export const milestoneMoments = {
+  heading: en("Moments from our ceremonies"),
+  subheading: en("From the first pooja to the family meal, a look at what we arrange."),
+  captions: [
+    "Pooja Arrangement",
+    "Altar Decoration",
+    "Temple Procession",
+    "Elephant Blessing",
+    "Homam Ceremony",
+    "Abhishekam Ceremony",
+    "Traditional Music Program",
+    "Family Group Photo",
+    "Traditional Lunch",
+    "Guest Room",
+  ],
+  linkLabel: en("See the full gallery"),
+} as const;
+
+/** Basic and Premium side by side, using only captions that appear in the gallery. */
+export const milestoneCompare = {
+  heading: en("See the difference in our gallery"),
+  basic: {
+    id: "basic",
+    title: en("Basic service ceremonies"),
+    chips: [
+      en("Pooja Arrangement"),
+      en("Prasadam Setup"),
+      en("Altar Decoration"),
+      en("Function Hall"),
+      en("Seating Arrangement"),
+      en("Family Procession Ceremony"),
+      en("Guest Room"),
+      en("Dining Hall"),
+      en("South Indian Meals"),
+    ],
+    buttonLabel: en("See Basic photos"),
+    path: "/ourworks?service=basic#gallery",
+  },
+  premium: {
+    id: "premium",
+    title: en("Premium service ceremonies"),
+    chips: [
+      en("Welcome Decoration"),
+      en("Lighted Entrance Path"),
+      en("Grand Mandapam Setup"),
+      en("Homam Ceremony"),
+      en("Abhishekam Ceremony"),
+      en("Traditional Music Program"),
+      en("Family Portrait"),
+      en("Premium Guest Room"),
+      en("Guest Dining"),
+    ],
+    buttonLabel: en("See Premium photos"),
+    path: "/ourworks?service=premium#gallery",
+  },
+  footnote: en(
+    "Exact inclusions depend on the arrangement you choose and are confirmed in your plan.",
+  ),
+} as const;
+
+export const milestoneDistance = {
+  heading: en("Planning from another city?"),
+  text: en(
+    "Many families plan their parents' ceremony from far away. You can share details and talk through the plan by phone and WhatsApp, and we coordinate the arrangements here at Thirukkadaiyur.",
+  ),
+  steps: [en("Call or WhatsApp us"), en("Receive your plan"), en("Travel in and take part")],
+  buttonLabel: en("Talk to us on WhatsApp"),
+} as const;
+
 export const milestoneHome = {
   seo: {
     title: "Thirukkadaiyur 60th & 80th Wedding Planner | Iraivi Events",
@@ -123,6 +198,11 @@ export const milestoneHome = {
     callLabel: en("Call Now"),
     whatsappLabel: en("WhatsApp us"),
     enquiryLabel: en("Share your details"),
+    reassurance: [
+      en("Arranged around your family's customs"),
+      en("Stay and meals for your guests"),
+      en("Plan from anywhere by call or WhatsApp"),
+    ],
     image: { file: "cover.webp", alt: en("60th & 80th wedding ceremony at Thirukkadaiyur") },
   },
   trust: {
@@ -154,6 +234,7 @@ export const milestoneHome = {
     text: en(
       "Reach out to us to start planning your special Shashtiapthapoorthi or Sadabishekam today. Let's bring your vision to life with beauty and tradition.",
     ),
+    lead: en("There is no obligation. Share what you know, and we will help with the rest."),
     source: "milestone-home",
     image: { file: "contact.webp", alt: en("Traditional ceremony") },
   },

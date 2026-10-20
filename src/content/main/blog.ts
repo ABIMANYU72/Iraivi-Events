@@ -12,6 +12,13 @@ export const blogContent = {
   // Small UI labels not covered by the copy deck
   readingTime: en("min read"),
   by: en("By"),
-  relatedHeading: en("Related articles"),
+  relatedHeading: en("Keep reading"),
+  tocHeading: en("In this article"),
+  endBand: {
+    prefix: en("Ready to plan? Call"),
+    middle: en("or"),
+    linkLabel: en("send an enquiry"),
+    suffix: en("."),
+  },
   backLabel: en("Back to Blog"),
 } as const;

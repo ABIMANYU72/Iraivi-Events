@@ -62,8 +62,10 @@ test.describe("zone 2 navigation", () => {
   test("an unknown Zone 2 route shows the custom 404 page", async ({ page }) => {
     const response = await page.goto(`${base}/does-not-exist`);
     expect(response?.status()).toBe(404);
-    await expect(page.getByRole("heading", { level: 1, name: "Page not found" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Back to home" })).toHaveAttribute("href", "/");
+    await expect(
+      page.getByRole("heading", { level: 1, name: "This page could not be found" }),
+    ).toBeVisible();
+    await expect(page.getByRole("link", { name: "Go to home" })).toHaveAttribute("href", "/");
   });
 
   test("skip link and keyboard menu work in Zone 2", async ({ page, isMobile }) => {

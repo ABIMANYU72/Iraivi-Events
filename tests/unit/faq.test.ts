@@ -6,7 +6,7 @@ describe("buildFaqJsonLd()", () => {
   it("builds a FAQPage with one Question per FAQ", () => {
     const data = buildFaqJsonLd(faqs);
     expect(data["@type"]).toBe("FAQPage");
-    expect(data.mainEntity).toHaveLength(12);
+    expect(data.mainEntity).toHaveLength(15);
     expect(data.mainEntity[0]).toEqual({
       "@type": "Question",
       name: "How do I enquire or book?",

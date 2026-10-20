@@ -3,7 +3,9 @@ import type { Metadata } from "next";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ContactDetails } from "@/components/sections/ContactDetails";
+import { FormSplit } from "@/components/sections/FormSplit";
 import { MapEmbed } from "@/components/sections/MapEmbed";
+import { NextSteps } from "@/components/sections/NextSteps";
 import { SectionHeader } from "@/components/sections/SectionHeader";
 import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
@@ -48,6 +50,7 @@ export default function MilestoneContactPage() {
             {
               id: "call",
               label: t(cards.call),
+              hint: t(page.hints.call),
               icon: <Phone aria-hidden="true" size={24} />,
               content: (
                 <Button href={telHref} variant="primary">
@@ -58,6 +61,7 @@ export default function MilestoneContactPage() {
             {
               id: "whatsapp",
               label: t(cards.whatsapp),
+              hint: t(page.hints.whatsapp),
               icon: <MessageCircle aria-hidden="true" size={24} />,
               content: (
                 <Button href={whatsappHref(milestone.whatsappMessage)} variant="whatsapp">
@@ -69,13 +73,27 @@ export default function MilestoneContactPage() {
         />
       </Section>
 
-      <Section variant="ivory" labelledBy="contact-form-heading" narrow>
+      <Section variant="ivory" labelledBy="contact-form-heading" dataSection="z2.contact.form">
         <SectionHeader id="contact-form-heading" ornament heading={t(page.form.heading)} />
-        <EnquiryForm
-          eventTypeOptions={milestoneEnquiry.eventTypeOptions.map((option) => t(option))}
-          source={page.form.source}
-          showGuestCount
-          copy={milestoneEnquiry.copy}
+        <FormSplit
+          helper={t(page.form.helper)}
+          form={
+            <EnquiryForm
+              eventTypeOptions={milestoneEnquiry.eventTypeOptions.map((option) => t(option))}
+              source={page.form.source}
+              showGuestCount
+              copy={milestoneEnquiry.copy}
+            />
+          }
+          aside={
+            <NextSteps
+              section="z2.contact.next"
+              id="next-heading"
+              heading={t(page.next.heading)}
+              steps={page.next.steps.map((step) => t(step))}
+              numbered
+            />
+          }
         />
       </Section>
 

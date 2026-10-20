@@ -75,9 +75,9 @@ describe("weddings blog content", () => {
 });
 
 describe("weddings FAQs", () => {
-  it("has 15 FAQs in four categories with unique ids", () => {
-    expect(weddingsFaqs).toHaveLength(15);
-    expect(new Set(weddingsFaqs.map((f) => f.id)).size).toBe(15);
+  it("has 17 FAQs in four categories with unique ids", () => {
+    expect(weddingsFaqs).toHaveLength(17);
+    expect(new Set(weddingsFaqs.map((f) => f.id)).size).toBe(17);
     const categories = new Set(weddingsFaqCategories.map((c) => c.id));
     for (const faq of weddingsFaqs) expect(categories.has(faq.category)).toBe(true);
   });

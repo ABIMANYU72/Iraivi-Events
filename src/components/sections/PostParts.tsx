@@ -1,0 +1,61 @@
+import Link from "next/link";
+import { MDXRemote } from "next-mdx-remote/rsc";
+import type { ReactNode } from "react";
+import { Heading } from "@/components/ui/Heading";
+import { contact, telHref } from "@/config/contact";
+import { blogContent } from "@/content/main/blog";
+import { extractHeadings } from "@/lib/headings";
+import { t } from "@/lib/utils";
+import styles from "./PostParts.module.css";
+
+/** One-sentence lead line shown above the body of a post. */
+export function PostLead({ text }: { text?: string }) {
+  if (!text) return null;
+  return (
+    <p className={styles.lead} data-section="post-lead">
+      {text}
+    </p>
+  );
+}
+
+/** "In this article": links to the post's ## headings. Hidden when the post has none. */
+export function PostToc({ source }: { source: string }) {
+  const headings = extractHeadings(source);
+  if (headings.length === 0) return null;
+  return (
+    <nav className={styles.toc} aria-labelledby="post-toc-heading" data-section="post-toc">
+      <Heading level={2} size={3} id="post-toc-heading">
+        {t(blogContent.tocHeading)}
+      </Heading>
+      <ol>
+        {headings.map((heading) => (
+          <li key={heading.id}>
+            <a href={`#${heading.id}`}>{heading.text}</a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
+/** Renders the post, giving each ## heading the id the table of contents links to. */
+export function PostMdx({ source }: { source: string }) {
+  const headings = extractHeadings(source);
+  let next = 0;
+  const components = {
+    h2: ({ children }: { children?: ReactNode }) => <h2 id={headings[next++]?.id}>{children}</h2>,
+  };
+  return <MDXRemote source={source} components={components} />;
+}
+
+/** "Ready to plan? Call ... or send an enquiry." at the end of every post. */
+export function PostEndBand({ enquiryHref }: { enquiryHref: string }) {
+  const band = blogContent.endBand;
+  return (
+    <p className={styles.endBand} data-testid="post-cta" data-section="post-end">
+      {t(band.prefix)} <a href={telHref}>{contact.phoneDisplay}</a> {t(band.middle)}{" "}
+      <Link href={enquiryHref}>{t(band.linkLabel)}</Link>
+      {t(band.suffix)}
+    </p>
+  );
+}

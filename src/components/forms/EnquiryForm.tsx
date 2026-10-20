@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
+import { Heading } from "@/components/ui/Heading";
 import { contact, telHref, whatsappHref } from "@/config/contact";
 import { enquiryContent as defaultCopy, MESSAGE_MAX_LENGTH } from "@/content/main/enquiry";
 import { ENQUIRY_PREFILL_EVENT, type EnquiryPrefill } from "@/lib/enquiryPrefill";
@@ -30,7 +31,8 @@ export type EnquiryFormProps = {
 export type EnquiryCopyOverrides = {
   labels?: Partial<Record<keyof typeof defaultCopy.labels, LocalizedString>>;
   submit?: LocalizedString;
-  success?: LocalizedString;
+  /** Where "Back to home" on the thank-you state goes: the zone's home page. Defaults to "/". */
+  homeHref?: string;
 };
 
 type Status = "idle" | "sending" | "success" | "error" | "rate_limited";
@@ -111,10 +113,11 @@ export function EnquiryForm({
     ...defaultCopy,
     labels: { ...defaultCopy.labels, ...overrides?.labels },
     submit: overrides?.submit ?? defaultCopy.submit,
-    success: overrides?.success ?? defaultCopy.success,
   };
+  const homeHref = overrides?.homeHref ?? "/";
   const uid = useId();
   const formRef = useRef<HTMLFormElement>(null);
+  const thanksRef = useRef<HTMLHeadingElement>(null);
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<FieldErrors>({});
 
@@ -132,6 +135,11 @@ export function EnquiryForm({
     window.addEventListener(ENQUIRY_PREFILL_EVENT, listener);
     return () => window.removeEventListener(ENQUIRY_PREFILL_EVENT, listener);
   }, [prefill]);
+
+  // The form is replaced by the thank-you state, so move focus there for keyboard and screen reader users
+  useEffect(() => {
+    if (status === "success") thanksRef.current?.focus();
+  }, [status]);
 
   function focusFirstError(found: FieldErrors) {
     const first = FIELD_ORDER.find((field) => found[field]);
@@ -190,16 +198,16 @@ export function EnquiryForm({
   }
 
   const statusMessage =
-    status === "success"
-      ? t(copy.success)
-      : status === "rate_limited"
-        ? t(copy.rateLimit)
-        : status === "error"
-          ? t(copy.error)
-          : "";
+    status === "rate_limited" ? t(copy.rateLimit) : status === "error" ? t(copy.error) : "";
+
+  const hintId = (field: "phone" | "message") => `${uid}-${field}-hint`;
 
   function describedBy(field: EnquiryField) {
-    return errors[field] ? errorId(field) : undefined;
+    const ids = [
+      field === "phone" || field === "message" ? hintId(field) : undefined,
+      errors[field] ? errorId(field) : undefined,
+    ].filter(Boolean);
+    return ids.length > 0 ? ids.join(" ") : undefined;
   }
 
   function fieldError(field: EnquiryField) {
@@ -209,6 +217,38 @@ export function EnquiryForm({
       <p id={errorId(field)} className={styles.error}>
         {message}
       </p>
+    );
+  }
+
+  if (status === "success") {
+    const thanks = copy.thankYou;
+    return (
+      <div className={cx(styles.card, "theme-default")}>
+        <div className={styles.thanks} role="status" aria-live="polite">
+          <svg className={styles.tick} viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+            <circle cx="24" cy="24" r="22" className={styles.tickRing} />
+            <path d="M14 25l7 7 13-15" className={styles.tickMark} />
+          </svg>
+          <Heading level={3} className={styles.thanksHeading}>
+            <span ref={thanksRef} tabIndex={-1}>
+              {t(thanks.heading)}
+            </span>
+          </Heading>
+          <p>{t(thanks.text)}</p>
+          <p className={styles.thanksSub}>{t(thanks.sub)}</p>
+          <div className={styles.fallbacks}>
+            <Button href={telHref} variant="primary">
+              {t(copy.callNumberButton)} {contact.phoneDisplay}
+            </Button>
+            <Button href={whatsappHref()} variant="whatsapp">
+              {t(copy.whatsappButton)}
+            </Button>
+            <Button href={homeHref} variant="secondary">
+              {t(thanks.homeButton)}
+            </Button>
+          </div>
+        </div>
+      </div>
     );
   }
 
@@ -244,6 +284,9 @@ export function EnquiryForm({
             aria-describedby={describedBy("phone")}
             disabled={sending}
           />
+          <p id={hintId("phone")} className={styles.hint}>
+            {t(copy.hints.phone)}
+          </p>
           {fieldError("phone")}
         </div>
 
@@ -356,6 +399,9 @@ export function EnquiryForm({
             aria-describedby={describedBy("message")}
             disabled={sending}
           />
+          <p id={hintId("message")} className={styles.hint}>
+            {t(copy.hints.message)}
+          </p>
           {fieldError("message")}
         </div>
 
@@ -383,14 +429,10 @@ export function EnquiryForm({
         </Button>
 
         <div role="status" aria-live="polite" className={styles.status}>
-          {statusMessage ? (
-            <p className={status === "success" ? styles.success : styles.failure}>
-              {statusMessage}
-            </p>
-          ) : null}
+          {statusMessage ? <p className={styles.failure}>{statusMessage}</p> : null}
         </div>
 
-        {status !== "idle" && status !== "sending" ? (
+        {status === "error" || status === "rate_limited" ? (
           <div className={styles.fallbacks}>
             <Button href={telHref} variant="secondary">
               {t(copy.callButton)} {contact.phoneDisplay}

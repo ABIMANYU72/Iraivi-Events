@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { OtherServicesBlock } from "@/components/sections/OtherServicesBlock";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { SectionHeader } from "@/components/sections/SectionHeader";
+import { ValuesGrid } from "@/components/sections/ValuesGrid";
 import { WhyUs } from "@/components/sections/WhyUs";
 import { Section } from "@/components/ui/Section";
 import { StatsStrip } from "@/components/ui/StatsStrip";
@@ -69,11 +70,19 @@ export default function MilestoneAboutPage() {
         </ul>
       </Section>
 
+      <ValuesGrid
+        ornament
+        id="values-heading"
+        heading={t(about.values.heading)}
+        variant="ivory"
+        items={about.values.items.map((item) => ({ title: t(item.title), text: t(item.text) }))}
+      />
+
       <WhyUs
         ornament
         heading={t(milestoneWhyUs.heading)}
         subheading={t(milestoneWhyUs.subheading)}
-        variant="ivory"
+        variant="sandal"
         items={milestoneWhyUs.items.map((item) => ({
           icon: item.icon,
           title: t(item.title),
@@ -82,7 +91,7 @@ export default function MilestoneAboutPage() {
       />
 
       {milestone.SHOW_TRUST_STATS ? (
-        <Section variant="sandal">
+        <Section variant="ivory">
           <div className={styles.stats}>
             <StatsStrip
               stats={milestone.stats.map((stat) => ({ ...stat }))}
@@ -94,7 +103,7 @@ export default function MilestoneAboutPage() {
 
       {otherServices ? (
         <OtherServicesBlock
-          variant="ivory"
+          variant="sandal"
           heading={t(otherServices.heading)}
           text={otherServices.text ? t(otherServices.text) : undefined}
           buttonLabel={t(otherServices.buttonLabel)}

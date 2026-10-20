@@ -12,12 +12,15 @@ test.describe("zone 2 home", () => {
     expect(headings).toEqual([
       "Trusted for 60th & 80th Ceremonies",
       "Ceremonies we arrange",
+      "Moments from our ceremonies",
       "How it works",
       "Ceremony Arrangement Options",
+      "See the difference in our gallery",
       "Our Photo Gallery",
       "Client Testimonials",
       "About Us",
       "Why Families Trust Us",
+      "Planning from another city?",
       "Common questions",
       "Contact Us",
     ]);
@@ -80,7 +83,12 @@ test.describe("zone 2 home", () => {
     const summary = page.getByTestId("package-summary");
     await expect(summary).toHaveText("50 Guests · Oru Kaalam · Basic");
     await expect(summary).toHaveAttribute("aria-live", "polite");
-    await expect(page.getByTestId("package-price")).toHaveText("Price shared on call");
+    await expect(page.getByText("Your selection")).toBeVisible();
+    await expect(
+      page.getByText(
+        "We will share what this arrangement includes and the cost when we talk. Call or send your details.",
+      ),
+    ).toBeVisible();
 
     await page.getByRole("radio", { name: "Oru Kaalam" }).focus();
     await page.keyboard.press("ArrowDown");
@@ -114,11 +122,8 @@ test.describe("zone 2 home", () => {
     await page.getByLabel("Number of guests").selectOption("More than 100");
     await page.getByLabel("I agree to be contacted about my enquiry.").check();
     await page.getByRole("button", { name: "Send Message" }).click();
-    await expect(
-      page.getByText(
-        "Thank you. We have received your details and will get back to you soon. You can also call or WhatsApp us.",
-      ),
-    ).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Thank you." })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Back to home" })).toHaveAttribute("href", base);
 
     await expect.poll(() => readMails().some((m) => m.text.includes(marker))).toBe(true);
     const mail = readMails().find((m) => m.text.includes(marker));

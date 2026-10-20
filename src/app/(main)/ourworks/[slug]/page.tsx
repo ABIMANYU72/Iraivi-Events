@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { InfoBand } from "@/components/sections/InfoBand";
 import { Gallery } from "@/components/ui/Gallery";
 import { Heading } from "@/components/ui/Heading";
 import { MediaSlot } from "@/components/ui/MediaSlot";
@@ -62,7 +63,6 @@ export default async function CaseStudyPage({ params }: PageProps) {
         <Heading level={1} id="case-title">
           {t(study.title)}
         </Heading>
-        <p className={styles.summary}>{t(study.summary)}</p>
         <MediaSlot
           slot={
             images[0]
@@ -76,6 +76,9 @@ export default async function CaseStudyPage({ params }: PageProps) {
       </Section>
 
       <Section variant="ivory" narrow>
+        <Heading level={2}>{t(detail.occasionHeading)}</Heading>
+        <p>{t(study.summary)}</p>
+
         <Heading level={2}>{t(detail.challengeHeading)}</Heading>
         <p>{t(study.challenge)}</p>
 
@@ -106,6 +109,14 @@ export default async function CaseStudyPage({ params }: PageProps) {
           />
         </Section>
       ) : null}
+
+      <InfoBand
+        section="z1.works.process-note"
+        id="process-note"
+        text={t(ourWorks.processNote)}
+        variant="ivory"
+        narrow
+      />
 
       <CtaBand
         heading={t(detail.cta.heading)}

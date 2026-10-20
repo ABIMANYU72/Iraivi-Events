@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { InfoBand } from "@/components/sections/InfoBand";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { SectionHeader } from "@/components/sections/SectionHeader";
 import { ValuesGrid } from "@/components/sections/ValuesGrid";
@@ -53,7 +54,11 @@ export default function WeddingsServicesPage() {
         id="modes-heading"
         heading={t(services.modes.heading)}
         variant="ivory"
-        items={services.modes.items.map((item) => ({ title: t(item.title), text: t(item.text) }))}
+        items={services.modes.items.map((item) => ({
+          title: t(item.title),
+          text: t(item.text),
+          meta: t(item.goodFor),
+        }))}
       />
 
       {weddingStages.map((stage, index) => (
@@ -76,7 +81,7 @@ export default function WeddingsServicesPage() {
               <Heading level={2} id={`${stage.id}-heading`}>
                 {t(stage.title)}
               </Heading>
-              <p>{t(stage.text)}</p>
+              <p>{t(stage.description)}</p>
               <Heading level={3} size={3}>
                 {t(services.arrangeHeading)}
               </Heading>
@@ -102,6 +107,17 @@ export default function WeddingsServicesPage() {
           <p>{t(services.note.text)}</p>
         </div>
       </Section>
+
+      <InfoBand
+        section="z3.services.guests"
+        id="guests-heading"
+        divider="sprig"
+        heading={t(services.guests.heading)}
+        text={t(services.guests.text)}
+        chips={services.guests.chips.map((chip) => t(chip))}
+        variant="sandal"
+        narrow
+      />
 
       <ProcessSteps
         divider="sprig"

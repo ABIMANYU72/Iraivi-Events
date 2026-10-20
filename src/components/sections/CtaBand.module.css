@@ -12,6 +12,15 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+.formWrap {
+  display: grid;
+  gap: var(--space-4);
+}
+.lead,
+.sideNote {
+  margin: 0;
+  text-align: center;
+}
 .aside {
   min-width: 0;
 }

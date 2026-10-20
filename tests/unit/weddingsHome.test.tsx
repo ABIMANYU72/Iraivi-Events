@@ -103,8 +103,8 @@ describe("weddings home content", () => {
     ]);
   });
 
-  it("has 15 FAQs, the first four featured", () => {
-    expect(weddingsFaqs).toHaveLength(15);
+  it("has 17 FAQs, the first four featured", () => {
+    expect(weddingsFaqs).toHaveLength(17);
     expect(weddingsFaqs.filter((f) => f.featured).map((f) => f.id)).toEqual([
       "q-how-to-start",
       "q-what-celebrations",

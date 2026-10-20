@@ -45,6 +45,12 @@ export const weddingsAbout = {
       },
     ],
   },
+  family: {
+    heading: en("From our parents' ceremonies to your wedding"),
+    text: en(
+      "We are known for milestone wedding ceremonies. Families who trusted us with their parents' celebration are often the ones who ask us to plan the next one. We bring that same patience and care to every wedding.",
+    ),
+  },
   team: {
     heading: en("Our team"),
     /** Add entries here and the Team section appears automatically. */

@@ -1,3 +1,6 @@
+.featured {
+  margin-bottom: var(--space-6);
+}
 .grid {
   display: grid;
   gap: var(--space-6);

@@ -4,10 +4,12 @@ import { AboutBlock } from "@/components/milestone/AboutBlock";
 import { CeremonyCards } from "@/components/milestone/CeremonyCards";
 import { ContactAside } from "@/components/milestone/ContactAside";
 import { GalleryPreview } from "@/components/milestone/GalleryPreview";
+import { MomentsStrip, type Moment } from "@/components/milestone/MomentsStrip";
 import { MilestoneHero } from "@/components/milestone/MilestoneHero";
 import { TrustBlock } from "@/components/milestone/TrustBlock";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { FaqTeaser } from "@/components/sections/FaqTeaser";
+import { InfoBand } from "@/components/sections/InfoBand";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { TestimonialsStrip } from "@/components/sections/TestimonialsStrip";
 import { WhyUs } from "@/components/sections/WhyUs";
@@ -16,15 +18,19 @@ import { WaveBand } from "@/components/ui/ornaments/WaveBand";
 import { telHref, whatsappHref } from "@/config/contact";
 import { MILESTONE_BASE, milestone } from "@/config/milestone";
 import {
+  ceremonyCustomsNote,
   milestoneAbout,
   milestoneCeremonies,
+  milestoneCompare,
+  milestoneDistance,
   milestoneHome,
+  milestoneMoments,
   milestoneProcess,
   milestoneWhyUs,
 } from "@/content/milestone/home";
 import { milestoneEnquiry } from "@/content/milestone/enquiry";
 import { milestoneFaqs } from "@/content/milestone/faqs";
-import { galleryPreviewFiles } from "@/content/milestone/gallery";
+import { gallery, galleryAltPrefix, galleryPreviewFiles } from "@/content/milestone/gallery";
 import { getConsentedTestimonials, testimonialsCopy } from "@/content/milestone/testimonials";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildMilestoneLocalBusinessJsonLd } from "@/lib/jsonld/milestoneBusiness";
@@ -35,6 +41,15 @@ import { zoneHref } from "@/lib/zoneHref";
 import styles from "./home.module.css";
 
 const home = milestoneHome;
+
+/** Pairs each "Moments" caption with its real gallery photo; unknown captions are dropped. */
+function getMoments(): Moment[] {
+  return milestoneMoments.captions.flatMap((caption) => {
+    const entry = gallery.find((item) => t(item.caption) === caption);
+    if (!entry) return [];
+    return [{ file: entry.file, caption, alt: `${t(galleryAltPrefix[entry.level])}: ${caption}` }];
+  });
+}
 
 export const metadata: Metadata = buildMetadata({
   absoluteTitle: home.seo.title,
@@ -65,6 +80,7 @@ export default function MilestoneHomePage() {
         }}
         enquiry={{ label: t(home.hero.enquiryLabel), href: "#enquiry" }}
         ratingText={milestone.SHOW_GOOGLE_RATING ? milestone.googleRatingText : undefined}
+        reassurance={home.hero.reassurance.map((line) => t(line))}
         image={{ file: home.hero.image.file, alt: t(home.hero.image.alt) }}
       />
       <TrustBlock
@@ -78,6 +94,7 @@ export default function MilestoneHomePage() {
         heading={t(home.ceremonies.heading)}
         subheading={t(home.ceremonies.subheading)}
         linkLabel={t(home.ceremonies.linkLabel)}
+        note={t(ceremonyCustomsNote)}
         cards={milestoneCeremonies.map((ceremony) => ({
           id: ceremony.id,
           title: t(ceremony.title),
@@ -86,11 +103,19 @@ export default function MilestoneHomePage() {
           href: zoneHref("milestone", `/services#${ceremony.id}`),
         }))}
       />
+      <MomentsStrip
+        heading={t(milestoneMoments.heading)}
+        subheading={t(milestoneMoments.subheading)}
+        linkLabel={t(milestoneMoments.linkLabel)}
+        href={zoneHref("milestone", "/ourworks#gallery")}
+        moments={getMoments()}
+        variant="ivory"
+      />
       <ProcessSteps
         ornament
         heading={t(milestoneProcess.heading)}
         subheading={t(milestoneProcess.subheading)}
-        variant="ivory"
+        variant="sandal"
         steps={milestoneProcess.steps.map((step) => ({
           title: t(step.title),
           text: t(step.text),
@@ -103,7 +128,21 @@ export default function MilestoneHomePage() {
           ),
         }))}
       />
-      <ArrangementOptions variant="sandal" />
+      <ArrangementOptions variant="ivory" />
+      <InfoBand
+        section="z2.home.compare"
+        id="compare-heading"
+        heading={t(milestoneCompare.heading)}
+        ornament
+        groups={[milestoneCompare.basic, milestoneCompare.premium].map((group) => ({
+          id: group.id,
+          title: t(group.title),
+          chips: group.chips.map((chip) => t(chip)),
+          action: { label: t(group.buttonLabel), href: zoneHref("milestone", group.path) },
+        }))}
+        footnote={t(milestoneCompare.footnote)}
+        variant="sandal"
+      />
       <GalleryPreview
         heading={t(home.gallery.heading)}
         subheading={t(home.gallery.subheading)}
@@ -155,12 +194,29 @@ export default function MilestoneHomePage() {
           text: t(item.text),
         }))}
       />
+      <InfoBand
+        section="z2.home.distance"
+        id="distance-heading"
+        heading={t(milestoneDistance.heading)}
+        ornament
+        text={t(milestoneDistance.text)}
+        steps={milestoneDistance.steps.map((step) => t(step))}
+        actions={[
+          {
+            label: t(milestoneDistance.buttonLabel),
+            href: whatsappHref(milestone.whatsappMessage),
+            variant: "whatsapp",
+          },
+        ]}
+        variant="ivory"
+        narrow
+      />
       <FaqTeaser
         heading={t(home.faqTeaser.heading)}
         linkLabel={t(home.faqTeaser.linkLabel)}
         href={zoneHref("milestone", "/faqs")}
         items={featuredFaqs}
-        variant="ivory"
+        variant="sandal"
       />
       <CtaBand
         ornament
@@ -168,6 +224,7 @@ export default function MilestoneHomePage() {
         copy={milestoneEnquiry.copy}
         heading={t(home.contact.heading)}
         text={t(home.contact.text)}
+        lead={t(home.contact.lead)}
         source={home.contact.source}
         eventTypeOptions={eventTypeOptions}
         aside={

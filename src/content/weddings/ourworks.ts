@@ -15,6 +15,15 @@ export const weddingsWorks = {
   ),
   emptyState: en("Our recent work is being added. Call or WhatsApp us to see examples."),
   galleryHeading: en("Photo gallery"),
+  expect: {
+    heading: en("What you can expect from us"),
+    items: [
+      en("A clear plan"),
+      en("A single coordinator"),
+      en("Regular updates"),
+      en("Calm on the day"),
+    ],
+  },
   cta: {
     heading: en("Planning a wedding?"),
     text: en("Tell us about your celebration and we will help you plan it."),

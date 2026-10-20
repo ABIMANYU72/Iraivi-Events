@@ -17,6 +17,8 @@ type CeremonyCardsProps = {
   heading: string;
   subheading: string;
   linkLabel: string;
+  /** Footer line on every card, for example that customs differ by family */
+  note?: string;
   cards: CeremonyCardData[];
   variant?: SectionVariant;
 };
@@ -25,6 +27,7 @@ export function CeremonyCards({
   heading,
   subheading,
   linkLabel,
+  note,
   cards,
   variant = "sandal",
 }: CeremonyCardsProps) {
@@ -42,6 +45,7 @@ export function CeremonyCards({
               {linkLabel}
               <VisuallyHidden>{` ${card.title}`}</VisuallyHidden>
             </Link>
+            {note ? <p className={styles.note}>{note}</p> : null}
           </li>
         ))}
       </ul>

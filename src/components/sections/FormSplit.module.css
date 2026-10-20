@@ -1,0 +1,22 @@
+.single {
+  max-width: 40rem;
+  margin-inline: auto;
+}
+.split {
+  display: grid;
+  gap: var(--space-8);
+  align-items: start;
+}
+@media (min-width: 64rem) {
+  .split {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+.main {
+  display: grid;
+  gap: var(--space-4);
+}
+.helper {
+  margin: 0;
+  color: var(--color-text-muted);
+}

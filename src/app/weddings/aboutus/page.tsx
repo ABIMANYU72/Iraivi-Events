@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { InfoBand } from "@/components/sections/InfoBand";
 import { OtherServicesBlock } from "@/components/sections/OtherServicesBlock";
 import { SectionHeader } from "@/components/sections/SectionHeader";
 import { StoryBlock } from "@/components/sections/StoryBlock";
@@ -45,11 +46,20 @@ export default function WeddingsAboutPage() {
         variant="sandal"
         items={about.values.items.map((item) => ({ title: t(item.title), text: t(item.text) }))}
       />
+      <InfoBand
+        section="z3.about.family"
+        id="family-heading"
+        divider="sprig"
+        heading={t(about.family.heading)}
+        text={t(about.family.text)}
+        variant="ivory"
+        narrow
+      />
       <ValuesGrid
         divider="sprig"
         id="team-heading"
         heading={t(about.team.heading)}
-        variant="ivory"
+        variant="sandal"
         items={about.team.members.map((member) => ({
           title: t(member.name),
           meta: t(member.role),
@@ -60,7 +70,7 @@ export default function WeddingsAboutPage() {
         id="area-heading"
         heading={t(about.area.heading)}
         paragraphs={[t(about.area.text)]}
-        variant="sandal"
+        variant="ivory"
       />
       {otherServices ? (
         <OtherServicesBlock

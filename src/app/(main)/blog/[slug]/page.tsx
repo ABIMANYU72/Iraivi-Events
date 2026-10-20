@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { MDXRemote } from "next-mdx-remote/rsc";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PostList } from "@/components/sections/PostList";
+import { PostEndBand, PostLead, PostMdx, PostToc } from "@/components/sections/PostParts";
 import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
 import { features } from "@/config/features";
@@ -14,6 +14,7 @@ import { buildBreadcrumbJsonLd } from "@/lib/jsonld/breadcrumb";
 import { toPostCard } from "@/lib/postCards";
 import { buildMetadata } from "@/lib/seo";
 import { t } from "@/lib/utils";
+import { zoneHref } from "@/lib/zoneHref";
 import styles from "./post.module.css";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -74,9 +75,12 @@ export default async function BlogPostPage({ params }: PageProps) {
         </p>
       </Section>
       <Section variant="ivory" narrow>
+        <PostLead text={post.lead} />
+        <PostToc source={post.content} />
         <article className={styles.prose}>
-          <MDXRemote source={post.content} />
+          <PostMdx source={post.content} />
         </article>
+        <PostEndBand enquiryHref={zoneHref("main", "#enquiry")} />
       </Section>
       {related.length > 0 ? (
         <Section variant="sandal" labelledBy="related-heading">

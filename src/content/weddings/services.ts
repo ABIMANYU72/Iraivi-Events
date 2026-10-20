@@ -18,16 +18,19 @@ export const weddingsServices = {
         text: en(
           "We plan and coordinate the whole celebration with you, from the first meeting to the last day.",
         ),
+        goodFor: en("Good for: busy families who want one team."),
       },
       {
         title: en("Selected services"),
         text: en(
           "Choose only the services you need, such as decoration, catering coordination or guest stay.",
         ),
+        goodFor: en("Good for: families who have part of it sorted."),
       },
       {
         title: en("Day-of coordination"),
         text: en("You have made the plans. We manage the schedule and the details on the day."),
+        goodFor: en("Good for: families who have planned and want calm on the day."),
       },
     ],
   },
@@ -38,6 +41,13 @@ export const weddingsServices = {
     text: en(
       "Your families' customs and your priest's timings guide the ceremony. We arrange everything around them.",
     ),
+  },
+  guests: {
+    heading: en("Looking after your guests"),
+    text: en(
+      "Guests travelling in need a clear welcome, a place to rest and simple directions. We help you plan these so that your families can enjoy the celebration.",
+    ),
+    chips: [en("Welcome"), en("Rooms"), en("Directions"), en("Meals"), en("Farewell")],
   },
   cta: {
     heading: en("Not sure what you need?"),

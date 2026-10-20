@@ -17,7 +17,25 @@ export const milestoneContactPage = {
     visit: en("Visit"),
     follow: en("Follow us"),
   },
-  form: { heading: en("Share your details"), source: "milestone-contact" },
+  hints: {
+    call: en("Speak to us about your date and guests."),
+    whatsapp: en("Share details and photos at your pace."),
+  },
+  form: {
+    heading: en("Share your details"),
+    helper: en(
+      "Tell us the date, the number of guests and any customs your family follows. If you do not know all of this yet, share what you have.",
+    ),
+    source: "milestone-contact",
+  },
+  next: {
+    heading: en("What happens next"),
+    steps: [
+      en("We call or message you"),
+      en("We send a personalised plan with venue options, rituals and all arrangements"),
+      en("You confirm, and we take care of everything"),
+    ],
+  },
   map: {
     heading: en("Find us"),
     button: en("Load map"),

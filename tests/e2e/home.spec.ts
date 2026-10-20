@@ -8,8 +8,10 @@ test.describe("home page", () => {
     const headings = await page.locator("main h2").allTextContents();
     expect(headings).toEqual([
       "Two ways we celebrate with you",
+      "Planning that begins with listening",
       "How we work",
       "Why families choose Iraivi Events",
+      "Everything in one place",
       "Recent celebrations",
       "Common questions",
       "Let us help you plan your celebration",

@@ -1,6 +1,7 @@
 import { en } from "@/lib/utils";
 
 export const weddingsLayout = {
+  announcement: en("Planning a wedding? Call or WhatsApp us and we will help you begin."),
   breadcrumbRoot: en("Weddings by Iraivi Events"),
   footer: {
     tagline: en("Weddings by Iraivi Events"),

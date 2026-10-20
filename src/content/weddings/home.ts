@@ -8,6 +8,8 @@ export const weddingStages = [
     text: en("A warm, well-organised function to begin your celebrations."),
     /** Option value in the enquiry form's "Type of celebration" select */
     eventType: en("Engagement"),
+    /** One-line description used on the Services page */
+    description: en("A warm start to your celebrations, with both families together."),
   },
   {
     id: "wedding",
@@ -16,12 +18,14 @@ export const weddingStages = [
       "The main ceremony, arranged around your families' customs and your priest's timings.",
     ),
     eventType: en("Wedding"),
+    description: en("The main ceremony, arranged around your customs and your priest's timings."),
   },
   {
     id: "reception",
     title: en("Reception"),
     text: en("An evening of celebration for family, friends and guests, planned with care."),
     eventType: en("Reception"),
+    description: en("An evening to celebrate with family, friends and guests."),
   },
 ] as const;
 
@@ -113,9 +117,36 @@ export const weddingsHome = {
     planButton: en("Plan this"),
     detailsLabel: en("Details"),
   },
+  styles: {
+    heading: en("Traditional, contemporary, or both"),
+    text: en(
+      "Some families want every custom kept exactly. Others want a fresh look with the traditions that matter most. We plan for both, and for everything between.",
+    ),
+    items: [
+      { title: en("Traditional"), text: en("Customs and priest's timings come first.") },
+      { title: en("Contemporary"), text: en("Fresh ideas for decoration, stage and flow.") },
+      { title: en("A blend"), text: en("Keep what matters, modernise the rest.") },
+    ],
+  },
   services: {
     heading: en("What we take care of"),
     subheading: en("Choose the services you need, or let us plan the whole celebration."),
+  },
+  modes: {
+    heading: en("Work with us your way"),
+    linkLabel: en("See how we can help"),
+  },
+  planningNotes: {
+    heading: en("Things we help you think through"),
+    items: [
+      en("Date and priest's timings"),
+      en("Venue and guest numbers"),
+      en("Seating and stage layout"),
+      en("Menu and serving plan"),
+      en("Photography and videography"),
+      en("Rooms for guests who travel"),
+      en("The day's schedule"),
+    ],
   },
   whyUs: {
     heading: en("Why families choose us"),
@@ -157,6 +188,7 @@ export const weddingsHome = {
   cta: {
     heading: en("Let us help you plan your wedding"),
     text: en("Call, WhatsApp or send your details. We will get back to you."),
+    lead: en("Share what you know. We will help you with the rest."),
     source: "weddings-home",
   },
 } as const;

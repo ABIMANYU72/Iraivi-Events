@@ -5,6 +5,7 @@ import { WeddingStageCards } from "@/components/weddings/WeddingStageCards";
 import { WeddingsHero } from "@/components/weddings/WeddingsHero";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { FaqTeaser } from "@/components/sections/FaqTeaser";
+import { InfoBand } from "@/components/sections/InfoBand";
 import { OtherServicesBlock } from "@/components/sections/OtherServicesBlock";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { ServiceGrid } from "@/components/sections/ServiceGrid";
@@ -16,6 +17,7 @@ import { getCrossZone } from "@/config/crossZone";
 import { WEDDINGS_BASE, weddings } from "@/config/weddings";
 import { media } from "@/content/media";
 import { weddingsEnquiry } from "@/content/weddings/enquiry";
+import { weddingsServices } from "@/content/weddings/services";
 import { weddingsFaqs } from "@/content/weddings/faqs";
 import {
   weddingProcess,
@@ -86,16 +88,43 @@ export default function WeddingsHomePage() {
           media: stageMedia[stage.id],
         }))}
       />
+      <InfoBand
+        section="z3.home.styles"
+        id="styles-heading"
+        divider="sprig"
+        heading={t(home.styles.heading)}
+        text={t(home.styles.text)}
+        items={home.styles.items.map((item) => ({ title: t(item.title), text: t(item.text) }))}
+        variant="ivory"
+      />
       <ServiceGrid
         divider="sprig"
         heading={t(home.services.heading)}
         subheading={t(home.services.subheading)}
-        variant="ivory"
+        variant="sandal"
         items={weddingServices.map((item) => ({
           icon: item.icon,
           title: t(item.title),
           text: t(item.text),
         }))}
+      />
+      <InfoBand
+        section="z3.home.modes"
+        id="modes-heading"
+        divider="sprig"
+        heading={t(home.modes.heading)}
+        items={weddingsServices.modes.items.map((item) => ({
+          title: t(item.title),
+          text: t(item.text),
+        }))}
+        actions={[
+          {
+            label: t(home.modes.linkLabel),
+            href: zoneHref("weddings", "/services"),
+            variant: "secondary",
+          },
+        ]}
+        variant="ivory"
       />
       <ProcessSteps
         divider="sprig"
@@ -104,10 +133,19 @@ export default function WeddingsHomePage() {
         variant="sandal"
         steps={weddingProcess.steps.map((step) => ({ title: t(step.title), text: t(step.text) }))}
       />
+      <InfoBand
+        section="z3.home.planning-notes"
+        id="planning-notes-heading"
+        divider="sprig"
+        heading={t(home.planningNotes.heading)}
+        notes={home.planningNotes.items.map((item) => t(item))}
+        variant="ivory"
+        narrow
+      />
       <WhyUs
         divider="sprig"
         heading={t(home.whyUs.heading)}
-        variant="ivory"
+        variant="sandal"
         items={home.whyUs.items.map((item) => ({
           icon: item.icon,
           title: t(item.title),
@@ -121,13 +159,13 @@ export default function WeddingsHomePage() {
         linkLabel={t(home.works.linkLabel)}
         href={zoneHref("weddings", "/ourworks")}
         items={works}
-        variant="sandal"
+        variant="ivory"
       />
       <TestimonialsStrip
         divider="sprig"
         heading={t(home.testimonials.heading)}
         items={testimonials}
-        variant="ivory"
+        variant="sandal"
       />
       <FaqTeaser
         divider="sprig"
@@ -135,7 +173,7 @@ export default function WeddingsHomePage() {
         linkLabel={t(home.faqTeaser.linkLabel)}
         href={zoneHref("weddings", "/faqs")}
         items={featuredFaqs}
-        variant="sandal"
+        variant="ivory"
       />
       {otherServices ? (
         <OtherServicesBlock
@@ -153,6 +191,7 @@ export default function WeddingsHomePage() {
         copy={weddingsEnquiry.copy}
         heading={t(home.cta.heading)}
         text={t(home.cta.text)}
+        lead={t(home.cta.lead)}
         source={home.cta.source}
         eventTypeOptions={weddingsEnquiry.eventTypeOptions.map((option) => t(option))}
       />

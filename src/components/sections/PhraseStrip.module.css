@@ -1,0 +1,27 @@
+.strip {
+  padding-block: var(--space-4);
+  background: var(--color-background);
+  border-block: 1px solid var(--color-border);
+}
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: var(--text-h3);
+  font-weight: 600;
+}
+.list li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.icon {
+  color: var(--color-accent);
+}

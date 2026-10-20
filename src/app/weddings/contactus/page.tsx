@@ -3,7 +3,9 @@ import type { Metadata } from "next";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ContactDetails } from "@/components/sections/ContactDetails";
+import { FormSplit } from "@/components/sections/FormSplit";
 import { MapEmbed } from "@/components/sections/MapEmbed";
+import { NextSteps } from "@/components/sections/NextSteps";
 import { SectionHeader } from "@/components/sections/SectionHeader";
 import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
@@ -69,15 +71,29 @@ export default function WeddingsContactPage() {
         />
       </Section>
 
-      <Section variant="ivory" labelledBy="contact-form-heading" narrow>
+      <Section variant="ivory" labelledBy="contact-form-heading" dataSection="z3.contact.form">
         <SectionHeader divider="sprig" id="contact-form-heading" heading={t(page.form.heading)} />
-        <EnquiryForm
-          eventTypeOptions={weddingsEnquiry.eventTypeOptions.map((option) => t(option))}
-          source={page.form.source}
-          showGuestCount
-          showVenueStatus
-          showServiceInterest
-          copy={weddingsEnquiry.copy}
+        <FormSplit
+          helper={t(page.form.helper)}
+          form={
+            <EnquiryForm
+              eventTypeOptions={weddingsEnquiry.eventTypeOptions.map((option) => t(option))}
+              source={page.form.source}
+              showGuestCount
+              showVenueStatus
+              showServiceInterest
+              copy={weddingsEnquiry.copy}
+            />
+          }
+          aside={
+            <NextSteps
+              section="z3.contact.next"
+              id="next-heading"
+              heading={t(page.next.heading)}
+              steps={page.next.steps.map((step) => t(step))}
+              numbered
+            />
+          }
         />
       </Section>
 

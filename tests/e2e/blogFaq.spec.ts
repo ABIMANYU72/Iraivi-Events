@@ -58,7 +58,7 @@ test.describe("faqs", () => {
         page.locator("main").getByRole("heading", { level: 2, name: category, exact: true }),
       ).toBeVisible();
     }
-    await expect(page.locator("main button[aria-expanded]")).toHaveCount(12);
+    await expect(page.locator("main button[aria-expanded]")).toHaveCount(15);
     const blocks = await page.locator("script[type='application/ld+json']").allTextContents();
     expect(blocks.join("")).toContain('"@type":"FAQPage"');
   });

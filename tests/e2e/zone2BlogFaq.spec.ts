@@ -50,9 +50,8 @@ test.describe("zone 2 blog", () => {
       expect(blocks).toContain(`${base}/blog/${post.slug}`);
 
       const cta = page.getByTestId("post-cta");
-      await expect(cta).toContainText("Ready to plan? Call +91 99628 40408 or share your details");
-      await expect(cta).toContainText("and we will send a personalised plan.");
-      await expect(cta.getByRole("link", { name: "share your details" })).toHaveAttribute(
+      await expect(cta).toContainText("Ready to plan? Call +91 99628 40408 or send an enquiry.");
+      await expect(cta.getByRole("link", { name: "send an enquiry" })).toHaveAttribute(
         "href",
         `${base}#enquiry`,
       );
@@ -65,7 +64,7 @@ test.describe("zone 2 blog", () => {
 
   test("the CTA link reaches this zone's enquiry form", async ({ page }) => {
     await page.goto(`${base}/blog/${posts[0]!.slug}`);
-    await page.getByTestId("post-cta").getByRole("link", { name: "share your details" }).click();
+    await page.getByTestId("post-cta").getByRole("link", { name: "send an enquiry" }).click();
     await expect(page).toHaveURL(new RegExp(`${base}#enquiry$`));
     await expect(page.locator("#enquiry")).toBeInViewport();
   });
@@ -81,7 +80,7 @@ test.describe("zone 2 blog", () => {
 });
 
 test.describe("zone 2 faqs", () => {
-  test("groups the 15 questions in four categories with FAQPage data", async ({ page }) => {
+  test("groups the 18 questions in four categories with FAQPage data", async ({ page }) => {
     await page.goto(`${base}/faqs`);
     await expect(
       page.getByRole("heading", { level: 1, name: "Frequently Asked Questions" }),
@@ -92,12 +91,12 @@ test.describe("zone 2 faqs", () => {
         page.locator("main").getByRole("heading", { level: 2, name: category, exact: true }),
       ).toBeVisible();
     }
-    await expect(page.locator("main button[aria-expanded]")).toHaveCount(15);
+    await expect(page.locator("main button[aria-expanded]")).toHaveCount(18);
     const blocks = (
       await page.locator("script[type='application/ld+json']").allTextContents()
     ).join("");
     expect(blocks).toContain('"@type":"FAQPage"');
-    expect((blocks.match(/"@type":"Question"/g) ?? []).length).toBe(15);
+    expect((blocks.match(/"@type":"Question"/g) ?? []).length).toBe(18);
   });
 
   test("deep link opens the right item", async ({ page }) => {

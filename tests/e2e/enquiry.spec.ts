@@ -14,13 +14,19 @@ test.describe("enquiry form", () => {
     });
     await page.getByRole("button", { name: "Send enquiry" }).click();
 
-    await expect(page.getByText(/Thank you\. We have received your enquiry/)).toBeVisible();
-    const form = page.locator("form");
-    await expect(form.getByRole("link", { name: /Call us/ })).toHaveAttribute(
+    // The thank-you state takes the place of the form
+    await expect(page.getByRole("heading", { name: "Thank you." })).toBeVisible();
+    await expect(
+      page.getByText("We have received your details and will get back to you soon."),
+    ).toBeVisible();
+    await expect(page.locator("form")).toHaveCount(0);
+    const thanks = page.getByRole("status").filter({ hasText: "Thank you." });
+    await expect(thanks.getByRole("link", { name: "Call +91 99628 40408" })).toHaveAttribute(
       "href",
       "tel:+919962840408",
     );
-    await expect(form.getByRole("link", { name: "WhatsApp us" })).toBeVisible();
+    await expect(thanks.getByRole("link", { name: "WhatsApp us" })).toBeVisible();
+    await expect(thanks.getByRole("link", { name: "Back to home" })).toHaveAttribute("href", "/");
 
     await expect
       .poll(() => readMails().filter((mail) => mail.text.includes(marker)).length)
@@ -43,9 +49,10 @@ test.describe("enquiry form", () => {
     await expect(page.getByText("Please enter a valid 10-digit mobile number.")).toBeVisible();
     await expect(phone).toHaveAttribute("aria-invalid", "true");
     await expect(phone).toBeFocused();
-    const describedBy = await phone.getAttribute("aria-describedby");
-    await expect(page.locator(`[id="${describedBy}"]`)).toContainText("valid 10-digit");
-    await expect(page.getByText(/Thank you\. We have received/)).toHaveCount(0);
+    // The field is described by its hint and its error; the error is the last id
+    const describedBy = (await phone.getAttribute("aria-describedby"))?.split(" ") ?? [];
+    await expect(page.locator(`[id="${describedBy.at(-1)}"]`)).toContainText("valid 10-digit");
+    await expect(page.getByRole("heading", { name: "Thank you." })).toHaveCount(0);
   });
 
   test("home page form works from the CTA band", async ({ page }) => {
@@ -53,7 +60,7 @@ test.describe("enquiry form", () => {
     await page.goto("/");
     await fillEnquiry(page, { name: "Home Tester", phone: "9962840408", eventType: "Wedding" });
     await page.getByRole("button", { name: "Send enquiry" }).click();
-    await expect(page.getByText(/Thank you\. We have received your enquiry/)).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Thank you." })).toBeVisible();
   });
 });
 

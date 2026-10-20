@@ -104,7 +104,7 @@ test.describe("enquiry forms in every zone: success and failure", () => {
         zone.labels,
       );
       await page.getByRole("button", { name: zone.send }).click();
-      await expect(page.getByText(/Thank you\. We have received your/)).toBeVisible();
+      await expect(page.getByRole("heading", { name: "Thank you." })).toBeVisible();
       await expect.poll(() => readMails().some((m) => m.text.includes(marker))).toBe(true);
       expect(readMails().find((m) => m.text.includes(marker))?.text).toContain(
         `Source: ${zone.source}`,
@@ -154,6 +154,8 @@ test("the shared 404 page works from every zone prefix", async ({ page }) => {
   for (const path of ["/nope", `${milestone}/nope`, `${weddings}/nope`]) {
     const response = await page.goto(path);
     expect(response?.status(), path).toBe(404);
-    await expect(page.getByRole("heading", { level: 1, name: "Page not found" })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { level: 1, name: "This page could not be found" }),
+    ).toBeVisible();
   }
 });

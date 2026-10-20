@@ -66,9 +66,11 @@ test.describe("error pages", () => {
   test("the custom 404 page offers home, call and WhatsApp", async ({ page }) => {
     const response = await page.goto("/this-page-does-not-exist");
     expect(response?.status()).toBe(404);
-    await expect(page.getByRole("heading", { level: 1, name: "Page not found" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Back to home" })).toHaveAttribute("href", "/");
-    await expect(page.getByRole("link", { name: "Call +91 99628 40408" })).toHaveAttribute(
+    await expect(
+      page.getByRole("heading", { level: 1, name: "This page could not be found" }),
+    ).toBeVisible();
+    await expect(page.getByRole("link", { name: "Go to home" })).toHaveAttribute("href", "/");
+    await expect(page.getByRole("link", { name: "Call us" })).toHaveAttribute(
       "href",
       "tel:+919962840408",
     );

@@ -14,6 +14,8 @@ type MilestoneHeroProps = {
   enquiry: { label: string; href: string };
   /** Shown when the Google rating flag is on */
   ratingText?: string;
+  /** Three short reassurance lines under the buttons */
+  reassurance?: string[];
   image: { file: string; alt: string };
 };
 
@@ -25,6 +27,7 @@ export function MilestoneHero({
   whatsapp,
   enquiry,
   ratingText,
+  reassurance = [],
   image,
 }: MilestoneHeroProps) {
   return (
@@ -50,6 +53,13 @@ export function MilestoneHero({
             </Button>
           </div>
           {ratingText ? <p className={styles.rating}>{ratingText}</p> : null}
+          {reassurance.length > 0 ? (
+            <ul className={styles.reassurance}>
+              {reassurance.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          ) : null}
         </div>
         <div className={styles.media}>
           <ManifestPicture

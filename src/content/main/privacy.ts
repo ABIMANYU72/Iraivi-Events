@@ -7,6 +7,9 @@ export const privacy = {
     description: "How Iraivi Events collects and uses the details you share with us.",
   },
   title: en("Privacy Policy"),
+  summary: en(
+    "In short: we use your details only to reply to your enquiry and plan your celebration. We do not sell them.",
+  ),
   sections: [
     {
       heading: en("What we collect"),

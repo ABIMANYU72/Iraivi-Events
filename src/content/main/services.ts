@@ -24,6 +24,7 @@ export const services = {
         en("Guest hospitality and welcome"),
         en("Coordination with your priest and family"),
       ],
+      bestFor: en("Best for: families honouring parents or grandparents."),
       buttonLabel: en("Explore Milestone Weddings"),
       href: "/60th-wedding-thirukkadaiyur",
     },
@@ -40,10 +41,19 @@ export const services = {
         en("Guest welcome and accommodation help"),
         en("On-the-day coordination"),
       ],
+      bestFor: en("Best for: families planning an engagement, wedding or reception."),
       buttonLabel: en("Explore Weddings"),
       href: "/weddings",
     },
   ],
+  compare: {
+    heading: en("Which one is right for you?"),
+    left: en(
+      "Choose Milestone Weddings if you are planning a 60th, 70th or 80th ceremony, usually at Thirukkadaiyur.",
+    ),
+    right: en("Choose Weddings if you are planning an engagement, wedding or reception."),
+    footer: en("Not sure? Call or WhatsApp us and we will guide you."),
+  },
   cta: {
     heading: en("Not sure which one fits?"),
     text: en("Tell us about your occasion and we will guide you."),

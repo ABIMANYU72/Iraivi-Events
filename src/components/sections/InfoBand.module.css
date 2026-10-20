@@ -1,0 +1,169 @@
+.band {
+  display: grid;
+  gap: var(--space-6);
+}
+.band[data-align="center"] {
+  justify-items: center;
+  text-align: center;
+}
+.band > * {
+  margin: 0;
+}
+.text {
+  max-width: 44rem;
+  font-size: 1.0625rem;
+}
+
+.notes,
+.steps {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  max-width: 44rem;
+  list-style: none;
+}
+.notes li {
+  padding-left: var(--space-4);
+  border-left: 3px solid var(--color-accent);
+  text-align: start;
+  font-weight: 500;
+}
+.steps {
+  counter-reset: step;
+}
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: start;
+  font-weight: 500;
+}
+.steps li::before {
+  counter-increment: step;
+  content: counter(step);
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  background: var(--color-secondary);
+  color: var(--color-on-secondary);
+  border-radius: 50%;
+  font-weight: 600;
+}
+[data-tone="dark"] .steps li::before {
+  background: var(--color-background);
+  color: var(--color-primary);
+}
+
+.items {
+  display: grid;
+  gap: var(--space-4);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: item;
+}
+@media (min-width: 40rem) {
+  .items {
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  }
+}
+.item {
+  padding: var(--space-6);
+  background: var(--color-background);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--color-accent);
+  border-radius: var(--radius);
+  text-align: start;
+}
+.item > * {
+  margin: 0;
+}
+.item > * + * {
+  margin-top: var(--space-2);
+}
+.items[data-numbered="true"] .item::before {
+  counter-increment: item;
+  content: counter(item);
+  display: block;
+  margin-bottom: var(--space-2);
+  color: var(--color-accent-text);
+  font-family: var(--font-heading);
+  font-size: var(--text-h2);
+  font-weight: 700;
+  line-height: 1;
+}
+/* Cards stay ivory inside a dark band, so their headings need the dark colour back */
+[data-tone="dark"] .item h3,
+[data-tone="dark"] .group h3 {
+  color: var(--color-primary);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.band[data-align="center"] .chips {
+  justify-content: center;
+}
+.chips li {
+  padding: 0.25rem 0.85rem;
+  background: var(--color-background);
+  color: var(--color-primary);
+  border: 1px solid var(--color-accent);
+  border-radius: 999px;
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.groups {
+  display: grid;
+  gap: var(--space-6);
+  width: 100%;
+}
+@media (min-width: 48rem) {
+  .groups[data-count="2"] {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.group {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  background: var(--color-background);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  text-align: start;
+}
+.group > * {
+  margin: 0;
+}
+
+.footnote {
+  max-width: 40rem;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+[data-tone="dark"] .footnote {
+  color: inherit;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.band[data-align="center"] .actions {
+  justify-content: center;
+}

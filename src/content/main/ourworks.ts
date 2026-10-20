@@ -21,11 +21,16 @@ export const ourWorks = {
     "These are sample entries that show how each celebration is presented. Real case studies are added as we publish them.",
   ),
   emptyState: en("Our recent work is being added. Call or WhatsApp us to see examples."),
+  readStory: en("Read the story"),
+  processNote: en(
+    "Every celebration we show here began with a simple conversation. Yours can too.",
+  ),
   detail: {
     eventType: en("Celebration"),
-    challengeHeading: en("The challenge"),
+    occasionHeading: en("The occasion"),
+    challengeHeading: en("What the family needed"),
     arrangementsHeading: en("What we arranged"),
-    outcomeHeading: en("The outcome"),
+    outcomeHeading: en("How it went"),
     galleryHeading: en("Gallery"),
     gallery: {
       open: en("View larger image"),

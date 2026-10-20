@@ -27,3 +27,7 @@
 .panel[hidden] {
   display: none;
 }
+.intro {
+  margin: 0 0 var(--space-4);
+  color: var(--color-text-muted);
+}

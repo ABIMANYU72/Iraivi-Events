@@ -13,6 +13,11 @@ export type PostCardData = {
   tags: string[];
 };
 
+type PostCardProps = PostCardData & {
+  /** Larger treatment for the newest post */
+  featured?: boolean;
+};
+
 export function PostCard({
   href,
   title,
@@ -21,9 +26,10 @@ export function PostCard({
   isoDate,
   readingLabel,
   tags,
-}: PostCardData) {
+  featured = false,
+}: PostCardProps) {
   return (
-    <article className={styles.card}>
+    <article className={`${styles.card} ${featured ? styles.featured : ""}`}>
       <p className={styles.meta}>
         <time dateTime={isoDate}>{dateLabel}</time>
         <span aria-hidden="true"> · </span>

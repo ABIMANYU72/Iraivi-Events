@@ -18,6 +18,10 @@ type CtaBandProps = {
   copy?: EnquiryCopyOverrides;
   ornament?: boolean;
   aside?: ReactNode;
+  /** Short line above the form */
+  lead?: string;
+  /** Quiet line beside the heading (for example "Prefer to talk? Call ...") */
+  sideNote?: string;
 };
 
 export function CtaBand({
@@ -32,17 +36,22 @@ export function CtaBand({
   copy,
   ornament,
   aside,
+  lead,
+  sideNote,
 }: CtaBandProps) {
   const headingId = `${id}-heading`;
   const form = (
-    <EnquiryForm
-      eventTypeOptions={eventTypeOptions}
-      source={source}
-      showGuestCount={showGuestCount}
-      showVenueStatus={showVenueStatus}
-      showServiceInterest={showServiceInterest}
-      copy={copy}
-    />
+    <div className={styles.formWrap}>
+      {lead ? <p className={styles.lead}>{lead}</p> : null}
+      <EnquiryForm
+        eventTypeOptions={eventTypeOptions}
+        source={source}
+        showGuestCount={showGuestCount}
+        showVenueStatus={showVenueStatus}
+        showServiceInterest={showServiceInterest}
+        copy={copy}
+      />
+    </div>
   );
   return (
     <Section variant="maroon" id={id} labelledBy={headingId}>
@@ -56,6 +65,7 @@ export function CtaBand({
                 subheading={text}
                 ornament={ornament}
               />
+              {sideNote ? <p className={styles.sideNote}>{sideNote}</p> : null}
               {aside}
             </div>
             {form}
@@ -63,6 +73,7 @@ export function CtaBand({
         ) : (
           <>
             <SectionHeader id={headingId} heading={heading} subheading={text} ornament={ornament} />
+            {sideNote ? <p className={styles.sideNote}>{sideNote}</p> : null}
             {form}
           </>
         )}

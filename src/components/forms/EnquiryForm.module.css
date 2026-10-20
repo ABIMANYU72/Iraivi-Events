@@ -81,18 +81,53 @@
   min-height: 0;
 }
 
-.success,
 .failure {
   margin: 0;
+  color: var(--color-error);
   font-weight: 600;
 }
 
-.success {
-  color: var(--color-success);
+.hint {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
 }
 
-.failure {
-  color: var(--color-error);
+.thanks {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+}
+
+.thanks p {
+  margin: 0;
+}
+
+.thanksHeading span:focus {
+  outline: none;
+}
+
+.thanksSub {
+  color: var(--color-text-muted);
+}
+
+.tick {
+  width: 3rem;
+  height: 3rem;
+}
+
+.tickRing {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2;
+}
+
+.tickMark {
+  fill: none;
+  stroke: var(--color-success);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .fallbacks {

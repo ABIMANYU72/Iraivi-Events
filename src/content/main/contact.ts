@@ -18,9 +18,24 @@ export const contactPage = {
     visit: en("Visit"),
     hours: en("Hours"),
   },
+  /** One short line under each quick-contact card title */
+  hints: {
+    call: en("Speak to us directly."),
+    whatsapp: en("Send photos, dates or questions."),
+    email: en("For longer messages."),
+    visit: en("By appointment is best. Call first."),
+  },
   form: {
     heading: en("Send us your enquiry"),
     source: "main-contact",
+  },
+  next: {
+    heading: en("What happens next"),
+    steps: [
+      en("1. We read your enquiry."),
+      en("2. We call or message you to understand your plans."),
+      en("3. We send you a clear plan and quote."),
+    ],
   },
   map: {
     heading: en("Find us"),

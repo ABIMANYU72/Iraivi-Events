@@ -9,11 +9,4 @@ export const milestoneBlog = {
   title: en("Blog"),
   intro: en("Practical guides for families planning a milestone wedding ceremony."),
   emptyState: en("New articles are coming soon."),
-  /** Closing call to action on every post, linking to this zone's enquiry form */
-  cta: {
-    prefix: en("Ready to plan? Call"),
-    middle: en("or"),
-    linkLabel: en("share your details"),
-    suffix: en("and we will send a personalised plan."),
-  },
 } as const;

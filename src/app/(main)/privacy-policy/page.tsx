@@ -25,6 +25,7 @@ export default function PrivacyPolicyPage() {
         <Heading level={1} id="privacy-title">
           {t(privacy.title)}
         </Heading>
+        <p className={styles.summary}>{t(privacy.summary)}</p>
         <p className={styles.updated}>{t(privacy.lastUpdated)}</p>
         {privacy.sections.map((section) => (
           <section key={t(section.heading)}>

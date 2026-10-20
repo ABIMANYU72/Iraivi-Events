@@ -132,4 +132,22 @@ export const faqs: Faq[] = [
       "You can see the kind of celebrations we plan on our Our Works page. Call or WhatsApp us if you would like to discuss your own plans.",
     ),
   },
+  {
+    id: "q-visit",
+    category: "booking",
+    question: en("Can we visit your office before booking?"),
+    answer: en("Yes. Please call us first so that we can be available to meet you."),
+  },
+  {
+    id: "q-language",
+    category: "general",
+    question: en("Which languages do you speak?"),
+    answer: en("We speak Tamil and English. Tell us which you are more comfortable with."),
+  },
+  {
+    id: "q-small",
+    category: "services",
+    question: en("Do you plan small, family-only celebrations?"),
+    answer: en("Yes. Tell us about your plans and we will suggest what suits you."),
+  },
 ];

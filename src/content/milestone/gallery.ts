@@ -105,6 +105,12 @@ export const milestoneWorks = {
     basic: en("Basic Service Ceremonies"),
     premium: en("Premium Service Ceremonies"),
   },
+  tabIntros: {
+    basic: en("Seen in our Basic service ceremonies: pooja, procession, hall, rooms and meals."),
+    premium: en(
+      "Seen in our Premium service ceremonies: decoration, mandapam, homam, abhishekam, music and portraits.",
+    ),
+  },
   storiesHeading: en("Ceremony stories"),
   cta: {
     heading: en("Planning a ceremony for your parents?"),

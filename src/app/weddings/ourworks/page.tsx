@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CaseStudyGrid } from "@/components/sections/CaseStudyGrid";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { InfoBand } from "@/components/sections/InfoBand";
 import { SectionHeader } from "@/components/sections/SectionHeader";
 import { Gallery } from "@/components/ui/Gallery";
 import { Heading } from "@/components/ui/Heading";
@@ -85,6 +86,18 @@ export default function WeddingsOurWorksPage() {
             }}
           />
         </Section>
+      ) : null}
+
+      {studies.every((study) => study.isSample) ? (
+        <InfoBand
+          section="z3.works.expect"
+          id="expect-heading"
+          divider="sprig"
+          heading={t(works.expect.heading)}
+          items={works.expect.items.map((item) => ({ title: t(item) }))}
+          numbered
+          variant="sandal"
+        />
       ) : null}
 
       <CtaBand

@@ -8,8 +8,11 @@ test.describe("zone 3 home", () => {
     const headings = await page.locator("main h2").allTextContents();
     expect(headings).toEqual([
       "Every stage of your celebration",
+      "Traditional, contemporary, or both",
       "What we take care of",
+      "Work with us your way",
       "How we work",
+      "Things we help you think through",
       "Why families choose us",
       "Recent celebrations",
       "Common questions",
@@ -114,7 +117,7 @@ test.describe("zone 3 home", () => {
     await page.getByLabel("Your name").fill(marker);
     await page.getByLabel("Phone number").fill("+91 99628 40408");
     await page.getByLabel("Type of celebration").selectOption("Engagement, wedding and reception");
-    await page.getByLabel("Wedding date (optional)").fill("2027-02-14");
+    await page.getByLabel("Preferred date (optional)").fill("2027-02-14");
     await page.getByLabel("Number of guests").selectOption("50 to 100");
     await page
       .getByRole("combobox", { name: "Venue" })
@@ -123,11 +126,11 @@ test.describe("zone 3 home", () => {
     await page.getByRole("checkbox", { name: "Full wedding planning" }).check();
     await page.getByLabel("I agree to be contacted about my enquiry.").check();
     await page.getByRole("button", { name: "Send enquiry" }).click();
-    await expect(
-      page.getByText(
-        "Thank you. We have received your details and will get back to you soon. You can also call or WhatsApp us.",
-      ),
-    ).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Thank you." })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Back to home" })).toHaveAttribute(
+      "href",
+      "/weddings",
+    );
 
     await expect.poll(() => readMails().some((m) => m.text.includes(marker))).toBe(true);
     const mail = readMails().find((m) => m.text.includes(marker));

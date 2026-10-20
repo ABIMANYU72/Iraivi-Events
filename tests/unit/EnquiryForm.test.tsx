@@ -79,16 +79,19 @@ describe("EnquiryForm", () => {
       consent: true,
       source: "main-home",
     });
+    // The form is replaced by the thank-you state
+    expect(screen.getByText("Thank you.")).toBeInTheDocument();
     expect(
-      screen.getByText(
-        "Thank you. We have received your enquiry and will get back to you. You can also call or WhatsApp us.",
-      ),
+      screen.getByText("We have received your details and will get back to you soon."),
     ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Call us/ })).toHaveAttribute(
+    expect(screen.getByText("If it is urgent, call or WhatsApp us now.")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Send enquiry" })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Call +91 99628 40408" })).toHaveAttribute(
       "href",
       "tel:+919962840408",
     );
     expect(screen.getByRole("link", { name: "WhatsApp us" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Back to home" })).toHaveAttribute("href", "/");
   });
 
   it("disables the form while sending", async () => {
@@ -100,7 +103,7 @@ describe("EnquiryForm", () => {
     await user.click(screen.getByRole("button", { name: "Send enquiry" }));
     expect(await screen.findByRole("button", { name: "Sending..." })).toBeDisabled();
     resolveFetch({ ok: true, status: 200, json: async () => ({ ok: true }) });
-    await waitFor(() => expect(screen.getByRole("button", { name: "Send enquiry" })).toBeEnabled());
+    expect(await screen.findByText("Thank you.")).toBeInTheDocument();
   });
 
   it("shows the rate limit message on 429", async () => {

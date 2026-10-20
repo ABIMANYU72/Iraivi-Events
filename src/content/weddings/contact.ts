@@ -17,7 +17,21 @@ export const weddingsContactPage = {
     visit: en("Visit"),
     follow: en("Follow us"),
   },
-  form: { heading: en("Tell us about your wedding"), source: "weddings-contact" },
+  form: {
+    heading: en("Tell us about your wedding"),
+    helper: en(
+      "A rough idea is enough. Tell us the stage you are planning, the approximate date and the number of guests.",
+    ),
+    source: "weddings-contact",
+  },
+  next: {
+    heading: en("What happens next"),
+    steps: [
+      en("We call or message you"),
+      en("We discuss your plans, customs and budget"),
+      en("We send a clear plan and quote"),
+    ],
+  },
   map: {
     heading: en("Find us"),
     button: en("Load map"),

@@ -20,6 +20,7 @@ export default function MilestoneLayout({ children }: { children: ReactNode }) {
     <div data-zone="milestone">
       <SiteShell
         skipLinkLabel={t(layoutContent.skipLink)}
+        announcement={t(milestoneLayout.announcement)}
         navbar={{
           items,
           navLabel: t(layoutContent.navLabel),

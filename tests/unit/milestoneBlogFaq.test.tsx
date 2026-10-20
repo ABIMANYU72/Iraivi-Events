@@ -79,9 +79,9 @@ describe("milestone blog content", () => {
 });
 
 describe("milestone FAQs", () => {
-  it("has 15 FAQs in four categories with unique ids", () => {
-    expect(milestoneFaqs).toHaveLength(15);
-    expect(new Set(milestoneFaqs.map((f) => f.id)).size).toBe(15);
+  it("has 18 FAQs in four categories with unique ids", () => {
+    expect(milestoneFaqs).toHaveLength(18);
+    expect(new Set(milestoneFaqs.map((f) => f.id)).size).toBe(18);
     const categories = new Set(milestoneFaqCategories.map((c) => c.id));
     for (const faq of milestoneFaqs) expect(categories.has(faq.category)).toBe(true);
   });

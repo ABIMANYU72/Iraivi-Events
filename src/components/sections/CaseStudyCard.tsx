@@ -12,6 +12,8 @@ export type CaseStudyCardData = {
   /** Badge text, set only for sample entries */
   sampleLabel?: string;
   image: MediaSlotData;
+  /** Text of the link that opens the case study, for example "Read the story" */
+  readLabel: string;
 };
 
 type CaseStudyCardProps = CaseStudyCardData & {
@@ -26,6 +28,7 @@ export function CaseStudyCard({
   summary,
   sampleLabel,
   image,
+  readLabel,
   headingLevel = 3,
 }: CaseStudyCardProps) {
   return (
@@ -37,11 +40,13 @@ export function CaseStudyCard({
           {sampleLabel ? <span className={styles.badge}>{sampleLabel}</span> : null}
         </p>
         <Heading level={headingLevel} size={3} className={styles.title}>
-          <Link href={href} className={styles.link}>
-            {title}
-          </Link>
+          {title}
         </Heading>
         <p>{summary}</p>
+        {/* The accessible name starts with the visible text and adds which story it opens */}
+        <Link href={href} className={styles.link} aria-label={`${readLabel}: ${title}`}>
+          {readLabel}
+        </Link>
       </div>
     </article>
   );

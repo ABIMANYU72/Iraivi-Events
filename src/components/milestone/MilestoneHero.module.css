@@ -55,3 +55,20 @@
 .media img {
   display: block;
 }
+.reassurance {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 500;
+}
+.reassurance li::before {
+  content: "";
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: var(--space-2);
+  background: var(--color-accent);
+  border-radius: 50%;
+}

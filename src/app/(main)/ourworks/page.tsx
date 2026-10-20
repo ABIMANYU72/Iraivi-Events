@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CaseStudyFilter } from "@/components/sections/CaseStudyFilter";
 import { CaseStudyGrid } from "@/components/sections/CaseStudyGrid";
+import { InfoBand } from "@/components/sections/InfoBand";
 import { SectionHeader } from "@/components/sections/SectionHeader";
 import { Section } from "@/components/ui/Section";
 import { features } from "@/config/features";
@@ -58,6 +59,13 @@ export default async function OurWorksPage({ searchParams }: PageProps) {
           <p className={styles.empty}>{t(ourWorks.emptyState)}</p>
         )}
       </Section>
+      <InfoBand
+        section="z1.works.process-note"
+        id="process-note"
+        text={t(ourWorks.processNote)}
+        variant="ivory"
+        narrow
+      />
     </>
   );
 }

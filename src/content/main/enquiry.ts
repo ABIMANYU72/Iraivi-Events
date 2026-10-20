@@ -34,13 +34,23 @@ export const enquiryContent = {
     en("Accommodation for guests"),
     en("Full wedding planning"),
   ],
+  hints: {
+    phone: en("We will only use this to reply to you."),
+    message: en(
+      "Tell us anything that matters to your family, such as customs, elders' needs or travel.",
+    ),
+  },
   selectPlaceholder: en("Select"),
   consent: en("I agree to be contacted about my enquiry."),
   submit: en("Send enquiry"),
   sending: en("Sending..."),
-  success: en(
-    "Thank you. We have received your enquiry and will get back to you. You can also call or WhatsApp us.",
-  ),
+  /** Shown in place of the form after a successful send, in every zone */
+  thankYou: {
+    heading: en("Thank you."),
+    text: en("We have received your details and will get back to you soon."),
+    sub: en("If it is urgent, call or WhatsApp us now."),
+    homeButton: en("Back to home"),
+  },
   error: en("Something went wrong. Please call or WhatsApp us instead."),
   rateLimit: en("Too many attempts. Please wait a few minutes or call us."),
   validation: {
@@ -56,5 +66,7 @@ export const enquiryContent = {
     message: en("Please keep your message under 1000 characters."),
   },
   callButton: en("Call us"),
+  /** "Call +91 99628 40408" button on the thank-you state */
+  callNumberButton: en("Call"),
   whatsappButton: en("WhatsApp us"),
 } as const;

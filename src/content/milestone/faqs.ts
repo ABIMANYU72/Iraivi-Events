@@ -156,4 +156,26 @@ export const milestoneFaqs: MilestoneFaq[] = [
     question: en("What is the fastest way to reach you?"),
     answer: en("Call or WhatsApp +91 99628 40408."),
   },
+  {
+    id: "q-stay",
+    category: "arrangements",
+    question: en("Do you help with rooms and meals for guests?"),
+    answer: en(
+      "Our gallery shows guest rooms, dining halls and traditional South Indian meals. Tell us the number of guests and we will explain the options.",
+    ),
+  },
+  {
+    id: "q-photos",
+    category: "general",
+    question: en("Where can I see photos?"),
+    answer: en(
+      "Our gallery has photos of Basic and Premium service ceremonies. You can also see more on our social pages.",
+    ),
+  },
+  {
+    id: "q-elders-first",
+    category: "arrangements",
+    question: en("Will the couple being honoured be comfortable?"),
+    answer: en("Yes. Seating, rest and timing are planned with them and senior guests in mind."),
+  },
 ];

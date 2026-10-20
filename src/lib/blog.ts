@@ -18,6 +18,8 @@ export const BLOG_DIR = blogDir("main");
 export const blogFrontmatterSchema = z.object({
   title: z.string().min(1),
   description: z.string().min(1).max(300),
+  /** One-sentence lead line shown above the post body */
+  lead: z.string().min(1).max(200).optional(),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "must be a date in YYYY-MM-DD format"),
   author: z.string().min(1),
   tags: z.array(z.string().min(1)).min(1),
@@ -74,7 +76,7 @@ export function selectPublished(posts: BlogPost[]): BlogPost[] {
 }
 
 /** Other posts that share at least one tag, most shared tags first, then newest. */
-export function getRelatedPosts(post: BlogPost, all: BlogPost[], limit = 3): BlogPost[] {
+export function getRelatedPosts(post: BlogPost, all: BlogPost[], limit = 2): BlogPost[] {
   return all
     .filter((other) => other.slug !== post.slug)
     .map((other) => ({

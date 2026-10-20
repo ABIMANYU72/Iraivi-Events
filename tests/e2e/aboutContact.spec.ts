@@ -52,7 +52,7 @@ test.describe("contact page", () => {
     await page.getByLabel("Type of celebration").selectOption("60th wedding");
     await page.getByLabel("I agree to be contacted about my enquiry.").check();
     await page.getByRole("button", { name: "Send enquiry" }).click();
-    await expect(page.getByText(/Thank you\. We have received your enquiry/)).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Thank you." })).toBeVisible();
   });
 
   test("shows validation errors on an empty submit", async ({ page }) => {

@@ -1,4 +1,5 @@
 import type { EnquiryCopyOverrides } from "@/components/forms/EnquiryForm";
+import { MILESTONE_BASE } from "@/config/milestone";
 import { en } from "@/lib/utils";
 
 /** Zone 2 wording for the shared enquiry form. */
@@ -19,8 +20,6 @@ export const milestoneEnquiry = {
       message: en("Your Message"),
     },
     submit: en("Send Message"),
-    success: en(
-      "Thank you. We have received your details and will get back to you soon. You can also call or WhatsApp us.",
-    ),
+    homeHref: MILESTONE_BASE,
   } satisfies EnquiryCopyOverrides,
 } as const;

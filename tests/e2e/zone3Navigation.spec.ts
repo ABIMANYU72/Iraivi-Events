@@ -56,7 +56,9 @@ test.describe("zone 3 navigation", () => {
   test("an unknown Zone 3 route shows the custom 404 page", async ({ page }) => {
     const response = await page.goto(`${base}/does-not-exist`);
     expect(response?.status()).toBe(404);
-    await expect(page.getByRole("heading", { level: 1, name: "Page not found" })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { level: 1, name: "This page could not be found" }),
+    ).toBeVisible();
   });
 
   test("skip link and keyboard menu work in Zone 3", async ({ page, isMobile }) => {

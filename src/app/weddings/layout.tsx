@@ -20,6 +20,7 @@ export default function WeddingsLayout({ children }: { children: ReactNode }) {
     <div data-zone="weddings">
       <SiteShell
         skipLinkLabel={t(layoutContent.skipLink)}
+        announcement={t(weddingsLayout.announcement)}
         navbar={{
           items,
           navLabel: t(layoutContent.navLabel),

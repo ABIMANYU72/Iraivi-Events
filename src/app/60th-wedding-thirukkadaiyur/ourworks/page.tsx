@@ -81,6 +81,7 @@ export default async function MilestoneOurWorksPage({ searchParams }: PageProps)
             {
               id: "basic",
               label: t(milestoneWorks.tabs.basic),
+              intro: t(milestoneWorks.tabIntros.basic),
               panel: (
                 <Gallery
                   images={toItems(basicGallery, "basic")}
@@ -92,6 +93,7 @@ export default async function MilestoneOurWorksPage({ searchParams }: PageProps)
             {
               id: "premium",
               label: t(milestoneWorks.tabs.premium),
+              intro: t(milestoneWorks.tabIntros.premium),
               panel: (
                 <Gallery
                   images={toItems(premiumGallery, "premium")}
