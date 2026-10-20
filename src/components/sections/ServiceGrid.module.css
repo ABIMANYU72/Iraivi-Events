@@ -83,3 +83,21 @@
     grid-column: 4;
   }
 }
+
+/* Zone 3: the icons draw their strokes when the card comes into view */
+.bentoItem[data-draw="true"] :is(path, circle, line, rect, polyline, ellipse) {
+  stroke-dasharray: 200;
+  stroke-dashoffset: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  li[data-state="hidden"]
+    .bentoItem[data-draw="true"]
+    :is(path, circle, line, rect, polyline, ellipse) {
+    stroke-dashoffset: 200;
+  }
+  li[data-state="shown"]
+    .bentoItem[data-draw="true"]
+    :is(path, circle, line, rect, polyline, ellipse) {
+    transition: stroke-dashoffset 1.6s var(--ease-out) 0.4s;
+  }
+}

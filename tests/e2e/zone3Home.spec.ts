@@ -91,7 +91,7 @@ test.describe("zone 3 home", () => {
     await expect(steps.nth(3)).toContainText("Enjoy your day");
   });
 
-  test("the teal contrast band links to Milestone Weddings", async ({ page }) => {
+  test("the slim banner links to Milestone Weddings", async ({ page }) => {
     await page.goto("/weddings");
     const band = page.locator("section[aria-labelledby='other-services-heading']");
     await expect(
@@ -103,8 +103,11 @@ test.describe("zone 3 home", () => {
       "href",
       "/60th-wedding-thirukkadaiyur",
     );
-    const background = await band.evaluate((el) => getComputedStyle(el).backgroundColor);
-    expect(background).toBe("rgb(20, 87, 92)");
+    // The page's one teal contrast band is the "Work with us your way" band, not this banner
+    const modes = page.locator("section[aria-labelledby='modes-heading']");
+    expect(await modes.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(
+      "rgb(20, 87, 92)",
+    );
   });
 
   test("the enquiry form has guest count, venue and services, and sends them", async ({ page }) => {

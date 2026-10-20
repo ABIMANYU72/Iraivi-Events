@@ -14,6 +14,9 @@ type NextStepperProps = {
   steps: string[];
   /** Zone 2: show the step number inside each node, and a small diya at the end of the line */
   numbered?: boolean;
+  /** Zone 2 ends the line with a diya; Zone 3 leaves it out and uses teal circles */
+  lamp?: boolean;
+  tone?: "gold" | "teal";
 };
 
 const FIELDS =
@@ -24,7 +27,15 @@ const FIELDS =
  * fills in the enquiry form beside it, the gold line fills and the nodes light up, as a small
  * progress hint. It only reads the form; it never changes it.
  */
-export function NextStepper({ section, id, heading, steps, numbered = false }: NextStepperProps) {
+export function NextStepper({
+  section,
+  id,
+  heading,
+  steps,
+  numbered = false,
+  lamp = true,
+  tone = "gold",
+}: NextStepperProps) {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -60,6 +71,7 @@ export function NextStepper({ section, id, heading, steps, numbered = false }: N
       data-section={section}
       data-stage="0"
       data-numbered={numbered}
+      data-tone={tone}
     >
       <Heading level={3} id={id}>
         {heading}
@@ -73,7 +85,7 @@ export function NextStepper({ section, id, heading, steps, numbered = false }: N
             <span className={styles.node} aria-hidden="true">
               {numbered ? index + 1 : null}
             </span>
-            {numbered && index === steps.length - 1 ? (
+            {numbered && lamp && index === steps.length - 1 ? (
               <span className={styles.lamp} aria-hidden="true">
                 <DiyaGlow size={34} />
               </span>

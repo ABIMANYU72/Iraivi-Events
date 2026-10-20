@@ -46,7 +46,8 @@ test.describe("zone 3 contact", () => {
       page.getByRole("heading", { level: 1, name: "Contact Iraivi Events" }),
     ).toBeVisible();
     const main = page.locator("main");
-    const call = main.getByRole("link", { name: "+91 99628 40408" });
+    // the number is both the large hero link and the Call card button; the hero one comes first
+    const call = main.getByRole("link", { name: "+91 99628 40408" }).first();
     await expect(call).toHaveAttribute("href", "tel:+919962840408");
     const wa = main.getByRole("link", { name: "Chat on WhatsApp" });
     expect(decodeURIComponent((await wa.getAttribute("href")) ?? "")).toContain(

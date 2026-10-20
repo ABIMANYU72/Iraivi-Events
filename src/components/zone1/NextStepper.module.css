@@ -91,3 +91,19 @@
     transition: none;
   }
 }
+
+/* Zone 3: the circles and the line fill in teal */
+.panel[data-tone="teal"] .fill {
+  background: var(--color-secondary);
+}
+.panel[data-tone="teal"] .node {
+  border-color: var(--color-secondary);
+}
+.panel[data-tone="teal"] .step[data-index="1"] .node,
+.panel[data-tone="teal"][data-stage="1"] .step[data-index="1"] .node,
+.panel[data-tone="teal"][data-stage="2"] .step[data-index="1"] .node,
+.panel[data-tone="teal"][data-stage="2"] .step[data-index="2"] .node,
+.panel[data-tone="teal"][data-stage="3"] .step .node {
+  background: var(--color-secondary);
+  color: var(--color-on-secondary);
+}

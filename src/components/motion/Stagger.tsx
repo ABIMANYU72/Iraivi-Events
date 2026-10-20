@@ -14,6 +14,8 @@ type StaggerProps = {
   itemAs?: ElementType;
   className?: string;
   itemClassName?: string;
+  /** Exact delay in milliseconds for each child, instead of `step` (for example a diagonal wave) */
+  delays?: number[];
 };
 
 /** Reveals its children one after another instead of all at once. */
@@ -26,6 +28,7 @@ export function Stagger({
   itemAs,
   className,
   itemClassName,
+  delays,
 }: StaggerProps) {
   return (
     <Wrapper className={className}>
@@ -34,7 +37,7 @@ export function Stagger({
           // toArray gives every child a stable key
           key={typeof child === "object" && "key" in child ? (child.key ?? index) : index}
           as={itemAs}
-          delay={index * step}
+          delay={delays?.[index] ?? index * step}
           direction={direction}
           distance={distance}
           className={itemClassName}

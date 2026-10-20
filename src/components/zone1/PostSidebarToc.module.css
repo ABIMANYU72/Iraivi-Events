@@ -39,3 +39,9 @@
     transition: none;
   }
 }
+
+/* Zone 3: the active heading is marked in teal */
+:global([data-zone="weddings"]) .link[aria-current="location"] {
+  border-left-color: var(--color-secondary);
+  color: var(--color-secondary);
+}

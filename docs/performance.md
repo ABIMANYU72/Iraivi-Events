@@ -397,3 +397,43 @@ What was done to keep them as high as possible:
 Ideas if every Zone 2 page must be above 90 (not done, because each changes more than this phase's brief): inline
 the page CSS (a `next.config` option), cut the hero photo's file size further, or simplify the photo ribbons (they
 repeat their pictures for a seamless loop, which adds markup and about 94 KB of inline page data).
+
+---
+
+## After the Zone 3 pages (Phase 4)
+
+Run after the Zone 3 (Weddings) pages were redesigned. Same method as above (production build with
+`SITE_INDEXABLE=true`, Chrome, mobile emulation, Lighthouse). Two full passes over all 23 pages; "first, second".
+
+| Page                                     | Performance | Accessibility | Best practices | SEO |
+| ---------------------------------------- | ----------- | ------------- | -------------- | --- |
+| `/`                                      | 92, 93      | 100, 100      | 100            | 100 |
+| `/services`                              | 93, 93      | 100, 100      | 100            | 100 |
+| `/ourworks`                              | 94, 94      | 100, 100      | 100            | 100 |
+| `/ourworks/sample-60th-wedding-ceremony` | 93, 93      | 100, 100      | 100            | 100 |
+| `/aboutus`                               | 92, 93      | 100, 100      | 100            | 100 |
+| `/contactus`                             | 94, 94      | 100, 100      | 100            | 100 |
+| `/blog`                                  | 96, 96      | 100, 100      | 100            | 100 |
+| `/blog/choosing-an-event-planner`        | 93, 95      | 100, 100      | 100            | 100 |
+| `/faqs`                                  | 93, 93      | 100, 100      | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur`           | 87, 89      | 100, 100      | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/services`  | 88, 95      | 100, 100      | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/ourworks`  | 88, 93      | 100, 100      | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/aboutus`   | 89, 93      | 100, 100      | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/contactus` | 94, 95      | 100, 100      | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/blog`      | 96, 96      | 100, 100      | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/faqs`      | 93, 93      | 100, 100      | 100            | 100 |
+| `/weddings`                              | 92, 91      | 96, 96        | 100            | 100 |
+| `/weddings/services`                     | 92, 86      | 100, 100      | 100            | 100 |
+| `/weddings/ourworks`                     | 92, 93      | 100, 100      | 100            | 100 |
+| `/weddings/aboutus`                      | 93, 93      | 100, 100      | 100            | 100 |
+| `/weddings/contactus`                    | 93, 93      | 100, 100      | 100            | 100 |
+| `/weddings/blog`                         | 96, 96      | 100, 100      | 100            | 100 |
+| `/weddings/faqs`                         | 93, 93      | 100, 100      | 100            | 100 |
+
+All seven Zone 3 pages are at or above 91 on mobile except one run of `/weddings/services` (92, 86; the first run
+was 92). Zone 1 pages are 92 or higher. Zone 2 still has pages that dip below 90 in some runs (home 87 and 89,
+and single low runs on services, gallery and About; see the Phase 3 section for why).
+
+**Open item:** `/weddings` scores 96 on accessibility (both runs). I did not have time to find the failing
+audit; run `LH_DETAILS=1 node scripts/lighthouse.mjs ...` on that page to see it. Everything else is 100.

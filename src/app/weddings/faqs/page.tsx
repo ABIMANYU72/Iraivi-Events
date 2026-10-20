@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { CtaBand } from "@/components/sections/CtaBand";
-import { FaqList } from "@/components/sections/FaqList";
-import { SectionHeader } from "@/components/sections/SectionHeader";
-import { Section } from "@/components/ui/Section";
+import { PageHero } from "@/components/sections/PageHero";
+import { WeddingsCta } from "@/components/weddings/WeddingsCta";
+import { SPRIG_ICONS } from "@/components/zone1/FaqCategoryNav";
+import { FaqGroups } from "@/components/zone1/FaqGroups";
 import { WEDDINGS_BASE } from "@/config/weddings";
-import { weddingsEnquiry } from "@/content/weddings/enquiry";
 import {
   weddingsFaqCategories,
   weddingsFaqPage as faqPage,
@@ -47,25 +46,25 @@ export default function WeddingsFaqsPage() {
           buildWeddingsBreadcrumb([{ name: faqPage.seo.title, path: `${WEDDINGS_BASE}/faqs` }]),
         ]}
       />
-      <Section variant="ivory" labelledBy="faqs-title" narrow>
-        <SectionHeader
-          divider="sprig"
-          id="faqs-title"
-          level={1}
-          heading={t(faqPage.title)}
-          subheading={t(faqPage.intro)}
-        />
-        <FaqList groups={groups} />
-      </Section>
-      <CtaBand
-        showGuestCount
-        showVenueStatus
-        showServiceInterest
-        copy={weddingsEnquiry.copy}
+      <PageHero
+        section="z3.faqs.hero"
+        id="faqs-title"
+        title={t(faqPage.title)}
+        intro={t(faqPage.intro)}
+        decor="garland"
+      />
+      <FaqGroups
+        section="z3.faqs.groups"
+        label={t(faqPage.title)}
+        groups={groups}
+        icons={SPRIG_ICONS}
+        variant="ivory"
+      />
+      <WeddingsCta
+        section="z3.faqs.cta"
         heading={t(faqPage.cta.heading)}
         text={t(faqPage.cta.text)}
         source={faqPage.cta.source}
-        eventTypeOptions={weddingsEnquiry.eventTypeOptions.map((option) => t(option))}
       />
     </>
   );

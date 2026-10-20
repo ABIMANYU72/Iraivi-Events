@@ -51,3 +51,15 @@
     transition: none;
   }
 }
+
+/* Zone 3: the active marker is teal */
+:global([data-zone="weddings"]) .link[aria-current="location"] {
+  border-color: var(--color-secondary);
+}
+@media (min-width: 64rem) {
+  :global([data-zone="weddings"]) .link[aria-current="location"] {
+    background: var(--color-surface);
+    border-color: var(--color-secondary);
+    color: var(--color-secondary);
+  }
+}

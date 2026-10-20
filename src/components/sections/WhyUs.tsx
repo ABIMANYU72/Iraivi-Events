@@ -1,5 +1,6 @@
 import { Armchair, Flower2, MessagesSquare, UserCheck, type LucideIcon } from "lucide-react";
 import { IconBadge } from "@/components/graphics/IconBadge";
+import { LeafSprigCorner } from "@/components/graphics/LeafSprigCorner";
 import { KolamTile } from "@/components/graphics/KolamTile";
 import { SunburstMandala } from "@/components/graphics/SunburstMandala";
 import { WaveBand } from "@/components/ui/ornaments/WaveBand";
@@ -32,7 +33,7 @@ type WhyUsProps = {
    * "medallion" (Zone 2): three overlapping round gold-ringed medallions with a slow sunburst behind
    * them, a scalloped edge above, and the text in columns below.
    * "arch": a two by two grid of cards with arch-shaped icon badges on a kolam pattern (Zone 1) */
-  layout?: "row" | "arch" | "medallion";
+  layout?: "row" | "arch" | "medallion" | "numbered";
   /** Section ID from docs/Content.md */
   section?: string;
 };
@@ -58,6 +59,32 @@ export function WhyUs({
       ornament={ornament}
     />
   );
+
+  if (layout === "numbered") {
+    return (
+      <Section variant={variant} labelledBy={id} dataSection={section}>
+        {header}
+        <Stagger as="ul" itemAs="li" step={110} className={styles.numGrid}>
+          {items.map((item, index) => {
+            const Icon = ICONS[item.icon];
+            return (
+              <div key={item.title} className={`card-surface ${styles.numCard}`}>
+                <LeafSprigCorner corner="top-right" size={84} className={styles.numSprig} />
+                <span className={styles.numeral} aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className={styles.numArch} aria-hidden="true">
+                  <Icon size={30} strokeWidth={1.5} />
+                </span>
+                <Heading level={3}>{item.title}</Heading>
+                <p>{item.text}</p>
+              </div>
+            );
+          })}
+        </Stagger>
+      </Section>
+    );
+  }
 
   if (layout === "medallion") {
     return (

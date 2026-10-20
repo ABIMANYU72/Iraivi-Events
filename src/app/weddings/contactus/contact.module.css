@@ -24,3 +24,13 @@
 .socialLink:hover {
   background: var(--color-surface);
 }
+
+/* The "What happens next" stepper with a small arch illustration under it */
+.aside {
+  display: grid;
+  gap: var(--space-6);
+}
+.arch {
+  max-width: 12rem;
+  margin-inline: auto;
+}

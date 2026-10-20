@@ -22,6 +22,14 @@ All notable changes to this project are recorded here. The format follows
   are shared on the call; the price line only shows when the "from" price flag is on.
 - A top announcement bar for each zone (empty text hides it).
 
+### Changed (Zone 3 pages, Phase 4 of `docs/Design_Prompt.md`)
+
+- Home, Services, Our Works, About, Contact, Blog and FAQs of the Weddings zone redesigned per section 8, with
+  the exact `docs/Content.md` copy and section IDs; one teal contrast band per page.
+- New `src/components/weddings/` parts and opt-in variants on shared components; the services-of-interest
+  checkboxes in the enquiry form are now toggle chips; `Stagger` accepts per-item delays.
+- Tests: `tests/unit/phase4.test.tsx`, `tests/e2e/phase4.spec.ts`; Zone 3 specs updated for the new teal bands.
+
 ### Changed (Zone 2 pages, Phase 3 of `docs/Design_Prompt.md`)
 
 - Home, Services, Our Works (gallery), About, Contact, Blog and FAQs of the Milestone Weddings zone redesigned with

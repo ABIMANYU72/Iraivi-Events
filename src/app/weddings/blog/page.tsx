@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PostList } from "@/components/sections/PostList";
-import { SectionHeader } from "@/components/sections/SectionHeader";
+import { PageHero } from "@/components/sections/PageHero";
 import { Section } from "@/components/ui/Section";
 import { WEDDINGS_BASE } from "@/config/weddings";
 import { isBlogEnabled } from "@/config/navigation";
@@ -31,16 +31,22 @@ export default function WeddingsBlogIndexPage() {
           { name: weddingsBlog.seo.title, path: `${WEDDINGS_BASE}/blog` },
         ])}
       />
-      <Section variant="sandal" labelledBy="blog-title">
-        <SectionHeader
-          id="blog-title"
-          level={1}
-          divider="sprig"
-          heading={t(weddingsBlog.title)}
-          subheading={t(weddingsBlog.intro)}
-        />
+      <PageHero
+        section="z3.blog.hero"
+        id="blog-title"
+        title={t(weddingsBlog.title)}
+        intro={t(weddingsBlog.intro)}
+        decor="garland"
+      />
+      <Section variant="sandal">
         {posts.length > 0 ? (
-          <PostList posts={posts.map((post) => toPostCard(post, "weddings"))} />
+          <PostList
+            featuredFirst
+            rich
+            mark="sprig"
+            sections={{ featured: "z3.blog.featured", list: "z3.blog.list" }}
+            posts={posts.map((post) => toPostCard(post, "weddings"))}
+          />
         ) : (
           <p className={styles.empty}>{t(weddingsBlog.emptyState)}</p>
         )}

@@ -49,3 +49,23 @@
 .grid[data-layout="masonry"] > li:nth-child(3n + 3) [data-scene] {
   aspect-ratio: 5 / 4;
 }
+
+/* Zone 3: arch cards in two staggered columns */
+.grid[data-layout="arch"] {
+  gap: var(--space-8) var(--space-6);
+}
+@media (min-width: 40rem) {
+  .grid[data-layout="arch"] {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 56rem;
+    margin-inline: auto;
+  }
+  .grid[data-layout="arch"] > li:nth-child(even) {
+    margin-top: var(--space-12);
+  }
+}
+@media (min-width: 64rem) {
+  .grid[data-layout="arch"] {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

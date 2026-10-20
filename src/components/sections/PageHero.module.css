@@ -134,3 +134,32 @@
   right: 0;
   mask-image: radial-gradient(circle at 100% 0, var(--color-text), transparent 70%);
 }
+
+/* Zone 3: a flower garland across the top that drops in and settles */
+.garland {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: clamp(2.5rem, 7vw, 5rem);
+  overflow: hidden;
+  pointer-events: none;
+}
+.garland > div {
+  height: 100%;
+}
+@keyframes garland-drop {
+  0% {
+    transform: translate3d(0, -100%, 0);
+  }
+  70% {
+    transform: translate3d(0, 6%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .garland > div {
+    animation: garland-drop 1.1s var(--ease-out) both;
+  }
+}

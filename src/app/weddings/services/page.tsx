@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
+import { Reveal } from "@/components/motion/Reveal";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { CtaBand } from "@/components/sections/CtaBand";
-import { InfoBand } from "@/components/sections/InfoBand";
-import { ProcessSteps } from "@/components/sections/ProcessSteps";
-import { SectionHeader } from "@/components/sections/SectionHeader";
-import { ValuesGrid } from "@/components/sections/ValuesGrid";
+import { PageHero } from "@/components/sections/PageHero";
 import { Heading } from "@/components/ui/Heading";
-import { MediaSlot } from "@/components/ui/MediaSlot";
 import { PrefillButton } from "@/components/ui/PrefillButton";
 import { Section } from "@/components/ui/Section";
+import { SprigDivider } from "@/components/ui/ornaments/SprigDivider";
+import { GuestJourney } from "@/components/weddings/GuestJourney";
+import { ModeCards } from "@/components/weddings/ModeCards";
+import { StageSection } from "@/components/weddings/StageSection";
+import { WeddingProcess } from "@/components/weddings/WeddingProcess";
+import { WeddingsCta } from "@/components/weddings/WeddingsCta";
 import { WEDDINGS_BASE } from "@/config/weddings";
 import { media } from "@/content/media";
-import { weddingsEnquiry } from "@/content/weddings/enquiry";
 import { weddingProcess, weddingServices, weddingStages } from "@/content/weddings/home";
 import { weddingsServices as services } from "@/content/weddings/services";
 import { buildWeddingsBreadcrumb } from "@/lib/jsonld/weddingsBreadcrumb";
@@ -39,103 +40,83 @@ export default function WeddingsServicesPage() {
           { name: services.seo.title, path: `${WEDDINGS_BASE}/services` },
         ])}
       />
-      <Section variant="sandal" labelledBy="services-title" narrow>
-        <SectionHeader
-          divider="sprig"
-          id="services-title"
-          level={1}
-          heading={t(services.title)}
-          subheading={t(services.intro)}
-        />
-      </Section>
+      <PageHero
+        section="z3.services.hero"
+        id="services-title"
+        title={t(services.title)}
+        intro={t(services.intro)}
+        decor="garland"
+      />
 
-      <ValuesGrid
-        divider="sprig"
+      <ModeCards
+        section="z3.services.modes"
         id="modes-heading"
         heading={t(services.modes.heading)}
-        variant="ivory"
+        variant="sandal"
         items={services.modes.items.map((item) => ({
           title: t(item.title),
           text: t(item.text),
-          meta: t(item.goodFor),
+          goodFor: t(item.goodFor),
         }))}
       />
 
       {weddingStages.map((stage, index) => (
-        <Section
+        <StageSection
           key={stage.id}
           id={stage.id}
-          variant={index % 2 === 0 ? "sandal" : "ivory"}
-          labelledBy={`${stage.id}-heading`}
-        >
-          <div className={styles.stage}>
-            <div className={styles.media}>
-              <MediaSlot
-                slot={stageMedia[stage.id]}
-                shape="arch"
-                aspectRatio="4 / 3"
-                sizes="(min-width: 48rem) 30vw, 80vw"
-              />
-            </div>
-            <div>
-              <Heading level={2} id={`${stage.id}-heading`}>
-                {t(stage.title)}
-              </Heading>
-              <p>{t(stage.description)}</p>
-              <Heading level={3} size={3}>
-                {t(services.arrangeHeading)}
-              </Heading>
-              <ul className={styles.list}>
-                {weddingServices.map((item) => (
-                  <li key={t(item.title)}>{t(item.title)}</li>
-                ))}
-              </ul>
-              <PrefillButton
-                label={t(services.planButton)}
-                prefill={{ eventType: t(stage.eventType) }}
-              />
-            </div>
-          </div>
-        </Section>
+          title={t(stage.title)}
+          description={t(stage.description)}
+          arrangeHeading={t(services.arrangeHeading)}
+          chips={weddingServices.map((item) => t(item.title))}
+          action={
+            <PrefillButton
+              label={t(services.planButton)}
+              prefill={{ eventType: t(stage.eventType) }}
+              className={styles.plan}
+            />
+          }
+          media={stageMedia[stage.id]}
+          flip={index % 2 === 1}
+          variant={index % 2 === 0 ? "ivory" : "sandal"}
+        />
       ))}
 
-      <Section variant="secondary" labelledBy="customs-heading" narrow>
-        <div className={styles.note}>
-          <Heading level={2} id="customs-heading">
+      <Section
+        variant="sandal"
+        labelledBy="customs-heading"
+        dataSection="z3.services.customs"
+        narrow
+      >
+        <Reveal direction="up" distance={12} className={styles.note}>
+          <SprigDivider />
+          <Heading level={2} id="customs-heading" align="center">
             {t(services.note.heading)}
           </Heading>
-          <p>{t(services.note.text)}</p>
-        </div>
+          <p className={styles.quote}>{t(services.note.text)}</p>
+          <SprigDivider />
+        </Reveal>
       </Section>
 
-      <InfoBand
+      <GuestJourney
         section="z3.services.guests"
         id="guests-heading"
-        divider="sprig"
         heading={t(services.guests.heading)}
         text={t(services.guests.text)}
         chips={services.guests.chips.map((chip) => t(chip))}
-        variant="sandal"
-        narrow
       />
 
-      <ProcessSteps
-        divider="sprig"
-        numberStyle="circle"
+      <WeddingProcess
+        section="z3.services.process"
         heading={t(weddingProcess.heading)}
         variant="ivory"
         steps={weddingProcess.steps.map((step) => ({ title: t(step.title), text: t(step.text) }))}
       />
 
-      <CtaBand
-        showGuestCount
-        showVenueStatus
-        showServiceInterest
-        copy={weddingsEnquiry.copy}
+      <WeddingsCta
+        section="z3.services.cta"
         heading={t(services.cta.heading)}
         text={t(services.cta.text)}
         source={services.cta.source}
-        eventTypeOptions={weddingsEnquiry.eventTypeOptions.map((option) => t(option))}
       />
     </>
   );

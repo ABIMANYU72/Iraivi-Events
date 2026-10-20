@@ -1,20 +1,24 @@
 import type { Metadata } from "next";
+import { SceneCelebrationTable } from "@/components/graphics/SceneCelebrationTable";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CaseStudyGrid } from "@/components/sections/CaseStudyGrid";
-import { CtaBand } from "@/components/sections/CtaBand";
-import { InfoBand } from "@/components/sections/InfoBand";
-import { SectionHeader } from "@/components/sections/SectionHeader";
+import { PageHero } from "@/components/sections/PageHero";
 import { Gallery } from "@/components/ui/Gallery";
 import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
+import { ArchFrame } from "@/components/ui/ornaments/ArchFrame";
+import { ExpectBand } from "@/components/weddings/ExpectBand";
+import { WeddingsCta } from "@/components/weddings/WeddingsCta";
+import { WorksEmpty } from "@/components/zone1/WorksEmpty";
+import { telHref, whatsappHref } from "@/config/contact";
 import { features } from "@/config/features";
-import { WEDDINGS_BASE } from "@/config/weddings";
+import { WEDDINGS_BASE, weddings } from "@/config/weddings";
 import { ourWorks } from "@/content/main/ourworks";
-import { weddingsEnquiry } from "@/content/weddings/enquiry";
 import { weddingsGallery } from "@/content/weddings/gallery";
+import { weddingsHome } from "@/content/weddings/home";
 import { weddingsWorks as works } from "@/content/weddings/ourworks";
 import { getWeddingsCaseStudies } from "@/lib/caseStudies";
-import { toCaseStudyCard } from "@/lib/caseStudyCards";
+import { sceneForSlug, toCaseStudyCard } from "@/lib/caseStudyCards";
 import { buildWeddingsBreadcrumb } from "@/lib/jsonld/weddingsBreadcrumb";
 import { buildMetadata, isIndexable } from "@/lib/seo";
 import { t } from "@/lib/utils";
@@ -51,27 +55,54 @@ export default function WeddingsOurWorksPage() {
           { name: works.seo.title, path: `${WEDDINGS_BASE}/ourworks` },
         ])}
       />
-      <Section variant="sandal" labelledBy="ourworks-heading">
-        <SectionHeader
-          divider="sprig"
-          id="ourworks-heading"
-          level={1}
-          heading={t(works.title)}
-          subheading={t(works.intro)}
-        />
+      <PageHero
+        section="z3.works.hero"
+        id="ourworks-heading"
+        title={t(works.title)}
+        intro={t(works.intro)}
+        align="start"
+        decor="garland"
+        aside={
+          <div className={styles.arch} aria-hidden="true">
+            <ArchFrame aspectRatio="4 / 5" variant="window">
+              <div className={styles.scene}>
+                <SceneCelebrationTable className={styles.sceneSvg} />
+              </div>
+            </ArchFrame>
+          </div>
+        }
+        wave
+      />
+      <Section variant="sandal" dataSection="z3.works.grid">
         {showSampleNote ? <p className={styles.note}>{t(works.sampleNote)}</p> : null}
         {studies.length > 0 ? (
           <CaseStudyGrid
-            items={studies.map((study) => toCaseStudyCard(study, "weddings"))}
+            layout="arch"
+            items={studies.map((study) => ({
+              ...toCaseStudyCard(study, "weddings"),
+              scene: sceneForSlug(study.slug),
+            }))}
             headingLevel={2}
           />
         ) : (
-          <p className={styles.empty}>{t(works.emptyState)}</p>
+          <WorksEmpty
+            section="z3.works.empty"
+            ornament="sprig"
+            text={t(works.emptyState)}
+            actions={[
+              { label: t(weddingsHome.hero.callLabel), href: telHref, variant: "primary" },
+              {
+                label: t(weddingsHome.hero.whatsappLabel),
+                href: whatsappHref(weddings.whatsappMessage),
+                variant: "whatsapp",
+              },
+            ]}
+          />
         )}
       </Section>
 
       {galleryImages.length > 0 ? (
-        <Section variant="ivory" labelledBy="photo-gallery-heading">
+        <Section variant="ivory" labelledBy="photo-gallery-heading" dataSection="z3.works.gallery">
           <Heading level={2} id="photo-gallery-heading">
             {t(works.galleryHeading)}
           </Heading>
@@ -89,26 +120,19 @@ export default function WeddingsOurWorksPage() {
       ) : null}
 
       {studies.every((study) => study.isSample) ? (
-        <InfoBand
+        <ExpectBand
           section="z3.works.expect"
           id="expect-heading"
-          divider="sprig"
           heading={t(works.expect.heading)}
-          items={works.expect.items.map((item) => ({ title: t(item) }))}
-          numbered
-          variant="sandal"
+          items={works.expect.items.map((item) => t(item))}
         />
       ) : null}
 
-      <CtaBand
-        showGuestCount
-        showVenueStatus
-        showServiceInterest
-        copy={weddingsEnquiry.copy}
+      <WeddingsCta
+        section="z3.works.cta"
         heading={t(works.cta.heading)}
         text={t(works.cta.text)}
         source={works.cta.source}
-        eventTypeOptions={weddingsEnquiry.eventTypeOptions.map((option) => t(option))}
       />
     </>
   );

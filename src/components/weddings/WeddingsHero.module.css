@@ -1,17 +1,27 @@
 .hero {
-  background: color-mix(in srgb, var(--color-accent) 10%, var(--color-background));
+  position: relative;
   overflow: hidden;
+  background: color-mix(in srgb, var(--color-accent) 10%, var(--color-background));
+}
+.corner {
+  position: absolute;
+  top: -1.5rem;
+  left: -2.5rem;
+  opacity: 0.7;
+  pointer-events: none;
 }
 .inner {
+  position: relative;
+  z-index: 1;
   display: grid;
-  gap: var(--space-8);
+  gap: var(--space-12);
   max-width: var(--container);
   margin-inline: auto;
   padding: var(--space-12) var(--space-4);
 }
 @media (min-width: 64rem) {
   .inner {
-    grid-template-columns: 1.2fr 0.8fr;
+    grid-template-columns: 1.15fr 0.85fr;
     align-items: center;
     padding: var(--space-16) var(--space-8);
   }
@@ -39,31 +49,105 @@
   margin-block: var(--space-6);
 }
 .highlights {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--space-2);
   margin: 0;
   padding: 0;
   list-style: none;
-  color: var(--color-text-muted);
 }
 .highlights li {
   display: flex;
   align-items: center;
   gap: var(--space-2);
+  padding: 0.3rem 0.9rem;
+  background: color-mix(in srgb, var(--color-background) 85%, transparent);
+  border: 1px solid var(--color-accent);
+  border-radius: 999px;
+  font-size: var(--text-small);
+  font-weight: 500;
 }
 .icon {
   flex: none;
   color: var(--color-secondary);
 }
-@media (min-width: 40rem) {
-  .highlights {
-    grid-auto-flow: column;
-    grid-auto-columns: max-content;
-    gap: var(--space-6);
+
+/* The arched window with two small frames floating over it */
+.art {
+  position: relative;
+  width: min(100%, 22rem);
+  margin-inline: auto;
+  padding-block: var(--space-6);
+}
+.main {
+  position: relative;
+  z-index: 1;
+}
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--color-surface);
+}
+/* The 600 by 420 drawing is wider than the tall arch: fit its height and let the sides run off */
+.sceneSvg {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  width: auto;
+  transform: translateX(-50%);
+}
+.float {
+  display: grid;
+  place-items: center;
+  background: var(--color-background);
+  border: 3px solid var(--color-accent);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lift);
+  color: var(--color-accent-text);
+}
+.ring {
+  position: absolute;
+  bottom: 0;
+  left: -2.5rem;
+  z-index: 2;
+}
+.ring .float {
+  width: 7.5rem;
+  height: 5.5rem;
+  color: var(--color-secondary);
+}
+.flower {
+  position: absolute;
+  top: 0;
+  right: -1.5rem;
+  z-index: 2;
+}
+.flower .float {
+  width: 5rem;
+  height: 5rem;
+  border-radius: 50%;
+  color: var(--color-secondary);
+}
+@media (max-width: 39.99rem) {
+  .ring {
+    left: -0.5rem;
+  }
+  .flower {
+    right: -0.5rem;
   }
 }
-.media {
-  max-width: 22rem;
-  margin-inline: auto;
-  width: 100%;
+
+@keyframes chip-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .highlights li {
+    animation: chip-in var(--dur-slow) var(--ease-out) calc(400ms + var(--i, 0) * var(--stagger))
+      both;
+  }
 }

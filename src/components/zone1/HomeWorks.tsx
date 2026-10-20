@@ -20,6 +20,9 @@ type HomeWorksProps = {
     goTo: string;
   };
   variant?: SectionVariant;
+  /** Zone 3: arch-framed illustrations and a sprig in the heading rule */
+  frame?: "rounded" | "arch";
+  divider?: "ornament" | "sprig";
 };
 
 /** Recent celebrations as a carousel of case study cards with illustrations. Hides when empty. */
@@ -32,16 +35,23 @@ export function HomeWorks({
   items,
   carouselLabels,
   variant = "ivory",
+  frame = "rounded",
+  divider,
 }: HomeWorksProps) {
   if (items.length === 0) return null;
   return (
     <Section variant={variant} labelledBy="works-heading" dataSection={section}>
-      <SectionHeader id="works-heading" heading={heading} subheading={subheading} />
+      <SectionHeader
+        id="works-heading"
+        heading={heading}
+        subheading={subheading}
+        divider={divider}
+      />
       <WorksCarousel
         labelledBy="works-heading"
         labels={carouselLabels}
         slides={items.map((item) => (
-          <CaseStudyCard key={item.href} {...item} />
+          <CaseStudyCard key={item.href} {...item} frame={frame} />
         ))}
       />
       <div className={styles.more}>

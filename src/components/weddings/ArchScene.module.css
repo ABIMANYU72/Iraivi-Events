@@ -1,0 +1,18 @@
+.wrap {
+  width: 100%;
+}
+.fill {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--color-surface);
+}
+/* The drawings are wider than a tall arch: fit the height and let the sides run off */
+.svg {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  width: auto;
+  transform: translateX(-50%);
+}

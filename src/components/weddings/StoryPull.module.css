@@ -1,0 +1,27 @@
+.first,
+.body {
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 1.05rem + 1vw, 1.625rem);
+  line-height: 1.6;
+}
+/* A large rose-gold drop cap */
+.first::first-letter {
+  float: left;
+  margin: 0.05em 0.12em 0 0;
+  color: var(--color-accent-text);
+  font-size: 4.75rem;
+  font-weight: 700;
+  line-height: 0.82;
+}
+.quote {
+  margin-top: var(--space-8);
+  text-align: center;
+}
+.quote blockquote {
+  margin: var(--space-4) 0;
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 1.05rem + 1vw, 1.625rem);
+  font-style: italic;
+  line-height: 1.6;
+}

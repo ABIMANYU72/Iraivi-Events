@@ -13,3 +13,23 @@
   text-align: center;
   font-size: 1.125rem;
 }
+
+/* The arch illustration beside the title */
+.arch {
+  width: min(100%, 17rem);
+  margin-inline: auto;
+}
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--color-surface);
+}
+.sceneSvg {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  width: auto;
+  transform: translateX(-50%);
+}

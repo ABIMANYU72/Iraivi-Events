@@ -231,8 +231,8 @@ The service descriptions and the "Why families choose us" points are written as 
 ## Design system
 
 `docs/Design_Prompt.md` describes the redesign in phases. **Phase 0 (foundations), Phase 1 (global
-components), Phase 2 (Zone 1 pages) and Phase 3 (Zone 2 pages) are built**: the tokens, the motion primitives, the graphics kit, a
-review page, the shared components and every page of the main site. Zone 3 gets its page designs in the next phase.
+components), Phase 2 (Zone 1 pages) and Phase 3 (Zone 2 pages) and Phase 4 (Zone 3 pages) are built**: the tokens, the motion primitives, the graphics kit, a
+review page, the shared components and every page of the main site. Only the final polish phase is left.
 
 ### Tokens
 
@@ -408,6 +408,38 @@ Things worth knowing:
 - The home gallery preview has no captions on hover because those five photos have no captions in the content.
 - The services page now shows an FAQ teaser, because `z2.services.faq` is in `docs/Content.md`.
 - `diya: true` in `src/content/milestone/enquiry.ts` turns on the lit diya on the thank-you state (a flag, not copy).
+
+### Zone 3 pages (Phase 4)
+
+Phase 4 redesigned every page of the Weddings zone (`/weddings`, services, our works, about, contact, blog, FAQs).
+Copy, routes, config and env are unchanged and every `z3.*` section ID in `docs/Content.md` is a component or a
+`data-section` marker. There are no photos yet, so the look is arch-framed illustrations (the mandapam, rings,
+lamp, celebration table and family-blessing scenes), rose-gold sprigs and teal accents, with exactly one teal
+contrast band per page (home: "Work with us your way"; services: the guests journey; works: "What you can
+expect"; about: the family band).
+
+- Home: hero with a tall arched window, floating ring and sprig frames; three stage cards that fan like a hand of
+  cards (a swipeable row on phones); style pills with a sliding highlight; a bento of services whose icons draw
+  themselves; the teal modes band with diagonal cuts; a four-circle winding process; a notebook-page planning
+  checklist; four numbered "why" cards; an arch case-study carousel; a sprig FAQ; a slim Milestone banner; and a
+  maroon enquiry band with a swaying garland and toggle chips for the services.
+- Services: garland header, three tall mode cards, three stage sections with arch drawings and chips, a quiet
+  customs quote, a guests journey line with a travelling dot.
+- Our Works: staggered arch cards with the Sample ribbon, a numbered "what to expect" band, friendly sprig empty state.
+- About: arch hero with the title overlapping its edge, drop-cap story with a pull-quote, four pill values, a teal
+  family band, the area map, team (hidden while empty).
+- Contact, blog and FAQs reuse the Zone 1 patterns with garland headers, a teal stepper, sprig cards and icons.
+
+New components are in `src/components/weddings/` (`StylePills`, `ModesBand`, `WeddingProcess`, `PlanningNotes`,
+`ModeCards`, `StageSection`, `GuestJourney`, `ExpectBand`, `AboutArchHero`, `StoryPull`, `ValuePills`,
+`FamilyBand`, `ArchScene`, `WeddingsCta`, plus rewritten `WeddingsHero` and `WeddingStageCards`). Shared
+components gained opt-in variants only (`PageHero decor="garland"`, `CaseStudyGrid layout="arch"`,
+`ServiceGrid diagonal`, `WhyUs layout="numbered"`, `OtherServicesBlock banner`, `NextStepper tone="teal"`,
+`PostCard mark="sprig"`, `Stagger delays`), so Zones 1 and 2 are unchanged.
+
+Deviations: the Our Works filter pill from the design table is not built, because `docs/Content.md` has no filter
+copy for Zone 3. The "Seen" style items are drawn, not photographed. The Milestone banner is no longer teal
+(only one teal band per page).
 
 ### Design lab
 

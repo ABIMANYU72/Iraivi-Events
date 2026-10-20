@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { GradientMesh } from "@/components/graphics/GradientMesh";
+import { GarlandLine } from "@/components/graphics/GarlandLine";
 import { KolamTile } from "@/components/graphics/KolamTile";
 import { LotusLine } from "@/components/graphics/LotusLine";
 import { SplitHeading } from "@/components/motion/SplitHeading";
@@ -28,7 +29,7 @@ type PageHeroProps = {
   /** Draw a soft wave along the bottom edge in the colour of the next section */
   wave?: boolean;
   /** The faint drawing behind the title: a large lotus (default) or kolam patches in the top corners (Zone 2) */
-  decor?: "lotus" | "kolam";
+  decor?: "lotus" | "kolam" | "garland";
 };
 
 /**
@@ -53,7 +54,11 @@ export function PageHero({
   return (
     <section className={styles.hero} aria-labelledby={id} data-section={section}>
       <GradientMesh tone="maroon" />
-      {decor === "kolam" ? (
+      {decor === "garland" ? (
+        <div className={styles.garland} aria-hidden="true">
+          <GarlandLine />
+        </div>
+      ) : decor === "kolam" ? (
         <>
           <div className={styles.kolamLeft} aria-hidden="true">
             <KolamTile opacity={0.16} />

@@ -1,0 +1,68 @@
+.row {
+  display: grid;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 40rem) {
+  .row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 64rem) {
+  .row {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+  .item + .item {
+    border-left: 1px solid color-mix(in srgb, var(--color-on-secondary) 35%, transparent);
+  }
+}
+.item {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  text-align: center;
+}
+.item p {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+/* A large numeral: an outline in rose gold that is filled in once it has been drawn */
+.numeral {
+  display: block;
+  color: var(--color-accent);
+  font-family: var(--font-heading);
+  font-size: clamp(5rem, 4rem + 4vw, 7.5rem);
+  font-weight: 700;
+  line-height: 1;
+  -webkit-text-stroke: 2px var(--color-accent);
+}
+
+@keyframes draw-outline {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes fill-in {
+  from {
+    color: transparent;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .row[data-state="hidden"] .numeral {
+    color: transparent;
+    clip-path: inset(0 100% 0 0);
+  }
+  .row[data-state="shown"] .numeral {
+    animation:
+      draw-outline 0.9s var(--ease-in-out) calc(var(--i) * 0.45s) both,
+      fill-in 0.7s ease calc(0.9s + var(--i) * 0.45s) both;
+  }
+}

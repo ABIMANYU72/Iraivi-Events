@@ -1,6 +1,15 @@
 "use client";
 
-import { Bell, CalendarCheck, CircleHelp, Flower2, type LucideIcon } from "lucide-react";
+import {
+  Bell,
+  CalendarCheck,
+  CircleHelp,
+  Flower2,
+  Leaf,
+  Sprout,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
 import { useEffect, useState } from "react";
 import styles from "./FaqCategoryNav.module.css";
 
@@ -16,6 +25,14 @@ const ICONS: Record<string, LucideIcon> = {
   booking: CalendarCheck,
   services: Flower2,
   general: CircleHelp,
+};
+
+/** Zone 3: leaf and sprig icons for the wedding questions */
+export const SPRIG_ICONS: Record<string, LucideIcon> = {
+  booking: CalendarCheck,
+  services: Sprout,
+  families: Users,
+  general: Leaf,
 };
 
 /** Zone 2: temple bell, lotus and the calendar for booking questions */

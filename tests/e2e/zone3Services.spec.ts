@@ -46,7 +46,8 @@ test.describe("zone 3 services", () => {
 
   test("has a teal contrast band and the closing CTA", async ({ page }) => {
     await page.goto("/weddings/services");
-    const band = page.locator("section[aria-labelledby='customs-heading']");
+    // The quiet customs band is sandal; the guests band is the page's teal contrast band
+    const band = page.locator("section[aria-labelledby='guests-heading']");
     expect(await band.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(
       "rgb(20, 87, 92)",
     );

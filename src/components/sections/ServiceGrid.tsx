@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import {
   BedDouble,
   Building2,
@@ -25,6 +26,9 @@ const ICONS: Record<ServiceIcon, LucideIcon> = {
   day: CalendarCheck,
 };
 
+/** Reading order of the desktop bento by diagonal: cards on the same diagonal appear together */
+const WAVE = [0, 2, 3, 1, 2, 4];
+
 export type ServiceItem = { icon: ServiceIcon; title: string; text: string };
 
 type ServiceGridProps = {
@@ -36,6 +40,8 @@ type ServiceGridProps = {
   variant?: SectionVariant;
   /** "bento": one wide card, one tall card and four small ones, flipping in from below (Zone 1) */
   layout?: "grid" | "bento";
+  /** Zone 3: the cards appear in a diagonal wave and the icons draw their strokes, in arch badges */
+  diagonal?: boolean;
   /** Section ID from docs/Content.md */
   section?: string;
 };
@@ -49,6 +55,7 @@ export function ServiceGrid({
   divider,
   variant = "ivory",
   layout = "grid",
+  diagonal = false,
   section,
 }: ServiceGridProps) {
   if (items.length === 0) return null;
@@ -60,14 +67,25 @@ export function ServiceGrid({
           as="ul"
           itemAs="li"
           step={90}
-          direction="flip"
+          delays={diagonal ? WAVE.map((wave) => wave * 120) : undefined}
+          direction={diagonal ? "up" : "flip"}
           distance={28}
           className={styles.bento}
         >
           {items.map((item, index) => (
-            <div key={item.title} className={`card-surface ${styles.bentoItem}`} data-slot={index}>
+            <div
+              key={item.title}
+              className={`card-surface ${styles.bentoItem}`}
+              data-slot={index}
+              data-draw={diagonal}
+              style={{ "--wave": WAVE[index] ?? index } as CSSProperties}
+            >
               <span className="card-icon">
-                <IconBadge icon={ICONS[item.icon]} size={index < 2 ? 64 : 52} />
+                <IconBadge
+                  icon={ICONS[item.icon]}
+                  size={index < 2 ? 64 : 52}
+                  shape={diagonal ? "arch" : "circle"}
+                />
               </span>
               <Heading level={3}>{item.title}</Heading>
               <p>{item.text}</p>

@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { LeafSprigCorner } from "@/components/graphics/LeafSprigCorner";
 import { LotusLine } from "@/components/graphics/LotusLine";
 import { Heading } from "@/components/ui/Heading";
 import styles from "./PostCard.module.css";
@@ -23,6 +24,8 @@ type PostCardProps = PostCardData & {
    * title, a corner ornament and an arrow that slides on hover. The header zooms slightly.
    */
   rich?: boolean;
+  /** The drawing in the header of a rich card: a lotus (default) or a leaf sprig (Zone 3) */
+  mark?: "lotus" | "sprig";
 };
 
 export function PostCard({
@@ -35,12 +38,17 @@ export function PostCard({
   tags,
   featured = false,
   rich = false,
+  mark = "lotus",
 }: PostCardProps) {
   if (rich) {
     return (
       <article className={`card-surface ${styles.rich}`} data-featured={featured}>
         <div className={styles.header} aria-hidden="true">
-          <LotusLine className={styles.headerLotus} />
+          {mark === "sprig" ? (
+            <LeafSprigCorner corner="bottom-right" size={150} className={styles.headerSprig} />
+          ) : (
+            <LotusLine className={styles.headerLotus} />
+          )}
         </div>
         <div className={styles.richBody}>
           {tags.length > 0 ? (

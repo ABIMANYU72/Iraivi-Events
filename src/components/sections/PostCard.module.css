@@ -144,3 +144,16 @@
     transition: none;
   }
 }
+
+.headerSprig {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0;
+  opacity: 0.85;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+@media (hover: hover) {
+  .rich:hover .headerSprig {
+    transform: scale(1.04);
+  }
+}

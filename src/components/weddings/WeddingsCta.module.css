@@ -1,0 +1,26 @@
+.band {
+  position: relative;
+  overflow: hidden;
+  padding-top: calc(var(--space-16) + 2rem);
+}
+.garland {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  height: clamp(2.5rem, 7vw, 5rem);
+  overflow: hidden;
+  pointer-events: none;
+}
+.garland > div {
+  height: 100%;
+}
+.inner {
+  position: relative;
+  z-index: 1;
+  max-width: 40rem;
+  margin-inline: auto;
+}
+.lead {
+  margin: 0 0 var(--space-4);
+  text-align: center;
+}

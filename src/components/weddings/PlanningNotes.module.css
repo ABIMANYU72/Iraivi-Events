@@ -1,0 +1,94 @@
+.page {
+  position: relative;
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: var(--space-12) var(--space-6) var(--space-6) var(--space-12);
+  background-color: var(--color-background);
+  /* Ruled lines like a notebook page, and a margin rule on the left */
+  background-image:
+    linear-gradient(
+      to right,
+      transparent calc(var(--space-12) - 6px),
+      color-mix(in srgb, var(--color-accent) 70%, transparent) calc(var(--space-12) - 6px)
+        calc(var(--space-12) - 4px),
+      transparent calc(var(--space-12) - 4px)
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 2.7rem,
+      color-mix(in srgb, var(--color-secondary) 25%, transparent) 2.7rem calc(2.7rem + 1px)
+    );
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  transform: rotate(-0.6deg);
+}
+/* The stitched edge */
+.page::before {
+  content: "";
+  position: absolute;
+  inset: 0.6rem;
+  border: 2px dashed color-mix(in srgb, var(--color-accent) 80%, transparent);
+  border-radius: calc(var(--radius) - 4px);
+  pointer-events: none;
+}
+.pin {
+  position: absolute;
+  top: -0.6rem;
+  left: 50%;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-left: -0.75rem;
+  background: radial-gradient(
+    circle at 35% 35%,
+    var(--color-background),
+    var(--color-accent) 45%,
+    var(--color-accent-text)
+  );
+  border-radius: 50%;
+  box-shadow: 0 3px 6px color-mix(in srgb, var(--color-text) 30%, transparent);
+}
+.list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 2.7rem;
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+.tick {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  fill: none;
+  stroke: var(--color-secondary);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tick path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+@media (min-width: 40rem) {
+  .list {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: var(--space-8);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .list[data-state="hidden"] .tick path {
+    stroke-dashoffset: 1;
+  }
+  .list[data-state="shown"] .tick path {
+    transition: stroke-dashoffset 0.6s var(--ease-out) calc(var(--i) * 0.28s);
+  }
+}

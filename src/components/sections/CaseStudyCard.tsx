@@ -26,9 +26,13 @@ export type CaseStudyCardData = {
   readLabel: string;
 };
 
+/** "arch": the illustration sits in a rose-gold arch (Zone 3); "rounded" is the default rounded window. */
+export type CaseStudyFrame = "rounded" | "arch";
+
 type CaseStudyCardProps = CaseStudyCardData & {
   /** Semantic heading level; 2 when the card follows the page H1 directly, otherwise 3 */
   headingLevel?: 2 | 3;
+  frame?: CaseStudyFrame;
 };
 
 export function CaseStudyCard({
@@ -41,12 +45,19 @@ export function CaseStudyCard({
   scene,
   readLabel,
   headingLevel = 3,
+  frame = "rounded",
 }: CaseStudyCardProps) {
   const useScene = Boolean(scene) && !image.src;
   return (
     <article className={`card-surface ${styles.card}`}>
       {useScene ? (
-        <div className={styles.scene} role="img" aria-label={image.alt} data-scene={scene}>
+        <div
+          className={styles.scene}
+          role="img"
+          aria-label={image.alt}
+          data-scene={scene}
+          data-frame={frame}
+        >
           {scene === "family" ? <SceneFamilyBlessing className={styles.sceneSvg} /> : null}
           {scene === "mandapam" ? <SceneMandapam className={styles.sceneSvg} /> : null}
           {scene === "table" ? <SceneCelebrationTable className={styles.sceneSvg} /> : null}

@@ -1,0 +1,67 @@
+.row {
+  display: grid;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.slot {
+  display: flex;
+}
+.card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: var(--space-8) var(--space-6);
+  border: 2px solid color-mix(in srgb, var(--color-accent) 60%, transparent);
+  transition:
+    border-color var(--dur-base) ease,
+    box-shadow var(--dur-base) ease;
+}
+.card h3 {
+  margin: var(--space-4) 0 var(--space-2);
+}
+.card > p {
+  margin: 0;
+}
+/* The "Good for" line as a pill at the bottom of the card */
+.pill {
+  align-self: flex-start;
+  margin-top: auto !important;
+  padding: 0.35rem 0.9rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-accent);
+  border-radius: 999px;
+  color: var(--color-secondary);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+.card > p:nth-of-type(1) {
+  margin-bottom: var(--space-6);
+}
+@media (hover: hover) {
+  .card:hover {
+    border-color: var(--color-accent);
+    box-shadow: var(--shadow-lift);
+  }
+}
+@media (min-width: 56rem) {
+  .row {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: stretch;
+  }
+  /* The middle card stands a little higher */
+  .slot:nth-child(2) {
+    margin-top: calc(-1 * var(--space-6));
+    margin-bottom: var(--space-6);
+  }
+  .slot:nth-child(2) .card {
+    padding-block: var(--space-12);
+    background: color-mix(in srgb, var(--color-accent) 8%, var(--color-background));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}

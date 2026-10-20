@@ -2,16 +2,20 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { CtaBand } from "@/components/sections/CtaBand";
 import { Gallery } from "@/components/ui/Gallery";
 import { Heading } from "@/components/ui/Heading";
 import { MediaSlot } from "@/components/ui/MediaSlot";
 import { Section } from "@/components/ui/Section";
+import { ArchFrame } from "@/components/ui/ornaments/ArchFrame";
+import { WeddingsCta } from "@/components/weddings/WeddingsCta";
+import { SceneCelebrationTable } from "@/components/graphics/SceneCelebrationTable";
+import { SceneFamilyBlessing } from "@/components/graphics/SceneFamilyBlessing";
+import { SceneMandapam } from "@/components/graphics/SceneMandapam";
 import { WEDDINGS_BASE } from "@/config/weddings";
 import { ourWorks } from "@/content/main/ourworks";
-import { weddingsEnquiry } from "@/content/weddings/enquiry";
 import { weddingsWorks as works } from "@/content/weddings/ourworks";
 import { getWeddingsCaseStudies } from "@/lib/caseStudies";
+import { sceneForSlug } from "@/lib/caseStudyCards";
 import { buildWeddingsBreadcrumb } from "@/lib/jsonld/weddingsBreadcrumb";
 import { buildMetadata } from "@/lib/seo";
 import { t } from "@/lib/utils";
@@ -47,6 +51,7 @@ export default async function WeddingsCaseStudyPage({ params }: PageProps) {
   if (!study) notFound();
 
   const detail = ourWorks.detail;
+  const scene = sceneForSlug(study.slug);
   const images = (study.images ?? []).map((image) => ({ src: image.src, alt: t(image.alt) }));
 
   return (
@@ -70,16 +75,24 @@ export default async function WeddingsCaseStudyPage({ params }: PageProps) {
         <Heading level={1} id="case-title">
           {t(study.title)}
         </Heading>
-        <MediaSlot
-          shape="arch"
-          aspectRatio="4 / 3"
-          slot={
-            images[0]
-              ? { src: images[0].src, alt: images[0].alt }
-              : { src: undefined, alt: t(study.title) }
-          }
-          priority={Boolean(images[0])}
-        />
+        {images[0] ? (
+          <MediaSlot
+            shape="arch"
+            aspectRatio="4 / 3"
+            slot={{ src: images[0].src, alt: images[0].alt }}
+            priority
+          />
+        ) : (
+          <div className={styles.scene} role="img" aria-label={t(study.title)}>
+            <ArchFrame aspectRatio="4 / 3">
+              <div className={styles.sceneFill}>
+                {scene === "family" ? <SceneFamilyBlessing className={styles.sceneSvg} /> : null}
+                {scene === "mandapam" ? <SceneMandapam className={styles.sceneSvg} /> : null}
+                {scene === "table" ? <SceneCelebrationTable className={styles.sceneSvg} /> : null}
+              </div>
+            </ArchFrame>
+          </div>
+        )}
       </Section>
       <Section variant="ivory" narrow>
         <Heading level={2}>{t(detail.occasionHeading)}</Heading>
@@ -111,15 +124,11 @@ export default async function WeddingsCaseStudyPage({ params }: PageProps) {
           />
         </Section>
       ) : null}
-      <CtaBand
-        showGuestCount
-        showVenueStatus
-        showServiceInterest
-        copy={weddingsEnquiry.copy}
+      <WeddingsCta
+        section="z3.works.cta"
         heading={t(detail.cta.heading)}
         text={t(detail.cta.text)}
         source="weddings-ourworks"
-        eventTypeOptions={weddingsEnquiry.eventTypeOptions.map((option) => t(option))}
       />
     </>
   );

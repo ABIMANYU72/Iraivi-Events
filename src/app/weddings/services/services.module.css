@@ -1,22 +1,30 @@
-.stage {
-  display: grid;
-  gap: var(--space-8);
-  align-items: center;
-}
-@media (min-width: 48rem) {
-  .stage {
-    grid-template-columns: 0.7fr 1.3fr;
-  }
-}
-.media {
-  max-width: 18rem;
-  width: 100%;
-  margin-inline: auto;
-}
-.list {
-  margin: 0 0 var(--space-6);
-  padding-left: 1.25rem;
-}
+/* The quiet customs band: one centred line of serif text between two sprigs */
 .note {
   text-align: center;
+}
+.quote {
+  max-width: 34rem;
+  margin: var(--space-4) auto;
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: clamp(1.375rem, 1.1rem + 1.2vw, 1.875rem);
+  font-style: italic;
+  line-height: 1.5;
+}
+/* The Plan this button springs when it is pressed or hovered */
+.plan {
+  transition: transform var(--dur-base) cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.plan:active {
+  transform: scale(0.94);
+}
+@media (hover: hover) {
+  .plan:hover {
+    transform: translateY(-3px) scale(1.04);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plan {
+    transition: none;
+  }
 }

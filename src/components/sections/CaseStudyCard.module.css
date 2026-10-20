@@ -85,3 +85,20 @@
   border-top: 0.4rem solid var(--color-primary-dark);
   border-left: 0.4rem solid transparent;
 }
+
+/* Zone 3: the illustration in an arch, with a rose-gold double border */
+.scene[data-frame="arch"] {
+  aspect-ratio: 4 / 5;
+  border: 3px solid var(--color-accent);
+  border-radius: 999px 999px var(--radius) var(--radius);
+  box-shadow: inset 0 0 0 4px var(--color-background);
+}
+.scene[data-frame="arch"] .sceneSvg {
+  height: 100%;
+  object-fit: cover;
+}
+.scene[data-frame="arch"] .ribbon {
+  top: auto;
+  bottom: 1rem;
+  left: -0.2rem;
+}
