@@ -1,0 +1,40 @@
+.bell {
+  display: inline-block;
+  color: var(--color-accent);
+}
+.svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.clapper {
+  fill: currentColor;
+}
+.swing {
+  transform-origin: 28px 2px;
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(7deg);
+  }
+  75% {
+    transform: rotate(-7deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bell[data-state="shown"] .swing {
+    animation: sway 1.8s ease-in-out 3;
+  }
+}

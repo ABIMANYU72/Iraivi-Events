@@ -1,0 +1,33 @@
+.sprig {
+  position: absolute;
+  pointer-events: none;
+}
+.sprig[data-corner="top-left"] {
+  top: 0;
+  left: 0;
+}
+.sprig[data-corner="top-right"] {
+  top: 0;
+  right: 0;
+  transform: scaleX(-1);
+}
+.sprig[data-corner="bottom-left"] {
+  bottom: 0;
+  left: 0;
+  transform: scaleY(-1);
+}
+.sprig[data-corner="bottom-right"] {
+  right: 0;
+  bottom: 0;
+  transform: scale(-1, -1);
+}
+.stem {
+  stroke: var(--color-accent);
+}
+.leaf {
+  fill: var(--color-secondary);
+  opacity: 0.85;
+}
+.bud {
+  fill: var(--color-accent);
+}

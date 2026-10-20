@@ -1,0 +1,41 @@
+.field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.dot {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.7;
+}
+.dot[data-tone="teal"] {
+  background: var(--color-secondary);
+}
+.dot[data-tone="rose"] {
+  background: var(--color-accent);
+}
+.dot[data-tone="maroon"] {
+  background: var(--color-primary);
+  opacity: 0.45;
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dot[data-float="true"] {
+    animation: drift 7s var(--ease-in-out) var(--dot-delay, 0s) infinite;
+  }
+  .field[data-active="false"] .dot {
+    animation-play-state: paused;
+  }
+}

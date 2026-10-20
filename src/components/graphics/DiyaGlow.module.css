@@ -1,0 +1,85 @@
+.diya {
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+}
+.glow {
+  position: absolute;
+  top: 6%;
+  left: 50%;
+  width: 260%;
+  aspect-ratio: 1;
+  margin-left: -130%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-accent) 50%, transparent) 0%,
+    color-mix(in srgb, var(--color-accent) 16%, transparent) 38%,
+    transparent 68%
+  );
+  border-radius: 50%;
+  opacity: 0.7;
+  transform: translateY(-20%);
+  pointer-events: none;
+}
+.svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.bowl {
+  fill: var(--color-primary-dark);
+}
+.rim {
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.flameOuter {
+  fill: var(--color-accent);
+}
+.flameInner {
+  fill: var(--color-background);
+}
+.flame {
+  transform-origin: 32px 31px;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translateY(-20%) scale(0.95);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translateY(-20%) scale(1.06);
+  }
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    transform: scale(1, 1) rotate(0deg);
+  }
+  35% {
+    transform: scale(0.97, 1.05) rotate(-1.2deg);
+  }
+  70% {
+    transform: scale(1.02, 0.97) rotate(1deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .glow {
+    animation: breathe 5.5s var(--ease-in-out) infinite;
+  }
+  .flame {
+    animation: flicker 3.2s ease-in-out infinite;
+  }
+  .diya[data-active="false"] .glow,
+  .diya[data-active="false"] .flame {
+    animation-play-state: paused;
+  }
+}

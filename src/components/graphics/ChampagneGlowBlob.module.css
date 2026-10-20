@@ -1,0 +1,93 @@
+.blobs {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.main,
+.second,
+.third {
+  position: absolute;
+  border-radius: 50%;
+}
+.main {
+  width: 70%;
+  aspect-ratio: 1;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-accent) 38%, transparent) 0%,
+    color-mix(in srgb, var(--color-accent) 12%, transparent) 45%,
+    transparent 70%
+  );
+}
+.second {
+  width: 40%;
+  aspect-ratio: 1;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-secondary) 20%, transparent) 0%,
+    transparent 68%
+  );
+}
+.third {
+  width: 34%;
+  aspect-ratio: 1;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-accent) 22%, transparent) 0%,
+    transparent 70%
+  );
+}
+
+.blobs[data-anchor="top-right"] .main {
+  top: -25%;
+  right: -15%;
+}
+.blobs[data-anchor="top-right"] .second {
+  bottom: -10%;
+  left: -8%;
+}
+.blobs[data-anchor="top-right"] .third {
+  bottom: 8%;
+  right: 12%;
+}
+
+.blobs[data-anchor="top-left"] .main {
+  top: -25%;
+  left: -15%;
+}
+.blobs[data-anchor="top-left"] .second {
+  bottom: -10%;
+  right: -8%;
+}
+.blobs[data-anchor="top-left"] .third {
+  bottom: 8%;
+  left: 12%;
+}
+
+.blobs[data-anchor="bottom-right"] .main {
+  right: -15%;
+  bottom: -25%;
+}
+.blobs[data-anchor="bottom-right"] .second {
+  top: -10%;
+  left: -8%;
+}
+.blobs[data-anchor="bottom-right"] .third {
+  top: 8%;
+  right: 12%;
+}
+
+.blobs[data-anchor="bottom-left"] .main {
+  bottom: -25%;
+  left: -15%;
+}
+.blobs[data-anchor="bottom-left"] .second {
+  top: -10%;
+  right: -8%;
+}
+.blobs[data-anchor="bottom-left"] .third {
+  top: 8%;
+  left: 12%;
+}

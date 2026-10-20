@@ -1,0 +1,50 @@
+.garland {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1440 / 96;
+  max-height: 6.5rem;
+  overflow: hidden;
+  pointer-events: none;
+  transform-origin: top center;
+}
+.svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.rope {
+  stroke: var(--color-accent);
+}
+.leaf {
+  fill: var(--color-secondary);
+  opacity: 0.9;
+}
+.petal {
+  fill: var(--color-accent);
+  opacity: 0.95;
+}
+.heart {
+  fill: var(--color-accent-text);
+}
+.pin {
+  fill: var(--color-primary);
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-0.35deg);
+  }
+  50% {
+    transform: rotate(0.35deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .garland {
+    animation: sway 9s var(--ease-in-out) infinite;
+  }
+  .garland[data-active="false"] {
+    animation-play-state: paused;
+  }
+}

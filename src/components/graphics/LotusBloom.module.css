@@ -1,0 +1,43 @@
+.lotus {
+  display: inline-block;
+}
+.svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.petal,
+.petalInner {
+  transform: rotate(var(--angle, 0deg));
+  stroke: var(--color-background);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  transition:
+    transform var(--dur-hero) var(--ease-out),
+    opacity var(--dur-slow) var(--ease-out);
+}
+.petal {
+  fill: var(--color-primary);
+  opacity: 0.85;
+}
+.petalInner {
+  fill: var(--color-accent);
+}
+.heart {
+  fill: var(--color-accent-text);
+}
+
+/* Closed bud: petals folded in toward the middle, then they spread open */
+.lotus[data-state="hidden"] .petal,
+.lotus[data-state="hidden"] .petalInner {
+  transform: rotate(calc(var(--angle, 0deg) * 0.12)) scale(0.55);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petal,
+  .petalInner {
+    transition: none;
+  }
+}

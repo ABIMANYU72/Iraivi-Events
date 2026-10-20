@@ -6,6 +6,32 @@
   border: 3px solid var(--color-accent);
   border-radius: 999px 999px var(--radius) var(--radius);
 }
+/* Window: a thicker rose-gold frame and two glazing bars drawn over the content */
+.window {
+  border-width: 5px;
+  box-shadow:
+    inset 0 0 0 4px var(--color-background),
+    0 0 0 1px var(--color-accent);
+}
+.window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to right,
+      transparent calc(50% - 1.5px),
+      var(--color-accent) calc(50% - 1.5px) calc(50% + 1.5px),
+      transparent calc(50% + 1.5px)
+    ),
+    linear-gradient(
+      to bottom,
+      transparent calc(42% - 1.5px),
+      var(--color-accent) calc(42% - 1.5px) calc(42% + 1.5px),
+      transparent calc(42% + 1.5px)
+    );
+}
 .arch img {
   position: absolute;
   inset: 0;

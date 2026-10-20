@@ -1,0 +1,27 @@
+.wrap {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--color-accent);
+  pointer-events: none;
+}
+.svg {
+  width: min(100%, 52rem);
+  height: auto;
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .svg {
+    animation: turn 120s linear infinite;
+  }
+  .wrap[data-active="false"] .svg {
+    animation-play-state: paused;
+  }
+}
