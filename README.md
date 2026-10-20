@@ -39,7 +39,7 @@ gold palette. Before launch, follow [docs/launch-checklist.md](docs/launch-check
 
 - Next.js (App Router), React, TypeScript (strict), `output: "standalone"`
 - CSS variables + CSS Modules (no Tailwind), `lucide-react` icons, `next/font`
-- `motion` for a few client-side effects (see Design system); `embla-carousel-react` is installed for the carousels in the later design phases
+- `motion` for a few client-side effects (see Design system) (the carousels are small CSS scroll-snap components, so no carousel library is installed)
 - zod (validation), pino + pino-roll (logging), nodemailer (enquiry email)
 - MDX blog via `next-mdx-remote` + `gray-matter`
 - Vitest + React Testing Library, Playwright
@@ -57,7 +57,7 @@ src/components/ui/     Button, Container, Section, Heading, Card, Accordion, Gal
 src/components/layout/ Navbar, MobileMenu, Footer, FloatingWhatsApp, StickyCallBar, TrackingScripts, SiteShell
 src/components/weddings/ Zone 3 sections (hero with arch image, stage cards)
 src/components/milestone/ Zone 2 sections (hero, arrangement selector, gallery tabs, ...)
-src/components/sections/ page sections (Hero, ZoneCards, ProcessSteps, WhyUs, CtaBand, InfoBand, ...)
+src/components/sections/ shared page sections (Hero, PageHero, ZoneCards, WhyUs, ServiceGrid, FaqTeaser, SectionHeader, ...)
 src/components/motion/ motion primitives (Reveal, Stagger, Counter, Parallax, Tilt, Marquee, DrawPath, ...)
 src/components/graphics/ illustration kit (skyline, diya, scenes, garland, Tamil Nadu map, pin glow, ...)
 src/components/milestone/ Zone 2 page parts (hero with arch window, ceremony cards, moments ribbons, diya process, arrangement ticket, compare, ceremony blocks, care timeline, stay mosaic, ...)
@@ -360,7 +360,7 @@ direction="flip"`, `SplitHeading animateOnLoad`), so Zones 2 and 3 render exactl
 
 Things worth knowing:
 
-- The two carousels (home works and testimonials) are small CSS scroll-snap components rather than `embla`, to
+- The two carousels (home works and testimonials) are small CSS scroll-snap components rather than a carousel library, to
   keep the JavaScript budget: arrows, dots and a pause/play button. They advance by themselves (works every 5 s, quotes every 6 s),
   pause while hovered, focused or off screen, stop for good after any interaction, and never move on their own
   with reduced motion. Their button labels are in `src/content/main/layout.ts`.
@@ -452,16 +452,36 @@ operating system and reload to check that loops, parallax and falling petals are
 
 1. Put the copy in `src/content/<zone>/...` as `LocalizedString`s. It must match `docs/Content.md`; use
    that file's section ID (for example `z2.home.distance`).
-2. Render it with `InfoBand` (heading, paragraph, notes, cards, steps, chips, grouped chips, buttons)
-   or, if it needs its own layout, a new component in `src/components/sections` (or the zone folder).
-   Pass the ID as `data-section` (`InfoBand`'s `section` prop, or `Section`'s `dataSection`).
-3. Make it hide itself when it has nothing to show (`InfoBand` already does), so an unfilled `[OWNER]`
-   section never leaves an empty heading.
-4. Alternate the `ivory` and `sandal` backgrounds, and do not give two neighbouring sections the same
-   layout or animation.
-5. Add motion from the primitives above, graphics from the kit, and nothing else. Check reduced motion
-   in the design lab.
-6. Add or update a test, and list any new business claim in `docs/owner-checklist.md`.
+2. Build it as a component in the zone's folder (`src/components/zone1`, `milestone` or `weddings`), or, if
+   several zones need it, in `src/components/sections`. Wrap it in `Section` (`src/components/ui/Section`)
+   and pass the ID as `dataSection`, which becomes `data-section`; a heading goes through `SectionHeader`.
+   Pages stay server components: only the small part that needs state or an observer is a client component.
+3. Make it hide itself (return `null`) when it has nothing to show, so an unfilled `[OWNER]` section never
+   leaves an empty heading.
+4. Alternate the `ivory` and `sandal` backgrounds, use at most one teal band per Zone 3 page, and do not give
+   two neighbouring sections the same layout or animation.
+5. Add motion from the primitives above and graphics from the kit, and nothing else. Colours are tokens
+   (`var(--color-...)`), never hex. Declare every `animation` inside
+   `@media (prefers-reduced-motion: no-preference)`; transitions need a `reduce` override.
+6. Import motion and graphics files directly (`@/components/motion/Reveal`), never their `index.ts`.
+7. Add or update a test (`tests/unit/phase*.test.tsx`, `tests/e2e/phase*.spec.ts`), and list any new business
+   claim in `docs/owner-checklist.md`. The unit tests check that every ID in `docs/Content.md` exists in the
+   source, that no stylesheet starts an animation outside the no-preference query and that there are no
+   hard-coded colours.
+
+### Quality checks (Phase 5)
+
+- **Print.** `@media print` (in `src/styles/surfaces.css`) leaves out anything marked `data-print="hide"` (header,
+  announcement bar, floating buttons, progress bar, skip link), stops animation, prints sections that were
+  deferred with `content-visibility`, and keeps cards and headings from splitting across pages.
+- **Reflow and zoom.** No page scrolls sideways at 320px wide or in a 640px window (200% zoom of a 1280px
+  window); `tests/e2e/phase5.spec.ts` checks all 21 pages in both cases.
+- **Smoke tests.** The same file loads every page of all three zones (status 200, a title, one h1, one main
+  landmark, no console errors), walks the header links in each zone, and sends an enquiry from each zone's
+  contact page. It also checks unique ids, no skipped heading levels and named images and buttons.
+- **Dead code.** Components that no page uses any more were removed (`InfoBand`, `CtaBand`, `ProcessSteps`,
+  `ValuesGrid`, `StoryBlock`, `TestimonialsStrip`, `WorksPreview`, `ContactDetails`, `MapEmbed`, `NextSteps`)
+  together with their styles and tests, and the unused `embla-carousel-react` dependency.
 
 ## Environment variables
 
@@ -576,8 +596,8 @@ npm run typecheck && npm run lint && npm test
 npm run test:e2e
 ```
 
-Unit tests cover utilities, validators, the API route (mailer mocked), UI components and content
-rules. The Playwright suite runs on desktop and mobile viewports against a production build with a
+Unit tests cover utilities, validators, the API route (mailer mocked), UI components, content
+rules and the design rules (section IDs, reduced motion, token colours). The Playwright suite runs on desktop and mobile viewports against a production build with a
 local SMTP sink, and covers navigation, the enquiry form, SEO tags and the 404 page. Lighthouse
 results are in [docs/performance.md](docs/performance.md).
 

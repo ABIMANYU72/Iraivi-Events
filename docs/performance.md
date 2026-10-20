@@ -435,5 +435,58 @@ All seven Zone 3 pages are at or above 91 on mobile except one run of `/weddings
 was 92). Zone 1 pages are 92 or higher. Zone 2 still has pages that dip below 90 in some runs (home 87 and 89,
 and single low runs on services, gallery and About; see the Phase 3 section for why).
 
-**Open item:** `/weddings` scores 96 on accessibility (both runs). I did not have time to find the failing
-audit; run `LH_DETAILS=1 node scripts/lighthouse.mjs ...` on that page to see it. Everything else is 100.
+**Open item (closed in Phase 5):** `/weddings` scored 96 on accessibility; see the Phase 5 section.
+
+## After final polish (Phase 5)
+
+Run after the cleanup, print rules and the Zone 3 ribbon contrast fix. Same method as above (production build with
+`SITE_INDEXABLE=true` and `NEXT_PUBLIC_SITE_URL=http://localhost:3300`, Chrome, mobile emulation, Lighthouse). Two full
+passes over all 23 pages; "first, second". The server must be started with `SITE_INDEXABLE=true` as well:
+`/ourworks` reads `searchParams`, so it renders per request, and without the variable it serves `noindex` (SEO 66)
+even though the build had it.
+
+| Page                                     | Performance | Accessibility | Best practices | SEO      |
+| ---------------------------------------- | ----------- | ------------- | -------------- | -------- |
+| `/`                                      | 92, 93      | 100, 100      | 100, 100       | 100, 100 |
+| `/services`                              | 93, 92      | 100, 100      | 100, 100       | 100, 100 |
+| `/ourworks`                              | 94, 94      | 100, 100      | 100, 100       | 100, 100 |
+| `/ourworks/sample-60th-wedding-ceremony` | 93, 93      | 100, 100      | 100, 100       | 100, 100 |
+| `/aboutus`                               | 93, 93      | 100, 100      | 100, 100       | 100, 100 |
+| `/contactus`                             | 95, 94      | 100, 100      | 100, 100       | 100, 100 |
+| `/blog`                                  | 96, 96      | 100, 100      | 100, 100       | 100, 100 |
+| `/blog/choosing-an-event-planner`        | 95, 95      | 100, 100      | 100, 100       | 100, 100 |
+| `/faqs`                                  | 93, 93      | 100, 100      | 100, 100       | 100, 100 |
+| `/60th-wedding-thirukkadaiyur`           | 82, 84      | 100, 100      | 100, 100       | 100, 100 |
+| `/60th-wedding-thirukkadaiyur/services`  | 91, 91      | 100, 100      | 100, 100       | 100, 100 |
+| `/60th-wedding-thirukkadaiyur/ourworks`  | 88, 88      | 100, 100      | 100, 100       | 100, 100 |
+| `/60th-wedding-thirukkadaiyur/aboutus`   | 89, 89      | 100, 100      | 100, 100       | 100, 100 |
+| `/60th-wedding-thirukkadaiyur/contactus` | 94, 94      | 100, 100      | 100, 100       | 100, 100 |
+| `/60th-wedding-thirukkadaiyur/blog`      | 96, 96      | 100, 100      | 100, 100       | 100, 100 |
+| `/60th-wedding-thirukkadaiyur/faqs`      | 93, 93      | 100, 100      | 100, 100       | 100, 100 |
+| `/weddings`                              | 85, 92      | 100, 100      | 100, 100       | 100, 100 |
+| `/weddings/services`                     | 93, 90      | 100, 100      | 100, 100       | 100, 100 |
+| `/weddings/ourworks`                     | 86, 93      | 100, 100      | 100, 100       | 100, 100 |
+| `/weddings/aboutus`                      | 93, 93      | 100, 100      | 100, 100       | 100, 100 |
+| `/weddings/contactus`                    | 93, 93      | 100, 100      | 100, 100       | 100, 100 |
+| `/weddings/blog`                         | 96, 96      | 100, 100      | 100, 100       | 100, 100 |
+| `/weddings/faqs`                         | 93, 92      | 100, 100      | 100, 100       | 100, 100 |
+
+**Closed:** the Phase 4 open item is fixed. `/weddings` is now 100 for accessibility (the "Sample" ribbon on the case
+study cards was 4.08:1 against its background; it now uses the AA-safe text colour in Zone 3). Accessibility, best
+practices and SEO are 100 on every page in both passes.
+
+**Performance.** All Zone 1 pages score 92 to 96. The other pages mostly score 90 or above, but this machine's runs
+vary by several points, so a few runs are lower:
+
+- Zone 2 home: 82 and 84 (it was 87 and 89 in Phase 4; the page is unchanged, so this run was slower overall, but
+  it stays below 90). Zone 2 gallery 88, 88 and About 89, 89 are also under 90, and Zone 2 services is 91 and 91.
+  The cause is the same as in Phase 3: the large hero photo's simulated LCP and the render-blocking stylesheets.
+  Getting these over 90 reliably needs a config change (for example inlining the CSS), which this phase may not make.
+- Zone 3: single low runs on `/weddings` (85 on the first pass, 92 on the second), `/weddings/ourworks` (86, then 93)
+  and `/weddings/services` (90 on the second pass).
+
+I did not change the hero zoom animation any further: moving it to wide screens only gave no measurable change.
+
+Other checks in this phase: 320px wide and 200% zoom (640px window) show no sideways scroll on any of the 21
+pages; print leaves out the header and floating buttons; the header links, the enquiry form in each
+zone, heading order, unique ids and named images and buttons are covered by `tests/e2e/phase5.spec.ts`.

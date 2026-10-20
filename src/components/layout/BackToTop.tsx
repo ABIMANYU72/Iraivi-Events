@@ -41,6 +41,7 @@ export function BackToTop({ label }: { label: string }) {
   return (
     <button
       ref={ref}
+      data-print="hide"
       type="button"
       className={styles.button}
       data-state="hidden"

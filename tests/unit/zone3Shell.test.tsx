@@ -2,7 +2,6 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
-import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { ServiceGrid } from "@/components/sections/ServiceGrid";
 import { ArchFallback } from "@/components/ui/ornaments/ArchFrame";
 import { MediaSlot } from "@/components/ui/MediaSlot";
@@ -108,18 +107,7 @@ describe("ornaments and arch fallback", () => {
   });
 });
 
-describe("ProcessSteps numberStyle and ServiceGrid", () => {
-  const steps = [{ title: "One", text: "a" }];
-
-  it("applies the circle style only when asked", () => {
-    const { container, rerender } = render(<ProcessSteps heading="How" steps={steps} />);
-    const list = () => container.querySelector("ol")!;
-    const before = list().className;
-    rerender(<ProcessSteps heading="How" steps={steps} numberStyle="circle" />);
-    expect(list().className).not.toBe(before);
-    expect(list().className.split(" ").length).toBeGreaterThan(before.split(" ").length - 1);
-  });
-
+describe("ServiceGrid", () => {
   it("renders icon cards and hides when empty", () => {
     const { container, rerender } = render(
       <ServiceGrid

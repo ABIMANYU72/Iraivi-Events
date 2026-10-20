@@ -40,8 +40,8 @@ CSS variables per zone. Components never know their zone: nav items, contact inf
 
 - **Content.** `docs/Content.md` is the source of truth for copy. Each section has an ID (for example
   `z2.home.distance`) that is also its `data-section` attribute. New text-led sections are rendered by
-  `InfoBand` (`src/components/sections/InfoBand.tsx`), which hides itself when it has nothing to show;
-  `FormSplit` and `NextSteps` place the "What happens next" panel beside forms, and `PostParts` holds the lead
+  the page-specific components in `src/components/zone1`, `milestone` and `weddings`, which hide themselves when they have nothing to show;
+  `FormSplit` and `NextStepper` place the "What happens next" panel beside forms, and `PostParts` holds the lead
   line, table of contents and closing line of blog posts.
 - **Design foundations.** Motion tokens are CSS variables in `src/styles/motion.css` (mirrored in
   `src/config/motion.ts`). `src/components/motion` holds the primitives and `src/components/graphics` the
@@ -78,8 +78,7 @@ UI; everything zone specific arrives through props.
 - **Shared component changes** (all optional props, Zone 1 unchanged): `Footer` takes `backLink`,
   `legalLinks`, `description`, `followHeading`, `showHours` and `copyright`, and shows social icons
   from `contact.social`; `EnquiryForm` takes `showGuestCount`, `prefill` and `copy` overrides;
-  `SectionHeader`, `ProcessSteps`, `WhyUs`, `TestimonialsStrip` and `CtaBand` take `ornament`,
-  `subheading` and (for the CTA band) `aside`; `Gallery` takes captions and `eagerCount`.
+  `SectionHeader` and `WhyUs` take `ornament` and `subheading`; `Gallery` takes captions and `eagerCount`.
 - **Enquiry prefill.** `src/lib/enquiryPrefill.ts` dispatches a window event that the form listens
   for, so the arrangement selector and the "Plan this ceremony" buttons can fill the form (ceremony,
   guest count, message), scroll to it and focus it, without sharing React state across server-rendered
@@ -118,8 +117,7 @@ pattern as Zone 2: `WEDDINGS_BASE` and `zoneHref("weddings", ...)` are the only 
   when a slot has no photo. `SectionHeader` and the sections that use it take a `divider` prop
   (`"ornament"` or `"sprig"`).
 - **Shared components with new optional props.** `EnquiryForm` (`showVenueStatus`,
-  `showServiceInterest`, plus `copy` and `prefill` for the new fields), `ProcessSteps`
-  (`numberStyle="circle"`, four steps lay out two by two then four across), `CtaBand`, `ValuesGrid`,
+  `showServiceInterest`, plus `copy` and `prefill` for the new fields),
   `OtherServicesBlock` (text optional) and the new `ServiceGrid`.
 - **Enquiry fields.** `venueStatus` and `serviceInterest` live in the shared zod schema. Allowed values
   come from `src/content/main/enquiry.ts`; unknown values are rejected; they appear in the email and
@@ -170,3 +168,8 @@ components, server components by default). Zone 2 specifics:
   Zone 2 diya process; reduced motion sets the progress to 1 so everything is simply lit.
 - **Deferred rendering.** Sections far below the first screen carry `content-visibility: auto` (a global rule keyed on
   `data-section`, so a section can be added to or removed from the list without touching its component).
+
+## Final polish (Phase 5)
+
+Print rules, 320px reflow and a cross-zone smoke suite are described in the README ("Quality checks"). Components
+that pages no longer use were deleted rather than kept. Zone 1 is now built from `src/components/zone1`, Zone 2 from `milestone` and Zone 3 from `weddings`.

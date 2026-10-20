@@ -42,5 +42,13 @@ export function ScrollProgress() {
     };
   }, []);
 
-  return <div ref={bar} className={styles.bar} aria-hidden="true" data-section="scroll-progress" />;
+  return (
+    <div
+      ref={bar}
+      className={styles.bar}
+      aria-hidden="true"
+      data-section="scroll-progress"
+      data-print="hide"
+    />
+  );
 }

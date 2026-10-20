@@ -1,8 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
-import { InfoBand } from "@/components/sections/InfoBand";
-import { NextSteps } from "@/components/sections/NextSteps";
 import { PhraseStrip } from "@/components/sections/PhraseStrip";
 import { PostEndBand, PostLead, PostToc } from "@/components/sections/PostParts";
 import { about } from "@/content/main/about";
@@ -97,38 +95,10 @@ describe("docs/Content.md copy", () => {
   });
 });
 
-describe("InfoBand", () => {
-  it("renders nothing when it has no content, so unfilled sections hide", () => {
-    const { container } = render(<InfoBand section="z1.about.team" id="x" heading="Our team" />);
-    expect(container).toBeEmptyDOMElement();
-  });
-
-  it("marks the section with its Content.md id and renders its blocks", () => {
-    const { container } = render(
-      <InfoBand
-        section="z3.home.planning-notes"
-        id="notes"
-        heading="Things we help you think through"
-        notes={["Venue and guest numbers", "The day's schedule"]}
-        actions={[{ label: "See how we can help", href: "/weddings/services" }]}
-      />,
-    );
-    expect(container.querySelector('[data-section="z3.home.planning-notes"]')).not.toBeNull();
-    expect(screen.getByRole("heading", { name: "Things we help you think through" })).toBeVisible();
-    expect(screen.getByText("The day's schedule")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "See how we can help" })).toHaveAttribute(
-      "href",
-      "/weddings/services",
-    );
-  });
-});
-
 describe("small section components", () => {
-  it("PhraseStrip and NextSteps hide when empty", () => {
+  it("PhraseStrip hides when empty", () => {
     const strip = render(<PhraseStrip section="z1.home.promise" phrases={[]} />);
     expect(strip.container).toBeEmptyDOMElement();
-    const next = render(<NextSteps section="x" id="n" heading="What happens next" steps={[]} />);
-    expect(next.container).toBeEmptyDOMElement();
   });
 
   it("AnnouncementBar renders its text, or nothing when the text is empty", () => {

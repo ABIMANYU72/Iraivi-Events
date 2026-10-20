@@ -54,7 +54,7 @@ export function AnnouncementBar({ text, dismissLabel = "Close" }: AnnouncementBa
   }
 
   return (
-    <div className={styles.bar} data-section="announcement">
+    <div className={styles.bar} data-section="announcement" data-print="hide">
       <div className={styles.inner}>
         <Flower2 aria-hidden="true" size={16} className={styles.icon} />
         <p className={styles.text}>{message}</p>

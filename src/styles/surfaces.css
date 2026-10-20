@@ -116,3 +116,37 @@
   content-visibility: auto;
   contain-intrinsic-size: auto 40rem;
 }
+
+/*
+ * Print: only the page's own content. The header, announcement bar, floating buttons and progress
+ * bar are left out, nothing animates or stays hidden, deferred sections are printed, and cards and
+ * headings are kept from splitting across pages.
+ */
+@media print {
+  [data-print="hide"] {
+    display: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  [data-section] {
+    content-visibility: visible !important;
+  }
+  main section,
+  main article,
+  main figure {
+    break-inside: avoid-page;
+  }
+  main h1,
+  main h2,
+  main h3 {
+    break-after: avoid-page;
+  }
+  main a[href^="http"]::after,
+  main a[href^="tel:"]::after {
+    content: none;
+  }
+}

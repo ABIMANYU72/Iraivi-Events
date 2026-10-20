@@ -34,7 +34,7 @@ export function HeaderShell({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <header ref={ref} className={styles.header} data-scrolled="false">
+    <header ref={ref} className={styles.header} data-scrolled="false" data-print="hide">
       <div className={styles.bg} aria-hidden="true" />
       <div className={styles.bar}>{children}</div>
     </header>

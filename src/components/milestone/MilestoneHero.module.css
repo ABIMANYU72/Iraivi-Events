@@ -212,9 +212,15 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  /* One slow zoom over twenty seconds, then it rests (not a loop) */
+  /* One slow zoom over twenty seconds, then it rests (not a loop). Wide screens only: on phones the
+     photo is the largest paint and is left alone so it is reported as early as possible */
   .photo {
-    animation: slow-zoom 20s ease-out both;
+    animation: none;
+  }
+  @media (min-width: 64rem) {
+    .photo {
+      animation: slow-zoom 20s ease-out both;
+    }
   }
   .reassurance li {
     animation: chip-in var(--dur-slow) var(--ease-out) calc(400ms + var(--i, 0) * var(--stagger))

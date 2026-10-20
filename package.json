@@ -24,7 +24,6 @@
     "assets:fetch-milestone": "tsx scripts/fetch-milestone-assets.ts"
   },
   "dependencies": {
-    "embla-carousel-react": "^8.6.0",
     "gray-matter": "^4.0.3",
     "lucide-react": "^1.59.0",
     "motion": "^14.4.0",

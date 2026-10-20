@@ -63,7 +63,14 @@ export function StickyCallBar(props: StickyCallBarProps) {
   }, [pathname]);
 
   return (
-    <div ref={ref} className={styles.bar} data-testid="sticky-call-bar" data-state="hidden" inert>
+    <div
+      ref={ref}
+      className={styles.bar}
+      data-testid="sticky-call-bar"
+      data-state="hidden"
+      data-print="hide"
+      inert
+    >
       <a className={`${styles.action} ${styles.call}`} href={props.callHref}>
         <Phone aria-hidden="true" size={20} />
         {props.callLabel}

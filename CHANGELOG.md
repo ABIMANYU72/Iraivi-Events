@@ -22,6 +22,16 @@ All notable changes to this project are recorded here. The format follows
   are shared on the call; the price line only shows when the "from" price flag is on.
 - A top announcement bar for each zone (empty text hides it).
 
+### Changed (final polish, Phase 5 of `docs/Design_Prompt.md`)
+
+- Print stylesheet; Zone 3 "Sample" ribbon now meets AA contrast (`/weddings` accessibility 96 to 100).
+- Removed unused components, styles and tests (`InfoBand`, `CtaBand`, `ProcessSteps`, `ValuesGrid`, `StoryBlock`,
+  `TestimonialsStrip`, `WorksPreview`, `ContactDetails`, `MapEmbed`, `NextSteps`) and the unused
+  `embla-carousel-react` dependency.
+- The Zone 2 hero's slow photo zoom runs on wide screens only.
+- Tests: `tests/e2e/phase5.spec.ts` (smoke, navigation, enquiry form in every zone, 320px and 200% zoom, print,
+  structure checks).
+
 ### Changed (Zone 3 pages, Phase 4 of `docs/Design_Prompt.md`)
 
 - Home, Services, Our Works, About, Contact, Blog and FAQs of the Weddings zone redesigned per section 8, with

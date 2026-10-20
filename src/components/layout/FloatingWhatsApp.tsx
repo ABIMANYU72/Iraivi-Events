@@ -56,6 +56,7 @@ export function FloatingWhatsApp({ href, label, tooltip }: FloatingWhatsAppProps
   return (
     <a
       ref={ref}
+      data-print="hide"
       className={styles.fab}
       href={href}
       target="_blank"
