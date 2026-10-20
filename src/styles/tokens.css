@@ -37,10 +37,20 @@
   --space-16: 4rem;
 
   --radius: 0.75rem;
+  --radius-sm: 0.5rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+  --radius-pill: 999px;
   --sticky-bar-height: 3.5rem;
   --container: 72rem;
   --tap: 44px;
   --shadow-card: 0 1px 2px rgb(43 34 32 / 8%), 0 6px 18px rgb(43 34 32 / 6%);
+  --shadow-soft: 0 1px 2px rgb(43 34 32 / 6%), 0 4px 12px rgb(43 34 32 / 5%);
+  --shadow-lift: 0 2px 4px rgb(43 34 32 / 8%), 0 14px 30px rgb(43 34 32 / 12%);
+  /* A warm halo in the zone's accent colour (gold, or rose gold in Zone 3) */
+  --shadow-glow:
+    0 0 0 1px color-mix(in srgb, var(--color-accent) 45%, transparent),
+    0 10px 34px color-mix(in srgb, var(--color-accent) 35%, transparent);
 }
 
 /* Zone 3 (Weddings): rose gold and deep teal on the same ivory, sandal and maroon base */

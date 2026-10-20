@@ -1,0 +1,29 @@
+/*
+ * Motion tokens and shared rules. The same values are mirrored in src/config/motion.ts.
+ * Every animation in the site follows three rules:
+ *   1. It only animates transform and opacity, never layout.
+ *   2. Looping animations are declared inside (prefers-reduced-motion: no-preference), so they
+ *      simply do not exist for people who ask for less motion.
+ *   3. Content is visible without JavaScript and without the animation (see the Reveal primitive).
+ * Keyframes live next to the component that uses them (CSS Modules scope their names).
+ */
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 150ms;
+  --dur-base: 300ms;
+  --dur-slow: 600ms;
+  --dur-hero: 900ms;
+  --stagger: 70ms;
+  --reveal-distance: 24px;
+}
+
+/* Hidden-until-revealed items must still print */
+@media print {
+  [data-state="hidden"],
+  [data-state="hidden"] * {
+    opacity: 1 !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}

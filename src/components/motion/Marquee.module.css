@@ -1,0 +1,54 @@
+.marquee {
+  overflow: hidden;
+}
+.lane {
+  display: flex;
+  width: max-content;
+}
+.group {
+  display: flex;
+  flex: none;
+  gap: var(--space-4);
+  margin: 0;
+  /* The trailing padding equals the gap, so the loop has no visible seam */
+  padding: 0 var(--space-4) 0 0;
+  list-style: none;
+}
+.item {
+  flex: none;
+}
+
+@keyframes scroll-left {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lane {
+    animation: scroll-left var(--marquee-duration, 40s) linear infinite;
+  }
+  .marquee[data-direction="right"] .lane {
+    animation-direction: reverse;
+  }
+  .marquee:hover .lane,
+  .marquee:focus-within .lane,
+  .marquee[data-active="false"] .lane {
+    animation-play-state: paused;
+  }
+}
+
+/* Less motion: a still, wrapping list with a single copy */
+@media (prefers-reduced-motion: reduce) {
+  .lane {
+    width: auto;
+  }
+  .group {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0;
+  }
+  .copy {
+    display: none;
+  }
+}

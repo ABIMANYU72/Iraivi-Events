@@ -1,0 +1,30 @@
+.draw {
+  display: block;
+  overflow: visible;
+  color: var(--color-accent);
+}
+.stroke {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition:
+    stroke-dashoffset var(--draw-duration, 1.2s) var(--ease-in-out)
+      calc(var(--draw-index, 0) * var(--draw-duration, 1.2s) * 0.6),
+    opacity var(--dur-fast) linear;
+}
+.draw[data-state="hidden"] .stroke {
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+.draw[data-state="shown"] .stroke {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stroke {
+    transition: none;
+  }
+}

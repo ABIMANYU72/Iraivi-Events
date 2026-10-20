@@ -1,0 +1,10 @@
+.tilt {
+  transition: transform var(--dur-base) var(--ease-out);
+  transform-style: preserve-3d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt {
+    transition: none;
+  }
+}

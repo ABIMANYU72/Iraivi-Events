@@ -35,4 +35,19 @@ export const fonts = {
   tamilBody: { family: "Noto Sans Tamil" },
 } as const;
 
+/** Radii and shadows. The same values live in src/styles/tokens.css. */
+export const radii = {
+  base: "0.75rem",
+  sm: "0.5rem",
+  lg: "1.25rem",
+  xl: "1.75rem",
+  pill: "999px",
+} as const;
+
+export const shadows = {
+  card: "0 1px 2px rgb(43 34 32 / 8%), 0 6px 18px rgb(43 34 32 / 6%)",
+  soft: "0 1px 2px rgb(43 34 32 / 6%), 0 4px 12px rgb(43 34 32 / 5%)",
+  lift: "0 2px 4px rgb(43 34 32 / 8%), 0 14px 30px rgb(43 34 32 / 12%)",
+} as const;
+
 export type ColorToken = keyof typeof colors;

@@ -1,0 +1,18 @@
+@keyframes bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, calc(-1 * var(--float-distance, 8px)), 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .float {
+    animation: bob var(--float-seconds, 7s) var(--ease-in-out) var(--float-delay, 0s) infinite;
+  }
+  .float[data-active="false"] {
+    animation-play-state: paused;
+  }
+}

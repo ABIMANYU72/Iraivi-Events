@@ -1,0 +1,47 @@
+.wrap {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+}
+.glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(100% * var(--glow-spread, 2.2));
+  aspect-ratio: 1;
+  margin: calc(-0.5 * 100% * var(--glow-spread, 2.2)) 0 0
+    calc(-0.5 * 100% * var(--glow-spread, 2.2));
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-accent) 55%, transparent) 0%,
+    color-mix(in srgb, var(--color-accent) 18%, transparent) 40%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  opacity: 0.7;
+  pointer-events: none;
+}
+.content {
+  position: relative;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .glow {
+    animation: breathe var(--glow-seconds, 5s) var(--ease-in-out) infinite;
+  }
+  .wrap[data-active="false"] .glow {
+    animation-play-state: paused;
+  }
+}

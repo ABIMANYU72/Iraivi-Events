@@ -1,0 +1,39 @@
+.split {
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+.word {
+  display: inline-block;
+  transition:
+    opacity var(--dur-slow) var(--ease-out) calc(var(--word-index, 0) * 60ms),
+    transform var(--dur-slow) var(--ease-out) calc(var(--word-index, 0) * 60ms);
+}
+.split[data-split="words"][data-state="hidden"] .word {
+  opacity: 0;
+  transform: translate3d(0, 0.5em, 0);
+}
+.split[data-split="fade"][data-state="hidden"] {
+  opacity: 0;
+}
+
+/* Small screens: the whole heading fades instead of each word */
+@media (max-width: 40rem) {
+  .split[data-split="words"][data-state="hidden"] {
+    opacity: 0;
+  }
+  .split[data-split="words"][data-state="hidden"] .word {
+    opacity: 1;
+    transform: none;
+  }
+  .word {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .split {
+    transition: opacity var(--dur-fast) linear;
+  }
+  .word {
+    transition: none;
+  }
+}

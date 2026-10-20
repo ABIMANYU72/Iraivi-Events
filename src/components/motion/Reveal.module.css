@@ -1,0 +1,29 @@
+.reveal {
+  --reveal-from: translate3d(0, var(--reveal-distance), 0);
+  transition:
+    opacity var(--dur-slow) var(--ease-out) var(--reveal-delay, 0ms),
+    transform var(--dur-slow) var(--ease-out) var(--reveal-delay, 0ms);
+}
+.reveal[data-direction="left"] {
+  --reveal-from: translate3d(calc(-1 * var(--reveal-distance)), 0, 0);
+}
+.reveal[data-direction="right"] {
+  --reveal-from: translate3d(var(--reveal-distance), 0, 0);
+}
+.reveal[data-direction="scale"] {
+  --reveal-from: scale(0.94);
+}
+.reveal[data-state="hidden"] {
+  opacity: 0;
+  transform: var(--reveal-from);
+}
+
+/* Less motion: no travel, only a short fade (and the script never hides anything) */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    transition: opacity var(--dur-fast) linear;
+  }
+  .reveal[data-state="hidden"] {
+    transform: none;
+  }
+}
