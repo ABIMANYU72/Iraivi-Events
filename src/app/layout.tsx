@@ -5,6 +5,7 @@ import { site } from "@/config/site";
 import { colors } from "@/config/theme";
 import { buildMetadata } from "@/lib/seo";
 import "@/styles/globals.css";
+import { TrackingScripts } from "@/components/layout/TrackingScripts";
 import { fontVariables } from "./fonts";
 
 export const metadata: Metadata = {
@@ -21,7 +22,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={fontVariables}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <TrackingScripts />
+      </body>
     </html>
   );
 }

@@ -1,6 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const port = 3100;
+// Set PLAYWRIGHT_CHANNEL=msedge (or chrome) to use an installed browser instead of the downloaded one.
+const channel = process.env.PLAYWRIGHT_CHANNEL || undefined;
 
 export default defineConfig({
   testDir: "tests/e2e",
@@ -9,8 +11,8 @@ export default defineConfig({
   reporter: [["list"]],
   use: { baseURL: `http://localhost:${port}`, trace: "retain-on-failure" },
   projects: [
-    { name: "desktop", use: { ...devices["Desktop Chrome"] } },
-    { name: "mobile", use: { ...devices["Pixel 5"] } },
+    { name: "desktop", use: { ...devices["Desktop Chrome"], channel } },
+    { name: "mobile", use: { ...devices["Pixel 5"], channel } },
   ],
   // Dev mode: the enquiry API skips SMTP and returns success when SMTP is not configured.
   webServer: {

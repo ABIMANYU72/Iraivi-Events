@@ -1,0 +1,22 @@
+.fab {
+  position: fixed;
+  right: var(--space-4);
+  /* Sits above the mobile sticky call bar so the two never overlap */
+  bottom: calc(var(--sticky-bar-height) + var(--space-4));
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: var(--color-whatsapp);
+  color: var(--color-text);
+  box-shadow: var(--shadow-card);
+}
+@media (min-width: 48rem) {
+  .fab {
+    bottom: var(--space-6);
+    right: var(--space-6);
+  }
+}

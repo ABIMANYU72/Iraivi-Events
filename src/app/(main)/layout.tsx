@@ -1,11 +1,46 @@
 import type { ReactNode } from "react";
+import { SiteShell } from "@/components/layout/SiteShell";
+import { contact, telHref, whatsappHref } from "@/config/contact";
+import { getNavItems } from "@/config/navigation";
+import { layoutContent } from "@/content/main/layout";
+import { t } from "@/lib/utils";
 
 export default function MainLayout({ children }: { children: ReactNode }) {
+  const items = getNavItems("main");
+  const waHref = whatsappHref(contact.whatsappDefaultMessage);
+  const footer = layoutContent.footer;
+
   return (
     <div data-zone="main">
-      <main id="main-content" tabIndex={-1}>
+      <SiteShell
+        skipLinkLabel={t(layoutContent.skipLink)}
+        navbar={{
+          items,
+          navLabel: t(layoutContent.navLabel),
+          menuOpenLabel: t(layoutContent.menuOpen),
+          menuCloseLabel: t(layoutContent.menuClose),
+          callLabel: t(layoutContent.callButton),
+          callHref: telHref,
+          whatsappLabel: t(layoutContent.whatsappButton),
+          whatsappHref: waHref,
+        }}
+        footer={{
+          tagline: t(footer.tagline),
+          note: t(footer.note),
+          quickLinksHeading: t(footer.quickLinksHeading),
+          contactHeading: t(footer.contactHeading),
+          servicesHeading: t(footer.servicesHeading),
+          quickLinks: items,
+          services: footer.services.map((s) => ({ label: t(s.label), href: s.href })),
+        }}
+        floatingWhatsapp={{ href: waHref, label: t(layoutContent.floatingWhatsappLabel) }}
+        stickyBar={{
+          callLabel: t(layoutContent.stickyBar.call),
+          whatsappLabel: t(layoutContent.stickyBar.whatsapp),
+        }}
+      >
         {children}
-      </main>
+      </SiteShell>
     </div>
   );
 }

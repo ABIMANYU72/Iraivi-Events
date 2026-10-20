@@ -1,0 +1,15 @@
+.shell {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  /* Room for the mobile sticky call bar so it never covers content */
+  padding-bottom: var(--sticky-bar-height);
+}
+@media (min-width: 48rem) {
+  .shell {
+    padding-bottom: 0;
+  }
+}
+.main {
+  flex: 1;
+}
