@@ -5,7 +5,37 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
-### Added
+### Changed
+
+- All page and section copy in Zones 1, 2 and 3 now matches `docs/Content.md`, with that file's section IDs
+  as `data-section` markers. New sections: Zone 1 promise strip, approach, "everything in one place",
+  compare, journey, promises and the contact "What happens next" panel; Zone 2 moments, Basic and Premium
+  comparison, distance, care, stay and values; Zone 3 styles, planning modes, planning notes, guests,
+  "what you can expect" and family. Sections that depend on owner content (team, testimonials, real case
+  studies, wedding photos) hide themselves when empty.
+- Enquiry form: a thank-you state replaces the form after a successful send, with short helper text under
+  the phone and message fields. The thank-you wording is the same in every zone.
+- 404 and error pages use the new wording. Blog posts have a lead line, an "In this article" list, one
+  shared "Ready to plan?" closing line and "Keep reading" (two related posts). Our Works cards open with
+  "Read the story", and case study pages use the new section headings.
+- Zone 2 arrangement selector: the result card says "Your selection" and explains that inclusions and cost
+  are shared on the call; the price line only shows when the "from" price flag is on.
+- A top announcement bar for each zone (empty text hides it).
+
+### Added (design foundations, Phase 0 of `docs/Design_Prompt.md`)
+
+- Motion tokens (`src/styles/motion.css`, mirrored in `src/config/motion.ts`), plus radius and shadow tokens.
+- Motion primitives in `src/components/motion`: `Reveal`, `Stagger`, `SplitHeading`, `Counter`, `Parallax`,
+  `Tilt`, `Marquee`, `DrawPath`, `GlowPulse`, `FloatLoop` and `ScrollProgress`. Content is visible without
+  JavaScript, nothing is hidden with reduced motion, loops exist only for people who allow motion and pause
+  off screen.
+- Graphics kit in `src/components/graphics`: shared lotus, kolam, gradient and grain pieces; the Zone 2 skyline,
+  diya, petals, bell, lotus, kalash, mandala and photo frames; the Zone 3 sprig corner, garland, confetti, rings
+  and glow; and three illustration scenes. `WaveBand` has soft, scalloped and diagonal variants and
+  `ArchFrame` a window variant.
+- `/design-lab`: every primitive and graphic on one page (development only, `noindex`, 404 in production).
+- Dependencies `motion` and `embla-carousel-react`.
+- `docs/owner-checklist.md`: every claim to confirm and every piece of content only the owner can supply.
 
 - Zone 3 (Weddings, `/weddings`):
   - Phase 1: zone shell and navigation, rose gold and deep teal tokens with a maroon fallback for

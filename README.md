@@ -3,10 +3,10 @@
 Website for **Iraivi Events**, an event management company in Mayiladuthurai / Thirukkadaiyur,
 Tamil Nadu (milestone wedding ceremonies and weddings). Domain: iraivievents.in.
 
-This repository contains **Zone 1, the main site**, and **Zone 2, Milestone Weddings**
-(`/60th-wedding-thirukkadaiyur/*`, see below). Zone 3 (Weddings, `/weddings/*`) plugs into the same
-codebase later; until it exists, links to `/weddings` return 404, which is expected. See
-[docs/architecture.md](docs/architecture.md).
+This repository contains all three zones: **Zone 1, the main site**, **Zone 2, Milestone Weddings**
+(`/60th-wedding-thirukkadaiyur/*`) and **Zone 3, Weddings** (`/weddings/*`). See
+[docs/architecture.md](docs/architecture.md). All page copy follows [docs/Content.md](docs/Content.md), and
+the facts the owner still has to confirm are in [docs/owner-checklist.md](docs/owner-checklist.md).
 
 | Route                           | Page                                               |
 | ------------------------------- | -------------------------------------------------- |
@@ -39,6 +39,7 @@ gold palette. Before launch, follow [docs/launch-checklist.md](docs/launch-check
 
 - Next.js (App Router), React, TypeScript (strict), `output: "standalone"`
 - CSS variables + CSS Modules (no Tailwind), `lucide-react` icons, `next/font`
+- `motion` for a few client-side effects (see Design system); `embla-carousel-react` is installed for the carousels in the later design phases
 - zod (validation), pino + pino-roll (logging), nodemailer (enquiry email)
 - MDX blog via `next-mdx-remote` + `gray-matter`
 - Vitest + React Testing Library, Playwright
@@ -56,7 +57,10 @@ src/components/ui/     Button, Container, Section, Heading, Card, Accordion, Gal
 src/components/layout/ Navbar, MobileMenu, Footer, FloatingWhatsApp, StickyCallBar, TrackingScripts, SiteShell
 src/components/weddings/ Zone 3 sections (hero with arch image, stage cards)
 src/components/milestone/ Zone 2 sections (hero, arrangement selector, gallery tabs, ...)
-src/components/sections/ page sections (Hero, ZoneCards, ProcessSteps, WhyUs, CtaBand, ...)
+src/components/sections/ page sections (Hero, ZoneCards, ProcessSteps, WhyUs, CtaBand, InfoBand, ...)
+src/components/motion/ motion primitives (Reveal, Stagger, Counter, Parallax, Tilt, Marquee, DrawPath, ...)
+src/components/graphics/ illustration kit (skyline, diya, scenes, garland, ...)
+src/app/design-lab/    /design-lab review page (development only)
 src/components/forms/  EnquiryForm
 src/components/seo/    JsonLd
 src/content/weddings/  Zone 3 copy, FAQs, gallery, testimonials
@@ -67,10 +71,10 @@ src/content/blog/<zone>/ MDX posts (main, milestone)
 src/content/media.ts   image slots
 src/config/            site, contact, navigation, seo, theme, features
 src/lib/               env, logger, seo (buildMetadata), validators, rateLimit, mailer, blog, caseStudies, sitemap, robots, jsonld/
-src/styles/            tokens.css (design tokens), globals.css
+src/styles/            tokens.css (design tokens), motion.css (motion tokens), globals.css
 tests/unit/            Vitest
 tests/e2e/             Playwright (runs against a production build)
-docs/                  architecture.md, performance.md, zone1-build-pack.md
+docs/                  Content.md (all copy), Design_Prompt.md, owner-checklist.md, architecture.md, performance.md, build packs
 scripts/               brand asset generator, Lighthouse runner, standalone asset copy
 logs/                  runtime logs (gitignored)
 ```
@@ -221,6 +225,102 @@ sanitised, included in the email and never logged.
 The service descriptions and the "Why families choose us" points are written as plausible commitments.
 **The owner must check each one is true to how the business works before launch.**
 
+## Design system
+
+`docs/Design_Prompt.md` describes the redesign in phases. **Phase 0 (foundations) is built**: the
+tokens, the motion primitives, the graphics kit and a review page. The pages themselves are restyled in
+the later phases, so most of the site still looks as it did; nothing below changes how an existing page
+renders.
+
+### Tokens
+
+Colours never change: `src/styles/tokens.css` and `src/config/theme.ts` (keep the two in step), with Zone 3
+overriding accent, accent text and secondary through `data-zone="weddings"`. Phase 0 adds:
+
+| Token                                                                          | Use                                                     |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------- |
+| `--radius-sm`, `--radius`, `--radius-lg`, `--radius-xl`, `--radius-pill`       | Corner sizes                                            |
+| `--shadow-soft`, `--shadow-card`, `--shadow-lift`, `--shadow-glow`             | Elevation; `glow` is a halo in the zone's accent colour |
+| `--ease-out`, `--ease-in-out`                                                  | Easing curves                                           |
+| `--dur-fast` 150ms, `--dur-base` 300ms, `--dur-slow` 600ms, `--dur-hero` 900ms | Durations                                               |
+| `--stagger` 70ms, `--reveal-distance` 24px                                     | Reveal timing and travel                                |
+
+The motion tokens live in `src/styles/motion.css` and are mirrored in `src/config/motion.ts` for the few
+places that need them in JavaScript. Components use the variables, never hex values (a unit test checks
+the graphics, motion and design-lab files).
+
+### Motion primitives (`src/components/motion`)
+
+| Component                | What it does                                                                                              |
+| ------------------------ | --------------------------------------------------------------------------------------------------------- |
+| `Reveal`                 | Fade and slide in once on scroll. `direction` (up, left, right, scale), `delay`, `distance`               |
+| `Stagger`                | Reveals its children one after another, 70 ms apart. `as` and `itemAs` keep list markup valid             |
+| `SplitHeading`           | Heading that rises word by word (12 words at most; a fade on mobile and past 12 words)                    |
+| `Counter`                | Counts up once. Used only for the public figures (15+, 250+, 100%)                                        |
+| `Parallax`               | Moves a decorative layer up to 40 px. Desktop with a mouse only                                           |
+| `Tilt`                   | Gentle 3D tilt for cards, 6 degrees at most. Mouse only                                                   |
+| `Marquee`                | CSS-only endless ribbon; pauses on hover, focus and when off screen; a still list with reduced motion     |
+| `DrawPath`               | Line art that draws itself in (`stroke-dashoffset`)                                                       |
+| `GlowPulse`, `FloatLoop` | A slowly breathing light; a 6 to 10 px bob over 6 to 9 seconds                                            |
+| `ScrollProgress`         | Thin gold reading-progress bar (CSS scroll timeline where supported, a passive scroll listener elsewhere) |
+
+The rules every primitive follows, and every new animation must too:
+
+- **Only `transform` and `opacity`.** Never layout properties.
+- **Content is visible without the animation.** `Reveal`, `SplitHeading` and `DrawPath` render visible
+  from the server; after hydration only elements still below the fold are hidden, and they are shown on
+  scroll. No JavaScript, print and search engines see everything. Nothing is ever hidden with reduced
+  motion.
+- **Reduced motion.** Looping animations are declared only inside `@media (prefers-reduced-motion:
+no-preference)`, so they do not exist for people who ask for less motion. Parallax, tilt, marquee
+  movement and falling petals are off. A unit test checks that every `infinite` animation sits inside
+  that query.
+- **Loops pause off screen** (`data-active` set by an `IntersectionObserver`). Keep to **three looping
+  effects in view at once** on a real page; the design lab shows many only so they can be reviewed.
+- **Touch devices** get no parallax or tilt. Decorative items are `aria-hidden`. Nothing blocks input.
+- `motion` (the library) is loaded on demand, and only by `Counter` (when a count starts) and `Parallax`
+  (on a desktop with a mouse). That chunk is about 24 KB gzipped, so it costs nothing on first load or on
+  mobile. `Tilt` is a CSS transition with a pointer handler and needs no library. Pages stay server
+  components. The library is installed mainly for the layout animations of the later phases (the sliding
+  filter pill and the photo lightbox).
+
+### Graphics kit (`src/components/graphics`)
+
+All inline SVG, original, coloured with `currentColor` and token variables, each file under about 6 KB
+(a test checks the size). No faces, no deity imagery, nothing copyrighted.
+
+| Zone          | Components                                                                                                                                                                                                 |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Shared        | `LotusLine`, `KolamBorder`, `KolamTile`, `GradientMesh`, `GrainOverlay`, `IconBadge`, plus the existing `LotusMark`, `OrnamentDivider`, `TempleBorder`, `WaveBand` (now `soft`, `scalloped` or `diagonal`) |
+| 2, devotional | `GopuramSkyline` (three depths, or `layer={1\|2\|3}`), `DiyaGlow`, `MarigoldPetals`, `TempleBell`, `LotusBloom` (5, 8 or 12 petals), `KalashSimple`, `SunburstMandala`, `ScallopBorder`, `ArchPortal`      |
+| 3, festive    | `ArchFrame` (new `window` variant), `SprigDivider`, `LeafSprigCorner`, `GarlandLine`, `ConfettiDots`, `RingsInterlock`, `ChampagneGlowBlob`                                                                |
+| Scenes        | `SceneFamilyBlessing` (also `layer` back, mid or front for parallax), `SceneMandapam`, `SceneCelebrationTable`                                                                                             |
+
+Import from `@/components/graphics`. The scenes use the zone's palette automatically, so the same file
+looks gold-and-maroon in Zones 1 and 2 and rose-gold-and-teal in Zone 3.
+
+### Design lab
+
+`/design-lab` renders every primitive and graphic on one page, in each zone's tokens, for review. It is
+for developers: not linked, `noindex`, and it returns 404 in a production build, so use `npm run dev`.
+It also tells you whether your browser is in reduced-motion mode; turn on "reduce motion" in your
+operating system and reload to check that loops, parallax and falling petals are gone.
+
+### Adding a section
+
+1. Put the copy in `src/content/<zone>/...` as `LocalizedString`s. It must match `docs/Content.md`; use
+   that file's section ID (for example `z2.home.distance`).
+2. Render it with `InfoBand` (heading, paragraph, notes, cards, steps, chips, grouped chips, buttons)
+   or, if it needs its own layout, a new component in `src/components/sections` (or the zone folder).
+   Pass the ID as `data-section` (`InfoBand`'s `section` prop, or `Section`'s `dataSection`).
+3. Make it hide itself when it has nothing to show (`InfoBand` already does), so an unfilled `[OWNER]`
+   section never leaves an empty heading.
+4. Alternate the `ivory` and `sandal` backgrounds, and do not give two neighbouring sections the same
+   layout or animation.
+5. Add motion from the primitives above, graphics from the kit, and nothing else. Check reduced motion
+   in the design lab.
+6. Add or update a test, and list any new business claim in `docs/owner-checklist.md`.
+
 ## Environment variables
 
 Documented line by line in [.env.example](.env.example). Never commit `.env`. The environment is
@@ -243,27 +343,28 @@ Variables starting with `NEXT_PUBLIC_` and `SITE_INDEXABLE` are baked in when yo
 
 ## How to edit content
 
-All copy lives in `src/content`, never in components. Every user-facing string is a
+All copy lives in `src/content`, never in components, and it matches [docs/Content.md](docs/Content.md), the single source of truth for page and section copy. Each section there has an ID (for example `z1.home.approach`) that is also its `data-section` attribute in the page. Sections the owner has not filled in yet (team, testimonials, real case studies, wedding photos) hide themselves; [docs/owner-checklist.md](docs/owner-checklist.md) lists them and every claim to confirm before launch. Every user-facing string is a
 `LocalizedString` (`{ en: "...", ta?: "..." }`); only `en` is filled today and `t()` falls back to
 English, so Tamil can be added later without touching components.
 
-| To change                               | Edit this file                                                                                              |
-| --------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| Home page text                          | `src/content/main/home.ts`                                                                                  |
-| Services text                           | `src/content/main/services.ts`                                                                              |
-| About text                              | `src/content/main/about.ts`                                                                                 |
-| Contact page text                       | `src/content/main/contact.ts`                                                                               |
-| FAQs                                    | `src/content/main/faqs.ts`                                                                                  |
-| Case studies                            | `src/content/case-studies/*.ts` (copy a sample file, set `isSample: false`, register it in `index.ts`)      |
-| Blog posts                              | `src/content/blog/main/*.mdx` (copy an existing post)                                                       |
-| Testimonials                            | add entries to the `testimonials.items` array in `src/content/main/home.ts` (section appears automatically) |
-| Team members                            | add entries to `team.members` in `src/content/main/about.ts` (section appears automatically)                |
-| Phone, email, address, hours, map       | `src/config/contact.ts`                                                                                     |
-| Navigation                              | `src/config/navigation.ts`                                                                                  |
-| Feature switches (blog, sample content) | `src/config/features.ts`                                                                                    |
-| Colours and fonts                       | `src/config/theme.ts` and `src/styles/tokens.css` (keep the two in step)                                    |
-| Photos                                  | put files in `public/images/` and set the path in `src/content/media.ts`                                    |
-| Tracking IDs, SMTP, indexing            | `.env` (see `.env.example`)                                                                                 |
+| To change                               | Edit this file                                                                                                         |
+| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Home page text                          | `src/content/main/home.ts`                                                                                             |
+| Services text                           | `src/content/main/services.ts`                                                                                         |
+| About text                              | `src/content/main/about.ts`                                                                                            |
+| Contact page text                       | `src/content/main/contact.ts`                                                                                          |
+| FAQs                                    | `src/content/main/faqs.ts`                                                                                             |
+| Case studies                            | `src/content/case-studies/*.ts` (copy a sample file, set `isSample: false`, register it in `index.ts`)                 |
+| Blog posts                              | `src/content/blog/main/*.mdx` (copy an existing post)                                                                  |
+| Testimonials                            | add entries to the `testimonials.items` array in `src/content/main/home.ts` (section appears automatically)            |
+| Team members                            | add entries to `team.members` in `src/content/main/about.ts` (section appears automatically)                           |
+| Top announcement bar                    | `announcement` in `src/content/main/layout.ts`, `milestone/layout.ts`, `weddings/layout.ts` (empty text hides the bar) |
+| Phone, email, address, hours, map       | `src/config/contact.ts`                                                                                                |
+| Navigation                              | `src/config/navigation.ts`                                                                                             |
+| Feature switches (blog, sample content) | `src/config/features.ts`                                                                                               |
+| Colours and fonts                       | `src/config/theme.ts` and `src/styles/tokens.css` (keep the two in step)                                               |
+| Photos                                  | put files in `public/images/` and set the path in `src/content/media.ts`                                               |
+| Tracking IDs, SMTP, indexing            | `.env` (see `.env.example`)                                                                                            |
 
 ### Blog posts
 
@@ -276,9 +377,13 @@ description: "..."
 date: "2026-10-02" # YYYY-MM-DD
 author: "Iraivi Events Team"
 tags: ["planning"]
+lead: "One sentence shown large above the post." # optional
 status: "confirmed" # only "confirmed" posts are published
 ---
 ```
+
+The page adds an "In this article" list (from the `##` headings), the lead line, the closing "Ready to plan?"
+line and "Keep reading" (two related posts) itself.
 
 A post with missing or invalid frontmatter fails `npm run build` with a message naming the file and
 the field. Set `ENABLE_BLOG: false` in `src/config/features.ts` to hide the blog completely (routes

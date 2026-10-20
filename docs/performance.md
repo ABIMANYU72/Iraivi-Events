@@ -164,3 +164,57 @@ default and the weddings token sets and fails below 4.5:1. Extra Zone 3 pairs:
 | Deep teal on ivory                                                 | 7.87  |
 
 Rose gold (`--color-accent`) is decorative only (borders, dividers, icons) and is never used for text.
+
+---
+
+## After the Content.md update and design foundations (Phase 0)
+
+Run after all copy was aligned with `docs/Content.md` (new sections, announcement bar, thank-you state) and
+the Phase 0 foundations were added (motion tokens and CSS, motion primitives, graphics kit, `/design-lab`).
+Same method as above: production build with `SITE_INDEXABLE=true`, Chrome, mobile emulation. Reproduce it with
+the command at the top of this file and these pages.
+
+| Page                                     | Performance                | Accessibility | Best practices | SEO |
+| ---------------------------------------- | -------------------------- | ------------- | -------------- | --- |
+| `/`                                      | 94                         | 100           | 100            | 100 |
+| `/services`                              | 95                         | 100           | 100            | 100 |
+| `/ourworks`                              | 98                         | 100           | 100            | 100 |
+| `/ourworks/sample-60th-wedding-ceremony` | 95                         | 100           | 100            | 100 |
+| `/aboutus`                               | 97                         | 100           | 100            | 100 |
+| `/contactus`                             | 97                         | 100           | 100            | 100 |
+| `/blog`                                  | 96                         | 100           | 100            | 100 |
+| `/blog/choosing-an-event-planner`        | 99                         | 100           | 100            | 100 |
+| `/faqs`                                  | 95                         | 100           | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur`           | 100                        | 100           | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/services`  | 97                         | 100           | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/ourworks`  | 89 to 94 (exception above) | 100           | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/aboutus`   | 94                         | 100           | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/contactus` | 95                         | 100           | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/blog`      | 96                         | 100           | 100            | 100 |
+| `/60th-wedding-thirukkadaiyur/faqs`      | 95                         | 100           | 100            | 100 |
+| `/weddings`                              | 94                         | 100           | 100            | 100 |
+| `/weddings/services`                     | 95                         | 100           | 100            | 100 |
+| `/weddings/ourworks`                     | 95                         | 100           | 100            | 100 |
+| `/weddings/aboutus`                      | 95                         | 100           | 100            | 100 |
+| `/weddings/contactus`                    | 98                         | 100           | 100            | 100 |
+| `/weddings/blog`                         | 96                         | 100           | 100            | 100 |
+| `/weddings/faqs`                         | 95                         | 100           | 100            | 100 |
+
+Every page is at or above 90 except the Zone 2 gallery, which is the documented exception (four runs after this
+change: 89, 94, 90, 90). `CLS` is unchanged because no new element changes size after load: the announcement
+bar is part of the document flow and the Phase 0 primitives are not used on any page yet.
+
+### Bundle size
+
+Measured in a production build as gzip-9 of every script a page loads (Chrome, 412 px wide, after scrolling the
+page once).
+
+| What                                                                 | Result                                                                                                                                                                                             |
+| -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Existing pages (`/`, `/weddings`, `/60th-wedding-thirukkadaiyur`)    | **No extra JavaScript.** Nothing on a page imports a primitive or graphic yet. Total JS is 205 to 212 KB gzipped, as before                                                                        |
+| Extra CSS on every page                                              | Under 1 KB gzipped (the new radius, shadow and motion tokens in `tokens.css` and `motion.css`, before minification)                                                                                |
+| `/design-lab` only (every primitive, every graphic and the lab page) | **40 KB gzipped more than `/`**, in four files                                                                                                                                                     |
+| of which the `motion` library                                        | 24.5 KB gzipped, in its own chunk. It is imported dynamically, only by `Counter` (when a count starts) and `Parallax` (desktop with a mouse), so it never loads on first paint or on touch devices |
+| of which the primitives, graphics and lab page                       | about 15 KB gzipped for all of them together (a page that uses only a few pays only for those)                                                                                                     |
+
+`/design-lab` returns 404 in a production build (checked: `curl` gives 404), so none of this reaches visitors.

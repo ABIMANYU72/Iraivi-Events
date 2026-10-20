@@ -2,13 +2,13 @@
 
 ## Overview
 
-One Next.js (App Router) codebase serves three zones. Only Zone 1 (the main site) exists today.
+One Next.js (App Router) codebase serves three zones.
 
-| Zone                  | Path                             | Status  |
-| --------------------- | -------------------------------- | ------- |
-| 1. Main site          | `/`                              | Built   |
-| 2. Milestone Weddings | `/60th-wedding-thirukkadaiyur/*` | Planned |
-| 3. Weddings           | `/weddings/*`                    | Planned |
+| Zone                  | Path                             | Status |
+| --------------------- | -------------------------------- | ------ |
+| 1. Main site          | `/`                              | Built  |
+| 2. Milestone Weddings | `/60th-wedding-thirukkadaiyur/*` | Built  |
+| 3. Weddings           | `/weddings/*`                    | Built  |
 
 Zone 1 lives in the route group `src/app/(main)/`. Future zones are sibling folders under `src/app/`.
 Each zone layout sets `data-zone="<zone>"` on its root element, and `src/styles/tokens.css` overrides
@@ -35,6 +35,21 @@ CSS variables per zone. Components never know their zone: nav items, contact inf
 - **Theming of nested surfaces.** Buttons and focus rings read CSS variables (`--btn-*`, `--focus-color`) set by the global classes `.theme-default` and `.theme-on-primary`. Maroon sections and the footer use `.theme-on-primary`; the enquiry form card resets to `.theme-default`, so it stays readable inside the maroon CTA band.
 - **Page chrome** (`SiteShell`) is zone-agnostic: it receives nav items, labels and footer data as props, and a zone layout supplies them and sets `data-zone`.
 - **Testing.** Unit tests (Vitest + RTL) cover utilities, validators, the API route, components and content rules. Playwright runs against a production build, with a local SMTP sink (`tests/e2e/smtp-sink.mjs`) so enquiry emails can be asserted, on desktop and mobile viewports.
+
+## Content and design layers
+
+- **Content.** `docs/Content.md` is the source of truth for copy. Each section has an ID (for example
+  `z2.home.distance`) that is also its `data-section` attribute. New text-led sections are rendered by
+  `InfoBand` (`src/components/sections/InfoBand.tsx`), which hides itself when it has nothing to show;
+  `FormSplit` and `NextSteps` place the "What happens next" panel beside forms, and `PostParts` holds the lead
+  line, table of contents and closing line of blog posts.
+- **Design foundations.** Motion tokens are CSS variables in `src/styles/motion.css` (mirrored in
+  `src/config/motion.ts`). `src/components/motion` holds the primitives and `src/components/graphics` the
+  illustration kit; both use tokens only. Rules: animate only `transform` and `opacity`, declare loops inside
+  `(prefers-reduced-motion: no-preference)`, render content visible without JavaScript, pause loops off
+  screen. `/design-lab` shows everything and is development only.
+- **Lazy `motion`.** The `motion` library is imported dynamically by `Counter` and `Parallax`, so it never
+  loads on first paint or on touch devices.
 
 ## Adding a zone
 
