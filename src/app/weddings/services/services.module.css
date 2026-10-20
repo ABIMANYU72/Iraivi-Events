@@ -1,0 +1,22 @@
+.stage {
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
+}
+@media (min-width: 48rem) {
+  .stage {
+    grid-template-columns: 0.7fr 1.3fr;
+  }
+}
+.media {
+  max-width: 18rem;
+  width: 100%;
+  margin-inline: auto;
+}
+.list {
+  margin: 0 0 var(--space-6);
+  padding-left: 1.25rem;
+}
+.note {
+  text-align: center;
+}

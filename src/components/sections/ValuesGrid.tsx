@@ -9,16 +9,17 @@ type ValuesGridProps = {
   id: string;
   heading: string;
   items: ValueItem[];
+  divider?: "ornament" | "sprig";
   variant?: SectionVariant;
 };
 
 /** Titled cards in a grid. Also used for the team section. Hides when empty. */
-export function ValuesGrid({ id, heading, items, variant = "sandal" }: ValuesGridProps) {
+export function ValuesGrid({ id, heading, items, divider, variant = "sandal" }: ValuesGridProps) {
   if (items.length === 0) return null;
   return (
     <Section variant={variant} labelledBy={id}>
-      <SectionHeader id={id} heading={heading} />
-      <ul className={styles.grid}>
+      <SectionHeader divider={divider} id={id} heading={heading} />
+      <ul className={styles.grid} data-count={items.length}>
         {items.map((item) => (
           <li key={item.title} className={styles.item}>
             <Heading level={3}>{item.title}</Heading>

@@ -26,3 +26,10 @@
   color: var(--color-accent-text);
   font-weight: 600;
 }
+
+/* Three cards fill the row instead of leaving a gap */
+@media (min-width: 64rem) {
+  .grid[data-count="3"] {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
