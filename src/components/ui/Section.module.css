@@ -1,0 +1,27 @@
+.section {
+  position: relative;
+  padding-block: var(--space-12);
+}
+@media (min-width: 48rem) {
+  .section {
+    padding-block: var(--space-16);
+  }
+}
+.ivory {
+  background: var(--color-background);
+}
+.sandal {
+  background: var(--color-surface);
+}
+.maroon {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.maroon h1,
+.maroon h2,
+.maroon h3 {
+  color: var(--color-on-primary);
+}
+.maroon a {
+  color: var(--color-on-primary);
+}

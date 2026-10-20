@@ -1,0 +1,34 @@
+/**
+ * Design tokens. The same values live in src/styles/tokens.css as CSS variables;
+ * components must use the CSS variables, never the hex values.
+ */
+export const colors = {
+  primary: "#7A1F2B",
+  primaryDark: "#561520",
+  accent: "#C9962B",
+  accentText: "#8A5F10",
+  background: "#FFF9EE",
+  surface: "#F5E9D3",
+  text: "#2B2220",
+  textMuted: "#6B5B54",
+  success: "#2F6B3F",
+  error: "#B3261E",
+  whatsapp: "#25D366",
+  border: "#E3D3B5",
+  onPrimary: "#FFF9EE",
+} as const;
+
+export const weddingsZoneOverrides = {
+  accent: "#B76E79",
+  accentText: "#8A4650",
+  secondary: "#14575C",
+} as const;
+
+export const fonts = {
+  heading: { family: "Playfair Display", weights: [600, 700] },
+  body: { family: "Inter", weights: [400, 500, 600] },
+  tamilHeading: { family: "Noto Serif Tamil" },
+  tamilBody: { family: "Noto Sans Tamil" },
+} as const;
+
+export type ColorToken = keyof typeof colors;

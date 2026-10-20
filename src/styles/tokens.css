@@ -1,0 +1,47 @@
+:root {
+  --color-primary: #7a1f2b;
+  --color-primary-dark: #561520;
+  --color-accent: #c9962b;
+  --color-accent-text: #8a5f10;
+  --color-background: #fff9ee;
+  --color-surface: #f5e9d3;
+  --color-text: #2b2220;
+  --color-text-muted: #6b5b54;
+  --color-success: #2f6b3f;
+  --color-error: #b3261e;
+  --color-whatsapp: #25d366;
+  --color-border: #e3d3b5;
+  --color-on-primary: #fff9ee;
+
+  --font-heading: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-body: var(--font-inter), Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading-ta: var(--font-noto-serif-tamil), "Noto Serif Tamil", serif;
+  --font-body-ta: var(--font-noto-sans-tamil), "Noto Sans Tamil", sans-serif;
+
+  --text-body: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --text-h1: clamp(2rem, 1.4rem + 2.8vw, 3.5rem);
+  --text-h2: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+  --text-h3: clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem);
+  --text-small: 0.875rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  --radius: 0.75rem;
+  --container: 72rem;
+  --tap: 44px;
+  --shadow-card: 0 1px 2px rgb(43 34 32 / 8%), 0 6px 18px rgb(43 34 32 / 6%);
+}
+
+/* Stub for Zone 3 (not used in Zone 1) */
+[data-zone="weddings"] {
+  --color-accent: #b76e79;
+  --color-accent-text: #8a4650;
+  --color-secondary: #14575c;
+}

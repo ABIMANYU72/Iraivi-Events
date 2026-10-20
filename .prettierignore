@@ -1,0 +1,10 @@
+.next
+node_modules
+coverage
+logs
+package-lock.json
+.lighthouse
+playwright-report
+test-results
+docs/zone-1-build-pack.md
+docs/zone1-build-pack.md

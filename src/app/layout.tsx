@@ -1,0 +1,27 @@
+import type { Metadata, Viewport } from "next";
+import type { ReactNode } from "react";
+import { seo } from "@/config/seo";
+import { site } from "@/config/site";
+import { colors } from "@/config/theme";
+import { buildMetadata } from "@/lib/seo";
+import "@/styles/globals.css";
+import { fontVariables } from "./fonts";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  ...buildMetadata({ path: "/", description: seo.defaultDescription }),
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: colors.primary,
+};
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en" className={fontVariables}>
+      <body>{children}</body>
+    </html>
+  );
+}

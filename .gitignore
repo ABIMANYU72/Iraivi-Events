@@ -1,0 +1,16 @@
+node_modules
+.next
+out
+build
+coverage
+.env
+.env.*
+!.env.example
+logs/*
+!logs/.gitkeep
+*.tsbuildinfo
+next-env.d.ts
+playwright-report
+test-results
+.lighthouse
+.DS_Store

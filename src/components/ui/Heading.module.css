@@ -1,0 +1,15 @@
+.size1 {
+  font-size: var(--text-h1);
+  font-weight: 700;
+}
+.size2 {
+  font-size: var(--text-h2);
+  font-weight: 600;
+}
+.size3 {
+  font-size: var(--text-h3);
+  font-weight: 600;
+}
+.center {
+  text-align: center;
+}

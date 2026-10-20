@@ -1,0 +1,78 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--tap);
+  min-width: var(--tap);
+  padding: 0.65rem 1.25rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.button:disabled,
+.button[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.primary:hover:not(:disabled),
+.primary:active:not(:disabled) {
+  background: var(--color-primary-dark);
+  color: var(--color-on-primary);
+}
+
+.secondary {
+  background: transparent;
+  border-color: var(--color-accent);
+  color: var(--color-primary);
+}
+.secondary:hover:not(:disabled),
+.secondary:active:not(:disabled) {
+  background: var(--color-surface);
+}
+
+/* Dark text on WhatsApp green: white on this green fails AA */
+.whatsapp {
+  background: var(--color-whatsapp);
+  color: var(--color-text);
+}
+.whatsapp:hover:not(:disabled),
+.whatsapp:active:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+.full {
+  width: 100%;
+}
+
+/* On maroon bands the buttons flip to ivory */
+:global([data-on-primary]) .secondary {
+  color: var(--color-on-primary);
+}
+:global([data-on-primary]) .secondary:hover:not(:disabled) {
+  background: var(--color-primary-dark);
+}
+:global([data-on-primary]) .primary {
+  background: var(--color-on-primary);
+  color: var(--color-primary);
+}
+:global([data-on-primary]) .primary:hover:not(:disabled) {
+  background: var(--color-surface);
+  color: var(--color-primary-dark);
+}

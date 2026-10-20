@@ -1,0 +1,35 @@
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  color: var(--color-accent);
+  margin-block: var(--space-6);
+}
+.line {
+  flex: 1;
+  max-width: 8rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+.temple {
+  display: block;
+  color: var(--color-accent);
+}
+.kolam {
+  position: absolute;
+  inset: 0;
+  color: var(--color-primary);
+  opacity: 0.07;
+  pointer-events: none;
+}
+.wave {
+  display: block;
+  width: 100%;
+  height: 2rem;
+  color: var(--color-surface);
+}
+.flip {
+  transform: scaleY(-1);
+}

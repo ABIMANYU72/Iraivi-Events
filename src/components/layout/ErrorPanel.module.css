@@ -1,0 +1,12 @@
+.panel {
+  min-height: 70vh;
+  display: grid;
+  align-items: center;
+  padding-block: var(--space-16);
+  text-align: center;
+}
+.text {
+  max-width: 36rem;
+  margin-inline: auto;
+  margin-bottom: var(--space-6);
+}
