@@ -88,25 +88,84 @@ export function getNavbarItems(
   }));
 }
 
-/** The footer's COMPANY and RESOURCES columns. Blog is hidden when the blog is off. */
-export function getFooterLinks(
-  zone: Zone = "main",
-  flags: { ENABLE_BLOG: boolean } = features,
-): { company: NavItem[]; resources: NavItem[] } {
-  const link = (label: string, path: string): NavItem => ({ label, href: zoneHref(zone, path) });
+export type FeatureFlags = {
+  ENABLE_BLOG: boolean;
+  ENABLE_GALLERY: boolean;
+  ENABLE_TESTIMONIALS: boolean;
+};
+
+/** The flag arguments of the helpers below. A flag left out falls back to the site config. */
+type FlagOverrides = Partial<FeatureFlags>;
+
+function resolveFlags(flags: FlagOverrides = {}): FeatureFlags {
+  return {
+    ENABLE_BLOG: flags.ENABLE_BLOG ?? features.ENABLE_BLOG,
+    ENABLE_GALLERY: flags.ENABLE_GALLERY ?? features.ENABLE_GALLERY,
+    ENABLE_TESTIMONIALS: flags.ENABLE_TESTIMONIALS ?? features.ENABLE_TESTIMONIALS,
+  };
+}
+
+/** Whether the gallery routes of a zone are on. */
+export function isGalleryEnabled(flags: FlagOverrides = {}): boolean {
+  return resolveFlags(flags).ENABLE_GALLERY;
+}
+
+/** Whether the testimonials routes of a zone are on. */
+export function isTestimonialsEnabled(flags: FlagOverrides = {}): boolean {
+  return resolveFlags(flags).ENABLE_TESTIMONIALS;
+}
+
+/**
+ * One footer link. `path` is zone-relative (or the zone home for "/"), `href` is a finished link,
+ * and `flag` hides the link while that feature is off.
+ */
+type FooterEntry =
+  | { label: string; path: string; flag?: keyof FeatureFlags }
+  | { label: string; href: string; flag?: keyof FeatureFlags };
+
+/** Footer link lists by zone: COMPANY and RESOURCES. The shared Footer only renders what it is given. */
+function footerLists(zone: Zone): { company: FooterEntry[]; resources: FooterEntry[] } {
   const back = backLinks[zone];
   return {
     company: [
-      link("Home", "/"),
-      link("About Us", "/aboutus"),
-      link("Services", "/services"),
-      link("Projects", "/ourworks"),
-      link("Contact", "/contactus"),
+      { label: "Home", path: "/" },
+      { label: "About", path: "/aboutus" },
+      { label: "Contact", path: "/contactus" },
+      { label: "Projects", path: "/ourworks" },
+      { label: "Gallery", path: "/gallery", flag: "ENABLE_GALLERY" },
+      { label: "Testimonials", path: "/testimonials", flag: "ENABLE_TESTIMONIALS" },
     ],
     resources: [
-      ...(isBlogEnabled(zone, flags) ? [link("Blog", "/blog")] : []),
-      link("FAQs", "/faqs"),
-      ...(back ? [back] : []),
+      { label: "Blog", path: "/blog", flag: "ENABLE_BLOG" },
+      { label: "FAQs", path: "/faqs" },
+      { label: "Free Enquiry", href: enquiryHref(zone) },
+      ...(back ? [{ label: back.label, href: back.href }] : []),
     ],
+  };
+}
+
+export const footerNavigation: Record<Zone, ReturnType<typeof footerLists>> = {
+  main: footerLists("main"),
+  milestone: footerLists("milestone"),
+  weddings: footerLists("weddings"),
+};
+
+/** The footer's COMPANY and RESOURCES columns. Blog, Gallery and Testimonials hide with their flags. */
+export function getFooterLinks(
+  zone: Zone = "main",
+  flags: FlagOverrides = {},
+): { company: NavItem[]; resources: NavItem[] } {
+  const on = resolveFlags(flags);
+  const toItem = (entry: FooterEntry): NavItem[] => {
+    if (entry.flag === "ENABLE_BLOG" ? !isBlogEnabled(zone, on) : entry.flag && !on[entry.flag]) {
+      return [];
+    }
+    return [
+      { label: entry.label, href: "href" in entry ? entry.href : zoneHref(zone, entry.path) },
+    ];
+  };
+  return {
+    company: footerNavigation[zone].company.flatMap(toItem),
+    resources: footerNavigation[zone].resources.flatMap(toItem),
   };
 }
