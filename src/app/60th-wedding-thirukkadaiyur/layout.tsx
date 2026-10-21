@@ -35,6 +35,12 @@ export default function MilestoneLayout({ children }: { children: ReactNode }) {
           zoneHeading: t(cross.footerHeading),
           zoneLinks: cross.links.map((link) => ({ label: t(link.label), href: link.href })),
           backLink,
+          zoneLogo: {
+            src: "/images/logos/Milestone_Wedding_Logo.webp",
+            alt: "Iraivi Events milestone wedding logo",
+            href: "/60th-wedding-thirukkadaiyur",
+            label: "Iraivi Events 60th wedding home",
+          },
         }}
         footer={{
           tagline: t(footer.tagline),

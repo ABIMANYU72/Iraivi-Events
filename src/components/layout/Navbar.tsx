@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Logo";
+import type { ZoneLogo } from "@/components/ui/ZoneLogoMark";
 import type { NavItem } from "@/config/navigation";
 import { HeaderShell } from "./HeaderShell";
 import { MobileMenu } from "./MobileMenu";
@@ -23,13 +24,15 @@ export type NavbarProps = {
   zoneLinks?: NavItem[];
   /** Use the spinning two-faced coin as the logo mark (Zone 1 only) */
   coinLogo?: boolean;
+  /** The zone's own static round logo, in the bar and the mobile menu header */
+  zoneLogo?: ZoneLogo;
 };
 
 export function Navbar(props: NavbarProps) {
   const { items, navLabel, callLabel, callHref, whatsappLabel, whatsappHref } = props;
   return (
     <HeaderShell>
-      <Logo coin={props.coinLogo} />
+      <Logo coin={props.coinLogo} zoneLogo={props.zoneLogo} />
       <NavLinks items={items} label={navLabel} />
       {props.backLink ? (
         <Link className={styles.back} href={props.backLink.href}>
@@ -56,6 +59,7 @@ export function Navbar(props: NavbarProps) {
         backLink={props.backLink}
         zoneHeading={props.zoneHeading}
         zoneLinks={props.zoneLinks}
+        zoneLogo={props.zoneLogo}
       />
     </HeaderShell>
   );

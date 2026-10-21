@@ -35,6 +35,12 @@ export default function WeddingsLayout({ children }: { children: ReactNode }) {
           zoneHeading: t(cross.footerHeading),
           zoneLinks: cross.links.map((link) => ({ label: t(link.label), href: link.href })),
           backLink,
+          zoneLogo: {
+            src: "/images/logos/Wedding_Logo.webp",
+            alt: "Iraivi Events wedding logo",
+            href: "/weddings",
+            label: "Iraivi Events weddings home",
+          },
         }}
         footer={{
           tagline: t(footer.tagline),

@@ -144,3 +144,16 @@
     transition: none;
   }
 }
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap);
+  margin-bottom: var(--space-4);
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: 1.375rem;
+  font-weight: 700;
+  text-decoration: none;
+}

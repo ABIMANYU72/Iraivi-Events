@@ -20,3 +20,20 @@
 .light {
   color: var(--color-on-primary);
 }
+/* The zone logo shrinks by transform, so the wordmark follows it with a transform too (no reflow) */
+:global([data-scrolled="true"]) .zoneWord {
+  transform: translateX(-0.75rem);
+}
+.zoneWord {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+@media (max-width: 47.99rem) {
+  :global([data-scrolled="true"]) .zoneWord {
+    transform: translateX(-0.5rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zoneWord {
+    transition: none;
+  }
+}

@@ -5,6 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { Button } from "@/components/ui/Button";
+import { ZoneLogoMark, type ZoneLogo } from "@/components/ui/ZoneLogoMark";
+import { site } from "@/config/site";
 import type { NavItem } from "@/config/navigation";
 import styles from "./MobileMenu.module.css";
 
@@ -21,6 +23,8 @@ export type MobileMenuProps = {
   /** Heading and links of the other zones, shown as cards at the bottom of the sheet */
   zoneHeading?: string;
   zoneLinks?: NavItem[];
+  /** When set, the sheet opens with this logo and the wordmark, linking to the zone home */
+  zoneLogo?: ZoneLogo;
 };
 
 const FOCUSABLE = "a[href], button:not([disabled]), [tabindex]:not([tabindex='-1'])";
@@ -43,6 +47,7 @@ export function MobileMenu(props: MobileMenuProps) {
     backLink,
     zoneHeading,
     zoneLinks = [],
+    zoneLogo,
   } = props;
   // The menu counts as open only on the page it was opened on, so navigating closes it.
   const [openPath, setOpenPath] = useState<string | null>(null);
@@ -135,6 +140,17 @@ export function MobileMenu(props: MobileMenuProps) {
             aria-label={navLabel}
             onKeyDown={onKeyDown}
           >
+            {zoneLogo ? (
+              <Link
+                className={styles.brand}
+                href={zoneLogo.href}
+                aria-label={zoneLogo.label}
+                onClick={() => setOpen(false)}
+              >
+                <ZoneLogoMark logo={zoneLogo} size="menu" />
+                <span>{site.name}</span>
+              </Link>
+            ) : null}
             <nav aria-label={navLabel}>
               <ul className={styles.list}>
                 {rows.map((item, index) => (
