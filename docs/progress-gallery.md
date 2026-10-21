@@ -3,13 +3,13 @@
 This file is the working log for the gallery and testimonials build. If it exists, read it and resume at
 the first unfinished part. Each part ends with a Conventional Commit.
 
-| Part | Scope                                                             | Status      |
-| ---- | ----------------------------------------------------------------- | ----------- |
-| 1    | Footer links (all zones), `ENABLE_GALLERY`, `ENABLE_TESTIMONIALS` | done        |
-| 2    | Data model, media workflow, videos, content checks, fixtures      | done        |
-| 3    | Gallery pages (index, album, case-study links, SEO, sitemap)      | done        |
-| 4    | Testimonials pages                                                | done        |
-| 5    | Tests, axe, Lighthouse, screenshots, docs, the three-pass loop    | not started |
+| Part | Scope                                                             | Status                        |
+| ---- | ----------------------------------------------------------------- | ----------------------------- |
+| 1    | Footer links (all zones), `ENABLE_GALLERY`, `ENABLE_TESTIMONIALS` | done                          |
+| 2    | Data model, media workflow, videos, content checks, fixtures      | done                          |
+| 3    | Gallery pages (index, album, case-study links, SEO, sitemap)      | done                          |
+| 4    | Testimonials pages                                                | done                          |
+| 5    | Tests, axe, Lighthouse, screenshots, docs, the three-pass loop    | done, with one recorded issue |
 
 ## Decisions and notes
 
@@ -98,3 +98,26 @@ the first unfinished part. Each part ends with a Conventional Commit.
   (the four real Zone 2 testimonials share one). No ratings, counts or Review markup; breadcrumb JSON-LD only.
 - Zone 2 shows the four migrated testimonials, with their photos and wording, on the new page.
 - Checks: typecheck, ESLint, unit suite. Looked at all three pages at 1440 and 390 with the dev fixtures.
+
+### Part 5: tests, verification and docs (done, one issue recorded)
+
+- Tests added: unit tests for the YouTube parser, schemas, covers, media scripts, content check, album helpers,
+  VideoPlayer, env, gallery and testimonial components, sitemap and footer links; Playwright on the production build
+  (`tests/e2e/galleryTestimonials.spec.ts`); Playwright against `next dev` with the dev fixtures
+  (`tests/e2e-fixtures`, including axe on every new page and state, 1440 and 390).
+- Pass 3 (clean clone, `npm ci`, clean `.next`, clean production build, full suite): typecheck and ESLint clean;
+  613 unit tests in 56 files pass; `media:build` and `content:check --production` pass; no dev fixture text in the
+  production build; 781 production e2e tests pass (23 skipped by design: project-specific desktop or mobile only);
+  88 fixtures e2e tests pass (axe: no violations).
+- Screenshots reviewed at 1440, 1100, 768 and 390: footer, Gallery index in all three zones, album pages (photos plus
+  videos, videos only, photos only), lightbox, Testimonials in all three zones (video, photo and text-only cards),
+  empty states (Zone 3 pages as they ship; Zone 1 filtered to a zone with no content), video hover and after-click
+  with a landscape and a portrait video. Nothing needed changing after the review.
+- Lighthouse: see `docs/performance.md`. Open issue: `/testimonials` (88), Zone 2 gallery (89), both Zone 2 albums (88, 89) and Zone 2 testimonials (89) are 1 to 2 points under the 90 mobile target. Zone 3 pages (94), the contact pages
+  (91 to 92) and `/gallery` (90) pass. CLS is 0 everywhere. I did not lower the threshold and did not weaken a test.
+  Fixing it needs a CSS-inlining config change that is outside this task.
+- Discrepancy to know about: the Basic and Premium Zone 2 albums hold 15 and 20 photos (not 19 and 25): only that many
+  files exist in `public/images/milestone/`. The captions for the missing ones exist in the old data; I did not invent
+  photos.
+- Docs updated: README (adding an album, a testimonial and a YouTube video), Content.md, Design_Prompt.md,
+  architecture.md, CHANGELOG.md, owner-checklist.md, `.env.example`, performance.md.

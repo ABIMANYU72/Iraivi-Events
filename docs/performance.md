@@ -490,3 +490,37 @@ I did not change the hero zoom animation any further: moving it to wide screens 
 Other checks in this phase: 320px wide and 200% zoom (640px window) show no sideways scroll on any of the 21
 pages; print leaves out the header and floating buttons; the header links, the enquiry form in each
 zone, heading order, unique ids and named images and buttons are covered by `tests/e2e/phase5.spec.ts`.
+
+## After the Gallery and Testimonials pages
+
+Run on a fresh clone of the committed code with a clean `npm ci` and a clean production build (`npm run build`), served
+with `next start -p 3300`, in Chrome with Lighthouse mobile emulation (`scripts/lighthouse.mjs`, which now also prints
+CLS and LCP). Three runs per page; the table shows the median. These pages hold the real content only (the two Zone 2
+albums and the four Zone 2 testimonials); Zone 3 has no content yet, so its pages show the empty state. Accessibility,
+best practices and SEO were 100 on every page in every run. CLS was 0 on every page, so the album pages meet the
+CLS < 0.05 target.
+
+| Page                                                              | Performance (median of 3) | CLS |
+| ----------------------------------------------------------------- | ------------------------- | --- |
+| `/gallery`                                                        | 90                        | 0   |
+| `/testimonials`                                                   | 88                        | 0   |
+| `/60th-wedding-thirukkadaiyur/gallery`                            | 89                        | 0   |
+| `/60th-wedding-thirukkadaiyur/gallery/basic-service-ceremonies`   | 88                        | 0   |
+| `/60th-wedding-thirukkadaiyur/gallery/premium-service-ceremonies` | 89                        | 0   |
+| `/60th-wedding-thirukkadaiyur/testimonials`                       | 89                        | 0   |
+| `/weddings/gallery` (empty state)                                 | 94                        | 0   |
+| `/weddings/testimonials` (empty state)                            | 94                        | 0   |
+| `/contactus`                                                      | 92                        | 0   |
+| `/60th-wedding-thirukkadaiyur/contactus`                          | 91                        | 0   |
+| `/weddings/contactus`                                             | 92                        | 0   |
+
+**Open item: five pages are 1 to 2 points under 90** (`/testimonials` 88, Zone 2 gallery 89, both Zone 2 albums 88 and
+89, Zone 2 testimonials 89). The threshold was not lowered. What is behind it: the largest element on each is the first
+photo, which is already a 16 to 20 KB image sent with `fetchpriority="high"` and finished loading within about 25 ms of
+the page response in a local run; the 3.6 to 3.9 s LCP comes from Lighthouse's simulated slow-4G and 4x CPU throttling of
+the page's own render-blocking CSS and JavaScript, the same cause recorded for the Zone 2 pages in earlier phases
+(Zone 2 home 82 and 84, gallery 88, About 89 in Phase 5). Things tried, none decisive (each moved the score by 0 to 2
+points, within this machine's run-to-run noise of about 3): fewer photos rendered on the first screen, lighter 384 px
+photo requests at quality 60, two eager images with the first at high priority, `preload` for the first image, and
+dropping the decorative backgrounds. Kept: quality 60 thumbnails, two columns on phones, eager count 2. Not done because
+it needs a config change outside this task: inlining the CSS for these routes.
