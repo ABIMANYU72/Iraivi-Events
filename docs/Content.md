@@ -79,7 +79,7 @@ Home · Services · Our Works · About Us · Blog · FAQs · Contact. Back link 
 
 ### 1.8 Footer (shared structure)
 
-Columns: Brand + tagline · Quick links · Contact · Follow us (hidden when `social` is empty) · Our services (Z1) or Other services (Z2, Z3). Bottom row: `© {year} Iraivi Events. All Rights Reserved.` · `Privacy Policy`.
+Columns: Brand (the zone logo, large, before the `Iraivi Events` wordmark on one row, with no tagline, description or call line; Z2 and Z3 keep the `Back to Iraivi Events` link) · Quick links · Contact · Follow us (hidden when `social` is empty) · Our services (Z1) or Other services (Z2, Z3). Bottom row: `© {year} Iraivi Events. All Rights Reserved.` · `Privacy Policy`.
 
 ### 1.9 Enquiry form (shared labels)
 
