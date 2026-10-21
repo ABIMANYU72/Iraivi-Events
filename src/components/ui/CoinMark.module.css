@@ -1,0 +1,177 @@
+/* 6s loop: front 2s, spin 1s, back 2s, spin 1s. The size is fixed, so nothing shifts. */
+.coin {
+  --coin-size: 2.75rem;
+  position: relative;
+  flex: none;
+  width: var(--coin-size);
+  height: var(--coin-size);
+  perspective: 500px;
+}
+@media (min-width: 48rem) {
+  .coin {
+    --coin-size: 3rem;
+  }
+}
+.spinner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: coin-spin 6s infinite;
+}
+.face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  background: var(--color-background);
+  object-fit: cover;
+  backface-visibility: hidden;
+}
+.back {
+  transform: rotateY(180deg);
+}
+/* A soft band of light that crosses the face only while the coin turns */
+.sheen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  animation: coin-sheen 6s infinite;
+}
+.sheen::before {
+  content: "";
+  position: absolute;
+  inset: -10% auto -10% -60%;
+  width: 45%;
+  background: linear-gradient(
+    105deg,
+    transparent,
+    color-mix(in srgb, var(--color-background) 85%, transparent),
+    transparent
+  );
+  transform: skewX(-12deg);
+  animation: coin-sheen-travel 6s infinite;
+}
+/* Ground shadow: narrows and fades while the coin is edge-on */
+.shadow {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: -0.25rem;
+  height: 0.3rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-primary) 35%, transparent);
+  filter: blur(2px);
+  animation: coin-shadow 6s infinite;
+}
+.coin[data-paused="true"] :is(.spinner, .sheen, .shadow, .face),
+.coin[data-paused="true"] .sheen::before {
+  animation-play-state: paused;
+}
+@keyframes coin-spin {
+  0%,
+  33.33% {
+    transform: rotateY(0deg);
+    animation-timing-function: ease-in-out;
+  }
+  50%,
+  83.33% {
+    transform: rotateY(180deg);
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    transform: rotateY(360deg);
+  }
+}
+@keyframes coin-sheen {
+  0%,
+  33.33%,
+  50%,
+  83.33%,
+  100% {
+    opacity: 0;
+  }
+  38%,
+  45%,
+  88%,
+  95% {
+    opacity: 1;
+  }
+}
+@keyframes coin-sheen-travel {
+  0%,
+  33.33%,
+  83.33% {
+    transform: translateX(0) skewX(-12deg);
+  }
+  50%,
+  100% {
+    transform: translateX(380%) skewX(-12deg);
+  }
+}
+@keyframes coin-shadow {
+  0%,
+  33.33%,
+  50%,
+  83.33%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0.9;
+  }
+  41.66%,
+  91.66% {
+    transform: scaleX(0.25);
+    opacity: 0.25;
+  }
+}
+/* Reduced motion: no 3D turn; the two logos cross-fade, each held for 2s */
+@media (prefers-reduced-motion: reduce) {
+  .spinner,
+  .sheen,
+  .sheen::before,
+  .shadow {
+    animation: none;
+  }
+  .back {
+    transform: none;
+  }
+  .front {
+    animation: coin-fade-front 6s infinite;
+  }
+  .back {
+    animation: coin-fade-back 6s infinite;
+  }
+  @keyframes coin-fade-front {
+    0%,
+    33.33% {
+      opacity: 1;
+    }
+    38%,
+    83.33% {
+      opacity: 0;
+    }
+    88%,
+    100% {
+      opacity: 1;
+    }
+  }
+  @keyframes coin-fade-back {
+    0%,
+    33.33% {
+      opacity: 0;
+    }
+    38%,
+    83.33% {
+      opacity: 1;
+    }
+    88%,
+    100% {
+      opacity: 0;
+    }
+  }
+}

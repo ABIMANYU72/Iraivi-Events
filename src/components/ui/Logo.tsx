@@ -1,14 +1,15 @@
 import Link from "next/link";
 import { site } from "@/config/site";
+import { CoinMark } from "./CoinMark";
 import { LotusMark } from "./ornaments/LotusMark";
 import styles from "./Logo.module.css";
 
-type LogoProps = { tone?: "default" | "light"; asLink?: boolean };
+type LogoProps = { tone?: "default" | "light"; asLink?: boolean; coin?: boolean };
 
-export function Logo({ tone = "default", asLink = true }: LogoProps) {
+export function Logo({ tone = "default", asLink = true, coin = false }: LogoProps) {
   const content = (
     <>
-      <LotusMark size={30} className={styles.mark} />
+      {coin ? <CoinMark /> : <LotusMark size={30} className={styles.mark} />}
       <span className={styles.word}>{site.name}</span>
     </>
   );

@@ -30,6 +30,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
           whatsappHref: waHref,
           zoneHeading: t(cross.footerHeading),
           zoneLinks: cross.links.map((link) => ({ label: t(link.label), href: link.href })),
+          coinLogo: true,
         }}
         footer={{
           tagline: t(footer.tagline),

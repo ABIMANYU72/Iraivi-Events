@@ -21,13 +21,15 @@ export type NavbarProps = {
   /** Zone cards at the bottom of the mobile menu, with their heading */
   zoneHeading?: string;
   zoneLinks?: NavItem[];
+  /** Use the spinning two-faced coin as the logo mark (Zone 1 only) */
+  coinLogo?: boolean;
 };
 
 export function Navbar(props: NavbarProps) {
   const { items, navLabel, callLabel, callHref, whatsappLabel, whatsappHref } = props;
   return (
     <HeaderShell>
-      <Logo />
+      <Logo coin={props.coinLogo} />
       <NavLinks items={items} label={navLabel} />
       {props.backLink ? (
         <Link className={styles.back} href={props.backLink.href}>
