@@ -5,6 +5,27 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added (Gallery, Testimonials and YouTube videos)
+
+- Gallery and Testimonials pages in all three zones, with album pages in Zones 2 and 3, a masonry of album cards, filters
+  in the URL, a sticky mini navigation, a lightbox, previous and next album and a shared YouTube player (cover with a
+  play button, privacy player after the click, one video at a time). Zone 1 lists the albums and testimonials of both zones.
+- Footer: COMPANY is Home, About, Contact, Projects, Gallery, Testimonials; RESOURCES adds Free Enquiry. `ENABLE_GALLERY`
+  and `ENABLE_TESTIMONIALS` switch the routes, footer links and sitemap entries.
+- Content model: one typed, zod-validated file per album and testimonial, photos discovered from folders, YouTube-only
+  videos, covers resolved from the owner's file, a locally cached thumbnail or an ornamental panel.
+- Scripts: `npm run media:build`, `npm run media:covers`, `npm run content:check`, `npm run test:e2e:fixtures`.
+- The four Zone 2 testimonials moved into the new model (wording unchanged) and the Basic and Premium photos became two
+  albums; `src/content/milestone/testimonials.ts` is gone.
+- Dev fixtures behind `SHOW_DEV_FIXTURES` (development only), a `frame-src` Content-Security-Policy header, and the
+  `--color-video-play` token.
+- `@axe-core/playwright` runs on every new page.
+
+### Fixed
+
+- The footer's large faint wordmark and the video duration chip are drawn from CSS `content`, so axe no longer reports
+  colour-contrast and label-mismatch violations for decoration.
+
 ### Changed (navigation, call to action and enquiry form)
 
 - Navbar and mobile menu in every zone: Home, About, Services, Projects (the `/ourworks` route), Blog, FAQs,

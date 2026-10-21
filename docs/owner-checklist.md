@@ -68,3 +68,22 @@ Where `docs/Content.md` and the build packs disagreed, `docs/Content.md` was fol
 - **Thank-you message** replaces the form after a successful send, and is the same in every zone.
 - **Similar questions on the FAQ pages.** Content.md adds new questions that overlap older ones: Zone 2 `q-stay` and `q-stay-meals`, `q-elders-first` and `q-elders`; Zone 3 `q-full-or-part` and `q-full-or-partial`, `q-venue-help` and `q-venue`. Both versions are on the site. You may want to remove one of each pair.
 - **"What we stand for" heading** on the Zone 2 About page is reused from Zones 1 and 3, because Content.md gives that section no heading.
+
+## 6. Gallery, Testimonials and videos
+
+- **Photos.** For each celebration you want in the Gallery: send photos (jpg, png or webp, under 4 MB each and not wider than 4000px),
+  a title, the type of celebration, the month, and a line of text for each photo if you want captions. No photos are in the
+  Zone 1 or Zone 3 gallery yet.
+- **Family consent.** Before any photo, video, name or quote goes live, you need the family's agreement. Keep that
+  record. The site only shows an item when it is marked `consentGiven: true`; leave it `false` until you have the
+  agreement in writing or in a message you can show.
+- **Videos.** Upload to YouTube as Unlisted or Public and turn on "Allow embedding" in YouTube Studio. Send the link and a
+  title. A vertical video (Shorts link) shows in a tall frame. Decide whether to supply your own cover picture or let the
+  site save YouTube's picture once (`npm run media:covers`).
+- **Testimonials.** Real words from real families only, with their name as they want it shown, the town (optional),
+  the celebration, and, if they agree, a photo or a video. Longer stories are optional. Tell us which project (case
+  study) a testimonial belongs to, if any.
+- **Check the migrated items.** The four Zone 2 testimonials and the 35 Zone 2 photos (15 Basic, 20 Premium) moved to
+  the new model. Captions exist for 19 Basic and 25 Premium pictures but the files for the other 9 were never downloaded;
+  send those photos if you want them in the albums.
+- **Zone 1 and Zone 3 gallery and testimonials** show a friendly empty message until you add content.

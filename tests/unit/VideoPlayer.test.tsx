@@ -20,7 +20,7 @@ describe("VideoPlayer", () => {
       expect.stringContaining("cover.webp"),
     );
     expect(button.querySelector("svg")).not.toBeNull();
-    expect(screen.getByText("2:35")).toBeInTheDocument();
+    expect(button.querySelector("[data-duration='2:35']")).not.toBeNull();
     expect(screen.getByText("Ceremony highlights")).toBeInTheDocument();
     expect(container.querySelector("iframe")).toBeNull();
     // Nothing from YouTube is in the page before the click

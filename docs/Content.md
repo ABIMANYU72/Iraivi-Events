@@ -439,6 +439,47 @@ The home page has no enquiry form. Its closing call to action is the shared bann
 
 ---
 
+## 4b. Gallery and Testimonials (all zones)
+
+Both pages exist in every zone. Content comes from one file per album (`src/content/gallery/<slug>.ts`) or testimonial (`src/content/testimonials/<id>.ts`), each with a `zone`. Photos are read from `public/images/gallery/<zone>/<slug>/`. Videos are YouTube only. Nothing without `consentGiven: true` is ever shown; `isSample` items follow `SHOW_SAMPLE_CONTENT` and show a `Sample` badge. `ENABLE_GALLERY` and `ENABLE_TESTIMONIALS` (default true) switch the routes, footer links and sitemap entries.
+
+### 4b.1 Shared strings
+
+- Video player: button name `Play video: {title}`; link `Watch on YouTube`; duration chip like `2:35`.
+- Lightbox: `Open photo`, `Close`, `Previous photo`, `Next photo`; counter `3 / 25`.
+- Gallery filters: `All` · `Photos` · `Videos`; event-type pills built from the data (`All events` first); in Zone 1 also `All` · `Milestone Weddings` · `Weddings`.
+- Album card: counters `12 photos`, `2 videos` (singular `1 photo`, `1 video`); badge `Project` when the album belongs to a case study; badge `Sample`.
+- Album page: breadcrumb `Home` > zone name > `Gallery` > album title; mini nav `Videos` · `Photos`; button `View the project` (only when the case study is visible); `Previous album` · `Next album` · `Back to gallery`.
+- Empty gallery: `Our gallery is being added. Call or WhatsApp us to see photos and videos.` with `Call Now` and `WhatsApp us`. No match: `No albums match these filters.` with `Show everything`.
+- Testimonial card: `Read more` · `Read less` · `Show more` (after the sixth card) · `View their experience` (only when the case study is visible). Empty: `Family stories will appear here soon.` with `Call Now` and `WhatsApp us`. No ratings, counts or Review markup.
+- Case study page: `View the full gallery` and `Read their testimonial` (each only when an album or testimonial with that `workSlug` exists).
+
+### 4b.2 Zone 1 (`/gallery`, `/testimonials`)
+
+**`z1.gallery.hero`** H1 `Gallery` · intro `Photos and videos from the celebrations we plan.` Title `Gallery`. Description `Photos and videos from the milestone wedding ceremonies and weddings planned by Iraivi Events in Mayiladuthurai and Thirukkadaiyur.` Albums of both zones; each card opens the album page in the zone that owns it. **`z1.gallery.filter`** media type, event type and service. **`z1.gallery.grid`** album cards, masonry, newest first. **`z1.gallery.empty`** the empty state.
+
+**`z1.testimonials.hero`** H1 `Testimonials` · intro `Words from the families we have celebrated with.` Title `Testimonials`. **`z1.testimonials.filter`** event type and service. **`z1.testimonials.list`** one split card each. **`z1.testimonials.empty`** the empty state.
+
+### 4b.3 Zone 2 (`/60th-wedding-thirukkadaiyur/gallery`, `.../testimonials`)
+
+**`z2.gallery.hero`** H1 `Gallery` · intro `Moments from the 60th, 70th and 80th wedding ceremonies we have arranged.` Title `Ceremony Photos and Videos, Thirukkadaiyur`. Description `Photos and videos from the 60th, 70th and 80th wedding ceremonies arranged by Iraivi Events at Thirukkadaiyur.` **`z2.gallery.filter`** · **`z2.gallery.grid`** · **`z2.gallery.empty`**.
+
+Album page: **`z2.gallery.album-header`** (title, event type, date, summary, counters, `View the project`) · **`z2.gallery.album-nav`** (sticky mini nav) · **`z2.gallery.album-videos`** · **`z2.gallery.album-photos`** · **`z2.gallery.album-pager`**. Page title `{album title}: Photos and Videos`.
+
+**`z2.testimonials.hero`** H1 `Testimonials` · intro `Words from the families whose ceremonies we have arranged.` Title `Family Testimonials, 60th, 70th & 80th Ceremonies`. **`z2.testimonials.filter`** · **`z2.testimonials.list`** · **`z2.testimonials.empty`**. The four real testimonials (migrated word for word from the home page) are the first cards.
+
+The Basic and Premium photos are two albums (`basic-service-ceremonies`, `premium-service-ceremonies`) that read the existing photos and captions; the Our Works tabs are unchanged.
+
+### 4b.4 Zone 3 (`/weddings/gallery`, `.../testimonials`)
+
+**`z3.gallery.hero`** H1 `Gallery` · intro `Moments from the weddings, engagements and receptions we have planned.` Title `Wedding Photos and Videos`. Description `Photos and videos from the weddings, engagements and receptions planned by Iraivi Events in Mayiladuthurai and Thirukkadaiyur.` **`z3.gallery.filter`** · **`z3.gallery.grid`** · **`z3.gallery.empty`**.
+
+Album page: **`z3.gallery.album-header`** · **`z3.gallery.album-nav`** · **`z3.gallery.album-videos`** · **`z3.gallery.album-photos`** · **`z3.gallery.album-pager`**.
+
+**`z3.testimonials.hero`** H1 `Testimonials` · intro `Words from the families whose weddings we have planned.` Title `Wedding Testimonials`. **`z3.testimonials.filter`** · **`z3.testimonials.list`** · **`z3.testimonials.empty`**.
+
+---
+
 ## 5. Owner checklist (generate as `docs/owner-checklist.md`)
 
 1. Confirm every `[CONFIRM]` item above.

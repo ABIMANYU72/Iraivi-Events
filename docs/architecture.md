@@ -173,3 +173,31 @@ components, server components by default). Zone 2 specifics:
 
 Print rules, 320px reflow and a cross-zone smoke suite are described in the README ("Quality checks"). Components
 that pages no longer use were deleted rather than kept. Zone 1 is now built from `src/components/zone1`, Zone 2 from `milestone` and Zone 3 from `weddings`.
+
+## Gallery, Testimonials and videos
+
+- **Content model.** `src/lib/media/schemas.ts` (zod) defines albums, videos and testimonials. One file per album
+  (`src/content/gallery/<slug>.ts`) or testimonial (`src/content/testimonials/<id>.ts`), each with a `zone`, like the case
+  studies. `npm run media:build` writes two generated index files so adding a file is enough.
+- **Photos are discovered, not listed.** `scripts/build-media-manifest.ts` reads `public/images/gallery/<zone>/<slug>/`
+  with sharp and writes `src/content/gallery/manifest.json` (size, tiny blur preview, captions.json merged). It also
+  indexes the owner's video covers, the cached YouTube covers and the testimonial photos. An album can set `folder` when
+  its photos already live elsewhere (the two Zone 2 albums do).
+- **Videos are YouTube only.** `src/lib/youtube.ts` parses a link or ID and decides portrait (Shorts) or landscape. The
+  cover is resolved in this order: the owner's file, the thumbnail cached by `npm run media:covers`, an ornamental panel.
+  The cache script is run by hand, downloads from `i.ytimg.com` once and refuses to run in a production build, so a
+  visitor's browser never asks YouTube for an image. `VideoPlayer` loads nothing from YouTube until the click, then swaps
+  the cover for a `youtube-nocookie.com` iframe; one video plays at a time. `next.config.ts` sets `frame-src`.
+- **One source for all zones.** Zone 1 lists the albums and testimonials of both zones and links each card to the zone
+  that owns it; album pages exist only in Zones 2 and 3, so an album is never published twice.
+- **Visibility.** `consentGiven: false` is never rendered, listed or in the sitemap; `isSample` follows
+  `SHOW_SAMPLE_CONTENT`. A `workSlug` ties an album or testimonial to a case study of the same zone; if that case study
+  exists but is hidden, only the button is hidden (never an error, never a link to a 404).
+- **Build checks.** `npm run content:check` (in `prebuild`) fails with the file name for duplicate slugs or ids, a missing
+  `consentGiven`, an unparsable YouTube value, a `workSlug` with no case study in the zone, and named photo, cover or caption
+  files that are not on disk. It warns about unused album folders, missing covers and a YouTube ID used twice.
+- **Dev fixtures.** `src/content/_dev-fixtures` and the `/dev-fixtures/[name]` image route exist only in development with
+  `SHOW_DEV_FIXTURES=true`; the loader sits behind a `NODE_ENV` check the bundler removes in production, `parseEnv` rejects
+  `true` in production and `content:check --production` fails on it.
+- **Filters** (`?type=`, `?event=`, `?zone=`) live in the URL, so the index and testimonial pages render per request, and
+  their canonical stays on the plain path.

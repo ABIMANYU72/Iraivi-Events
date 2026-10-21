@@ -172,7 +172,7 @@ test.describe("floating buttons", () => {
 
   test("back to top appears after 800px and returns to the top", async ({ page }) => {
     await page.goto("/faqs");
-    const button = page.getByRole("button", { name: "Back to top" });
+    const button = page.locator('button[data-state][aria-label="Back to top"]');
     await expect(button).toHaveAttribute("data-state", "hidden");
     await page.evaluate(() => window.scrollTo({ top: 900, behavior: "instant" }));
     await expect(button).toHaveAttribute("data-state", "shown");
@@ -361,7 +361,10 @@ test.describe("keyboard and screen readers", () => {
   }) => {
     await page.goto("/faqs");
     // Back to top is inert before 800px
-    await expect(page.getByRole("button", { name: "Back to top" })).toHaveAttribute("inert", "");
+    await expect(page.locator('button[data-state][aria-label="Back to top"]')).toHaveAttribute(
+      "inert",
+      "",
+    );
     if (isMobile) {
       await expect(page.getByTestId("sticky-call-bar")).toHaveAttribute("inert", "");
     }

@@ -69,6 +69,14 @@ src/content/weddings/  Zone 3 copy, FAQs, gallery, testimonials
 src/content/milestone/  Zone 2 copy, gallery, packages, testimonials, image manifest
 src/content/main/      page copy (home, services, about, contact, faqs, ourworks, blog, enquiry, layout)
 src/content/case-studies/  one typed file per case study + index.ts registry
+src/content/gallery/   one typed file per gallery album, manifest.json (generated), _template.ts
+src/content/testimonials/ one typed file per testimonial, _template.ts
+src/content/_dev-fixtures/ labelled fake albums and testimonials (development only)
+src/components/gallery/ gallery, album, lightbox, video player and testimonial components
+src/lib/media/         album and testimonial schemas, loaders, covers, filters (zod)
+public/images/gallery/<zone>/<album>/  album photos (drop files here)
+public/images/video-covers/  own covers per zone and cached YouTube covers (_youtube/)
+public/images/testimonials/<zone>/  testimonial photos
 src/content/blog/<zone>/ MDX posts (main, milestone)
 src/content/media.ts   image slots
 src/config/            site, contact, navigation, seo, theme, features
@@ -76,8 +84,9 @@ src/lib/               env, logger, seo (buildMetadata), validators, rateLimit, 
 src/styles/            tokens.css (design tokens), motion.css (motion tokens), globals.css
 tests/unit/            Vitest
 tests/e2e/             Playwright (runs against a production build)
+tests/e2e-fixtures/    Playwright for the gallery and testimonials with the dev fixtures (runs against next dev)
 docs/                  Content.md (all copy), Design_Prompt.md, owner-checklist.md, architecture.md, performance.md, build packs
-scripts/               brand asset generator, Lighthouse runner, standalone asset copy
+scripts/               brand asset generator, Lighthouse runner, standalone asset copy, media manifest, YouTube cover cache, content check
 logs/                  runtime logs (gitignored)
 ```
 
@@ -111,6 +120,10 @@ In development, with no SMTP settings, submitting the enquiry form succeeds with
 | `npm run assets:blur`                       | Add the tiny blurred previews to `src/content/milestone/image-manifest.json` (run after adding photos)                                                                                                                                                                   |
 | `npm run assets:brand`                      | Regenerate `public/og-default.png` from the colour tokens                                                                                                                                                                                                                |
 | `npm run icons`                             | Regenerate the favicon, `src/app/icon.png`, `src/app/apple-icon.png` and the manifest icons in `public/icons/` from `public/images/logos/iraivi-events-emblem.png` (uses `sharp`; the favicon uses the diya-only crop because the lettering is unreadable at 16 to 48px) |
+| `npm run media:build`                       | Read the media folders and write `src/content/gallery/manifest.json` and the generated album and testimonial indexes. Runs before `dev` and `build`.                                                                                                                     |
+| `npm run media:covers`                      | Cache the YouTube thumbnail of every video once (by hand; never in a build). Needs the network.                                                                                                                                                                          |
+| `npm run content:check`                     | Check the albums and testimonials and fail with a message that names the file. Runs before `build` (with `--production`).                                                                                                                                                |
+| `npm run test:e2e:fixtures`                 | Playwright for the gallery and testimonials with the dev fixtures, against `next dev` (stop any other `next dev` first)                                                                                                                                                  |
 | `npm run format`                            | Prettier                                                                                                                                                                                                                                                                 |
 
 For e2e, if Playwright's bundled Chromium is not installed or cannot be downloaded, use an installed
@@ -228,6 +241,80 @@ sanitised, included in the email and never logged.
 
 The service descriptions and the "Why families choose us" points are written as plausible commitments.
 **The owner must check each one is true to how the business works before launch.**
+
+## Gallery, Testimonials and videos
+
+Every zone has a Gallery (`/gallery`, `/60th-wedding-thirukkadaiyur/gallery`, `/weddings/gallery`) and a
+Testimonials page. Zones 2 and 3 also have an album page per album (`.../gallery/<slug>`). Zone 1 lists the albums
+of both zones and each card opens the album in the zone that owns it, so an album is published once. The footer links
+to both pages. Switch them off in `src/config/features.ts` with `ENABLE_GALLERY` and `ENABLE_TESTIMONIALS` (default
+`true`): the routes return 404 and the footer links and sitemap entries go away.
+
+Nothing is shown without consent: an album or testimonial with `consentGiven: false` is never rendered, listed or put in
+the sitemap. `isSample: true` items follow `SHOW_SAMPLE_CONTENT` and show a "Sample" badge. Zones 1 and 3 have no
+real albums or testimonials yet, so they show an empty state.
+
+### Media folders
+
+```
+public/images/gallery/<zone>/<album-slug>/       photos: jpg, png or webp, shown in natural file name order
+public/images/gallery/<zone>/<album-slug>/captions.json   optional: { "01.jpg": { "caption": "...", "alt": "..." } }
+public/images/video-covers/<zone>/               your own video covers
+public/images/video-covers/_youtube/<id>.webp    YouTube thumbnails cached by npm run media:covers
+public/images/testimonials/<zone>/               testimonial photos
+```
+
+`<zone>` is `milestone` (60th, 70th, 80th ceremonies) or `weddings`. `npm run media:build` (it also runs before
+`npm run dev` and `npm run build`) reads the folders and writes `src/content/gallery/manifest.json` with each photo's
+size and a tiny blurred preview. It warns, and does not fail, for photos over 4 MB or wider than 4000px, and for photos
+with no alt text (it then uses "<album title>, photo <n>"), so add `alt` in `captions.json`.
+
+### How to add a gallery album
+
+1. Put the photos in `public/images/gallery/<zone>/<slug>/` (the slug is lower-case words with dashes).
+2. Copy `src/content/gallery/_template.ts` to `src/content/gallery/<slug>.ts`, change `export const albumTemplate`
+   to `export default`, and fill it in: `slug`, `zone`, `title`, `eventType`, `summary`, and optionally `date`
+   (`"YYYY-MM"`), `workSlug` (the case study it belongs to), `cover` (a file name; the default is the first photo)
+   and `videos`. Set `consentGiven: true` only when the family agreed.
+3. Optional: `public/images/gallery/<zone>/<slug>/captions.json` for captions and alt text.
+4. Run `npm run dev`. The album appears on the zone's Gallery, and on Zone 1's. `npm run content:check` tells you
+   what is wrong, naming the file (a duplicate slug, a `workSlug` with no case study in the zone, a missing file ...).
+
+### How to add a testimonial
+
+1. Copy `src/content/testimonials/_template.ts` to `src/content/testimonials/<id>.ts`, change
+   `export const testimonialTemplate` to `export default`, and fill it in: `id`, `zone`, `name`, `eventType`, `quote`
+   and optionally `place`, `story` (the text behind "Read more"), `video`, `photo`, `workSlug`, `date`, `order`.
+   Set `consentGiven: true` only when the family agreed.
+2. A photo goes in `public/images/testimonials/<zone>/` and is named in `photo`.
+3. `workSlug` adds "View their experience" (and, on the case study page, "Read their testimonial"). The button is
+   left out when the case study is hidden, so it never links to a 404.
+4. Each card has `id="<testimonial id>"`, so `/testimonials#<id>` goes straight to it.
+
+### How to add a YouTube video
+
+Videos are YouTube only (no mp4 files, no `<video>` element).
+
+1. Upload the video to YouTube as **Unlisted** or **Public**, and turn on **Allow embedding** in YouTube Studio.
+2. Add it to an album's `videos` or a testimonial's `video`: `{ id, title, youtube, duration? , cover? }`. `youtube` is
+   the full link (watch, youtu.be, embed, shorts, live) or the 11-character ID. A Shorts link is shown 9:16, everything
+   else 16:9. `title` is required.
+3. Give it a cover, either way: put your own file in `public/images/video-covers/<zone>/` and name it in `cover`, or
+   run `npm run media:covers` once to cache YouTube's thumbnail locally (it skips files that already exist).
+   With neither, the player shows an ornamental panel and still works.
+4. Run `npm run content:check`.
+
+Nothing from YouTube loads before a visitor presses play: the cover is a local image. On the click it becomes a
+privacy-enhanced (`youtube-nocookie.com`) player. Only one video plays at a time. `next.config.ts` limits frames to this
+site, the video player, Google Maps and Tag Manager.
+
+### Dev fixtures
+
+`SHOW_DEV_FIXTURES=true` (development only) adds clearly labelled "DEV FIXTURE" albums and testimonials with
+placeholder pictures and fake YouTube IDs, so the pages can be built and tested before real content exists. They never
+appear in the sitemap, and the production build and the server both refuse `SHOW_DEV_FIXTURES=true`.
+`npm run test:e2e:fixtures` starts `next dev` with the fixtures on and runs the gallery and testimonial tests,
+including axe checks.
 
 ## Design system
 
@@ -492,16 +579,17 @@ Documented line by line in [.env.example](.env.example). Never commit `.env`. Th
 validated with zod when the server starts (`src/lib/env.ts`, via `src/instrumentation.ts`); a missing
 or malformed value stops the server with a readable message.
 
-| Variable                                                          | Notes                                                                                                                        |
-| ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`                                            | Canonical URLs, sitemap, Open Graph. **Read at build time.**                                                                 |
-| `SITE_INDEXABLE`                                                  | `false` (default): every page is `noindex` and `robots.txt` disallows all. Set `true` at deployment. **Read at build time.** |
-| `NEXT_PUBLIC_GTM_ID`                                              | Google Tag Manager. GA4 and Clarity are configured inside GTM. Loads in production only.                                     |
-| `NEXT_PUBLIC_GA4_ID`, `NEXT_PUBLIC_CLARITY_ID`                    | Only used if `DIRECT_GA4` / `DIRECT_CLARITY` are switched on in `src/config/features.ts`                                     |
-| `NEXT_PUBLIC_GSC_VERIFICATION`                                    | Search Console verification token                                                                                            |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_SECURE` | Required in production (host, user, pass)                                                                                    |
-| `ENQUIRY_TO_EMAIL`, `ENQUIRY_FROM_EMAIL`                          | Where enquiries go, and the sender address                                                                                   |
-| `LOG_LEVEL`                                                       | `error`, `warn`, `info` (default), `debug` ...                                                                               |
+| Variable                                                          | Notes                                                                                                                           |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`                                            | Canonical URLs, sitemap, Open Graph. **Read at build time.**                                                                    |
+| `SITE_INDEXABLE`                                                  | `false` (default): every page is `noindex` and `robots.txt` disallows all. Set `true` at deployment. **Read at build time.**    |
+| `NEXT_PUBLIC_GTM_ID`                                              | Google Tag Manager. GA4 and Clarity are configured inside GTM. Loads in production only.                                        |
+| `NEXT_PUBLIC_GA4_ID`, `NEXT_PUBLIC_CLARITY_ID`                    | Only used if `DIRECT_GA4` / `DIRECT_CLARITY` are switched on in `src/config/features.ts`                                        |
+| `NEXT_PUBLIC_GSC_VERIFICATION`                                    | Search Console verification token                                                                                               |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_SECURE` | Required in production (host, user, pass)                                                                                       |
+| `ENQUIRY_TO_EMAIL`, `ENQUIRY_FROM_EMAIL`                          | Where enquiries go, and the sender address                                                                                      |
+| `SHOW_DEV_FIXTURES`                                               | Development only. `true` shows the labelled DEV FIXTURE albums and testimonials. The production build and server refuse `true`. |
+| `LOG_LEVEL`                                                       | `error`, `warn`, `info` (default), `debug` ...                                                                                  |
 
 Variables starting with `NEXT_PUBLIC_` and `SITE_INDEXABLE` are baked in when you run
 `npm run build`, so set them before building.
@@ -597,6 +685,7 @@ an ESLint `no-console` rule; use the logger instead. Never log personal data.
 ```bash
 npm run typecheck && npm run lint && npm test
 npm run test:e2e
+npm run test:e2e:fixtures   # gallery and testimonials with fixtures, incl. axe (needs next dev)
 ```
 
 Unit tests cover utilities, validators, the API route (mailer mocked), UI components, content
