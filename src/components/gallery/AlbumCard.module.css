@@ -1,0 +1,157 @@
+.card {
+  break-inside: avoid;
+  margin-bottom: var(--space-6);
+}
+.link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+  background: var(--color-background);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+.link:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* The cover has its ratio before the picture loads */
+.cover {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-surface);
+}
+.image {
+  object-fit: cover;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.panel {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-dark),
+    color-mix(in srgb, var(--color-primary) 80%, var(--color-primary-dark))
+  );
+}
+.graphic {
+  width: 78%;
+  height: auto;
+  color: var(--color-accent);
+  opacity: 0.4;
+}
+.graphicSprig {
+  color: var(--color-accent);
+  opacity: 0.55;
+}
+
+.badge {
+  position: absolute;
+  top: var(--space-3);
+  padding: 0.15rem 0.7rem;
+  background: var(--color-background);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-pill);
+  color: var(--color-primary);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+.project {
+  left: var(--space-3);
+}
+.sample {
+  right: var(--space-3);
+  background: var(--color-primary-dark);
+  border-color: var(--color-accent);
+  color: var(--color-on-primary);
+}
+
+.body {
+  padding: var(--space-4);
+}
+.title {
+  margin: 0;
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+.meta {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+.counters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-accent-text);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+.counters li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Zone frames */
+.card[data-frame="scallop"] .link {
+  border: 2px solid var(--color-accent);
+  border-radius: 2.25rem 2.25rem var(--radius-lg) var(--radius-lg);
+}
+.card[data-frame="arch"] .link {
+  border: 2px solid var(--color-accent);
+  border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
+}
+.card[data-frame="arch"] .cover {
+  border-radius: 999px 999px 0 0;
+}
+/* The arch curves away at the top corners, so the badges sit at the bottom of the cover */
+.card[data-frame="arch"] .badge {
+  top: auto;
+  bottom: var(--space-3);
+}
+.card[data-frame="arch"] .body {
+  text-align: center;
+}
+.card[data-frame="arch"] .counters {
+  justify-content: center;
+}
+
+/* Hover and focus: the card lifts, the cover zooms and the counters slide up */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .counters li {
+    transform: translateY(4px);
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+  .link:hover,
+  .link:focus-visible {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+  }
+  .link:hover .image,
+  .link:focus-visible .image {
+    transform: scale(1.04);
+  }
+  .link:hover .counters li,
+  .link:focus-visible .counters li {
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .link,
+  .image {
+    transition: none;
+  }
+}

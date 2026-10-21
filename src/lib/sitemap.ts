@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { features } from "@/config/features";
 import { MILESTONE_BASE } from "@/config/milestone";
 import { WEDDINGS_BASE } from "@/config/weddings";
-import { isBlogEnabled } from "@/config/navigation";
+import { isBlogEnabled, isGalleryEnabled, isTestimonialsEnabled } from "@/config/navigation";
 import { allCaseStudies } from "@/content/case-studies";
 import type { CaseStudy } from "@/content/case-studies/types";
 import {
@@ -11,12 +11,52 @@ import {
   getWeddingsCaseStudies,
 } from "@/lib/caseStudies";
 import { getAllPosts, type BlogPost } from "@/lib/blog";
+import { getVisibleAlbums, type ResolvedAlbum } from "@/lib/media/albums";
+import { getVisibleTestimonials, type ResolvedTestimonial } from "@/lib/media/testimonials";
 import { absoluteUrl } from "@/lib/seo";
 
 export type SitemapEntry = MetadataRoute.Sitemap[number];
 
+/**
+ * Gallery routes: the index (when there is at least one album) and every visible album. Albums
+ * without consent, hidden samples and dev fixtures never appear. Nothing when the gallery is off.
+ */
+function galleryPaths(
+  zone: "milestone" | "weddings" | "all",
+  sources: SitemapSources,
+  flags: NonNullable<SitemapSources["flags"]>,
+): string[] {
+  if (!isGalleryEnabled(flags)) return [];
+  const albums = getVisibleAlbums({ zone, list: sources.albums, flags }).filter(
+    (album) => !album.fixture,
+  );
+  if (albums.length === 0) return [];
+  return ["/gallery", ...(zone === "all" ? [] : albums.map((album) => `/gallery/${album.slug}`))];
+}
+
+/** The Testimonials page, when there is at least one visible testimonial in scope. */
+function testimonialsPaths(
+  zone: "milestone" | "weddings" | "all",
+  sources: SitemapSources,
+  flags: NonNullable<SitemapSources["flags"]>,
+): string[] {
+  if (!isTestimonialsEnabled(flags)) return [];
+  const items = getVisibleTestimonials({ zone, list: sources.testimonials, flags }).filter(
+    (item) => !item.fixture,
+  );
+  return items.length > 0 ? ["/testimonials"] : [];
+}
+
 type SitemapSources = {
-  flags?: { ENABLE_BLOG: boolean; SHOW_SAMPLE_CONTENT: boolean };
+  flags?: {
+    ENABLE_BLOG: boolean;
+    SHOW_SAMPLE_CONTENT: boolean;
+    ENABLE_GALLERY?: boolean;
+    ENABLE_TESTIMONIALS?: boolean;
+  };
+  /** Albums and testimonials; default to the content files. Dev fixtures are always left out. */
+  albums?: ResolvedAlbum[];
+  testimonials?: ResolvedTestimonial[];
   caseStudies?: CaseStudy[];
   posts?: BlogPost[];
   /** Zone 2 posts; defaults to the posts on disk */
@@ -63,6 +103,13 @@ export function buildMainZoneEntries(sources: SitemapSources = {}): SitemapEntry
   });
   entries.push(...caseStudies.map((study) => entry(`/ourworks/${study.slug}`)));
 
+  for (const path of [
+    ...galleryPaths("all", sources, flags),
+    ...testimonialsPaths("all", sources, flags),
+  ]) {
+    entries.push(entry(path));
+  }
+
   if (flags.ENABLE_BLOG) {
     entries.push(entry("/blog"));
     const posts = sources.posts ?? getAllPosts("main");
@@ -87,6 +134,12 @@ export function buildMilestoneZoneEntries(sources: SitemapSources = {}): Sitemap
     flags,
   });
   entries.push(...caseStudies.map((study) => entry(`/ourworks/${study.slug}`)));
+  for (const path of [
+    ...galleryPaths("milestone", sources, flags),
+    ...testimonialsPaths("milestone", sources, flags),
+  ]) {
+    entries.push(entry(path));
+  }
 
   const blogOn = sources.milestoneBlogEnabled ?? isBlogEnabled("milestone", flags);
   if (blogOn) {
@@ -117,6 +170,12 @@ export function buildWeddingsZoneEntries(sources: SitemapSources = {}): SitemapE
     (path) => path !== "/ourworks" || caseStudies.length > 0,
   ).map((path) => entry(path));
   entries.push(...caseStudies.map((study) => entry(`/ourworks/${study.slug}`)));
+  for (const path of [
+    ...galleryPaths("weddings", sources, flags),
+    ...testimonialsPaths("weddings", sources, flags),
+  ]) {
+    entries.push(entry(path));
+  }
 
   const blogOn = sources.weddingsBlogEnabled ?? isBlogEnabled("weddings", flags);
   if (blogOn) {

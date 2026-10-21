@@ -1,0 +1,141 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: color-mix(in srgb, var(--color-primary-dark) 94%, transparent);
+  color: var(--color-on-primary);
+  touch-action: pan-y;
+}
+.close {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  z-index: 2;
+}
+.close,
+.nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  background: color-mix(in srgb, var(--color-primary-dark) 70%, transparent);
+  border: 1px solid var(--color-accent);
+  border-radius: 50%;
+  color: var(--color-on-primary);
+  cursor: pointer;
+}
+.close:hover,
+.nav:hover,
+.close:focus-visible,
+.nav:focus-visible {
+  background: var(--color-accent);
+  color: var(--color-primary-dark);
+}
+.prev {
+  grid-column: 1;
+}
+.nextButton {
+  grid-column: 3;
+}
+
+.figure {
+  grid-column: 2;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  height: calc(100svh - 2 * var(--space-4));
+  margin: 0;
+}
+.picture {
+  position: relative;
+  min-height: 0;
+}
+.full {
+  object-fit: contain;
+}
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+  min-height: 1.5rem;
+  font-size: 0.9375rem;
+}
+.counter {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* Fetches the next picture while the visitor looks at this one */
+.preload {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The picture grows out of its thumbnail */
+@keyframes lightbox-grow {
+  from {
+    opacity: 0.4;
+    transform: translate(var(--from-x), var(--from-y)) scale(var(--from-scale));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes lightbox-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .overlay {
+    animation: lightbox-fade var(--dur-base) ease both;
+  }
+  .figure[data-grow="true"] {
+    animation: lightbox-grow var(--dur-slow) var(--ease-out) both;
+  }
+}
+
+@media (max-width: 40rem) {
+  .overlay {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-2);
+  }
+  .figure {
+    grid-column: 1;
+    height: calc(100svh - 2 * var(--space-2));
+    padding-top: 3.5rem;
+  }
+  .nav {
+    position: absolute;
+    bottom: var(--space-4);
+    z-index: 2;
+  }
+  .prev {
+    left: var(--space-4);
+  }
+  .nextButton {
+    right: var(--space-4);
+  }
+  .caption {
+    padding-inline: 3.5rem;
+    justify-content: center;
+    text-align: center;
+  }
+  .counter {
+    margin-left: 0;
+  }
+}

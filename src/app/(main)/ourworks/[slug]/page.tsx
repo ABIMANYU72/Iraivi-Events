@@ -6,6 +6,7 @@ import { SceneFamilyBlessing } from "@/components/graphics/SceneFamilyBlessing";
 import { SceneMandapam } from "@/components/graphics/SceneMandapam";
 import { Reveal } from "@/components/motion/Reveal";
 import { ScrollProgress } from "@/components/motion/ScrollProgress";
+import { CaseStudyMediaLinks } from "@/components/gallery/CaseStudyMediaLinks";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Gallery } from "@/components/ui/Gallery";
 import { Heading } from "@/components/ui/Heading";
@@ -150,6 +151,8 @@ export default async function CaseStudyPage({ params }: PageProps) {
           </div>
         </div>
       </Section>
+
+      <CaseStudyMediaLinks zone="main" study={study} />
 
       {images.length > 0 ? (
         <Section variant="sandal" labelledBy="gallery-heading">

@@ -7,7 +7,7 @@ the first unfinished part. Each part ends with a Conventional Commit.
 | ---- | ----------------------------------------------------------------- | ----------- |
 | 1    | Footer links (all zones), `ENABLE_GALLERY`, `ENABLE_TESTIMONIALS` | done        |
 | 2    | Data model, media workflow, videos, content checks, fixtures      | done        |
-| 3    | Gallery pages (index, album, case-study links, SEO, sitemap)      | not started |
+| 3    | Gallery pages (index, album, case-study links, SEO, sitemap)      | done        |
 | 4    | Testimonials pages                                                | not started |
 | 5    | Tests, axe, Lighthouse, screenshots, docs, the three-pass loop    | not started |
 
@@ -60,3 +60,24 @@ the first unfinished part. Each part ends with a Conventional Commit.
 - **Discrepancy to report:** the brief says the Basic album has 19 photos and the Premium album 25. The repository
   has 15 and 20 photo files (captions exist for 19 and 25; the missing files never downloaded). The albums list
   the files that exist, exactly as the Our Works tabs already do. I did not invent photos.
+
+### Part 3: Gallery pages (done)
+
+- Routes: `/gallery` (Zone 1, albums of both zones, each card linking to the owning zone's album page),
+  `/60th-wedding-thirukkadaiyur/gallery`, `.../gallery/[slug]`, `/weddings/gallery`, `/weddings/gallery/[slug]`.
+  `ENABLE_GALLERY=false` gives a 404 on all of them, removes the footer link and the sitemap entries.
+- Shared components in `src/components/gallery/`: `GalleryIndexView` (hero, filter pills reusing the sliding-pill
+  `CaseStudyFilter`, masonry of `AlbumCard`s, empty state), `AlbumPageView` (breadcrumb, header, "View the project"
+  only when the work is visible, sticky `AlbumSubnav` with a sliding underline, videos, photos, previous/next
+  album, back to gallery), `PhotoGrid` + `Lightbox` (arrows, Esc, swipe, focus trap and return, counter, caption,
+  next photo fetched ahead, grows out of the thumbnail), `MediaImage`, `Breadcrumb`, `CaseStudyMediaLinks`.
+- Filters live in the URL (`?type=`, `?event=`, `?zone=` for Zone 1); the canonical stays on the plain path. The pages
+  therefore render per request, like Zone 1 Our Works.
+- Section IDs (`z1/z2/z3.gallery.*`) are in each zone's `galleryPage.ts`; copy is in `src/content/gallery-copy.ts`.
+- SEO: titles and descriptions as specified; album titles are "<album>: Photos and Videos"; BreadcrumbList JSON-LD;
+  an empty gallery is noindex. Sitemap: the index plus every visible album, never no-consent, hidden samples or fixtures.
+- Case studies (all three zones) show "View the full gallery" and "Read their testimonial" when an album or
+  testimonial with that workSlug exists and is visible.
+- Checks: typecheck, ESLint and the 567-test unit suite pass. Looked at the pages with the dev fixtures on
+  (dev server on a copy of the project, port 3200) at 1440 and 390: fixed a portrait video frame that was wider than
+  its player and the arch card's badge position. The thorough tests are in Part 5.

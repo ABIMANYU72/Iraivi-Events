@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CaseStudyMediaLinks } from "@/components/gallery/CaseStudyMediaLinks";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Gallery } from "@/components/ui/Gallery";
 import { Heading } from "@/components/ui/Heading";
@@ -107,6 +108,7 @@ export default async function WeddingsCaseStudyPage({ params }: PageProps) {
         <Heading level={2}>{t(detail.outcomeHeading)}</Heading>
         <p>{t(study.outcome)}</p>
       </Section>
+      <CaseStudyMediaLinks zone="weddings" study={study} />
       {images.length > 0 ? (
         <Section variant="sandal" labelledBy="gallery-heading">
           <Heading level={2} id="gallery-heading">
