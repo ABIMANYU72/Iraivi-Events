@@ -5,6 +5,21 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed (navigation, call to action and enquiry form)
+
+- Navbar and mobile menu in every zone: Home, About, Services, Projects (the `/ourworks` route), Blog, FAQs,
+  then `Call us` and `Send an Enquiry` (the zone's `/contactus#enquiry`). The Contact link and the WhatsApp
+  button are gone from the bar (the floating WhatsApp button and the mobile call bar stay). Zones 2 and 3 add
+  a golden `Back to Iraivi Events` button before `Call us`. The bar turns into the hamburger below 1100px
+  (Zone 1) or 1200px (Zones 2 and 3). New tokens: `--color-gold-light`, `--color-gold`, `--color-gold-deep`.
+- Heroes in all three zones have no buttons.
+- The enquiry form is on the three Contact pages only. Every other page ends with one shared
+  `CtaBanner` above the footer (`Book a Free Enquiry Call`, copy in `src/content/<zone>/shared-cta.ts`). The
+  "Plan this", "Plan this ceremony" and "Ask about this arrangement" buttons link to the Contact page with
+  query parameters, which the form checks against allowed values before filling fields.
+- Removed `Zone1Cta`, `MilestoneCta`, `WeddingsCta`, `PrefillButton`, `lib/enquiryPrefill` and the content
+  strings that only they used.
+
 ### Changed
 
 - All page and section copy in Zones 1, 2 and 3 now matches `docs/Content.md`, with that file's section IDs

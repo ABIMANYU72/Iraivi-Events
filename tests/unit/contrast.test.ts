@@ -34,6 +34,10 @@ const pairs: Array<[string, keyof typeof colors, keyof typeof colors]> = [
   ["on-primary on primary", "onPrimary", "primary"],
   ["on-secondary on secondary", "onSecondary", "secondary"],
   ["primary on background", "primary", "background"],
+  ["on-primary on primary-dark", "onPrimary", "primaryDark"],
+  // Golden "Back to Iraivi Events" button: deep maroon on the light and mid gold stops
+  ["primary-dark on gold-light", "primaryDark", "goldLight"],
+  ["primary-dark on gold", "primaryDark", "gold"],
 ];
 
 describe.each([
@@ -87,5 +91,60 @@ describe("tokens.css", () => {
     ] as Array<[string, string]>) {
       expect(css.toLowerCase()).toContain(`--${token}: ${hex.toLowerCase()}`);
     }
+  });
+});
+
+describe("golden Back button", () => {
+  /** Colour `t` (0 to 1) of the way from one hex colour to another, mixed in sRGB like CSS. */
+  function mix(from: string, to: string, t: number): string {
+    const channel = (i: number) =>
+      Math.round(
+        parseInt(from.slice(i, i + 2), 16) * (1 - t) + parseInt(to.slice(i, i + 2), 16) * t,
+      )
+        .toString(16)
+        .padStart(2, "0");
+    return `#${channel(1)}${channel(3)}${channel(5)}`;
+  }
+
+  const css = readFileSync(
+    path.join(process.cwd(), "src/components/ui/GoldButton.module.css"),
+    "utf8",
+  );
+
+  it("defines the three golds in tokens.css and theme.ts with the same values", () => {
+    const tokens = readFileSync(path.join(process.cwd(), "src/styles/tokens.css"), "utf8");
+    expect(tokens).toMatch(/--color-gold-light:\s*#e8c66a/i);
+    expect(tokens).toMatch(/--color-gold:\s*#c9962b/i);
+    expect(tokens).toMatch(/--color-gold-deep:\s*#a8761a/i);
+    expect(colors.goldLight).toBe("#E8C66A");
+    expect(colors.gold).toBe("#C9962B");
+    expect(colors.goldDeep).toBe("#A8761A");
+  });
+
+  it("builds its gradient from the tokens, with the deep stop at the bottom edge", () => {
+    expect(css).toMatch(/var\(--color-gold-light\) 0%/);
+    expect(css).toMatch(/var\(--color-gold\) 60%/);
+    expect(css).toMatch(/var\(--color-gold-deep\) 100%/);
+    expect(css).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
+  });
+
+  it("keeps the label at 4.5:1 or better across the band the text sits in", () => {
+    // The label spans roughly 30% to 70% of the height. The gradient reaches gold-deep only at
+    // 100%, so at 70% it is a quarter of the way from gold (60%) to gold-deep.
+    const atBottomOfText = mix(colors.gold, colors.goldDeep, (70 - 60) / 40);
+    expect(contrast(colors.primaryDark, colors.goldLight)).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(colors.primaryDark, colors.gold)).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(colors.primaryDark, atBottomOfText)).toBeGreaterThanOrEqual(4.5);
+  });
+});
+
+describe("shared CTA banner", () => {
+  it("keeps ivory text on the maroon box and maroon text on the button at 4.5:1", () => {
+    expect(contrast(colors.onPrimary, colors.primary)).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(colors.onPrimary, colors.primaryDark)).toBeGreaterThanOrEqual(4.5);
+    // Resting button: maroon on ivory. Hover and focus: dark maroon on the gold gradient.
+    expect(contrast(colors.primary, colors.onPrimary)).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(colors.primaryDark, colors.goldLight)).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(colors.primaryDark, colors.gold)).toBeGreaterThanOrEqual(4.5);
   });
 });

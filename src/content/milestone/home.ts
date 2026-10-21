@@ -86,6 +86,8 @@ export const milestoneWhyUs = {
 export const milestoneCeremonies = [
   {
     id: "shashtiapthapoorthi",
+    /** Short id used in ?ceremony= on the Contact page */
+    queryId: "60th",
     title: en("Shashtiapthapoorthi"),
     tag: en("60th wedding ceremony"),
     text: ceremonyText,
@@ -94,6 +96,8 @@ export const milestoneCeremonies = [
   },
   {
     id: "bheema-ratha-shanthi",
+    /** Short id used in ?ceremony= on the Contact page */
+    queryId: "70th",
     title: en("Bheema Ratha Shanthi"),
     tag: en("70th wedding ceremony"),
     text: ceremonyText,
@@ -101,6 +105,8 @@ export const milestoneCeremonies = [
   },
   {
     id: "sadabishekam",
+    /** Short id used in ?ceremony= on the Contact page */
+    queryId: "80th",
     title: en("Sadabishekam"),
     tag: en("80th wedding ceremony"),
     text: ceremonyText,
@@ -195,9 +201,6 @@ export const milestoneHome = {
     subline: en(
       "Shashtiapthapoorthi and Sadabishekam ceremonies arranged with care, tradition and respect for elders and family customs.",
     ),
-    callLabel: en("Call Now"),
-    whatsappLabel: en("WhatsApp us"),
-    enquiryLabel: en("Share your details"),
     reassurance: [
       en("Arranged around your family's customs"),
       en("Stay and meals for your guests"),
@@ -228,14 +231,5 @@ export const milestoneHome = {
   faqTeaser: {
     heading: en("Common questions"),
     linkLabel: en("See all FAQs"),
-  },
-  contact: {
-    heading: en("Contact Us"),
-    text: en(
-      "Reach out to us to start planning your special Shashtiapthapoorthi or Sadabishekam today. Let's bring your vision to life with beauty and tradition.",
-    ),
-    lead: en("There is no obligation. Share what you know, and we will help with the rest."),
-    source: "milestone-home",
-    image: { file: "contact.webp", alt: en("Traditional ceremony") },
   },
 } as const;

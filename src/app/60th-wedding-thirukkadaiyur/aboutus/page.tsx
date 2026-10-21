@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { AboutArchHero } from "@/components/milestone/AboutArchHero";
 import { CeremonyMedallions } from "@/components/milestone/CeremonyMedallions";
-import { MilestoneCta } from "@/components/milestone/MilestoneCta";
 import { StatsBand } from "@/components/milestone/StatsBand";
 import { StoryStack } from "@/components/milestone/StoryStack";
 import { ValueRow } from "@/components/milestone/ValueRow";
@@ -109,13 +108,6 @@ export default function MilestoneAboutPage() {
           href={otherServices.href}
         />
       ) : null}
-
-      <MilestoneCta
-        section="z2.about.cta"
-        heading={t(about.cta.heading)}
-        text={t(about.cta.text)}
-        source={about.cta.source}
-      />
     </>
   );
 }

@@ -54,9 +54,4 @@ export const services = {
     right: en("Choose Weddings if you are planning an engagement, wedding or reception."),
     footer: en("Not sure? Call or WhatsApp us and we will guide you."),
   },
-  cta: {
-    heading: en("Not sure which one fits?"),
-    text: en("Tell us about your occasion and we will guide you."),
-    source: "main-services",
-  },
 } as const;

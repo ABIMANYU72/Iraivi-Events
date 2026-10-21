@@ -1,12 +1,9 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { ArrangementOptions } from "@/components/milestone/ArrangementOptions";
 import { fillSummary, PackageSelector } from "@/components/milestone/PackageSelector";
-import { milestoneEnquiry } from "@/content/milestone/enquiry";
 import { getPricingLine } from "@/lib/pricing";
-import { t } from "@/lib/utils";
 
 const props = {
   guests: [
@@ -26,8 +23,6 @@ const props = {
   pricingLine: "Price shared on call",
   buttonLabel: "Ask about this arrangement",
   footnote: "Exact inclusions are confirmed in your personalised plan.",
-  messagePrefix: "I would like to ask about this arrangement:",
-  fallbackEventType: "Not sure yet",
 };
 
 describe("fillSummary()", () => {
@@ -89,51 +84,21 @@ describe("PackageSelector", () => {
     expect(screen.queryByText("Pooja arrangement")).not.toBeInTheDocument();
   });
 
-  it("prefills the enquiry form with guest count and message", async () => {
+  it("links to the Contact page with the selection in the query, checked there", async () => {
     const user = userEvent.setup();
-    render(
-      <>
-        <div id="enquiry">
-          <EnquiryForm
-            eventTypeOptions={milestoneEnquiry.eventTypeOptions.map((o) => t(o))}
-            source="milestone-home"
-            showGuestCount
-            copy={milestoneEnquiry.copy}
-          />
-        </div>
-        <PackageSelector {...props} />
-      </>,
+    render(<PackageSelector {...props} />);
+    const ask = screen.getByRole("link", { name: "Ask about this arrangement" });
+    expect(ask).toHaveAttribute(
+      "href",
+      "/60th-wedding-thirukkadaiyur/contactus?guests=g50&kaalam=oru&service=basic#enquiry",
     );
     await user.click(screen.getByRole("radio", { name: "100 Guests" }));
     await user.click(screen.getByRole("radio", { name: "Irandu Kaalam" }));
-    await user.click(screen.getByRole("button", { name: "Ask about this arrangement" }));
-
-    await waitFor(() => expect(screen.getByLabelText("Number of guests")).toHaveValue("50 to 100"));
-    expect(screen.getByLabelText("Your Message")).toHaveValue(
-      "I would like to ask about this arrangement: 100 Guests · Irandu Kaalam · Basic",
+    await user.click(screen.getByRole("radio", { name: "Premium" }));
+    expect(screen.getByRole("link", { name: "Ask about this arrangement" })).toHaveAttribute(
+      "href",
+      "/60th-wedding-thirukkadaiyur/contactus?guests=g100&kaalam=irandu&service=premium#enquiry",
     );
-    expect(screen.getByLabelText("Ceremony")).toHaveValue("Not sure yet");
-  });
-
-  it("does not overwrite a ceremony the visitor already chose", async () => {
-    const user = userEvent.setup();
-    render(
-      <>
-        <div id="enquiry">
-          <EnquiryForm
-            eventTypeOptions={milestoneEnquiry.eventTypeOptions.map((o) => t(o))}
-            source="milestone-home"
-            showGuestCount
-            copy={milestoneEnquiry.copy}
-          />
-        </div>
-        <PackageSelector {...props} />
-      </>,
-    );
-    await user.selectOptions(screen.getByLabelText("Ceremony"), "80th wedding (Sadabishekam)");
-    await user.click(screen.getByRole("button", { name: "Ask about this arrangement" }));
-    await waitFor(() => expect(screen.getByLabelText("Number of guests")).toHaveValue("Up to 50"));
-    expect(screen.getByLabelText("Ceremony")).toHaveValue("80th wedding (Sadabishekam)");
   });
 });
 

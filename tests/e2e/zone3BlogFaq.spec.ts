@@ -42,7 +42,7 @@ test.describe("zone 3 blog", () => {
       await expect(cta).toContainText("Ready to plan? Call +91 99628 40408 or send an enquiry.");
       await expect(cta.getByRole("link", { name: "send an enquiry" })).toHaveAttribute(
         "href",
-        "/weddings#enquiry",
+        "/weddings/contactus#enquiry",
       );
     });
   }
@@ -101,9 +101,13 @@ test.describe("zone 3 faqs", () => {
     );
   });
 
-  test("the bottom CTA uses the FAQ copy", async ({ page }) => {
+  test("the page ends with the shared CTA", async ({ page }) => {
     await page.goto("/weddings/faqs");
-    await expect(page.getByRole("heading", { name: "Still have a question?" })).toBeVisible();
-    await expect(page.getByText("Call or message us and we will help.")).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Dreaming of your wedding day? Ask us anything." }),
+    ).toBeVisible();
+    await expect(
+      page.getByText("A rough idea is enough. We will help you with the rest."),
+    ).toBeVisible();
   });
 });

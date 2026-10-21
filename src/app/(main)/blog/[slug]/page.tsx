@@ -9,6 +9,7 @@ import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
 import { PostSidebarToc } from "@/components/zone1/PostSidebarToc";
 import { features } from "@/config/features";
+import { enquiryHref } from "@/config/navigation";
 import { blogContent } from "@/content/main/blog";
 import { formatPostDate, getAllPosts, getPostBySlug, getRelatedPosts } from "@/lib/blog";
 import { extractHeadings } from "@/lib/headings";
@@ -17,7 +18,6 @@ import { buildBreadcrumbJsonLd } from "@/lib/jsonld/breadcrumb";
 import { toPostCard } from "@/lib/postCards";
 import { buildMetadata } from "@/lib/seo";
 import { t } from "@/lib/utils";
-import { zoneHref } from "@/lib/zoneHref";
 import styles from "./post.module.css";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -89,7 +89,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             <article className={styles.prose}>
               <PostMdx source={post.content} />
             </article>
-            <PostEndBand enquiryHref={zoneHref("main", "#enquiry")} rich />
+            <PostEndBand enquiryHref={enquiryHref("main")} rich />
           </div>
         </div>
       </Section>

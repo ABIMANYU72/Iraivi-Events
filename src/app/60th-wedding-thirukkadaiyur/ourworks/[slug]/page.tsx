@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { MilestoneCta } from "@/components/milestone/MilestoneCta";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Gallery } from "@/components/ui/Gallery";
 import { Heading } from "@/components/ui/Heading";
@@ -106,12 +105,6 @@ export default async function MilestoneCaseStudyPage({ params }: PageProps) {
           />
         </Section>
       ) : null}
-      <MilestoneCta
-        section="z2.works.cta"
-        heading={t(milestoneWorks.cta.heading)}
-        text={t(milestoneWorks.cta.text)}
-        source={milestoneWorks.cta.source}
-      />
     </>
   );
 }

@@ -5,11 +5,10 @@ const base = "/60th-wedding-thirukkadaiyur";
 const targets = [
   { label: "Home", path: base, h1: /60th, 70th & 80th wedding ceremonies at Thirukkadaiyur/ },
   { label: "Services", path: `${base}/services`, h1: /^Our Services$/ },
-  { label: "Our Works", path: `${base}/ourworks`, h1: /^Our Gallery$/ },
-  { label: "About Us", path: `${base}/aboutus`, h1: /^About Iraivi Events$/ },
+  { label: "Projects", path: `${base}/ourworks`, h1: /^Our Gallery$/ },
+  { label: "About", path: `${base}/aboutus`, h1: /^About Iraivi Events$/ },
   { label: "Blog", path: `${base}/blog`, h1: /^Blog$/ },
   { label: "FAQs", path: `${base}/faqs`, h1: /^Frequently Asked Questions$/ },
-  { label: "Contact", path: `${base}/contactus`, h1: /^Contact Us$/ },
 ];
 
 async function nav(page: Page, isMobile: boolean) {

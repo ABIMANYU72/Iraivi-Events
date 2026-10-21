@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { GopuramSkyline } from "@/components/graphics/GopuramSkyline";
-import { MilestoneCta } from "@/components/milestone/MilestoneCta";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PageHero } from "@/components/sections/PageHero";
 import { DEVOTIONAL_ICONS } from "@/components/zone1/FaqCategoryNav";
@@ -57,12 +56,6 @@ export default function MilestoneFaqsPage() {
         groups={groups}
         icons={DEVOTIONAL_ICONS}
         variant="ivory"
-      />
-      <MilestoneCta
-        section="z2.faqs.cta"
-        heading={t(faqPage.cta.heading)}
-        text={t(faqPage.cta.text)}
-        source={faqPage.cta.source}
       />
     </>
   );

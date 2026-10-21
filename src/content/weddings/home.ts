@@ -102,9 +102,6 @@ export const weddingsHome = {
     subline: en(
       "From the first conversation to the last guest's farewell, we coordinate the arrangements so both families can enjoy every moment.",
     ),
-    callLabel: en("Call Now"),
-    whatsappLabel: en("WhatsApp us"),
-    enquiryLabel: en("Plan your wedding"),
     highlights: [
       en("One point of contact"),
       en("Traditional and contemporary styles"),
@@ -184,11 +181,5 @@ export const weddingsHome = {
   faqTeaser: {
     heading: en("Common questions"),
     linkLabel: en("See all FAQs"),
-  },
-  cta: {
-    heading: en("Let us help you plan your wedding"),
-    text: en("Call, WhatsApp or send your details. We will get back to you."),
-    lead: en("Share what you know. We will help you with the rest."),
-    source: "weddings-home",
   },
 } as const;

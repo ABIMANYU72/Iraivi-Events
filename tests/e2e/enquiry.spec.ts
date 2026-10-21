@@ -55,9 +55,11 @@ test.describe("enquiry form", () => {
     await expect(page.getByRole("heading", { name: "Thank you." })).toHaveCount(0);
   });
 
-  test("home page form works from the CTA band", async ({ page }) => {
+  test("the home page CTA leads to the Contact page form, which works", async ({ page }) => {
     await useFreshIp(page);
     await page.goto("/");
+    await page.getByRole("link", { name: "Book a Free Enquiry Call" }).click();
+    await expect(page).toHaveURL(/\/contactus#enquiry$/);
     await fillEnquiry(page, { name: "Home Tester", phone: "9962840408", eventType: "Wedding" });
     await page.getByRole("button", { name: "Send enquiry" }).click();
     await expect(page.getByRole("heading", { name: "Thank you." })).toBeVisible();

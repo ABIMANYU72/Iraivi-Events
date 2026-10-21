@@ -3,7 +3,13 @@ import { describe, expect, it, vi } from "vitest";
 import { Footer } from "@/components/layout/Footer";
 import { StatsStrip } from "@/components/ui/StatsStrip";
 import { MILESTONE_BASE } from "@/config/milestone";
-import { backLinks, getNavItems, isBlogEnabled } from "@/config/navigation";
+import {
+  backLinks,
+  enquiryHref,
+  getNavbarItems,
+  getNavItems,
+  isBlogEnabled,
+} from "@/config/navigation";
 import { gallery } from "@/content/milestone/gallery";
 import { buildMetadata } from "@/lib/seo";
 import { getManifestImage } from "@/lib/milestoneImages";
@@ -33,12 +39,12 @@ describe("zoneHref()", () => {
 });
 
 describe("milestone navigation", () => {
-  it("lists the seven items with the zone base path", () => {
+  it("lists the seven footer links with the zone base path", () => {
     const items = getNavItems("milestone", { ENABLE_BLOG: true });
     expect(items.map((i) => i.label)).toEqual([
       "Home",
       "Services",
-      "Our Works",
+      "Projects",
       "About Us",
       "Blog",
       "FAQs",
@@ -46,6 +52,27 @@ describe("milestone navigation", () => {
     ]);
     expect(items[0]?.href).toBe("/60th-wedding-thirukkadaiyur");
     expect(items[6]?.href).toBe("/60th-wedding-thirukkadaiyur/contactus");
+  });
+
+  it("orders the navbar Home, About, Services, Projects, Blog, FAQs under the zone path", () => {
+    const items = getNavbarItems("milestone", { ENABLE_BLOG: true });
+    expect(items.map((i) => i.label)).toEqual([
+      "Home",
+      "About",
+      "Services",
+      "Projects",
+      "Blog",
+      "FAQs",
+    ]);
+    expect(items.map((i) => i.href)).toEqual([
+      "/60th-wedding-thirukkadaiyur",
+      "/60th-wedding-thirukkadaiyur/aboutus",
+      "/60th-wedding-thirukkadaiyur/services",
+      "/60th-wedding-thirukkadaiyur/ourworks",
+      "/60th-wedding-thirukkadaiyur/blog",
+      "/60th-wedding-thirukkadaiyur/faqs",
+    ]);
+    expect(enquiryHref("milestone")).toBe("/60th-wedding-thirukkadaiyur/contactus#enquiry");
   });
 
   it("hides Blog when the global flag is off", () => {
@@ -68,8 +95,6 @@ describe("milestone navigation", () => {
 
 describe("Footer", () => {
   const base = {
-    tagline: "Thirukkadaiyur Wedding Planner",
-    note: "Note",
     quickLinksHeading: "Quick Links",
     contactHeading: "Contact Us",
     quickLinks: [{ label: "Home", href: "/60th-wedding-thirukkadaiyur" }],
@@ -101,6 +126,30 @@ describe("Footer", () => {
     expect(screen.getByText("© 2026 Iraivi Events. All Rights Reserved.")).toBeInTheDocument();
     expect(screen.queryByText(/9:00 AM/)).not.toBeInTheDocument();
     expect(screen.getByText("159-A, Pattamangala Street")).toBeInTheDocument();
+  });
+
+  it("puts the zone logo before the wordmark and shows no text under it", () => {
+    render(
+      <Footer
+        {...base}
+        zoneLogo={{
+          src: "/images/logos/Milestone_Wedding_Logo.webp",
+          alt: "Iraivi Events milestone wedding logo",
+          href: "/60th-wedding-thirukkadaiyur",
+          label: "Iraivi Events 60th wedding home",
+        }}
+        backLink={{ label: "Back to Iraivi Events", href: "/" }}
+      />,
+    );
+    const brand = screen.getByRole("link", { name: "Iraivi Events 60th wedding home" });
+    expect(brand).toHaveAttribute("href", "/60th-wedding-thirukkadaiyur");
+    expect(brand.querySelector("img")).toHaveAttribute(
+      "alt",
+      "Iraivi Events milestone wedding logo",
+    );
+    expect(brand).toHaveTextContent("Iraivi Events");
+    expect(screen.queryByText(/start planning/i)).not.toBeInTheDocument();
+    expect(screen.queryByText("Thirukkadaiyur Wedding Planner")).not.toBeInTheDocument();
   });
 
   it("keeps the default copyright and hours when not overridden", () => {

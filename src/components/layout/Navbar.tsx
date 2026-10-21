@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { Button } from "@/components/ui/Button";
+import { GoldButton } from "@/components/ui/GoldButton";
 import { Logo } from "@/components/ui/Logo";
 import type { ZoneLogo } from "@/components/ui/ZoneLogoMark";
 import type { NavItem } from "@/config/navigation";
@@ -15,9 +15,12 @@ export type NavbarProps = {
   menuCloseLabel: string;
   callLabel: string;
   callHref: string;
-  whatsappLabel: string;
+  /** "Send an Enquiry": the zone's Contact page, at the form */
+  enquiryLabel: string;
+  enquiryHref: string;
+  /** Not shown in the navbar; the mobile sticky bar reads it */
   whatsappHref: string;
-  /** "Back to Iraivi Events" and similar, shown beside the nav */
+  /** "Back to Iraivi Events": a golden button before "Call us" (Zones 2 and 3) */
   backLink?: NavItem;
   /** Zone cards at the bottom of the mobile menu, with their heading */
   zoneHeading?: string;
@@ -29,22 +32,18 @@ export type NavbarProps = {
 };
 
 export function Navbar(props: NavbarProps) {
-  const { items, navLabel, callLabel, callHref, whatsappLabel, whatsappHref } = props;
+  const { items, navLabel, callLabel, callHref, enquiryLabel, enquiryHref, backLink } = props;
   return (
-    <HeaderShell>
+    <HeaderShell wide={Boolean(backLink)}>
       <Logo coin={props.coinLogo} zoneLogo={props.zoneLogo} />
       <NavLinks items={items} label={navLabel} />
-      {props.backLink ? (
-        <Link className={styles.back} href={props.backLink.href}>
-          {props.backLink.label}
-        </Link>
-      ) : null}
       <div className={styles.cta}>
-        <Button href={callHref} variant="primary">
+        {backLink ? <GoldButton label={backLink.label} href={backLink.href} /> : null}
+        <Button href={callHref} variant="primary" data-cta="call">
           {callLabel}
         </Button>
-        <Button href={whatsappHref} variant="whatsapp">
-          {whatsappLabel}
+        <Button href={enquiryHref} variant="secondary" data-cta="send-enquiry">
+          {enquiryLabel}
         </Button>
       </div>
       <MobileMenu
@@ -54,9 +53,9 @@ export function Navbar(props: NavbarProps) {
         navLabel={navLabel}
         callLabel={callLabel}
         callHref={callHref}
-        whatsappLabel={whatsappLabel}
-        whatsappHref={whatsappHref}
-        backLink={props.backLink}
+        enquiryLabel={enquiryLabel}
+        enquiryHref={enquiryHref}
+        backLink={backLink}
         zoneHeading={props.zoneHeading}
         zoneLinks={props.zoneLinks}
         zoneLogo={props.zoneLogo}

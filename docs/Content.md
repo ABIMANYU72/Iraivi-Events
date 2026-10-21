@@ -24,7 +24,11 @@ This file is the single source of truth for **all page and section copy**. It ex
 
 ### 1.1 Navigation labels
 
-Home · Services · Our Works · About Us · Blog · FAQs · Contact. Back link in zone navbars: `Back to Iraivi Events`.
+Navbar and mobile menu, in this order in every zone: `Home` · `About` · `Services` · `Projects` · `Blog` · `FAQs`, then two buttons on the right: `Call us` (tel: link, the current look) and `Send an Enquiry` (the zone's `/contactus#enquiry`, gold outline with maroon text). `Projects` is only the label of the existing `/ourworks` route. `Blog` is hidden when `ENABLE_BLOG` is false. There is no `Contact` link and no WhatsApp button in the navbar (the floating WhatsApp button and the mobile call bar stay).
+
+Zones 2 and 3 add a golden, glossy button `Back to Iraivi Events` (links to `/`) at the start of the right-hand group, before `Call us`. In the mobile menu the order is the links, then `Send an Enquiry` (primary), `Call us` (secondary), and in Zones 2 and 3 a full-width golden `Back to Iraivi Events` at the bottom. The bar turns into the hamburger below 1100px (Zone 1) or 1200px (Zones 2 and 3).
+
+The footer Quick links keep `Contact` and use the same labels, with `Projects` instead of `Our Works`.
 
 ### 1.2 Buttons and microcopy
 
@@ -32,7 +36,7 @@ Home · Services · Our Works · About Us · Blog · FAQs · Contact. Back link 
 | -------------------- | ------------------------------------------- |
 | call                 | `Call us` (header), `Call Now` (hero)       |
 | whatsapp             | `WhatsApp us`                               |
-| enquire              | `Send an enquiry`                           |
+| enquire              | `Send an Enquiry` (header)                  |
 | learnMore            | `Learn more`                                |
 | viewAll              | `View all`                                  |
 | skip                 | `Skip to main content`                      |
@@ -85,6 +89,16 @@ Columns: Brand (the zone logo, large, before the `Iraivi Events` wordmark on one
 
 Labels `Your name`, `Phone number`, `Type of celebration`, `Preferred date (optional)`, `Number of guests`, `Venue`, `Services you are interested in`, `Message (optional)`. Consent `I agree to be contacted about my enquiry.` Button `Send enquiry`. Helper under phone: `We will only use this to reply to you.` Helper under message: `Tell us anything that matters to your family, such as customs, elders' needs or travel.` Validation and error strings as in Zone 1 pack §7.9.
 
+The enquiry form appears only on the three Contact pages (`/contactus`, `/60th-wedding-thirukkadaiyur/contactus`, `/weddings/contactus`), in a section with the id `enquiry`. The "Plan this" and "Ask about this arrangement" buttons link there with query parameters (`ceremony`, `event`, `guests`, `kaalam`, `service`); the form checks each value against its allowed list before filling the field. The form's `source` values do not change.
+
+### 1.10 Shared call to action (every page except Contact)
+
+One banner above the footer on every page of a zone, except that zone's Contact page. A large rounded maroon box with a gold border, a faint lotus watermark and gold sparkles; centred heading, one line and one button `Book a Free Enquiry Call` that links to the zone's `/contactus#enquiry`.
+
+- **`z1.shared.cta`** Heading `Got a question? Let's talk about your celebration.` · Sub `Tell us what you have in mind and we will guide you. No obligation.`
+- **`z2.shared.cta`** Heading `Planning your parents' ceremony? Ask us anything.` · Sub `Share your date, guests and traditions, and we will send a personalised plan.`
+- **`z3.shared.cta`** Heading `Dreaming of your wedding day? Ask us anything.` · Sub `A rough idea is enough. We will help you with the rest.`
+
 ---
 
 ## 2. ZONE 1: Main site (`/`)
@@ -98,7 +112,7 @@ Labels `Your name`, `Phone number`, `Type of celebration`, `Preferred date (opti
 - Eyebrow: `Event management in Mayiladuthurai & Thirukkadaiyur` (KEEP)
 - H1: `Celebrations planned with care, devotion and attention to every detail` (KEEP)
 - Sub: `From milestone wedding ceremonies to family weddings, Iraivi Events takes care of the planning so your family can be present in every moment.` (KEEP)
-- Buttons: `Call +91 99628 40408` · `WhatsApp us` · `Send an enquiry`
+- No buttons in the hero (the call to action is in the navbar and the shared banner above the footer)
 - Reassurance chips (KEEP): `One point of contact` · `Planned around your family's traditions` · `Easy to reach by call or WhatsApp`
 
 **`z1.home.promise`** (NEW, slim strip under hero, four short phrases)
@@ -133,7 +147,7 @@ Labels `Your name`, `Phone number`, `Type of celebration`, `Preferred date (opti
 
 **`z1.home.faq`** (KEEP) Heading `Common questions`, 4 featured FAQs, link `See all FAQs`.
 
-**`z1.home.cta`** (KEEP) Heading `Let us help you plan your celebration`, text `Call, WhatsApp or send an enquiry. We will get back to you.` NEW side line next to form: `Prefer to talk? Call +91 99628 40408. We are happy to answer questions before you decide anything.`
+The home page has no enquiry form. Its closing call to action is the shared banner (§1.10).
 
 ### 2.2 Services `/services`
 
@@ -151,7 +165,7 @@ Labels `Your name`, `Phone number`, `Type of celebration`, `Preferred date (opti
 - Right: `Choose Weddings if you are planning an engagement, wedding or reception.`
 - Footer line: `Not sure? Call or WhatsApp us and we will guide you.`
 
-**`z1.services.process`** (KEEP) ProcessSteps. **`z1.services.cta`** (KEEP) `Not sure which one fits?`
+**`z1.services.process`** (KEEP) ProcessSteps.
 
 ### 2.3 Our Works `/ourworks`
 
@@ -176,7 +190,6 @@ Labels `Your name`, `Phone number`, `Type of celebration`, `Preferred date (opti
   `We will answer your calls and messages.` · `We will tell you what is included before you commit.` · `We will plan around your customs and your priest.` · `We will be with you on the day.` `[CONFIRM]`
   **`z1.about.team`** hidden (empty) `[OWNER]`. Placeholder card when filled: photo, name, role, one line.
   **`z1.about.area`** (KEEP) `Where we work`.
-  **`z1.about.cta`** (KEEP).
 
 ### 2.5 Contact `/contactus`
 
@@ -199,7 +212,6 @@ Labels `Your name`, `Phone number`, `Type of celebration`, `Preferred date (opti
 - `q-visit`: Q `Can we visit your office before booking?` A `Yes. Please call us first so that we can be available to meet you.` `[CONFIRM]`
 - `q-language`: Q `Which languages do you speak?` A `We speak Tamil and English. Tell us which you are more comfortable with.` `[CONFIRM]`
 - `q-small`: Q `Do you plan small, family-only celebrations?` A `Yes. Tell us about your plans and we will suggest what suits you.` `[CONFIRM]`
-  **`z1.faqs.cta`** (KEEP).
 
 ### 2.8 Privacy Policy `/privacy-policy`
 
@@ -220,7 +232,7 @@ Copy rule: the live-site wording is kept wherever it exists. New sections reuse 
 - Eyebrow `Thirukkadaiyur Wedding Planner` (KEEP)
 - H1 `60th, 70th & 80th wedding ceremonies at Thirukkadaiyur` (KEEP)
 - Sub (KEEP) `Shashtiapthapoorthi and Sadabishekam ceremonies arranged with care, tradition and respect for elders and family customs.`
-- Buttons `Call Now` · `WhatsApp us` · `Share your details`
+- No buttons in the hero (the diya glow and the rating badge stay)
 - Badge (flag) `Google 4.8 ★`
 - NEW three-line reassurance under buttons: `Arranged around your family's customs` · `Stay and meals for your guests` · `Plan from anywhere by call or WhatsApp`
 
@@ -266,7 +278,7 @@ Copy rule: the live-site wording is kept wherever it exists. New sections reuse 
 
 **`z2.home.faq`** (KEEP) `Common questions` + 4 featured + link.
 
-**`z2.home.contact`** (KEEP) Heading `Contact Us`, text, form `Send Message`, phone and address block. NEW closing line above the form: `There is no obligation. Share what you know, and we will help with the rest.`
+The home page has no enquiry form. Its closing call to action is the shared banner (§1.10).
 
 ### 3.2 Services `/60th-wedding-thirukkadaiyur/services`
 
@@ -277,7 +289,7 @@ Copy rule: the live-site wording is kept wherever it exists. New sections reuse 
 - Name, tag (`60th wedding ceremony` etc.), text KEEP.
 - `What your plan covers`: `Venue options` · `Rituals` · `All arrangements` (KEEP).
 - NEW line: `Your family's customs and your priest's guidance shape the ceremony. We arrange around them.`
-- Button `Plan this ceremony` (prefills the form).
+- Button `Plan this ceremony` (links to the Contact page with `?ceremony=60th`, `70th` or `80th`, which prefills the ceremony).
 - NEW small note on the 70th only: `[CONFIRM]` `Bheema Ratha Shanthi` naming and spelling with your priest.
 
 **`z2.services.care`** (NEW, "Before, during and after" three-column band; generic, no ritual detail)
@@ -295,7 +307,7 @@ Copy rule: the live-site wording is kept wherever it exists. New sections reuse 
 
 **`z2.services.options`** (KEEP) PackageSelector + footnote.
 **`z2.services.gallery-cards`** (KEEP) `What our arrangements look like` with Basic and Premium cards.
-**`z2.services.process`** (KEEP). **`z2.services.faq`** (KEEP teaser). **`z2.services.cta`** (KEEP) `Not sure which ceremony or arrangement fits?`
+**`z2.services.process`** (KEEP). **`z2.services.faq`** (KEEP teaser).
 
 ### 3.3 Our Works
 
@@ -306,7 +318,6 @@ Copy rule: the live-site wording is kept wherever it exists. New sections reuse 
 - Premium: `Seen in our Premium service ceremonies: decoration, mandapam, homam, abhishekam, music and portraits.`
   **`z2.works.families`** (KEEP) `Families' experiences` with the four testimonials.
   **`z2.works.stories`** (KEEP, hidden until real case studies exist) `Ceremony stories` `[OWNER]`.
-  **`z2.works.cta`** (KEEP).
 
 ### 3.4 About
 
@@ -315,7 +326,7 @@ Copy rule: the live-site wording is kept wherever it exists. New sections reuse 
 **`z2.about.ceremonies`** (KEEP) `Our ceremonies` with links.
 **`z2.about.values`** (NEW, four small cards for this zone)
 `Respect` / `For the couple being honoured and for your family's customs.` · `Comfort` / `For elders and guests, from seating to meals.` · `Clarity` / `You know the plan and the cost before you decide.` · `Presence` / `We are with you through the ceremony.`
-**`z2.about.why`** (KEEP). **`z2.about.stats`** (flag). **`z2.about.backlink`** (KEEP). **`z2.about.cta`** (KEEP).
+**`z2.about.why`** (KEEP). **`z2.about.stats`** (flag). **`z2.about.backlink`** (KEEP).
 
 ### 3.5 Contact
 
@@ -344,7 +355,7 @@ Copy rule: pack wording kept; new sections use general planning language only. N
 
 **`z3.home.hero`**
 
-- Eyebrow `Weddings by Iraivi Events` · H1 `Your wedding, planned with warmth and attention to every detail` · Sub (KEEP) · Buttons `Call Now` · `WhatsApp us` · `Plan your wedding`
+- Eyebrow `Weddings by Iraivi Events` · H1 `Your wedding, planned with warmth and attention to every detail` · Sub (KEEP) · No buttons in the hero
 - Chips (KEEP) `One point of contact` · `Traditional and contemporary styles` · `Easy to reach by call or WhatsApp`
 
 **`z3.home.stages`** (KEEP) `Every stage of your celebration`: Engagement, Wedding, Reception cards with `Plan this` and `Details`.
@@ -372,7 +383,7 @@ Copy rule: pack wording kept; new sections use general planning language only. N
 
 **`z3.home.why`** (KEEP) `Why families choose us`, four items.
 **`z3.home.works`** (KEEP). **`z3.home.testimonials`** (hidden). **`z3.home.faq`** (KEEP). **`z3.home.other`** (KEEP) `Planning a 60th, 70th or 80th wedding ceremony?`
-**`z3.home.cta`** (KEEP) form with guest count, venue status and services. NEW lead line: `Share what you know. We will help you with the rest.`
+The home page has no enquiry form. Its closing call to action is the shared banner (§1.10).
 
 ### 4.2 Services
 
@@ -388,7 +399,7 @@ Copy rule: pack wording kept; new sections use general planning language only. N
 - Heading: `Looking after your guests`
 - Text: `Guests travelling in need a clear welcome, a place to rest and simple directions. We help you plan these so that your families can enjoy the celebration.`
 - Chips: `Welcome` · `Rooms` · `Directions` · `Meals` · `Farewell`
-  **`z3.services.process`** (KEEP). **`z3.services.cta`** (KEEP).
+  **`z3.services.process`** (KEEP).
 
 ### 4.3 Our Works
 
@@ -397,7 +408,6 @@ Copy rule: pack wording kept; new sections use general planning language only. N
 
 - Heading: `What you can expect from us`
 - Items: `A clear plan` · `A single coordinator` · `Regular updates` · `Calm on the day`
-  **`z3.works.cta`** (KEEP).
 
 ### 4.4 About
 
@@ -408,7 +418,7 @@ Copy rule: pack wording kept; new sections use general planning language only. N
 
 - Heading: `From our parents' ceremonies to your wedding`
 - Text: `We are known for milestone wedding ceremonies. Families who trusted us with their parents' celebration are often the ones who ask us to plan the next one. We bring that same patience and care to every wedding.` `[CONFIRM]`
-  **`z3.about.team`** hidden `[OWNER]`. **`z3.about.area`** (KEEP). **`z3.about.other`** (KEEP). **`z3.about.cta`** (KEEP).
+  **`z3.about.team`** hidden `[OWNER]`. **`z3.about.area`** (KEEP). **`z3.about.other`** (KEEP).
 
 ### 4.5 Contact
 

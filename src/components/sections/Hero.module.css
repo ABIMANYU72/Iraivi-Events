@@ -61,13 +61,8 @@
 }
 .subline {
   max-width: 38rem;
+  margin-bottom: var(--space-8);
   font-size: 1.125rem;
-}
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  margin-block: var(--space-6);
 }
 .highlights {
   display: grid;
@@ -87,10 +82,11 @@
   color: var(--color-accent-text);
 }
 @media (min-width: 40rem) {
+  /* A wrapping row: a single non-wrapping row was wider than the text column and squeezed the arch */
   .highlights {
-    grid-auto-flow: column;
-    grid-auto-columns: max-content;
-    gap: var(--space-6);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
   }
 }
 

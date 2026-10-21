@@ -11,7 +11,9 @@ test.describe("zone 3 our works", () => {
       page.getByText(/These are sample entries that show how each celebration/),
     ).toBeVisible();
     await expect(page.getByRole("heading", { name: "Photo gallery" })).toHaveCount(0);
-    await expect(page.getByRole("heading", { name: "Planning a wedding?" })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Dreaming of your wedding day? Ask us anything." }),
+    ).toBeVisible();
   });
 
   test("shows only wedding case studies, not the milestone samples", async ({ page }) => {

@@ -19,7 +19,7 @@ const PAGES: Array<{ path: string; sections: string[] }> = [
       "z3.home.works",
       "z3.home.faq",
       "z3.home.other",
-      "z3.home.cta",
+      "z3.shared.cta",
     ],
   },
   {
@@ -31,12 +31,12 @@ const PAGES: Array<{ path: string; sections: string[] }> = [
       "z3.services.customs",
       "z3.services.guests",
       "z3.services.process",
-      "z3.services.cta",
+      "z3.shared.cta",
     ],
   },
   {
     path: `${base}/ourworks`,
-    sections: ["z3.works.hero", "z3.works.grid", "z3.works.expect", "z3.works.cta"],
+    sections: ["z3.works.hero", "z3.works.grid", "z3.works.expect", "z3.shared.cta"],
   },
   {
     path: `${base}/aboutus`,
@@ -47,7 +47,7 @@ const PAGES: Array<{ path: string; sections: string[] }> = [
       "z3.about.family",
       "z3.about.area",
       "z3.about.other",
-      "z3.about.cta",
+      "z3.shared.cta",
     ],
   },
   {
@@ -61,7 +61,7 @@ const PAGES: Array<{ path: string; sections: string[] }> = [
     ],
   },
   { path: `${base}/blog`, sections: ["z3.blog.hero", "z3.blog.featured", "z3.blog.list"] },
-  { path: `${base}/faqs`, sections: ["z3.faqs.hero", "z3.faqs.groups", "z3.faqs.cta"] },
+  { path: `${base}/faqs`, sections: ["z3.faqs.hero", "z3.faqs.groups", "z3.shared.cta"] },
 ];
 
 const TEAL = "rgb(20, 87, 92)";
@@ -186,7 +186,7 @@ test.describe("Zone 3 home", () => {
     page,
   }) => {
     await useFreshIp(page);
-    await page.goto(base);
+    await page.goto(`${base}/contactus`);
     const chip = page.getByRole("checkbox", { name: "Catering" });
     await chip.check();
     await expect(chip).toBeChecked();

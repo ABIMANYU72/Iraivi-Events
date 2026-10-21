@@ -87,7 +87,7 @@ test.describe("zone 2 our works", () => {
     await expect(page.getByText("Mr. & Mrs. Govidharajulu")).toBeVisible();
     await expect(page.getByRole("heading", { name: "Ceremony stories" })).toHaveCount(0);
     await expect(
-      page.getByRole("heading", { name: "Planning a ceremony for your parents?" }),
+      page.getByRole("heading", { name: "Planning your parents' ceremony? Ask us anything." }),
     ).toBeVisible();
   });
 

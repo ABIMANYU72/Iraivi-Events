@@ -18,9 +18,6 @@ export const home = {
     subline: en(
       "From milestone wedding ceremonies to family weddings, Iraivi Events takes care of the planning so your family can be present in every moment.",
     ),
-    callLabel: en("Call +91 99628 40408"),
-    whatsappLabel: en("WhatsApp us"),
-    enquiryLabel: en("Send an enquiry"),
     highlights: [
       en("One point of contact"),
       en("Planned around your family's traditions"),
@@ -185,13 +182,5 @@ export const home = {
     heading: en("Common questions"),
     linkLabel: en("See all FAQs"),
     href: "/faqs",
-  },
-  cta: {
-    heading: en("Let us help you plan your celebration"),
-    text: en("Call, WhatsApp or send an enquiry. We will get back to you."),
-    sideNote: en(
-      "Prefer to talk? Call +91 99628 40408. We are happy to answer questions before you decide anything.",
-    ),
-    source: "main-home",
   },
 } as const;

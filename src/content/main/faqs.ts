@@ -18,11 +18,6 @@ export const faqPage = {
   },
   title: en("Frequently Asked Questions"),
   intro: en("Quick answers to common questions. Cannot find yours? Call or WhatsApp us."),
-  cta: {
-    heading: en("Still have a question?"),
-    text: en("We are happy to help."),
-    source: "main-faqs",
-  },
 } as const;
 
 export const faqCategories: Array<{ id: FaqCategoryId; label: LocalizedString }> = [

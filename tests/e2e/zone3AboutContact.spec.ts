@@ -32,7 +32,7 @@ test.describe("zone 3 about", () => {
       "/60th-wedding-thirukkadaiyur",
     );
     await expect(
-      page.getByRole("heading", { name: "Let us talk about your wedding" }),
+      page.getByRole("heading", { name: "Dreaming of your wedding day? Ask us anything." }),
     ).toBeVisible();
   });
 });

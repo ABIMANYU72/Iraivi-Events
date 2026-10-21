@@ -1,16 +1,27 @@
 import type { ReactNode } from "react";
+import { CtaBanner } from "@/components/layout/CtaBanner";
+import { CtaBannerGate } from "@/components/layout/CtaBannerGate";
+import { LotusLine } from "@/components/graphics/LotusLine";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { telHref, whatsappHref } from "@/config/contact";
 import { getCrossZone } from "@/config/crossZone";
 import { milestone } from "@/config/milestone";
-import { backLinks, getNavItems } from "@/config/navigation";
+import {
+  backLinks,
+  enquiryHref,
+  contactHref,
+  getNavbarItems,
+  getNavItems,
+} from "@/config/navigation";
 import { layoutContent } from "@/content/main/layout";
 import { milestoneLayout } from "@/content/milestone/layout";
+import { sharedCta } from "@/content/milestone/shared-cta";
 import { t } from "@/lib/utils";
 
 /** Zone 2 (Milestone Weddings). Same palette as Zone 1; only the chrome and content differ. */
 export default function MilestoneLayout({ children }: { children: ReactNode }) {
   const items = getNavItems("milestone");
+  const navbarItems = getNavbarItems("milestone");
   const footer = milestoneLayout.footer;
   const waHref = whatsappHref(milestone.whatsappMessage);
   const cross = getCrossZone("milestone");
@@ -31,19 +42,32 @@ export default function MilestoneLayout({ children }: { children: ReactNode }) {
         backToTopLabel={t(layoutContent.backToTop)}
         announcement={t(milestoneLayout.announcement)}
         navbar={{
-          items,
+          items: navbarItems,
           navLabel: t(layoutContent.navLabel),
           menuOpenLabel: t(layoutContent.menuOpen),
           menuCloseLabel: t(layoutContent.menuClose),
           callLabel: t(layoutContent.callButton),
           callHref: telHref,
-          whatsappLabel: t(layoutContent.whatsappButton),
+          enquiryLabel: t(layoutContent.enquiryButton),
+          enquiryHref: enquiryHref("milestone"),
           whatsappHref: waHref,
           zoneHeading: t(cross.footerHeading),
           zoneLinks: cross.links.map((link) => ({ label: t(link.label), href: link.href })),
           backLink,
           zoneLogo,
         }}
+        cta={
+          <CtaBannerGate hideOnPath={contactHref("milestone")}>
+            <CtaBanner
+              section={sharedCta.section}
+              heading={t(sharedCta.heading)}
+              text={t(sharedCta.text)}
+              buttonLabel={t(sharedCta.button)}
+              href={enquiryHref("milestone")}
+              decoration={<LotusLine />}
+            />
+          </CtaBannerGate>
+        }
         footer={{
           zoneLogo,
           quickLinksHeading: t(footer.quickLinksHeading),

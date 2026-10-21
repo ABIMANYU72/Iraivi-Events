@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { ConfettiBurst } from "@/components/graphics/ConfettiBurst";
 import { DiyaGlow } from "@/components/graphics/DiyaGlow";
@@ -9,11 +10,20 @@ import { Button } from "@/components/ui/Button";
 import { Heading } from "@/components/ui/Heading";
 import { contact, telHref, whatsappHref } from "@/config/contact";
 import { enquiryContent as defaultCopy, MESSAGE_MAX_LENGTH } from "@/content/main/enquiry";
-import { ENQUIRY_PREFILL_EVENT, type EnquiryPrefill } from "@/lib/enquiryPrefill";
+import type { EnquiryPrefill, EnquiryQueryOptions } from "@/lib/enquiryQuery";
 import type { LocalizedString } from "@/lib/utils";
 import { cx, t } from "@/lib/utils";
 import { collectFieldErrors, enquirySchema, type EnquiryField } from "@/lib/validators";
 import styles from "./EnquiryForm.module.css";
+
+/**
+ * Reads the address query on the client only. It draws nothing, so the server HTML is the same
+ * with or without it, and the Contact page can still be built as a static page.
+ */
+const EnquiryQueryPrefill = dynamic(
+  () => import("./EnquiryQueryPrefill").then((module) => module.EnquiryQueryPrefill),
+  { ssr: false },
+);
 
 export type EnquiryFormProps = {
   eventTypeOptions: string[];
@@ -26,8 +36,11 @@ export type EnquiryFormProps = {
   showVenueStatus?: boolean;
   /** Adds the "Services you are interested in" checkbox group (Zone 3) */
   showServiceInterest?: boolean;
-  /** Initial values; the form also listens for prefill requests from other components */
-  prefill?: EnquiryPrefill;
+  /**
+   * Contact pages: the query parameters this form reads to prefill itself (for example
+   * ?ceremony=60th&guests=g50). Only the listed ids are accepted.
+   */
+  queryOptions?: EnquiryQueryOptions;
   /** Zone-specific wording; anything omitted falls back to the shared copy */
   copy?: EnquiryCopyOverrides;
 };
@@ -82,11 +95,9 @@ function readForm(form: HTMLFormElement, source: string, extra: ExtraFields) {
 
 /** Writes prefill values into the form's fields; unknown select options are ignored. */
 function applyPrefill(form: HTMLFormElement, values: EnquiryPrefill): void {
-  const only = values.onlyIfEmpty ?? [];
-  const set = (name: "eventType" | "guestCount" | "venueStatus" | "message", value?: string) => {
+  const set = (name: "eventType" | "guestCount" | "message", value?: string) => {
     const element = form.elements.namedItem(name);
     if (!value || !element) return;
-    if (only.includes(name) && "value" in element && element.value) return;
     if (element instanceof HTMLSelectElement) {
       if (Array.from(element.options).some((option) => option.value === value)) {
         element.value = value;
@@ -97,14 +108,7 @@ function applyPrefill(form: HTMLFormElement, values: EnquiryPrefill): void {
   };
   set("eventType", values.eventType);
   set("guestCount", values.guestCount);
-  set("venueStatus", values.venueStatus);
   set("message", values.message);
-  if (values.serviceInterest) {
-    const boxes = form.querySelectorAll<HTMLInputElement>('input[name="serviceInterest"]');
-    boxes.forEach((box) => {
-      if (values.serviceInterest?.includes(box.value)) box.checked = true;
-    });
-  }
 }
 
 export function EnquiryForm({
@@ -114,7 +118,7 @@ export function EnquiryForm({
   showGuestCount = false,
   showVenueStatus = false,
   showServiceInterest = false,
-  prefill,
+  queryOptions,
   copy: overrides,
 }: EnquiryFormProps) {
   const copy = {
@@ -136,17 +140,6 @@ export function EnquiryForm({
   const id = (field: string) => `${uid}-${field}`;
   const errorId = (field: EnquiryField) => `${uid}-${field}-error`;
   const sending = status === "sending";
-
-  // Other components (for example the arrangement selector) can ask this form to fill fields
-  useEffect(() => {
-    const apply = (values: EnquiryPrefill) => {
-      if (formRef.current) applyPrefill(formRef.current, values);
-    };
-    apply(prefill ?? {});
-    const listener = (event: Event) => apply((event as CustomEvent<EnquiryPrefill>).detail ?? {});
-    window.addEventListener(ENQUIRY_PREFILL_EVENT, listener);
-    return () => window.removeEventListener(ENQUIRY_PREFILL_EVENT, listener);
-  }, [prefill]);
 
   // The form is replaced by the thank-you state, so move focus there for keyboard and screen reader users
   useEffect(() => {
@@ -273,6 +266,14 @@ export function EnquiryForm({
   return (
     <div ref={cardRef} data-state="visible" className={cx(styles.card, "theme-default")}>
       <form ref={formRef} onSubmit={onSubmit} noValidate className={styles.form}>
+        {queryOptions ? (
+          <EnquiryQueryPrefill
+            options={queryOptions}
+            onPrefill={(values) => {
+              if (formRef.current) applyPrefill(formRef.current, values);
+            }}
+          />
+        ) : null}
         <div className={styles.field}>
           <input
             id={id("name")}

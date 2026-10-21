@@ -2,7 +2,7 @@
 
 import { useId, useState, type CSSProperties } from "react";
 import { Button } from "@/components/ui/Button";
-import { requestEnquiryPrefill } from "@/lib/enquiryPrefill";
+import { enquiryQueryHref } from "@/lib/enquiryQuery";
 import styles from "./PackageSelector.module.css";
 
 export type SelectorOption = { id: string; label: string; guestCount?: string };
@@ -24,10 +24,6 @@ type PackageSelectorProps = {
   /** Optional inclusion lists keyed by service option id; rendered only when present */
   inclusions?: Record<string, string[]>;
   inclusionsHeading?: string;
-  /** Text put at the start of the prefilled message */
-  messagePrefix: string;
-  /** Value to select in the enquiry form when the visitor has not chosen a ceremony yet */
-  fallbackEventType: string;
   /** The Services page gives the selector more room */
   wide?: boolean;
 };
@@ -101,14 +97,12 @@ export function PackageSelector(props: PackageSelectorProps) {
   });
   const inclusionList = props.inclusions?.[serviceId] ?? [];
 
-  function onAsk() {
-    requestEnquiryPrefill({
-      eventType: props.fallbackEventType,
-      onlyIfEmpty: ["eventType"],
-      guestCount: guest?.guestCount,
-      message: `${props.messagePrefix} ${summary}`,
-    });
-  }
+  // The Contact page reads these ids, checks them against its own lists and fills the form
+  const askHref = enquiryQueryHref("milestone", {
+    guests: guestId,
+    kaalam: kaalamId,
+    service: serviceId,
+  });
 
   return (
     <div className={styles.selector} data-wide={props.wide ? "true" : "false"}>
@@ -171,7 +165,7 @@ export function PackageSelector(props: PackageSelectorProps) {
               </ul>
             </div>
           ) : null}
-          <Button onClick={onAsk}>{props.buttonLabel}</Button>
+          <Button href={askHref}>{props.buttonLabel}</Button>
           <p className={styles.footnote}>{props.footnote}</p>
         </div>
       </div>

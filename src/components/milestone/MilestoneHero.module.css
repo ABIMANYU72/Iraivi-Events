@@ -45,17 +45,13 @@
 }
 .subline {
   max-width: 38rem;
+  margin-bottom: var(--space-4);
   font-size: 1.125rem;
 }
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3);
-  margin-block: var(--space-6);
-}
+/* The lit diya sits on its own row between the words and the rating badge */
 .diya {
-  margin-left: var(--space-2);
+  display: block;
+  margin-block: 0 var(--space-4);
 }
 .rating {
   display: inline-block;
@@ -137,12 +133,6 @@
 /* Phones: the photo fills the hero under a maroon wash and the words turn ivory */
 @media (max-width: 63.99rem) {
   .hero {
-    --btn-primary-bg: var(--color-on-primary);
-    --btn-primary-fg: var(--color-primary);
-    --btn-primary-hover-bg: var(--color-surface);
-    --btn-primary-hover-fg: var(--color-primary-dark);
-    --btn-secondary-fg: var(--color-on-primary);
-    --btn-secondary-hover-bg: var(--color-primary-dark);
     --focus-color: var(--color-on-primary);
     color: var(--color-on-primary);
     background: var(--color-primary-dark);

@@ -49,9 +49,4 @@ export const weddingsServices = {
     ),
     chips: [en("Welcome"), en("Rooms"), en("Directions"), en("Meals"), en("Farewell")],
   },
-  cta: {
-    heading: en("Not sure what you need?"),
-    text: en("Tell us about your plans and we will suggest how we can help."),
-    source: "weddings-services",
-  },
 } as const;

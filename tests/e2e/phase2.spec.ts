@@ -14,7 +14,7 @@ const PAGES: Array<{ path: string; sections: string[] }> = [
       "z1.home.cares",
       "z1.home.works",
       "z1.home.faq",
-      "z1.home.cta",
+      "z1.shared.cta",
     ],
   },
   {
@@ -24,7 +24,7 @@ const PAGES: Array<{ path: string; sections: string[] }> = [
       "z1.services.cards",
       "z1.services.compare",
       "z1.services.process",
-      "z1.services.cta",
+      "z1.shared.cta",
     ],
   },
   {
@@ -44,7 +44,7 @@ const PAGES: Array<{ path: string; sections: string[] }> = [
       "z1.about.values",
       "z1.about.promise",
       "z1.about.area",
-      "z1.about.cta",
+      "z1.shared.cta",
     ],
   },
   {
@@ -52,7 +52,7 @@ const PAGES: Array<{ path: string; sections: string[] }> = [
     sections: ["z1.contact.hero", "z1.contact.quick", "z1.contact.form", "z1.contact.map"],
   },
   { path: "/blog", sections: ["z1.blog.hero", "z1.blog.featured", "z1.blog.list"] },
-  { path: "/faqs", sections: ["z1.faqs.hero", "z1.faqs.groups", "z1.faqs.cta"] },
+  { path: "/faqs", sections: ["z1.faqs.hero", "z1.faqs.groups", "z1.shared.cta"] },
 ];
 
 async function layoutShift(page: Page): Promise<number> {
@@ -103,6 +103,9 @@ test.describe("Zone 1 pages (Phase 2)", () => {
         hidden: document.querySelectorAll('main [data-state="hidden"]').length,
         looping: document.getAnimations().filter((animation) => {
           const timing = animation.effect?.getComputedTiming();
+          const target = (animation.effect as KeyframeEffect | null)?.target;
+          // The Zone 1 logo coin cross-fades by design, a 2 second hold per face
+          if (target?.closest?.("[data-paused]")) return false;
           return timing?.iterations === Infinity && animation.playState === "running";
         }).length,
       }));

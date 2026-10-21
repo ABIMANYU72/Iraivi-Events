@@ -4,7 +4,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { milestoneEnquiry } from "@/content/milestone/enquiry";
 import { buildEnquiryEmail } from "@/lib/mailer";
-import { requestEnquiryPrefill } from "@/lib/enquiryPrefill";
 import { collectFieldErrors, enquirySchema } from "@/lib/validators";
 import { t } from "@/lib/utils";
 
@@ -51,13 +50,12 @@ describe("guestCount in the shared schema", () => {
 });
 
 describe("EnquiryForm in Zone 2 mode", () => {
-  function renderZone2(prefill?: { eventType?: string; guestCount?: string; message?: string }) {
+  function renderZone2() {
     return render(
       <EnquiryForm
         eventTypeOptions={options}
         source="milestone-home"
         showGuestCount
-        prefill={prefill}
         copy={milestoneEnquiry.copy}
       />,
     );
@@ -95,30 +93,5 @@ describe("EnquiryForm in Zone 2 mode", () => {
     expect(
       screen.getByText("We have received your details and will get back to you soon."),
     ).toBeInTheDocument();
-  });
-
-  it("applies the initial prefill prop", () => {
-    renderZone2({
-      eventType: "Not sure yet",
-      guestCount: "Up to 50",
-      message: "Hello there",
-    });
-    expect(screen.getByLabelText("Ceremony")).toHaveValue("Not sure yet");
-    expect(screen.getByLabelText("Number of guests")).toHaveValue("Up to 50");
-    expect(screen.getByLabelText("Your Message")).toHaveValue("Hello there");
-  });
-
-  it("fills fields when another component requests a prefill, ignoring unknown options", async () => {
-    renderZone2();
-    requestEnquiryPrefill({
-      guestCount: "More than 100",
-      message: "Arrangement: 100 Guests",
-      eventType: "Not a real option",
-    });
-    await waitFor(() =>
-      expect(screen.getByLabelText("Number of guests")).toHaveValue("More than 100"),
-    );
-    expect(screen.getByLabelText("Your Message")).toHaveValue("Arrangement: 100 Guests");
-    expect(screen.getByLabelText("Ceremony")).toHaveValue("");
   });
 });

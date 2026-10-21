@@ -84,8 +84,6 @@ describe("Zone 2 home parts", () => {
         summaryTemplate="{guests} · {kaalam} · {service}"
         buttonLabel="Ask"
         footnote="Footnote"
-        messagePrefix="Prefix"
-        fallbackEventType="Not sure yet"
         wide
       />,
     );
@@ -435,6 +433,7 @@ describe("Phase 3 acceptance: section IDs and reduced motion", () => {
     const source = [
       ...files(path.join(root, "src", "app", "60th-wedding-thirukkadaiyur"), /\.tsx$/),
       ...files(path.join(root, "src", "components"), /\.tsx$/),
+      ...files(path.join(root, "src", "content", "milestone"), /\.ts$/),
     ]
       .map((file) => readFileSync(file, "utf8"))
       .join("\n");

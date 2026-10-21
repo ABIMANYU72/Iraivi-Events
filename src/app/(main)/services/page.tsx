@@ -4,9 +4,6 @@ import { PageHero } from "@/components/sections/PageHero";
 import { ZoneCards } from "@/components/sections/ZoneCards";
 import { ComparePanel } from "@/components/zone1/ComparePanel";
 import { ProcessStepper } from "@/components/zone1/ProcessStepper";
-import { Zone1Cta } from "@/components/zone1/Zone1Cta";
-import { telHref, whatsappHref } from "@/config/contact";
-import { enquiryContent } from "@/content/main/enquiry";
 import { home } from "@/content/main/home";
 import { services } from "@/content/main/services";
 import { buildBreadcrumbJsonLd } from "@/lib/jsonld/breadcrumb";
@@ -73,19 +70,6 @@ export default function ServicesPage() {
         heading={t(home.process.heading)}
         variant="sandal"
         steps={home.process.steps.map((step) => ({ title: t(step.title), text: t(step.text) }))}
-      />
-      <Zone1Cta
-        section="z1.services.cta"
-        layout="centered"
-        heading={t(services.cta.heading)}
-        text={t(services.cta.text)}
-        source={services.cta.source}
-        eventTypeOptions={enquiryContent.eventTypeOptions.map((option) => t(option))}
-        actions={[
-          { label: t(home.hero.callLabel), href: telHref, variant: "primary" },
-          { label: t(home.hero.whatsappLabel), href: whatsappHref(), variant: "whatsapp" },
-        ]}
-        edge="sandal"
       />
     </>
   );

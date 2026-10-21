@@ -5,7 +5,6 @@ import { AboutArchHero } from "@/components/weddings/AboutArchHero";
 import { FamilyBand } from "@/components/weddings/FamilyBand";
 import { StoryPull } from "@/components/weddings/StoryPull";
 import { ValuePills } from "@/components/weddings/ValuePills";
-import { WeddingsCta } from "@/components/weddings/WeddingsCta";
 import { AreaBand } from "@/components/zone1/AreaBand";
 import { TeamGrid } from "@/components/zone1/TeamGrid";
 import { getCrossZone } from "@/config/crossZone";
@@ -86,12 +85,6 @@ export default function WeddingsAboutPage() {
           href={otherServices.href}
         />
       ) : null}
-      <WeddingsCta
-        section="z3.about.cta"
-        heading={t(about.cta.heading)}
-        text={t(about.cta.text)}
-        source={about.cta.source}
-      />
     </>
   );
 }

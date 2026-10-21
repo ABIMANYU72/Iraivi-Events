@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+import { enquiryQueryHref } from "@/lib/enquiryQuery";
 import { WeddingStageCards } from "@/components/weddings/WeddingStageCards";
 import { WeddingsHero } from "@/components/weddings/WeddingsHero";
 import { OtherServicesBlock } from "@/components/sections/OtherServicesBlock";
@@ -12,9 +13,6 @@ const heroProps = {
   eyebrow: "Weddings by Iraivi Events",
   title: "Title",
   subline: "Sub",
-  call: { label: "Call Now", href: "tel:+919962840408" },
-  whatsapp: { label: "WhatsApp us", href: "https://wa.me/919962840408" },
-  enquiry: { label: "Plan your wedding", href: "#enquiry" },
   highlights: ["A", "B", "C"],
 };
 
@@ -40,7 +38,7 @@ describe("WeddingStageCards", () => {
     id: s.id,
     title: s.title.en,
     text: s.text.en,
-    eventType: s.eventType.en,
+    planHref: enquiryQueryHref("weddings", { event: s.id }),
     detailsHref: `/weddings/services#${s.id}`,
     media: { alt: s.title.en },
   }));
@@ -55,15 +53,19 @@ describe("WeddingStageCards", () => {
         cards={cards}
       />,
     );
-    expect(screen.getAllByRole("button", { name: "Plan this" })).toHaveLength(3);
-    const links = screen.getAllByRole("link");
-    expect(links.map((l) => l.getAttribute("href"))).toEqual([
+    const plan = screen.getAllByRole("link", { name: "Plan this" });
+    expect(plan.map((l) => l.getAttribute("href"))).toEqual([
+      "/weddings/contactus?event=engagement#enquiry",
+      "/weddings/contactus?event=wedding#enquiry",
+      "/weddings/contactus?event=reception#enquiry",
+    ]);
+    const details = screen.getAllByRole("link", { name: /Details/ });
+    expect(details.map((l) => l.getAttribute("href"))).toEqual([
       "/weddings/services#engagement",
       "/weddings/services#wedding",
       "/weddings/services#reception",
     ]);
-    expect(links[1]?.textContent).toContain("Details");
-    expect(links[1]?.textContent).toContain("Wedding");
+    expect(details[1]?.textContent).toContain("Wedding");
   });
 
   it("hides when there are no cards", () => {

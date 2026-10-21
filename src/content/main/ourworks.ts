@@ -21,6 +21,8 @@ export const ourWorks = {
     "These are sample entries that show how each celebration is presented. Real case studies are added as we publish them.",
   ),
   emptyState: en("Our recent work is being added. Call or WhatsApp us to see examples."),
+  emptyCallLabel: en("Call +91 99628 40408"),
+  emptyWhatsappLabel: en("WhatsApp us"),
   readStory: en("Read the story"),
   processNote: en(
     "Every celebration we show here began with a simple conversation. Yours can too.",
@@ -39,10 +41,5 @@ export const ourWorks = {
       next: en("Next image"),
     },
     backLabel: en("Back to Our Works"),
-    cta: {
-      heading: en("Planning something similar?"),
-      text: en("Tell us about your celebration and we will help you plan it."),
-      source: "main-ourworks",
-    },
   },
 } as const;

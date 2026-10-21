@@ -20,11 +20,6 @@ export const weddingsFaqPage = {
   },
   title: en("Frequently Asked Questions"),
   intro: en("Quick answers to common questions. Cannot find yours? Call or WhatsApp us."),
-  cta: {
-    heading: en("Still have a question?"),
-    text: en("Call or message us and we will help."),
-    source: "weddings-faqs",
-  },
 } as const;
 
 export const weddingsFaqCategories: Array<{

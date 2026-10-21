@@ -5,9 +5,9 @@ import { RingsInterlock } from "@/components/graphics/RingsInterlock";
 import { SceneMandapam } from "@/components/graphics/SceneMandapam";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionHeader } from "@/components/sections/SectionHeader";
+import { Button } from "@/components/ui/Button";
 import { Heading } from "@/components/ui/Heading";
 import { MediaSlot } from "@/components/ui/MediaSlot";
-import { PrefillButton } from "@/components/ui/PrefillButton";
 import { Section, type SectionVariant } from "@/components/ui/Section";
 import { VisuallyHidden } from "@/components/ui/VisuallyHidden";
 import type { MediaSlot as MediaSlotData } from "@/content/media";
@@ -17,8 +17,8 @@ export type StageCardData = {
   id: string;
   title: string;
   text: string;
-  /** Value to select in the enquiry form's celebration type */
-  eventType: string;
+  /** The Contact page at the form, with this stage chosen (see enquiryQueryHref) */
+  planHref: string;
   detailsHref: string;
   media: MediaSlotData;
 };
@@ -101,11 +101,9 @@ export function WeddingStageCards({
               <Heading level={3}>{card.title}</Heading>
               <p>{card.text}</p>
               <div className={styles.actions}>
-                <PrefillButton
-                  label={planLabel}
-                  prefill={{ eventType: card.eventType }}
-                  className={styles.plan}
-                />
+                <Button href={card.planHref} className={styles.plan}>
+                  {planLabel}
+                </Button>
                 <Link href={card.detailsHref} className={styles.link}>
                   {detailsLabel}
                   <VisuallyHidden>{` ${card.title}`}</VisuallyHidden>

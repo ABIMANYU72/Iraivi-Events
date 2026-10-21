@@ -17,6 +17,14 @@ import { contact, telHref, whatsappHref } from "@/config/contact";
 import { MILESTONE_BASE, milestone } from "@/config/milestone";
 import { milestoneContactPage as page } from "@/content/milestone/contact";
 import { milestoneEnquiry } from "@/content/milestone/enquiry";
+import { milestoneCeremonies } from "@/content/milestone/home";
+import {
+  guestOptions,
+  kaalamOptions,
+  packageCopy,
+  serviceLevels,
+} from "@/content/milestone/packages";
+import type { EnquiryQueryOptions } from "@/lib/enquiryQuery";
 import { buildMilestoneBreadcrumb } from "@/lib/jsonld/milestoneBreadcrumb";
 import { buildMilestoneLocalBusinessJsonLd } from "@/lib/jsonld/milestoneBusiness";
 import { buildMetadata } from "@/lib/seo";
@@ -29,7 +37,24 @@ export const metadata: Metadata = buildMetadata({
   path: `${MILESTONE_BASE}/contactus`,
 });
 
+/** What the address query may prefill: the ceremony links and the arrangement selector's choices. */
+function buildQueryOptions(): EnquiryQueryOptions {
+  const eventTypes = milestoneEnquiry.eventTypeOptions;
+  const fallback = eventTypes[eventTypes.length - 1];
+  return {
+    eventTypes: Object.fromEntries(milestoneCeremonies.map((c) => [c.queryId, t(c.eventType)])),
+    guests: Object.fromEntries(
+      guestOptions.map((o) => [o.id, { guestCount: o.guestCount, label: t(o.label) }]),
+    ),
+    kaalam: Object.fromEntries(kaalamOptions.map((o) => [o.id, t(o.label)])),
+    services: Object.fromEntries(serviceLevels.map((o) => [o.id, t(o.label)])),
+    message: { prefix: t(packageCopy.messagePrefix), summaryTemplate: packageCopy.summaryTemplate },
+    fallbackEventType: fallback ? t(fallback) : undefined,
+  };
+}
+
 export default function MilestoneContactPage() {
+  const queryOptions = buildQueryOptions();
   const cards = page.cards;
 
   return (
@@ -118,7 +143,12 @@ export default function MilestoneContactPage() {
         ]}
       />
 
-      <Section variant="ivory" labelledBy="contact-form-heading" dataSection="z2.contact.form">
+      <Section
+        variant="ivory"
+        id="enquiry"
+        labelledBy="contact-form-heading"
+        dataSection="z2.contact.form"
+      >
         <SectionHeader id="contact-form-heading" ornament heading={t(page.form.heading)} />
         <FormSplit
           helper={t(page.form.helper)}
@@ -127,6 +157,7 @@ export default function MilestoneContactPage() {
               eventTypeOptions={milestoneEnquiry.eventTypeOptions.map((option) => t(option))}
               source={page.form.source}
               showGuestCount
+              queryOptions={queryOptions}
               copy={milestoneEnquiry.copy}
             />
           }

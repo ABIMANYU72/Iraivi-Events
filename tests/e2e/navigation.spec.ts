@@ -3,11 +3,10 @@ import { expect, test, type Page } from "@playwright/test";
 const navTargets = [
   { label: "Home", path: "/", h1: /Celebrations planned with care/ },
   { label: "Services", path: "/services", h1: /Our Services/ },
-  { label: "Our Works", path: "/ourworks", h1: /Our Works/ },
-  { label: "About Us", path: "/aboutus", h1: /About Iraivi Events/ },
+  { label: "Projects", path: "/ourworks", h1: /Our Works/ },
+  { label: "About", path: "/aboutus", h1: /About Iraivi Events/ },
   { label: "Blog", path: "/blog", h1: /^Blog$/ },
   { label: "FAQs", path: "/faqs", h1: /Frequently Asked Questions/ },
-  { label: "Contact", path: "/contactus", h1: /Contact Iraivi Events/ },
 ];
 
 async function openNav(page: Page, isMobile: boolean) {

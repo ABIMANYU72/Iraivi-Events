@@ -112,9 +112,4 @@ export const milestoneWorks = {
     ),
   },
   storiesHeading: en("Ceremony stories"),
-  cta: {
-    heading: en("Planning a ceremony for your parents?"),
-    text: en("Tell us the date, guests and traditions, and we will send a personalised plan."),
-    source: "milestone-ourworks",
-  },
 } as const;

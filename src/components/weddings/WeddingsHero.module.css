@@ -40,13 +40,8 @@
 }
 .subline {
   max-width: 38rem;
+  margin-bottom: var(--space-8);
   font-size: 1.125rem;
-}
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  margin-block: var(--space-6);
 }
 .highlights {
   display: flex;

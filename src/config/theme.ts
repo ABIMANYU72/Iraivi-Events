@@ -16,6 +16,10 @@ export const colors = {
   whatsapp: "#25D366",
   border: "#E3D3B5",
   onPrimary: "#FFF9EE",
+  /** The three golds of the "Back to Iraivi Events" button gradient */
+  goldLight: "#E8C66A",
+  gold: "#C9962B",
+  goldDeep: "#A8761A",
   /** Falls back to primary (maroon) outside Zone 3 */
   secondary: "#7A1F2B",
   onSecondary: "#FFF9EE",

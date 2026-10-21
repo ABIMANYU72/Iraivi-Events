@@ -8,7 +8,7 @@ import { PostEndBand, PostLead, PostMdx } from "@/components/sections/PostParts"
 import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
 import { PostSidebarToc } from "@/components/zone1/PostSidebarToc";
-import { isBlogEnabled } from "@/config/navigation";
+import { enquiryHref, isBlogEnabled } from "@/config/navigation";
 import { blogContent } from "@/content/main/blog";
 import { milestoneBlog } from "@/content/milestone/blog";
 import { formatPostDate, getAllPosts, getPostBySlug, getRelatedPosts } from "@/lib/blog";
@@ -92,7 +92,7 @@ export default async function MilestoneBlogPostPage({ params }: PageProps) {
             <article className={styles.prose}>
               <PostMdx source={post.content} />
             </article>
-            <PostEndBand enquiryHref={zoneHref("milestone", "#enquiry")} rich diya />
+            <PostEndBand enquiryHref={enquiryHref("milestone")} rich diya />
           </div>
         </div>
       </Section>

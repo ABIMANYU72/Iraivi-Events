@@ -10,9 +10,6 @@ import { ApproachBlock } from "@/components/zone1/ApproachBlock";
 import { HomeWorks } from "@/components/zone1/HomeWorks";
 import { ProcessTimeline } from "@/components/zone1/ProcessTimeline";
 import { QuoteSlider } from "@/components/zone1/QuoteSlider";
-import { Zone1Cta } from "@/components/zone1/Zone1Cta";
-import { telHref, whatsappHref } from "@/config/contact";
-import { enquiryContent } from "@/content/main/enquiry";
 import { faqs } from "@/content/main/faqs";
 import { home } from "@/content/main/home";
 import { layoutContent } from "@/content/main/layout";
@@ -36,7 +33,6 @@ const SCENES: Record<string, ZoneScene> = {
 };
 
 export default function HomePage() {
-  const eventTypeOptions = enquiryContent.eventTypeOptions.map((option) => t(option));
   const works = withScenes(
     getVisibleCaseStudies()
       .slice(0, 3)
@@ -66,9 +62,6 @@ export default function HomePage() {
         eyebrow={t(home.hero.eyebrow)}
         title={t(home.hero.title)}
         subline={t(home.hero.subline)}
-        call={{ label: t(home.hero.callLabel), href: telHref }}
-        whatsapp={{ label: t(home.hero.whatsappLabel), href: whatsappHref() }}
-        enquiry={{ label: t(home.hero.enquiryLabel), href: "#enquiry" }}
         highlights={home.hero.highlights.map((item) => t(item))}
         media={media.hero}
       />
@@ -153,15 +146,6 @@ export default function HomePage() {
         href={home.faqTeaser.href}
         items={featuredFaqs}
         variant={testimonials.length > 0 ? "sandal" : "ivory"}
-      />
-      <Zone1Cta
-        section="z1.home.cta"
-        heading={t(home.cta.heading)}
-        text={t(home.cta.text)}
-        sideNote={t(home.cta.sideNote)}
-        source={home.cta.source}
-        eventTypeOptions={eventTypeOptions}
-        edge={testimonials.length > 0 ? "sandal" : "ivory"}
       />
     </>
   );

@@ -62,9 +62,4 @@ export const weddingsAbout = {
       "We are based in Mayiladuthurai and serve families in and around Mayiladuthurai and Thirukkadaiyur. Planning from another city? Call or WhatsApp us and we will talk it through.",
     ),
   },
-  cta: {
-    heading: en("Let us talk about your wedding"),
-    text: en("Call, WhatsApp or send your details."),
-    source: "weddings-about",
-  },
 } as const;

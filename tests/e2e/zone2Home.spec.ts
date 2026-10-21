@@ -22,20 +22,14 @@ test.describe("zone 2 home", () => {
       "Why Families Trust Us",
       "Planning from another city?",
       "Common questions",
-      "Contact Us",
     ]);
   });
 
-  test("shows hero buttons, rating badge and trust stats", async ({ page }) => {
+  test("has no hero buttons; shows the rating badge and trust stats", async ({ page }) => {
     await page.goto(base);
-    await expect(page.getByRole("link", { name: "Call Now" }).first()).toHaveAttribute(
-      "href",
-      "tel:+919962840408",
-    );
-    await expect(page.getByRole("link", { name: "Share your details" })).toHaveAttribute(
-      "href",
-      "#enquiry",
-    );
+    const hero = page.locator('[data-section="z2.home.hero"]');
+    await expect(hero.getByRole("link")).toHaveCount(0);
+    await expect(hero.getByRole("button")).toHaveCount(0);
     await expect(page.getByText("Google 4.8 ★")).toBeVisible();
     for (const text of ["15+", "250+", "100%"]) {
       // each figure is in the page twice: the counting one and the full value for screen readers
@@ -76,7 +70,7 @@ test.describe("zone 2 home", () => {
     expect(broken).toBe(0);
   });
 
-  test("arrangement selector is keyboard operable, announces and prefills the form", async ({
+  test("arrangement selector is keyboard operable, announces and opens the prefilled form", async ({
     page,
   }) => {
     await useFreshIp(page);
@@ -97,7 +91,10 @@ test.describe("zone 2 home", () => {
     await page.getByRole("radio", { name: "Premium" }).check({ force: true });
     await expect(summary).toHaveText("100 Guests · Irandu Kaalam · Premium");
 
-    await page.getByRole("button", { name: "Ask about this arrangement" }).click();
+    await page.getByRole("link", { name: "Ask about this arrangement" }).click();
+    await expect(page).toHaveURL(
+      new RegExp("/contactus\\?guests=g100&kaalam=irandu&service=premium#enquiry$"),
+    );
     await expect(page.getByLabel("Number of guests")).toHaveValue("50 to 100");
     await expect(page.getByLabel("Your Message")).toHaveValue(
       "I would like to ask about this arrangement: 100 Guests · Irandu Kaalam · Premium",
@@ -109,7 +106,7 @@ test.describe("zone 2 home", () => {
   test("the enquiry form sends guest count; invalid input shows errors", async ({ page }) => {
     await useFreshIp(page);
     const marker = `Zone2${Date.now()}${Math.floor(Math.random() * 1000)}`;
-    await page.goto(base);
+    await page.goto(`${base}/contactus\?`);
 
     await page.getByRole("button", { name: "Send Message" }).click();
     await expect(page.getByText("Please enter your name.")).toBeVisible();
@@ -129,7 +126,7 @@ test.describe("zone 2 home", () => {
     await expect.poll(() => readMails().some((m) => m.text.includes(marker))).toBe(true);
     const mail = readMails().find((m) => m.text.includes(marker));
     expect(mail?.text).toContain("Guests: More than 100");
-    expect(mail?.text).toContain("Source: milestone-home");
+    expect(mail?.text).toContain("Source: milestone-contact");
   });
 
   test("FAQ teaser shows four questions and links to the zone FAQs", async ({ page }) => {

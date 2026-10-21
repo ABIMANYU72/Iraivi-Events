@@ -8,7 +8,6 @@ import { NoteBand } from "@/components/zone1/NoteBand";
 import { WorksEmpty } from "@/components/zone1/WorksEmpty";
 import { telHref, whatsappHref } from "@/config/contact";
 import { features } from "@/config/features";
-import { home } from "@/content/main/home";
 import { ourWorks } from "@/content/main/ourworks";
 import { getVisibleCaseStudies, parseZoneFilter } from "@/lib/caseStudies";
 import { sceneForSlug, toCaseStudyCard } from "@/lib/caseStudyCards";
@@ -80,8 +79,8 @@ export default async function OurWorksPage({ searchParams }: PageProps) {
             section="z1.works.empty"
             text={t(ourWorks.emptyState)}
             actions={[
-              { label: t(home.hero.callLabel), href: telHref, variant: "primary" },
-              { label: t(home.hero.whatsappLabel), href: whatsappHref(), variant: "whatsapp" },
+              { label: t(ourWorks.emptyCallLabel), href: telHref, variant: "primary" },
+              { label: t(ourWorks.emptyWhatsappLabel), href: whatsappHref(), variant: "whatsapp" },
             ]}
           />
         )}

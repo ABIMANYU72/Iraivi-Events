@@ -19,6 +19,8 @@ export type SiteShellProps = {
   announcementDismissLabel?: string;
   backToTopLabel?: string;
   navbar: NavbarProps;
+  /** The shared call-to-action banner, shown directly above the footer */
+  cta?: ReactNode;
   footer: FooterProps;
   floatingWhatsapp: { href: string; label: string; tooltip?: string };
   stickyBar: { callLabel: string; whatsappLabel: string };
@@ -32,6 +34,7 @@ export function SiteShell({
   announcementDismissLabel,
   backToTopLabel,
   navbar,
+  cta,
   footer,
   floatingWhatsapp,
   stickyBar,
@@ -44,6 +47,7 @@ export function SiteShell({
       <main id="main-content" tabIndex={-1} className={styles.main}>
         <PageFade>{children}</PageFade>
       </main>
+      {cta}
       <Footer {...footer} />
       <FloatingWhatsApp {...floatingWhatsapp} />
       {backToTopLabel ? <BackToTop label={backToTopLabel} /> : null}

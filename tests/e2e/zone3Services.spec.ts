@@ -37,9 +37,10 @@ test.describe("zone 3 services", () => {
     await expect(page.locator("section#wedding")).toBeInViewport();
   });
 
-  test("Plan this prefills the event type", async ({ page }) => {
+  test("Plan this opens the Contact form with the event type chosen", async ({ page }) => {
     await page.goto("/weddings/services");
-    await page.locator("section#engagement").getByRole("button", { name: "Plan this" }).click();
+    await page.locator("section#engagement").getByRole("link", { name: "Plan this" }).click();
+    await expect(page).toHaveURL(/\/weddings\/contactus\?event=engagement#enquiry$/);
     await expect(page.getByLabel("Type of celebration")).toHaveValue("Engagement");
     await expect(page.locator("#enquiry")).toBeInViewport();
   });
@@ -51,6 +52,8 @@ test.describe("zone 3 services", () => {
     expect(await band.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(
       "rgb(20, 87, 92)",
     );
-    await expect(page.getByRole("heading", { name: "Not sure what you need?" })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Dreaming of your wedding day? Ask us anything." }),
+    ).toBeVisible();
   });
 });

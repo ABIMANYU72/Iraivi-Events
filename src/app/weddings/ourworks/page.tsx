@@ -8,14 +8,12 @@ import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
 import { ArchFrame } from "@/components/ui/ornaments/ArchFrame";
 import { ExpectBand } from "@/components/weddings/ExpectBand";
-import { WeddingsCta } from "@/components/weddings/WeddingsCta";
 import { WorksEmpty } from "@/components/zone1/WorksEmpty";
 import { telHref, whatsappHref } from "@/config/contact";
 import { features } from "@/config/features";
 import { WEDDINGS_BASE, weddings } from "@/config/weddings";
 import { ourWorks } from "@/content/main/ourworks";
 import { weddingsGallery } from "@/content/weddings/gallery";
-import { weddingsHome } from "@/content/weddings/home";
 import { weddingsWorks as works } from "@/content/weddings/ourworks";
 import { getWeddingsCaseStudies } from "@/lib/caseStudies";
 import { sceneForSlug, toCaseStudyCard } from "@/lib/caseStudyCards";
@@ -90,9 +88,9 @@ export default function WeddingsOurWorksPage() {
             ornament="sprig"
             text={t(works.emptyState)}
             actions={[
-              { label: t(weddingsHome.hero.callLabel), href: telHref, variant: "primary" },
+              { label: t(works.emptyCallLabel), href: telHref, variant: "primary" },
               {
-                label: t(weddingsHome.hero.whatsappLabel),
+                label: t(works.emptyWhatsappLabel),
                 href: whatsappHref(weddings.whatsappMessage),
                 variant: "whatsapp",
               },
@@ -127,13 +125,6 @@ export default function WeddingsOurWorksPage() {
           items={works.expect.items.map((item) => t(item))}
         />
       ) : null}
-
-      <WeddingsCta
-        section="z3.works.cta"
-        heading={t(works.cta.heading)}
-        text={t(works.cta.text)}
-        source={works.cta.source}
-      />
     </>
   );
 }

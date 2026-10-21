@@ -7,7 +7,6 @@ import { Heading } from "@/components/ui/Heading";
 import { MediaSlot } from "@/components/ui/MediaSlot";
 import { Section } from "@/components/ui/Section";
 import { ArchFrame } from "@/components/ui/ornaments/ArchFrame";
-import { WeddingsCta } from "@/components/weddings/WeddingsCta";
 import { SceneCelebrationTable } from "@/components/graphics/SceneCelebrationTable";
 import { SceneFamilyBlessing } from "@/components/graphics/SceneFamilyBlessing";
 import { SceneMandapam } from "@/components/graphics/SceneMandapam";
@@ -124,12 +123,6 @@ export default async function WeddingsCaseStudyPage({ params }: PageProps) {
           />
         </Section>
       ) : null}
-      <WeddingsCta
-        section="z3.works.cta"
-        heading={t(detail.cta.heading)}
-        text={t(detail.cta.text)}
-        source="weddings-ourworks"
-      />
     </>
   );
 }

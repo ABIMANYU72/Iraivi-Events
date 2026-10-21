@@ -3,20 +3,20 @@ import { Reveal } from "@/components/motion/Reveal";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PageHero } from "@/components/sections/PageHero";
 import { Heading } from "@/components/ui/Heading";
-import { PrefillButton } from "@/components/ui/PrefillButton";
+import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
 import { SprigDivider } from "@/components/ui/ornaments/SprigDivider";
 import { GuestJourney } from "@/components/weddings/GuestJourney";
 import { ModeCards } from "@/components/weddings/ModeCards";
 import { StageSection } from "@/components/weddings/StageSection";
 import { WeddingProcess } from "@/components/weddings/WeddingProcess";
-import { WeddingsCta } from "@/components/weddings/WeddingsCta";
 import { WEDDINGS_BASE } from "@/config/weddings";
 import { media } from "@/content/media";
 import { weddingProcess, weddingServices, weddingStages } from "@/content/weddings/home";
 import { weddingsServices as services } from "@/content/weddings/services";
 import { buildWeddingsBreadcrumb } from "@/lib/jsonld/weddingsBreadcrumb";
 import { buildMetadata } from "@/lib/seo";
+import { enquiryQueryHref } from "@/lib/enquiryQuery";
 import { t } from "@/lib/utils";
 import styles from "./services.module.css";
 
@@ -69,11 +69,12 @@ export default function WeddingsServicesPage() {
           arrangeHeading={t(services.arrangeHeading)}
           chips={weddingServices.map((item) => t(item.title))}
           action={
-            <PrefillButton
-              label={t(services.planButton)}
-              prefill={{ eventType: t(stage.eventType) }}
+            <Button
+              href={enquiryQueryHref("weddings", { event: stage.id })}
               className={styles.plan}
-            />
+            >
+              {t(services.planButton)}
+            </Button>
           }
           media={stageMedia[stage.id]}
           flip={index % 2 === 1}
@@ -110,13 +111,6 @@ export default function WeddingsServicesPage() {
         heading={t(weddingProcess.heading)}
         variant="ivory"
         steps={weddingProcess.steps.map((step) => ({ title: t(step.title), text: t(step.text) }))}
-      />
-
-      <WeddingsCta
-        section="z3.services.cta"
-        heading={t(services.cta.heading)}
-        text={t(services.cta.text)}
-        source={services.cta.source}
       />
     </>
   );

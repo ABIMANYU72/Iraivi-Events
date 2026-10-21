@@ -14,7 +14,6 @@ test.describe("home page", () => {
       "Everything in one place",
       "Recent celebrations",
       "Common questions",
-      "Let us help you plan your celebration",
     ]);
   });
 
@@ -33,13 +32,14 @@ test.describe("home page", () => {
     await expect(milestone).toBeFocused();
   });
 
-  test("hero enquiry button jumps to the enquiry form", async ({ page }) => {
+  test("the hero has no buttons and the home page has no form", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("link", { name: "Send an enquiry" })).toHaveAttribute(
-      "href",
-      "#enquiry",
-    );
-    await expect(page.locator("section#enquiry")).toHaveCount(1);
+    const hero = page.locator('[data-section="z1.home.hero"]');
+    await expect(hero.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(hero.getByRole("link")).toHaveCount(0);
+    await expect(hero.getByRole("button")).toHaveCount(0);
+    await expect(page.locator("form")).toHaveCount(0);
+    await expect(page.locator("#enquiry")).toHaveCount(0);
   });
 
   test("faq teaser shows four featured questions", async ({ page }) => {

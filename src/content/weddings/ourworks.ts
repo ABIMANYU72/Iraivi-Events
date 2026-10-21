@@ -14,6 +14,8 @@ export const weddingsWorks = {
     "These are sample entries that show how each celebration is presented. Real case studies are added as we publish them.",
   ),
   emptyState: en("Our recent work is being added. Call or WhatsApp us to see examples."),
+  emptyCallLabel: en("Call Now"),
+  emptyWhatsappLabel: en("WhatsApp us"),
   galleryHeading: en("Photo gallery"),
   expect: {
     heading: en("What you can expect from us"),
@@ -23,10 +25,5 @@ export const weddingsWorks = {
       en("Regular updates"),
       en("Calm on the day"),
     ],
-  },
-  cta: {
-    heading: en("Planning a wedding?"),
-    text: en("Tell us about your celebration and we will help you plan it."),
-    source: "weddings-ourworks",
   },
 } as const;

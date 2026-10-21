@@ -50,9 +50,6 @@ describe("Zone 3 home parts", () => {
         eyebrow="Weddings by Iraivi Events"
         title="Your wedding, planned with warmth"
         subline="Sub"
-        call={{ label: "Call Now", href: "tel:1" }}
-        whatsapp={{ label: "WhatsApp us", href: "https://wa.me/1" }}
-        enquiry={{ label: "Plan your wedding", href: "#enquiry" }}
         highlights={["One", "Two", "Three"]}
         media={{ src: undefined, alt: "A wedding celebration" }}
       />,
@@ -75,7 +72,7 @@ describe("Zone 3 home parts", () => {
           id,
           title: id,
           text: "text",
-          eventType: id,
+          planHref: `/weddings/contactus?event=${id}#enquiry`,
           detailsHref: `/weddings/services#${id}`,
           media,
         }))}
@@ -84,7 +81,7 @@ describe("Zone 3 home parts", () => {
     const items = screen.getAllByRole("listitem");
     expect(items).toHaveLength(3);
     expect(
-      within(items[1] as HTMLElement).getByRole("button", { name: "Plan this" }),
+      within(items[1] as HTMLElement).getByRole("link", { name: "Plan this" }),
     ).toBeInTheDocument();
     expect(within(items[2] as HTMLElement).getByRole("link", { name: /Details/ })).toHaveAttribute(
       "href",
@@ -402,6 +399,7 @@ describe("Phase 4 acceptance: section IDs, reduced motion and colours", () => {
     const source = [
       ...files(path.join(root, "src", "app", "weddings"), /\.tsx$/),
       ...files(path.join(root, "src", "components"), /\.tsx$/),
+      ...files(path.join(root, "src", "content", "weddings"), /\.ts$/),
     ]
       .map((file) => readFileSync(file, "utf8"))
       .join("\n");

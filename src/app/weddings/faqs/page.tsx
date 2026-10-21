@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PageHero } from "@/components/sections/PageHero";
-import { WeddingsCta } from "@/components/weddings/WeddingsCta";
 import { SPRIG_ICONS } from "@/components/zone1/FaqCategoryNav";
 import { FaqGroups } from "@/components/zone1/FaqGroups";
 import { WEDDINGS_BASE } from "@/config/weddings";
@@ -59,12 +58,6 @@ export default function WeddingsFaqsPage() {
         groups={groups}
         icons={SPRIG_ICONS}
         variant="ivory"
-      />
-      <WeddingsCta
-        section="z3.faqs.cta"
-        heading={t(faqPage.cta.heading)}
-        text={t(faqPage.cta.text)}
-        source={faqPage.cta.source}
       />
     </>
   );

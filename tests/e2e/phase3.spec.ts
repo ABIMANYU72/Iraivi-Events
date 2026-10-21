@@ -20,7 +20,7 @@ const PAGES: Array<{ path: string; sections: string[] }> = [
       "z2.home.why",
       "z2.home.distance",
       "z2.home.faq",
-      "z2.home.contact",
+      "z2.shared.cta",
     ],
   },
   {
@@ -34,12 +34,12 @@ const PAGES: Array<{ path: string; sections: string[] }> = [
       "z2.services.gallery-cards",
       "z2.services.process",
       "z2.services.faq",
-      "z2.services.cta",
+      "z2.shared.cta",
     ],
   },
   {
     path: `${base}/ourworks`,
-    sections: ["z2.works.hero", "z2.works.tabs", "z2.works.families", "z2.works.cta"],
+    sections: ["z2.works.hero", "z2.works.tabs", "z2.works.families", "z2.shared.cta"],
   },
   {
     path: `${base}/aboutus`,
@@ -51,7 +51,7 @@ const PAGES: Array<{ path: string; sections: string[] }> = [
       "z2.about.why",
       "z2.about.stats",
       "z2.about.backlink",
-      "z2.about.cta",
+      "z2.shared.cta",
     ],
   },
   {
@@ -65,7 +65,7 @@ const PAGES: Array<{ path: string; sections: string[] }> = [
     ],
   },
   { path: `${base}/blog`, sections: ["z2.blog.hero", "z2.blog.featured", "z2.blog.list"] },
-  { path: `${base}/faqs`, sections: ["z2.faqs.hero", "z2.faqs.groups", "z2.faqs.cta"] },
+  { path: `${base}/faqs`, sections: ["z2.faqs.hero", "z2.faqs.groups", "z2.shared.cta"] },
 ];
 
 async function layoutShift(page: Page): Promise<number> {
@@ -183,14 +183,14 @@ test.describe("Zone 2 home", () => {
     await expect(about.getByRole("tabpanel")).toContainText("attention to detail");
   });
 
-  test("the contact band keeps the phone number and the form", async ({ page }) => {
+  test("the home page ends with the shared CTA and has no form", async ({ page }) => {
     await page.goto(base);
-    const band = page.locator('[data-section="z2.home.contact"]');
-    await expect(band.getByRole("link", { name: /\+91 99628 40408/ })).toHaveAttribute(
+    const band = page.locator('[data-section="z2.shared.cta"]');
+    await expect(band.getByRole("link", { name: "Book a Free Enquiry Call" })).toHaveAttribute(
       "href",
-      /^tel:/,
+      `${base}/contactus#enquiry`,
     );
-    await expect(band.getByRole("button", { name: "Send Message" })).toBeVisible();
+    await expect(page.locator("form")).toHaveCount(0);
   });
 });
 

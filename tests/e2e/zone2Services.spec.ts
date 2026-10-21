@@ -27,12 +27,13 @@ test.describe("zone 2 services", () => {
     await expect(page.locator("section#sadabishekam")).toBeInViewport();
   });
 
-  test("Plan this ceremony prefills the ceremony in the form", async ({ page }) => {
+  test("Plan this ceremony opens the Contact form with the ceremony chosen", async ({ page }) => {
     await page.goto(`${base}/services`);
     await page
       .locator("section#bheema-ratha-shanthi")
-      .getByRole("button", { name: "Plan this ceremony" })
+      .getByRole("link", { name: "Plan this ceremony" })
       .click();
+    await expect(page).toHaveURL(new RegExp("/contactus\\?ceremony=70th#enquiry$"));
     await expect(page.getByLabel("Ceremony", { exact: true })).toHaveValue(
       "70th wedding (Bheema Ratha Shanthi)",
     );

@@ -6,7 +6,6 @@ import { PlanningNotes } from "@/components/weddings/PlanningNotes";
 import { StylePills } from "@/components/weddings/StylePills";
 import { WeddingProcess } from "@/components/weddings/WeddingProcess";
 import { WeddingStageCards } from "@/components/weddings/WeddingStageCards";
-import { WeddingsCta } from "@/components/weddings/WeddingsCta";
 import { WeddingsHero } from "@/components/weddings/WeddingsHero";
 import { FaqTeaser } from "@/components/sections/FaqTeaser";
 import { OtherServicesBlock } from "@/components/sections/OtherServicesBlock";
@@ -15,9 +14,8 @@ import { WhyUs } from "@/components/sections/WhyUs";
 import { SprigMark } from "@/components/ui/ornaments/SprigMark";
 import { HomeWorks } from "@/components/zone1/HomeWorks";
 import { QuoteSlider } from "@/components/zone1/QuoteSlider";
-import { telHref, whatsappHref } from "@/config/contact";
 import { getCrossZone } from "@/config/crossZone";
-import { WEDDINGS_BASE, weddings } from "@/config/weddings";
+import { WEDDINGS_BASE } from "@/config/weddings";
 import { layoutContent } from "@/content/main/layout";
 import { media } from "@/content/media";
 import { weddingsServices } from "@/content/weddings/services";
@@ -32,6 +30,7 @@ import { getConsentedWeddingsTestimonials } from "@/content/weddings/testimonial
 import { getWeddingsCaseStudies } from "@/lib/caseStudies";
 import { toCaseStudyCard, withScenes } from "@/lib/caseStudyCards";
 import { buildMetadata } from "@/lib/seo";
+import { enquiryQueryHref } from "@/lib/enquiryQuery";
 import { t } from "@/lib/utils";
 import { zoneHref } from "@/lib/zoneHref";
 
@@ -78,12 +77,6 @@ export default function WeddingsHomePage() {
         eyebrow={t(home.hero.eyebrow)}
         title={t(home.hero.title)}
         subline={t(home.hero.subline)}
-        call={{ label: t(home.hero.callLabel), href: telHref }}
-        whatsapp={{
-          label: t(home.hero.whatsappLabel),
-          href: whatsappHref(weddings.whatsappMessage),
-        }}
-        enquiry={{ label: t(home.hero.enquiryLabel), href: "#enquiry" }}
         highlights={home.hero.highlights.map((item) => t(item))}
         media={media.weddings.hero}
       />
@@ -96,7 +89,7 @@ export default function WeddingsHomePage() {
           id: stage.id,
           title: t(stage.title),
           text: t(stage.text),
-          eventType: t(stage.eventType),
+          planHref: enquiryQueryHref("weddings", { event: stage.id }),
           detailsHref: zoneHref("weddings", `/services#${stage.id}`),
           media: stageMedia[stage.id],
         }))}
@@ -201,13 +194,6 @@ export default function WeddingsHomePage() {
           href={otherServices.href}
         />
       ) : null}
-      <WeddingsCta
-        section="z3.home.cta"
-        heading={t(home.cta.heading)}
-        text={t(home.cta.text)}
-        lead={t(home.cta.lead)}
-        source={home.cta.source}
-      />
     </>
   );
 }

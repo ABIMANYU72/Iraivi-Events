@@ -8,9 +8,7 @@ import { JourneyTimeline } from "@/components/zone1/JourneyTimeline";
 import { PromisePanel } from "@/components/zone1/PromisePanel";
 import { TeamGrid } from "@/components/zone1/TeamGrid";
 import { ValueCards } from "@/components/zone1/ValueCards";
-import { Zone1Cta } from "@/components/zone1/Zone1Cta";
 import { about } from "@/content/main/about";
-import { enquiryContent } from "@/content/main/enquiry";
 import { media } from "@/content/media";
 import { buildBreadcrumbJsonLd } from "@/lib/jsonld/breadcrumb";
 import { buildMetadata } from "@/lib/seo";
@@ -78,14 +76,6 @@ export default function AboutPage() {
         heading={t(about.area.heading)}
         text={t(about.area.text)}
         variant={hasTeam ? "sandal" : "ivory"}
-      />
-      <Zone1Cta
-        section="z1.about.cta"
-        heading={t(about.cta.heading)}
-        text={t(about.cta.text)}
-        source={about.cta.source}
-        eventTypeOptions={enquiryContent.eventTypeOptions.map((option) => t(option))}
-        edge={hasTeam ? "sandal" : "ivory"}
       />
     </>
   );

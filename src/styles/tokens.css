@@ -12,6 +12,10 @@
   --color-whatsapp: #25d366;
   --color-border: #e3d3b5;
   --color-on-primary: #fff9ee;
+  /* Three-stop gold of the "Back to Iraivi Events" button */
+  --color-gold-light: #e8c66a;
+  --color-gold: #c9962b;
+  --color-gold-deep: #a8761a;
   /* Fallback so zone-agnostic components still render in Zones 1 and 2 */
   --color-secondary: var(--color-primary);
   --color-on-secondary: #fff9ee;

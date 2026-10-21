@@ -34,9 +34,4 @@ export const milestoneAboutPage = {
       },
     ],
   },
-  cta: {
-    heading: en("Let us talk about your ceremony"),
-    text: en("Call or message us to start planning."),
-    source: "milestone-about",
-  },
 } as const;

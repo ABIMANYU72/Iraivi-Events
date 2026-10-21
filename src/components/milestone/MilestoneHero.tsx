@@ -5,7 +5,6 @@ import { MarigoldPetals } from "@/components/graphics/MarigoldPetals";
 import { SunburstMandala } from "@/components/graphics/SunburstMandala";
 import { Parallax } from "@/components/motion/Parallax";
 import { SplitHeading } from "@/components/motion/SplitHeading";
-import { Button } from "@/components/ui/Button";
 import { ManifestPicture } from "@/components/ui/ManifestPicture";
 import { TempleBorder } from "@/components/ui/ornaments/TempleBorder";
 import styles from "./MilestoneHero.module.css";
@@ -14,9 +13,6 @@ type MilestoneHeroProps = {
   eyebrow: string;
   title: string;
   subline: string;
-  call: { label: string; href: string };
-  whatsapp: { label: string; href: string };
-  enquiry: { label: string; href: string };
   /** Shown when the Google rating flag is on */
   ratingText?: string;
   /** Three short reassurance lines under the buttons, shown as chips */
@@ -34,9 +30,6 @@ export function MilestoneHero({
   eyebrow,
   title,
   subline,
-  call,
-  whatsapp,
-  enquiry,
   ratingText,
   reassurance = [],
   image,
@@ -53,18 +46,7 @@ export function MilestoneHero({
             {title}
           </SplitHeading>
           <p className={styles.subline}>{subline}</p>
-          <div className={styles.actions}>
-            <Button href={call.href} variant="primary">
-              {call.label}
-            </Button>
-            <Button href={whatsapp.href} variant="whatsapp">
-              {whatsapp.label}
-            </Button>
-            <Button href={enquiry.href} variant="secondary">
-              {enquiry.label}
-            </Button>
-            <DiyaGlow size={48} className={styles.diya} />
-          </div>
+          <DiyaGlow size={48} className={styles.diya} />
           {ratingText ? <p className={styles.rating}>{ratingText}</p> : null}
           {reassurance.length > 0 ? (
             <ul className={styles.reassurance}>

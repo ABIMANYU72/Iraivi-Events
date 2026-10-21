@@ -1,0 +1,199 @@
+.wrap {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding: var(--space-12) var(--space-4);
+}
+@media (min-width: 64rem) {
+  .wrap {
+    padding-inline: var(--space-8);
+  }
+}
+
+.box {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: var(--space-12) var(--space-6);
+  background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lift);
+  color: var(--color-on-primary);
+  text-align: center;
+  transition:
+    border-color var(--dur-base) ease,
+    box-shadow var(--dur-base) var(--ease-out);
+}
+@media (min-width: 48rem) {
+  .box {
+    padding: var(--space-16) var(--space-8);
+  }
+}
+
+/* A soft golden band that crosses the box from left to right, once per hover or focus */
+.sweep {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 25%,
+    color-mix(in srgb, var(--color-gold) 38%, transparent) 50%,
+    transparent 75%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-100%);
+}
+@keyframes cta-sweep {
+  0% {
+    opacity: 1;
+    transform: translateX(-100%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(100%);
+  }
+}
+
+.watermark {
+  position: absolute;
+  right: -4rem;
+  bottom: -3rem;
+  z-index: 0;
+  width: min(32rem, 100%);
+  color: var(--color-on-primary);
+  opacity: 0.08;
+  pointer-events: none;
+}
+.watermark svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  max-width: 44rem;
+  margin-inline: auto;
+}
+.heading {
+  margin: 0;
+  color: var(--color-on-primary);
+  font-size: clamp(1.375rem, 1.1rem + 1.4vw, 2.25rem);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.text {
+  margin: 0;
+  color: var(--color-on-primary);
+  font-size: 1.0625rem;
+  opacity: 0.92;
+}
+
+/* Ivory button; a gold gradient fills it from the left while the arrow slides on */
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 3rem;
+  margin-top: var(--space-2);
+  padding: 0.8rem 1.75rem;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--color-on-primary);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-soft);
+  color: var(--color-primary);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: color var(--dur-fast) ease;
+}
+@media (min-width: 40rem) {
+  .button {
+    width: auto;
+  }
+}
+.button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, var(--color-gold-light), var(--color-gold));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 450ms var(--ease-out);
+}
+.label {
+  position: relative;
+}
+.arrow {
+  flex: none;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.button:focus-visible {
+  outline: 3px solid var(--color-gold-light);
+  outline-offset: 3px;
+}
+
+/* Hover and keyboard focus anywhere in the box */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .box:hover .sweep {
+    animation: cta-sweep 900ms var(--ease-out) 1 both;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .box:focus-within .sweep {
+    animation: cta-sweep 900ms var(--ease-out) 1 both;
+  }
+}
+.box:hover,
+.box:focus-within {
+  border-color: var(--color-gold-light);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-gold-light) 55%, transparent),
+    0 14px 44px color-mix(in srgb, var(--color-gold) 45%, transparent);
+}
+/* Dark maroon on the gold fill keeps the label at 4.5:1 or better */
+.button:hover,
+.button:focus-visible {
+  color: var(--color-primary-dark);
+}
+.button:hover::before,
+.button:focus-visible::before {
+  transform: scaleX(1);
+}
+.button:hover .arrow,
+.button:focus-visible .arrow {
+  transform: translateX(4px);
+}
+
+/* Touch screens have no hover: the gate marks the box as seen and the sweep plays once */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  :global([data-cta-seen="true"]) .sweep {
+    animation: cta-sweep 900ms var(--ease-out) 1 both;
+  }
+}
+
+/* Reduced motion: no sweeps, a still golden glow along the edge instead */
+@media (prefers-reduced-motion: reduce) {
+  .box {
+    border-color: var(--color-gold-light);
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--color-gold) 55%, transparent),
+      0 0 26px color-mix(in srgb, var(--color-gold) 32%, transparent);
+    transition: none;
+  }
+  .button::before,
+  .arrow {
+    transition: none;
+  }
+}

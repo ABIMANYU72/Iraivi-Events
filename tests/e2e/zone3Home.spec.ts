@@ -17,25 +17,19 @@ test.describe("zone 3 home", () => {
       "Recent celebrations",
       "Common questions",
       "Planning a 60th, 70th or 80th wedding ceremony?",
-      "Let us help you plan your wedding",
     ]);
     // Testimonials are empty, so no section and no heading
     await expect(page.getByText("Words from families")).toHaveCount(0);
   });
 
-  test("hero shows the eyebrow, buttons and highlights; the image slot is the arch fallback", async ({
+  test("hero shows the eyebrow and highlights with no buttons; the image slot is the arch fallback", async ({
     page,
   }) => {
     await page.goto("/weddings");
     await expect(page.getByText("Weddings by Iraivi Events").first()).toBeVisible();
-    await expect(page.getByRole("link", { name: "Call Now" }).first()).toHaveAttribute(
-      "href",
-      "tel:+919962840408",
-    );
-    await expect(page.getByRole("link", { name: "Plan your wedding" })).toHaveAttribute(
-      "href",
-      "#enquiry",
-    );
+    const hero = page.locator('[data-section="z3.home.hero"]');
+    await expect(hero.getByRole("link")).toHaveCount(0);
+    await expect(hero.getByRole("button")).toHaveCount(0);
     for (const text of [
       "One point of contact",
       "Traditional and contemporary styles",
@@ -53,7 +47,7 @@ test.describe("zone 3 home", () => {
     expect(broken).toBe(0);
   });
 
-  test("stage cards: Plan this prefills the event type and Details links to the anchors", async ({
+  test("stage cards: Plan this opens the Contact form with the stage chosen and Details links to the anchors", async ({
     page,
   }) => {
     await useFreshIp(page);
@@ -66,10 +60,16 @@ test.describe("zone 3 home", () => {
         `/weddings/services#${id}`,
       );
     }
-    await cards.nth(2).getByRole("button", { name: "Plan this" }).click();
+    await cards.nth(2).getByRole("link", { name: "Plan this" }).click();
+    await expect(page).toHaveURL(/\/weddings\/contactus\?event=reception#enquiry$/);
     await expect(page.getByLabel("Type of celebration")).toHaveValue("Reception");
     await expect(page.locator("#enquiry")).toBeInViewport();
-    await cards.nth(0).getByRole("button", { name: "Plan this" }).click();
+    await page.goBack();
+    await page
+      .locator("section[aria-labelledby='stages-heading'] li")
+      .nth(0)
+      .getByRole("link", { name: "Plan this" })
+      .click();
     await expect(page.getByLabel("Type of celebration")).toHaveValue("Engagement");
   });
 
@@ -113,7 +113,7 @@ test.describe("zone 3 home", () => {
   test("the enquiry form has guest count, venue and services, and sends them", async ({ page }) => {
     await useFreshIp(page);
     const marker = `Zone3${Date.now()}${Math.floor(Math.random() * 1000)}`;
-    await page.goto("/weddings");
+    await page.goto("/weddings/contactus");
     await page.getByRole("button", { name: "Send enquiry" }).click();
     await expect(page.getByText("Please enter your name.")).toBeVisible();
 
@@ -140,7 +140,7 @@ test.describe("zone 3 home", () => {
     expect(mail?.text).toContain("Guests: 50 to 100");
     expect(mail?.text).toContain("Venue: We need help finding a venue");
     expect(mail?.text).toContain("Services: Catering, Full wedding planning");
-    expect(mail?.text).toContain("Source: weddings-home");
+    expect(mail?.text).toContain("Source: weddings-contact");
   });
 
   test("FAQ teaser shows four questions and links to the zone FAQs", async ({ page }) => {

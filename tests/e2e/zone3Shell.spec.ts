@@ -59,12 +59,13 @@ test.describe("zone 3 shell and theme", () => {
       );
     }
     const footer = page.getByRole("contentinfo");
-    await expect(footer.getByText("Weddings by Iraivi Events").first()).toBeVisible();
-    await expect(
-      footer.getByText(
-        "We plan weddings, engagements and receptions in Mayiladuthurai and Thirukkadaiyur, with warmth and attention to every detail.",
-      ),
-    ).toBeVisible();
+    // The brand column is the logo before the wordmark, with no tagline or paragraph under it
+    const brand = footer.getByRole("link", { name: "Iraivi Events weddings home" });
+    await expect(brand).toHaveAttribute("href", "/weddings");
+    await expect(brand.getByRole("img", { name: "Iraivi Events wedding logo" })).toBeVisible();
+    await expect(brand).toContainText("Iraivi Events");
+    await expect(footer.getByText(/We plan weddings, engagements and receptions/)).toHaveCount(0);
+    await expect(footer.getByText("Call or WhatsApp us to start planning.")).toHaveCount(0);
     for (const label of ["Facebook", "Instagram", "WhatsApp", "YouTube"]) {
       await expect(footer.getByRole("link", { name: label })).toBeVisible();
     }

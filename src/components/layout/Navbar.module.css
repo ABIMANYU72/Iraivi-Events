@@ -63,30 +63,61 @@
 .cta {
   display: none;
 }
-@media (min-width: 64rem) {
-  .desktopNav {
+/*
+ * The bar turns into the hamburger below 1100px (Zone 1) or 1200px (Zones 2 and 3, which have the
+ * extra Back button), so nothing ever wraps or overflows.
+ */
+@media (min-width: 68.75rem) {
+  .header[data-wide="false"] .desktopNav {
     display: block;
     margin-inline: auto;
   }
-  .cta {
+  .header[data-wide="false"] .cta {
     display: flex;
+    align-items: center;
     gap: var(--space-2);
     white-space: nowrap;
   }
+  .header[data-wide="false"] .bar > [data-menu] {
+    display: none;
+  }
 }
-/* A little tighter below 90rem so the whole bar, back link included, fits on one line */
-@media (min-width: 64rem) and (max-width: 89.99rem) {
+@media (min-width: 75rem) {
+  .header[data-wide="true"] .desktopNav {
+    display: block;
+    margin-inline: auto;
+  }
+  .header[data-wide="true"] .cta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    white-space: nowrap;
+  }
+  .header[data-wide="true"] .bar > [data-menu] {
+    display: none;
+  }
+}
+/* Tighter links and buttons below 90rem so the whole bar fits on one line */
+@media (min-width: 68.75rem) and (max-width: 89.99rem) {
   .link {
-    padding: 0 var(--space-2);
+    padding: 0 0.5rem;
     font-size: 0.9375rem;
+  }
+  .bar {
+    gap: var(--space-3);
   }
   .cta :global(a) {
     padding-inline: 0.9rem;
+    font-size: 0.9375rem;
   }
 }
-@media (min-width: 64rem) and (max-width: 71.99rem) {
+@media (min-width: 68.75rem) and (max-width: 79.99rem) {
   .link {
-    padding: 0 0.4rem;
+    padding: 0 0.35rem;
+    font-size: 0.875rem;
+  }
+  .cta :global(a) {
+    padding-inline: 0.75rem;
     font-size: 0.875rem;
   }
 }
@@ -141,22 +172,6 @@
 }
 .list[data-indicator="true"] .link[aria-current="page"] {
   border-bottom-color: transparent;
-}
-
-.back {
-  display: none;
-  align-items: center;
-  min-height: var(--tap);
-  color: var(--color-accent-text);
-  font-size: var(--text-small);
-  font-weight: 600;
-  white-space: nowrap;
-}
-/* The back link needs the room of a wide screen */
-@media (min-width: 80rem) {
-  .back {
-    display: inline-flex;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

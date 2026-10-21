@@ -6,13 +6,12 @@ import { CareTimeline } from "@/components/milestone/CareTimeline";
 import { CeremonyBlock } from "@/components/milestone/CeremonyBlock";
 import { DiyaProcess } from "@/components/milestone/DiyaProcess";
 import { GalleryCards } from "@/components/milestone/GalleryCards";
-import { MilestoneCta } from "@/components/milestone/MilestoneCta";
 import { StayMosaic } from "@/components/milestone/StayMosaic";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { FaqTeaser } from "@/components/sections/FaqTeaser";
 import { PageHero } from "@/components/sections/PageHero";
 import { ManifestPicture } from "@/components/ui/ManifestPicture";
-import { PrefillButton } from "@/components/ui/PrefillButton";
+import { Button } from "@/components/ui/Button";
 import { MILESTONE_BASE } from "@/config/milestone";
 import { milestoneFaqs } from "@/content/milestone/faqs";
 import {
@@ -27,6 +26,7 @@ import { milestoneServices as services } from "@/content/milestone/services";
 import { buildMilestoneBreadcrumb } from "@/lib/jsonld/milestoneBreadcrumb";
 import { hasManifestImage } from "@/lib/milestoneImages";
 import { buildMetadata } from "@/lib/seo";
+import { enquiryQueryHref } from "@/lib/enquiryQuery";
 import { t } from "@/lib/utils";
 import { zoneHref } from "@/lib/zoneHref";
 import styles from "./services.module.css";
@@ -107,10 +107,9 @@ export default function MilestoneServicesPage() {
             covers={services.covers.map((item) => t(item))}
             customsLine={t(services.customsLine)}
             action={
-              <PrefillButton
-                label={t(services.planButton)}
-                prefill={{ eventType: t(ceremony.eventType) }}
-              />
+              <Button href={enquiryQueryHref("milestone", { ceremony: ceremony.queryId })}>
+                {t(services.planButton)}
+              </Button>
             }
             image={
               entry && hasManifestImage(entry.file)
@@ -191,13 +190,6 @@ export default function MilestoneServicesPage() {
         href={zoneHref("milestone", "/faqs")}
         items={featuredFaqs}
         variant="ivory"
-      />
-
-      <MilestoneCta
-        section="z2.services.cta"
-        heading={t(services.cta.heading)}
-        text={t(services.cta.text)}
-        source={services.cta.source}
       />
     </>
   );

@@ -53,7 +53,7 @@ test.describe("zone 2 blog", () => {
       await expect(cta).toContainText("Ready to plan? Call +91 99628 40408 or send an enquiry.");
       await expect(cta.getByRole("link", { name: "send an enquiry" })).toHaveAttribute(
         "href",
-        `${base}#enquiry`,
+        `${base}/contactus#enquiry`,
       );
       await expect(cta.getByRole("link", { name: "+91 99628 40408" })).toHaveAttribute(
         "href",
@@ -65,7 +65,7 @@ test.describe("zone 2 blog", () => {
   test("the CTA link reaches this zone's enquiry form", async ({ page }) => {
     await page.goto(`${base}/blog/${posts[0]!.slug}`);
     await page.getByTestId("post-cta").getByRole("link", { name: "send an enquiry" }).click();
-    await expect(page).toHaveURL(new RegExp(`${base}#enquiry$`));
+    await expect(page).toHaveURL(new RegExp(`${base}/contactus#enquiry$`));
     await expect(page.locator("#enquiry")).toBeInViewport();
   });
 
@@ -107,9 +107,15 @@ test.describe("zone 2 faqs", () => {
     await expect(page.getByText(/Oru Kaalam or Irandu Kaalam/)).toBeVisible();
   });
 
-  test("bottom CTA band uses the FAQ copy and source", async ({ page }) => {
+  test("the page ends with the shared CTA", async ({ page }) => {
     await page.goto(`${base}/faqs`);
-    await expect(page.getByRole("heading", { name: "Still have a question?" })).toBeVisible();
-    await expect(page.getByText("Call or message us and we will help.")).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Planning your parents' ceremony? Ask us anything." }),
+    ).toBeVisible();
+    await expect(
+      page.getByText(
+        "Share your date, guests and traditions, and we will send a personalised plan.",
+      ),
+    ).toBeVisible();
   });
 });

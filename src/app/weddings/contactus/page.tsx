@@ -17,6 +17,8 @@ import { contact, telHref, whatsappHref } from "@/config/contact";
 import { WEDDINGS_BASE, weddings } from "@/config/weddings";
 import { weddingsContactPage as page } from "@/content/weddings/contact";
 import { weddingsEnquiry } from "@/content/weddings/enquiry";
+import { weddingStages } from "@/content/weddings/home";
+import type { EnquiryQueryOptions } from "@/lib/enquiryQuery";
 import { buildWeddingsLocalBusinessJsonLd } from "@/lib/jsonld/milestoneBusiness";
 import { buildWeddingsBreadcrumb } from "@/lib/jsonld/weddingsBreadcrumb";
 import { buildMetadata } from "@/lib/seo";
@@ -28,6 +30,11 @@ export const metadata: Metadata = buildMetadata({
   description: page.seo.description,
   path: `${WEDDINGS_BASE}/contactus`,
 });
+
+/** What the address query may prefill: the stage chosen on a "Plan this" button. */
+const queryOptions: EnquiryQueryOptions = {
+  eventTypes: Object.fromEntries(weddingStages.map((stage) => [stage.id, t(stage.eventType)])),
+};
 
 export default function WeddingsContactPage() {
   const cards = page.cards;
@@ -113,7 +120,12 @@ export default function WeddingsContactPage() {
         ]}
       />
 
-      <Section variant="ivory" labelledBy="contact-form-heading" dataSection="z3.contact.form">
+      <Section
+        variant="ivory"
+        id="enquiry"
+        labelledBy="contact-form-heading"
+        dataSection="z3.contact.form"
+      >
         <SectionHeader divider="sprig" id="contact-form-heading" heading={t(page.form.heading)} />
         <FormSplit
           helper={t(page.form.helper)}
@@ -124,6 +136,7 @@ export default function WeddingsContactPage() {
               showGuestCount
               showVenueStatus
               showServiceInterest
+              queryOptions={queryOptions}
               copy={weddingsEnquiry.copy}
             />
           }

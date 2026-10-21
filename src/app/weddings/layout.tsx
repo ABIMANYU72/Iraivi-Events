@@ -1,16 +1,27 @@
 import type { ReactNode } from "react";
+import { CtaBanner } from "@/components/layout/CtaBanner";
+import { CtaBannerGate } from "@/components/layout/CtaBannerGate";
+import { LotusLine } from "@/components/graphics/LotusLine";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { telHref, whatsappHref } from "@/config/contact";
 import { getCrossZone } from "@/config/crossZone";
-import { backLinks, getNavItems } from "@/config/navigation";
+import {
+  backLinks,
+  enquiryHref,
+  contactHref,
+  getNavbarItems,
+  getNavItems,
+} from "@/config/navigation";
 import { weddings } from "@/config/weddings";
 import { layoutContent } from "@/content/main/layout";
 import { weddingsLayout } from "@/content/weddings/layout";
+import { sharedCta } from "@/content/weddings/shared-cta";
 import { t } from "@/lib/utils";
 
 /** Zone 3 (Weddings): rose gold and deep teal tokens apply through data-zone="weddings". */
 export default function WeddingsLayout({ children }: { children: ReactNode }) {
   const items = getNavItems("weddings");
+  const navbarItems = getNavbarItems("weddings");
   const footer = weddingsLayout.footer;
   const waHref = whatsappHref(weddings.whatsappMessage);
   const cross = getCrossZone("weddings");
@@ -31,19 +42,32 @@ export default function WeddingsLayout({ children }: { children: ReactNode }) {
         backToTopLabel={t(layoutContent.backToTop)}
         announcement={t(weddingsLayout.announcement)}
         navbar={{
-          items,
+          items: navbarItems,
           navLabel: t(layoutContent.navLabel),
           menuOpenLabel: t(layoutContent.menuOpen),
           menuCloseLabel: t(layoutContent.menuClose),
           callLabel: t(layoutContent.callButton),
           callHref: telHref,
-          whatsappLabel: t(layoutContent.whatsappButton),
+          enquiryLabel: t(layoutContent.enquiryButton),
+          enquiryHref: enquiryHref("weddings"),
           whatsappHref: waHref,
           zoneHeading: t(cross.footerHeading),
           zoneLinks: cross.links.map((link) => ({ label: t(link.label), href: link.href })),
           backLink,
           zoneLogo,
         }}
+        cta={
+          <CtaBannerGate hideOnPath={contactHref("weddings")}>
+            <CtaBanner
+              section={sharedCta.section}
+              heading={t(sharedCta.heading)}
+              text={t(sharedCta.text)}
+              buttonLabel={t(sharedCta.button)}
+              href={enquiryHref("weddings")}
+              decoration={<LotusLine />}
+            />
+          </CtaBannerGate>
+        }
         footer={{
           zoneLogo,
           quickLinksHeading: t(footer.quickLinksHeading),

@@ -91,9 +91,9 @@ test.describe("navbar", () => {
       "page",
     );
     const x1 = await list.evaluate((el) => (el as HTMLElement).style.getPropertyValue("--ind-x"));
-    await nav.getByRole("link", { name: "About Us" }).click();
+    await nav.getByRole("link", { name: "About", exact: true }).click();
     await expect(page).toHaveURL(/\/aboutus$/);
-    await expect(nav.getByRole("link", { name: "About Us" })).toHaveAttribute(
+    await expect(nav.getByRole("link", { name: "About", exact: true })).toHaveAttribute(
       "aria-current",
       "page",
     );
@@ -112,7 +112,7 @@ test.describe("navbar", () => {
 });
 
 test.describe("mobile menu sheet", () => {
-  test("opens from the right with the other zones as cards, Call and WhatsApp", async ({
+  test("opens from the right with the other zones as cards, Send an Enquiry and Call us", async ({
     page,
     isMobile,
   }) => {
@@ -191,6 +191,9 @@ test.describe("floating buttons", () => {
     await expect(bar).toHaveAttribute("data-state", "hidden");
     await page.evaluate(() => window.scrollTo({ top: 500, behavior: "instant" }));
     await expect(bar).toHaveAttribute("data-state", "shown");
+    // The form is on the Contact page only; the bar slides away while it is on screen
+    await page.goto("/contactus");
+    await page.evaluate(() => window.scrollTo({ top: 500, behavior: "instant" }));
     await page.locator("form").scrollIntoViewIfNeeded();
     await expect(bar).toHaveAttribute("data-state", "hidden");
   });
@@ -259,9 +262,12 @@ test.describe("reduced motion", () => {
       await page.waitForTimeout(400);
       const loops = await page.evaluate(
         () =>
-          document
-            .getAnimations()
-            .filter((a) => a.effect?.getComputedTiming?.().iterations === Infinity).length,
+          document.getAnimations().filter(
+            (a) =>
+              a.effect?.getComputedTiming?.().iterations === Infinity &&
+              // The Zone 1 logo coin cross-fades by design, a 2 second hold per face
+              !(a.effect as KeyframeEffect | null)?.target?.closest?.("[data-paused]"),
+          ).length,
       );
       expect(loops).toBe(0);
     });

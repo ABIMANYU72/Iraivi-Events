@@ -78,9 +78,4 @@ export const milestoneServices = {
       },
     ],
   },
-  cta: {
-    heading: en("Not sure which ceremony or arrangement fits?"),
-    text: en("Call or message us with your date, guests and traditions, and we will guide you."),
-    source: "milestone-services",
-  },
 } as const;

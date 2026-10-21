@@ -104,7 +104,12 @@ export default function ContactPage() {
         ]}
       />
 
-      <Section variant="ivory" labelledBy="contact-form-heading" dataSection="z1.contact.form">
+      <Section
+        variant="ivory"
+        id="enquiry"
+        labelledBy="contact-form-heading"
+        dataSection="z1.contact.form"
+      >
         <SectionHeader id="contact-form-heading" heading={t(contactPage.form.heading)} />
         <FormSplit
           form={

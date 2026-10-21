@@ -9,9 +9,10 @@ const SHRINK_AFTER = 40;
  * The sticky header frame. It always occupies the full 72px, so when the bar "shrinks" to 56px
  * after 40px of scrolling nothing below it moves: only the background (a scale) and the bar's
  * contents (a translate) change, and both are transforms. The state is a data attribute, so a
- * scroll never re-renders anything.
+ * scroll never re-renders anything. `wide` marks a bar with the extra Back button, which switches to
+ * the hamburger at a wider breakpoint.
  */
-export function HeaderShell({ children }: { children: ReactNode }) {
+export function HeaderShell({ children, wide = false }: { children: ReactNode; wide?: boolean }) {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -34,7 +35,13 @@ export function HeaderShell({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <header ref={ref} className={styles.header} data-scrolled="false" data-print="hide">
+    <header
+      ref={ref}
+      className={styles.header}
+      data-scrolled="false"
+      data-wide={wide ? "true" : "false"}
+      data-print="hide"
+    >
       <div className={styles.bg} aria-hidden="true" />
       <div className={styles.bar}>{children}</div>
     </header>

@@ -8,7 +8,6 @@ import {
   packageCopy,
   serviceLevels,
 } from "@/content/milestone/packages";
-import { milestoneEnquiry } from "@/content/milestone/enquiry";
 import { getPricingLine } from "@/lib/pricing";
 import { t } from "@/lib/utils";
 import { PackageSelector } from "./PackageSelector";
@@ -37,8 +36,6 @@ export function ArrangementOptions({
   const resolvedInclusions = Object.fromEntries(
     Object.entries(inclusions).map(([key, list]) => [key, (list ?? []).map((item) => t(item))]),
   );
-  const options = milestoneEnquiry.eventTypeOptions;
-  const fallback = options[options.length - 1];
 
   return (
     <Section variant={variant} labelledBy={id} dataSection={section}>
@@ -72,8 +69,6 @@ export function ArrangementOptions({
         footnote={t(copy.footnote)}
         inclusions={resolvedInclusions}
         inclusionsHeading={t(copy.inclusionsHeading)}
-        messagePrefix={t(copy.messagePrefix)}
-        fallbackEventType={fallback ? t(fallback) : ""}
       />
     </Section>
   );

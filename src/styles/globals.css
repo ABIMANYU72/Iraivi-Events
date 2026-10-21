@@ -100,3 +100,8 @@ svg {
 main:focus {
   outline: none;
 }
+
+/* The Contact page form is the target of every "enquiry" link: keep it clear of the sticky header */
+#enquiry {
+  scroll-margin-top: calc(4.5rem + var(--space-4));
+}

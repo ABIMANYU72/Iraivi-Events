@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PageHero } from "@/components/sections/PageHero";
 import { FaqGroups } from "@/components/zone1/FaqGroups";
-import { Zone1Cta } from "@/components/zone1/Zone1Cta";
-import { enquiryContent } from "@/content/main/enquiry";
 import { faqCategories, faqPage, faqs } from "@/content/main/faqs";
 import { buildBreadcrumbJsonLd } from "@/lib/jsonld/breadcrumb";
 import { buildFaqJsonLd } from "@/lib/jsonld/faq";
@@ -45,14 +43,6 @@ export default function FaqsPage() {
         label={t(faqPage.title)}
         groups={groups}
         variant="ivory"
-      />
-      <Zone1Cta
-        section="z1.faqs.cta"
-        heading={t(faqPage.cta.heading)}
-        text={t(faqPage.cta.text)}
-        source={faqPage.cta.source}
-        eventTypeOptions={enquiryContent.eventTypeOptions.map((option) => t(option))}
-        edge="ivory"
       />
     </>
   );

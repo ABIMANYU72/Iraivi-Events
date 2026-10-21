@@ -1,10 +1,6 @@
+/* Hidden from the desktop breakpoint up by Navbar.module.css */
 .wrapper {
   display: block;
-}
-@media (min-width: 64rem) {
-  .wrapper {
-    display: none;
-  }
 }
 
 /* The toggle stays above the sheet, in the same place as in the closed header, so it is the close button too */

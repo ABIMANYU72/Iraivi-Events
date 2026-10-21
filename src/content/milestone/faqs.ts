@@ -18,11 +18,6 @@ export const milestoneFaqPage = {
   },
   title: en("Frequently Asked Questions"),
   intro: en("Quick answers to common questions. Cannot find yours? Call or WhatsApp us."),
-  cta: {
-    heading: en("Still have a question?"),
-    text: en("Call or message us and we will help."),
-    source: "milestone-faqs",
-  },
 } as const;
 
 export const milestoneFaqCategories: Array<{ id: MilestoneFaqCategoryId; label: LocalizedString }> =

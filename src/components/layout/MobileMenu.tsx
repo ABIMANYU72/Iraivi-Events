@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { Button } from "@/components/ui/Button";
+import { GoldButton } from "@/components/ui/GoldButton";
 import { ZoneLogoMark, type ZoneLogo } from "@/components/ui/ZoneLogoMark";
 import { site } from "@/config/site";
 import type { NavItem } from "@/config/navigation";
@@ -17,8 +18,10 @@ export type MobileMenuProps = {
   navLabel: string;
   callLabel: string;
   callHref: string;
-  whatsappLabel: string;
-  whatsappHref: string;
+  /** "Send an Enquiry" is the primary button; "Call us" is the secondary one */
+  enquiryLabel: string;
+  enquiryHref: string;
+  /** Shown as a full-width golden button at the bottom of the sheet */
   backLink?: NavItem;
   /** Heading and links of the other zones, shown as cards at the bottom of the sheet */
   zoneHeading?: string;
@@ -42,8 +45,8 @@ export function MobileMenu(props: MobileMenuProps) {
     navLabel,
     callLabel,
     callHref,
-    whatsappLabel,
-    whatsappHref,
+    enquiryLabel,
+    enquiryHref,
     backLink,
     zoneHeading,
     zoneLinks = [],
@@ -106,7 +109,7 @@ export function MobileMenu(props: MobileMenuProps) {
     }
   }
 
-  const rows = [...items, ...(backLink ? [backLink] : [])];
+  const rows = items;
 
   return (
     <div className={styles.wrapper} data-menu="">
@@ -187,13 +190,27 @@ export function MobileMenu(props: MobileMenuProps) {
               </section>
             ) : null}
             <div className={styles.actions}>
-              <Button href={callHref} variant="primary" fullWidth>
+              <Button
+                href={enquiryHref}
+                variant="primary"
+                fullWidth
+                data-cta="send-enquiry"
+                onClick={() => setOpen(false)}
+              >
+                {enquiryLabel}
+              </Button>
+              <Button href={callHref} variant="secondary" fullWidth data-cta="call">
                 {callLabel}
               </Button>
-              <Button href={whatsappHref} variant="whatsapp" fullWidth>
-                {whatsappLabel}
-              </Button>
             </div>
+            {backLink ? (
+              <GoldButton
+                label={backLink.label}
+                href={backLink.href}
+                fullWidth
+                onClick={() => setOpen(false)}
+              />
+            ) : null}
           </div>
         </>
       ) : null}

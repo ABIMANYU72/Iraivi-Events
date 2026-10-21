@@ -32,7 +32,9 @@ test.describe("our works", () => {
     ).toBeVisible();
     await expect(page.getByText("Sample", { exact: true })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Gallery" })).toHaveCount(0);
-    await expect(page.getByRole("heading", { name: "Planning something similar?" })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Got a question? Let's talk about your celebration." }),
+    ).toBeVisible();
 
     const response = await page.goto("/ourworks/does-not-exist");
     expect(response?.status()).toBe(404);

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { GopuramSkyline } from "@/components/graphics/GopuramSkyline";
 import { FamilyQuotes } from "@/components/milestone/FamilyQuotes";
 import { GalleryTabs } from "@/components/milestone/GalleryTabs";
-import { MilestoneCta } from "@/components/milestone/MilestoneCta";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CaseStudyGrid } from "@/components/sections/CaseStudyGrid";
 import { PageHero } from "@/components/sections/PageHero";
@@ -137,13 +136,6 @@ export default async function MilestoneOurWorksPage({ searchParams }: PageProps)
           <CaseStudyGrid items={caseStudies.map((study) => toCaseStudyCard(study, "milestone"))} />
         </Section>
       ) : null}
-
-      <MilestoneCta
-        section="z2.works.cta"
-        heading={t(milestoneWorks.cta.heading)}
-        text={t(milestoneWorks.cta.text)}
-        source={milestoneWorks.cta.source}
-      />
     </>
   );
 }

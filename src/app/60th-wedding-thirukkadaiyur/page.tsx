@@ -7,7 +7,6 @@ import { DiyaProcess } from "@/components/milestone/DiyaProcess";
 import { DistanceRoute } from "@/components/milestone/DistanceRoute";
 import { GalleryPreview } from "@/components/milestone/GalleryPreview";
 import { MilestoneCompare, type CompareGroup } from "@/components/milestone/MilestoneCompare";
-import { MilestoneCta } from "@/components/milestone/MilestoneCta";
 import { MilestoneHero } from "@/components/milestone/MilestoneHero";
 import { MomentsStrip, type Moment } from "@/components/milestone/MomentsStrip";
 import { TrustBlock } from "@/components/milestone/TrustBlock";
@@ -108,12 +107,6 @@ export default function MilestoneHomePage() {
         eyebrow={t(home.hero.eyebrow)}
         title={t(home.hero.title)}
         subline={t(home.hero.subline)}
-        call={{ label: t(home.hero.callLabel), href: telHref }}
-        whatsapp={{
-          label: t(home.hero.whatsappLabel),
-          href: whatsappHref(milestone.whatsappMessage),
-        }}
-        enquiry={{ label: t(home.hero.enquiryLabel), href: "#enquiry" }}
         ratingText={milestone.SHOW_GOOGLE_RATING ? milestone.googleRatingText : undefined}
         reassurance={home.hero.reassurance.map((line) => t(line))}
         image={{ file: home.hero.image.file, alt: t(home.hero.image.alt) }}
@@ -251,13 +244,6 @@ export default function MilestoneHomePage() {
         href={zoneHref("milestone", "/faqs")}
         items={featuredFaqs}
         variant="sandal"
-      />
-      <MilestoneCta
-        section="z2.home.contact"
-        heading={t(home.contact.heading)}
-        text={t(home.contact.text)}
-        lead={t(home.contact.lead)}
-        source={home.contact.source}
       />
     </>
   );

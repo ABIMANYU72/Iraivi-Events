@@ -7,7 +7,7 @@ export const layoutContent = {
   menuOpen: en("Open menu"),
   menuClose: en("Close menu"),
   callButton: en("Call us"),
-  whatsappButton: en("WhatsApp"),
+  enquiryButton: en("Send an Enquiry"),
   stickyBar: { call: en("Call"), whatsapp: en("WhatsApp") },
   footer: {
     quickLinksHeading: en("Quick links"),

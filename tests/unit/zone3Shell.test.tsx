@@ -15,7 +15,6 @@ import {
   getConsentedWeddingsTestimonials,
   weddingsTestimonials,
 } from "@/content/weddings/testimonials";
-import { requestEnquiryPrefill } from "@/lib/enquiryPrefill";
 import { buildEnquiryEmail } from "@/lib/mailer";
 import { collectFieldErrors, enquirySchema } from "@/lib/validators";
 import { t } from "@/lib/utils";
@@ -242,19 +241,5 @@ describe("EnquiryForm in Zone 3 mode", () => {
     expect(
       screen.getByText("We have received your details and will get back to you soon."),
     ).toBeInTheDocument();
-  });
-
-  it("can be prefilled for the event type, venue and services", async () => {
-    renderZone3();
-    requestEnquiryPrefill({
-      eventType: "Reception",
-      venueStatus: "Not decided yet",
-      serviceInterest: ["Venue"],
-    });
-    await waitFor(() =>
-      expect(screen.getByLabelText("Type of celebration")).toHaveValue("Reception"),
-    );
-    expect(screen.getByRole("combobox", { name: "Venue" })).toHaveValue("Not decided yet");
-    expect(screen.getByRole("checkbox", { name: "Venue" })).toBeChecked();
   });
 });

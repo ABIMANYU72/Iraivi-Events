@@ -7,7 +7,6 @@ import { RingsInterlock } from "@/components/graphics/RingsInterlock";
 import { SceneMandapam } from "@/components/graphics/SceneMandapam";
 import { Parallax } from "@/components/motion/Parallax";
 import { SplitHeading } from "@/components/motion/SplitHeading";
-import { Button } from "@/components/ui/Button";
 import { MediaSlot } from "@/components/ui/MediaSlot";
 import { ArchFrame } from "@/components/ui/ornaments/ArchFrame";
 import { SprigDivider } from "@/components/ui/ornaments/SprigDivider";
@@ -19,9 +18,6 @@ type WeddingsHeroProps = {
   eyebrow: string;
   title: string;
   subline: string;
-  call: { label: string; href: string };
-  whatsapp: { label: string; href: string };
-  enquiry: { label: string; href: string };
   highlights: string[];
   media: MediaSlotData;
 };
@@ -34,16 +30,7 @@ const ICONS = [UserCheck, Palette, PhoneCall];
  * floating over its edge: interlocking rings and a flower sprig. The frames drift at different
  * speeds on desktop. Soft rose-gold light, scattered dots and a corner sprig sit behind.
  */
-export function WeddingsHero({
-  eyebrow,
-  title,
-  subline,
-  call,
-  whatsapp,
-  enquiry,
-  highlights,
-  media,
-}: WeddingsHeroProps) {
+export function WeddingsHero({ eyebrow, title, subline, highlights, media }: WeddingsHeroProps) {
   return (
     <section className={styles.hero} aria-labelledby="hero-title" data-section="z3.home.hero">
       <ChampagneGlowBlob anchor="top-right" />
@@ -57,17 +44,6 @@ export function WeddingsHero({
             {title}
           </SplitHeading>
           <p className={styles.subline}>{subline}</p>
-          <div className={styles.actions}>
-            <Button href={call.href} variant="primary">
-              {call.label}
-            </Button>
-            <Button href={whatsapp.href} variant="whatsapp">
-              {whatsapp.label}
-            </Button>
-            <Button href={enquiry.href} variant="secondary">
-              {enquiry.label}
-            </Button>
-          </div>
           <ul className={styles.highlights}>
             {highlights.map((text, index) => {
               const Icon = ICONS[index % ICONS.length] ?? UserCheck;

@@ -13,8 +13,6 @@ import { MediaSlot } from "@/components/ui/MediaSlot";
 import { Section } from "@/components/ui/Section";
 import { CaseStudyToc } from "@/components/zone1/CaseStudyToc";
 import { NoteBand } from "@/components/zone1/NoteBand";
-import { Zone1Cta } from "@/components/zone1/Zone1Cta";
-import { enquiryContent } from "@/content/main/enquiry";
 import { ourWorks } from "@/content/main/ourworks";
 import { getCaseStudyBySlug, getVisibleCaseStudies } from "@/lib/caseStudies";
 import { sceneForSlug } from "@/lib/caseStudyCards";
@@ -174,15 +172,6 @@ export default async function CaseStudyPage({ params }: PageProps) {
         section="z1.works.process-note"
         text={t(ourWorks.processNote)}
         variant={images.length > 0 ? "ivory" : "sandal"}
-      />
-
-      <Zone1Cta
-        section="z1.works.detail.cta"
-        heading={t(detail.cta.heading)}
-        text={t(detail.cta.text)}
-        source={detail.cta.source}
-        eventTypeOptions={enquiryContent.eventTypeOptions.map((option) => t(option))}
-        edge={images.length > 0 ? "ivory" : "sandal"}
       />
     </>
   );
