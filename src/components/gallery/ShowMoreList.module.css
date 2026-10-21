@@ -1,0 +1,20 @@
+.list {
+  display: grid;
+  gap: var(--space-12);
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.item {
+  /* A link to #id should land below the sticky header */
+  scroll-margin-top: 6rem;
+}
+.item[hidden] {
+  display: none;
+}
+.more {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-8);
+}

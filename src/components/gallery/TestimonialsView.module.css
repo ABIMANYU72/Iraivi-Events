@@ -1,0 +1,17 @@
+.filters {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  margin-top: var(--space-6);
+}
+.noMatch {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: center;
+  padding: var(--space-8) var(--space-4);
+  text-align: center;
+}
+.skyline {
+  height: clamp(3.5rem, 9vw, 6rem);
+  overflow: hidden;
+}

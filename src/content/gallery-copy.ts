@@ -74,5 +74,6 @@ export const testimonialPageCopy = {
   quoteLabel: en("Testimonial from"),
   photoAlt: en("Photo of the family"),
   empty: en("Family stories will appear here soon."),
+  noMatch: en("No testimonials match this filter."),
   listLabel: en("Family testimonials"),
 } as const;

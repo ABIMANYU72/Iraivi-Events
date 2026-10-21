@@ -8,7 +8,7 @@ the first unfinished part. Each part ends with a Conventional Commit.
 | 1    | Footer links (all zones), `ENABLE_GALLERY`, `ENABLE_TESTIMONIALS` | done        |
 | 2    | Data model, media workflow, videos, content checks, fixtures      | done        |
 | 3    | Gallery pages (index, album, case-study links, SEO, sitemap)      | done        |
-| 4    | Testimonials pages                                                | not started |
+| 4    | Testimonials pages                                                | done        |
 | 5    | Tests, axe, Lighthouse, screenshots, docs, the three-pass loop    | not started |
 
 ## Decisions and notes
@@ -81,3 +81,20 @@ the first unfinished part. Each part ends with a Conventional Commit.
 - Checks: typecheck, ESLint and the 567-test unit suite pass. Looked at the pages with the dev fixtures on
   (dev server on a copy of the project, port 3200) at 1440 and 390: fixed a portrait video frame that was wider than
   its player and the arch card's badge position. The thorough tests are in Part 5.
+
+### Part 4: Testimonials pages (done)
+
+- Routes: `/testimonials` (Zone 1, both zones' testimonials), `/60th-wedding-thirukkadaiyur/testimonials`,
+  `/weddings/testimonials`. `ENABLE_TESTIMONIALS=false` gives 404 and removes the footer link and sitemap entry.
+- `TestimonialsView` + `TestimonialCard`: one large split card each, alternating sides on wide screens, media on
+  top on phones. Variants: video (cover and play button, 9:16 frame centred for portrait videos), photo (with a
+  quote badge) and none (ornamental panel: lotus in Zones 1 and 2, sprig in Zone 3). Zone frames: rounded (Zone 1),
+  arched with a gold border (Zone 2), arched in the rose-gold accent (Zone 3).
+- Quote mark outline draws in, cards slide in from alternating sides, the play button pulses once on first view, and
+  "View their experience" fills with gold on hover. "View their experience" appears only when the work is visible.
+  "Read more" reveals the longer story; "Show more" reveals cards after the sixth without moving anything above it, and
+  a `#id` link to a hidden card opens the list and scrolls to it. `scroll-margin` keeps `#id` below the sticky header.
+- Filters: event type (and service in Zone 1) in the URL; the event pills hide when there is only one event type
+  (the four real Zone 2 testimonials share one). No ratings, counts or Review markup; breadcrumb JSON-LD only.
+- Zone 2 shows the four migrated testimonials, with their photos and wording, on the new page.
+- Checks: typecheck, ESLint, unit suite. Looked at all three pages at 1440 and 390 with the dev fixtures.
