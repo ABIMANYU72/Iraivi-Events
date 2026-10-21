@@ -87,3 +87,26 @@ export function getNavbarItems(
     href: zoneHref(zone, item.path),
   }));
 }
+
+/** The footer's COMPANY and RESOURCES columns. Blog is hidden when the blog is off. */
+export function getFooterLinks(
+  zone: Zone = "main",
+  flags: { ENABLE_BLOG: boolean } = features,
+): { company: NavItem[]; resources: NavItem[] } {
+  const link = (label: string, path: string): NavItem => ({ label, href: zoneHref(zone, path) });
+  const back = backLinks[zone];
+  return {
+    company: [
+      link("Home", "/"),
+      link("About Us", "/aboutus"),
+      link("Services", "/services"),
+      link("Projects", "/ourworks"),
+      link("Contact", "/contactus"),
+    ],
+    resources: [
+      ...(isBlogEnabled(zone, flags) ? [link("Blog", "/blog")] : []),
+      link("FAQs", "/faqs"),
+      ...(back ? [back] : []),
+    ],
+  };
+}

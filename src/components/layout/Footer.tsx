@@ -1,3 +1,4 @@
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import { Logo } from "@/components/ui/Logo";
 import type { ZoneLogo } from "@/components/ui/ZoneLogoMark";
@@ -6,7 +7,7 @@ import { SocialIcon } from "@/components/ui/SocialIcon";
 import { contact, telHref } from "@/config/contact";
 import { site } from "@/config/site";
 import type { NavItem } from "@/config/navigation";
-import { FooterWatermark } from "./FooterWatermark";
+import { FooterBackToTop } from "./FooterBackToTop";
 import styles from "./Footer.module.css";
 
 export type FooterProps = {
@@ -14,22 +15,40 @@ export type FooterProps = {
   coinLogo?: boolean;
   /** The zone's own static round logo (Zones 2 and 3) as the large brand logo */
   zoneLogo?: ZoneLogo;
-  quickLinksHeading: string;
-  contactHeading: string;
-  /** Heading for the social column; when omitted, social links sit under the contact details */
-  followHeading?: string;
-  servicesHeading?: string;
-  quickLinks: NavItem[];
-  /** Optional services column (Zone 1). Hidden when empty or omitted. */
-  services?: NavItem[];
-  /** "Back to Iraivi Events" and similar */
-  backLink?: NavItem;
+  /** Column headings; they are shown in capitals */
+  headings: { company: string; services: string; resources: string };
+  company: NavItem[];
+  services: NavItem[];
+  /** Blog, FAQs and (Zones 2 and 3) the way back to Iraivi Events; the social icons sit under it */
+  resources: NavItem[];
+  backToTopLabel: string;
   legalLinks?: NavItem[];
   showHours?: boolean;
   /** Overrides the default "© {year} {site name}" line */
   copyright?: string;
   year?: number;
 };
+
+type LinkColumnProps = { heading: string; links: NavItem[]; children?: React.ReactNode };
+
+function LinkColumn({ heading, links, children }: LinkColumnProps) {
+  if (links.length === 0 && !children) return null;
+  return (
+    <nav aria-label={heading}>
+      <h2 className={styles.heading}>{heading}</h2>
+      <ul className={styles.list}>
+        {links.map((item) => (
+          <li key={`${item.href}-${item.label}`}>
+            <Link href={item.href} className={styles.link}>
+              {item.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+      {children}
+    </nav>
+  );
+}
 
 function SocialLinks() {
   if (contact.social.length === 0) return null;
@@ -52,91 +71,63 @@ function SocialLinks() {
   );
 }
 
+/**
+ * Shared footer of every zone: logo, wordmark and contact lines on the left; COMPANY, SERVICES and
+ * RESOURCES (with the social icons) to the right; a gold hairline, the copyright, Privacy Policy and
+ * a Back to top pill; and a large faint wordmark cropped by the bottom edge. The zone passes its
+ * own links, services and logo.
+ */
 export function Footer(props: FooterProps) {
   const year = props.year ?? new Date().getFullYear();
-  const showServices = (props.services?.length ?? 0) > 0;
   const showHours = props.showHours ?? true;
-  // Brand, quick links, contact, social and services: five columns on wide screens
-  const hasFiveColumns = showServices && Boolean(props.followHeading) && contact.social.length > 0;
   return (
     <footer className={`${styles.footer} theme-on-primary`}>
       <TempleBorder />
-      <FooterWatermark />
-      <div className={`${styles.inner} ${hasFiveColumns ? styles.five : ""}`}>
-        <div className={styles.brand}>
-          <Logo tone="light" size="footer" coin={props.coinLogo} zoneLogo={props.zoneLogo} />
-          {props.backLink ? (
-            <Link href={props.backLink.href} className={styles.link}>
-              {props.backLink.label}
-            </Link>
-          ) : null}
-        </div>
-        <nav aria-labelledby="footer-quick-links">
-          <h2 id="footer-quick-links" className={styles.heading}>
-            {props.quickLinksHeading}
-          </h2>
-          <ul className={styles.list}>
-            {props.quickLinks.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className={styles.link}>
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div>
-          <h2 className={styles.heading}>{props.contactHeading}</h2>
-          <address className={styles.address}>
-            <a className={styles.link} href={telHref}>
-              {contact.phoneDisplay}
-            </a>
-            <a className={styles.link} href={`mailto:${contact.email}`}>
-              {contact.email}
-            </a>
-            {contact.addressLines.map((line) => (
-              <span key={line}>{line}</span>
-            ))}
-            {showHours ? <span>{contact.hours}</span> : null}
-          </address>
-          {!props.followHeading ? <SocialLinks /> : null}
-        </div>
-        {props.followHeading && contact.social.length > 0 ? (
-          <div>
-            <h2 className={styles.heading}>{props.followHeading}</h2>
-            <SocialLinks />
+      <div className={styles.inner}>
+        <div className={styles.columns}>
+          <div className={styles.brand}>
+            <Logo tone="light" size="footer" coin={props.coinLogo} zoneLogo={props.zoneLogo} />
+            <address className={styles.contact}>
+              <a className={styles.contactLine} href={`mailto:${contact.email}`}>
+                <Mail aria-hidden="true" size={18} className={styles.icon} />
+                {contact.email}
+              </a>
+              <a className={styles.contactLine} href={telHref}>
+                <Phone aria-hidden="true" size={18} className={styles.icon} />
+                {contact.phoneDisplay}
+              </a>
+              <p className={styles.contactLine}>
+                <MapPin aria-hidden="true" size={18} className={styles.icon} />
+                <span>{contact.addressLines.join(", ")}</span>
+              </p>
+              {showHours ? (
+                <p className={styles.contactLine}>
+                  <Clock aria-hidden="true" size={18} className={styles.icon} />
+                  <span>{contact.hours}</span>
+                </p>
+              ) : null}
+            </address>
           </div>
-        ) : null}
-        {showServices ? (
-          <nav aria-labelledby="footer-services">
-            <h2 id="footer-services" className={styles.heading}>
-              {props.servicesHeading}
-            </h2>
-            <ul className={styles.list}>
-              {props.services?.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className={styles.link}>
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        ) : null}
-      </div>
-      <div className={styles.bottom}>
-        <p className={styles.copyright}>{props.copyright ?? `© ${year} ${site.name}`}</p>
-        {props.legalLinks && props.legalLinks.length > 0 ? (
-          <ul className={styles.legal}>
-            {props.legalLinks.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className={styles.link}>
-                  {item.label}
-                </Link>
-              </li>
+          <LinkColumn heading={props.headings.company} links={props.company} />
+          <LinkColumn heading={props.headings.services} links={props.services} />
+          <LinkColumn heading={props.headings.resources} links={props.resources}>
+            <SocialLinks />
+          </LinkColumn>
+        </div>
+        <div className={styles.bottom}>
+          <p className={styles.copyright}>{props.copyright ?? `© ${year} ${site.name}`}</p>
+          <div className={styles.legal}>
+            {props.legalLinks?.map((item) => (
+              <Link key={item.href} href={item.href} className={styles.link}>
+                {item.label}
+              </Link>
             ))}
-          </ul>
-        ) : null}
+            <FooterBackToTop label={props.backToTopLabel} />
+          </div>
+        </div>
+      </div>
+      <div className={styles.mark} aria-hidden="true">
+        {site.name.toUpperCase()}
       </div>
     </footer>
   );

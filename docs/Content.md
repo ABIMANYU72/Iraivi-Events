@@ -83,7 +83,7 @@ The footer Quick links keep `Contact` and use the same labels, with `Projects` i
 
 ### 1.8 Footer (shared structure)
 
-Columns: Brand (the zone logo, large, before the `Iraivi Events` wordmark on one row, with no tagline, description or call line; Z2 and Z3 keep the `Back to Iraivi Events` link) · Quick links · Contact · Follow us (hidden when `social` is empty) · Our services (Z1) or Other services (Z2, Z3). Bottom row: `© {year} Iraivi Events. All Rights Reserved.` · `Privacy Policy`.
+Left: the zone logo and the `Iraivi Events` wordmark, then email, phone and the address on one line (hours in Zone 1 only), with gold line icons. Right: three columns with capitalised headings. `COMPANY`: Home, About Us, Services, Projects, Contact. `SERVICES`: Z1 Milestone Weddings (60th, 70th, 80th) and Weddings; Z2 the three ceremonies and Weddings; Z3 Engagement, Wedding, Reception and Milestone Weddings. `RESOURCES`: Blog (when on), FAQs and, in Z2 and Z3, `Back to Iraivi Events`, with the social icons under it. A gold hairline, then `© {year} Iraivi Events. All Rights Reserved.`, `Privacy Policy` and a `Back to top` button, and a large faint `IRAIVI EVENTS` wordmark along the bottom edge.
 
 ### 1.9 Enquiry form (shared labels)
 

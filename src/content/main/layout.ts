@@ -10,8 +10,12 @@ export const layoutContent = {
   enquiryButton: en("Send an Enquiry"),
   stickyBar: { call: en("Call"), whatsapp: en("WhatsApp") },
   footer: {
-    quickLinksHeading: en("Quick links"),
-    contactHeading: en("Contact"),
+    companyHeading: en("Company"),
+    servicesHeading: en("Services"),
+    resourcesHeading: en("Resources"),
+    /** The Weddings zone's link to Milestone Weddings, in its footer Services column */
+    milestoneLink: en("Milestone Weddings"),
+    backToTop: en("Back to top"),
     legalPrivacy: en("Privacy Policy"),
     copyright: "© {year} Iraivi Events. All Rights Reserved.",
   },

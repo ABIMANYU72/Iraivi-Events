@@ -17,7 +17,7 @@ test.describe("cross-zone links", () => {
   test("every footer has the configured column and its links work", async ({ page }) => {
     await page.goto("/");
     let footer = page.getByRole("contentinfo");
-    await expect(footer.getByRole("heading", { name: "Our services" })).toBeVisible();
+    await expect(footer.getByRole("heading", { name: "Services", exact: true })).toBeVisible();
     await expect(
       footer.getByRole("link", { name: "Milestone Weddings (60th, 70th, 80th)" }),
     ).toHaveAttribute("href", milestone);
@@ -28,13 +28,13 @@ test.describe("cross-zone links", () => {
 
     await page.goto(milestone);
     footer = page.getByRole("contentinfo");
-    await expect(footer.getByRole("heading", { name: "Other services" })).toBeVisible();
+    await expect(footer.getByRole("heading", { name: "Services", exact: true })).toBeVisible();
     await footer.getByRole("link", { name: "Weddings", exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`${weddings}$`));
 
     footer = page.getByRole("contentinfo");
-    await expect(footer.getByRole("heading", { name: "Other services" })).toBeVisible();
-    await footer.getByRole("link", { name: "Milestone Weddings (60th, 70th, 80th)" }).click();
+    await expect(footer.getByRole("heading", { name: "Services", exact: true })).toBeVisible();
+    await footer.getByRole("link", { name: "Milestone Weddings", exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`${milestone}$`));
   });
 

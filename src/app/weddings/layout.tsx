@@ -10,17 +10,20 @@ import {
   enquiryHref,
   contactHref,
   getNavbarItems,
-  getNavItems,
+  getFooterLinks,
 } from "@/config/navigation";
 import { weddings } from "@/config/weddings";
 import { layoutContent } from "@/content/main/layout";
 import { weddingsLayout } from "@/content/weddings/layout";
 import { sharedCta } from "@/content/weddings/shared-cta";
+import { MILESTONE_BASE } from "@/config/milestone";
+import { weddingStages } from "@/content/weddings/home";
+import { zoneHref } from "@/lib/zoneHref";
 import { t } from "@/lib/utils";
 
 /** Zone 3 (Weddings): rose gold and deep teal tokens apply through data-zone="weddings". */
 export default function WeddingsLayout({ children }: { children: ReactNode }) {
-  const items = getNavItems("weddings");
+  const footerLinks = getFooterLinks("weddings");
   const navbarItems = getNavbarItems("weddings");
   const footer = weddingsLayout.footer;
   const waHref = whatsappHref(weddings.whatsappMessage);
@@ -70,13 +73,21 @@ export default function WeddingsLayout({ children }: { children: ReactNode }) {
         }
         footer={{
           zoneLogo,
-          quickLinksHeading: t(footer.quickLinksHeading),
-          contactHeading: t(footer.contactHeading),
-          followHeading: t(footer.followHeading),
-          servicesHeading: t(cross.footerHeading),
-          services: cross.links.map((link) => ({ label: t(link.label), href: link.href })),
-          quickLinks: items,
-          backLink,
+          headings: {
+            company: t(layoutContent.footer.companyHeading),
+            services: t(layoutContent.footer.servicesHeading),
+            resources: t(layoutContent.footer.resourcesHeading),
+          },
+          company: footerLinks.company,
+          resources: footerLinks.resources,
+          backToTopLabel: t(layoutContent.footer.backToTop),
+          services: [
+            ...weddingStages.map((stage) => ({
+              label: t(stage.title),
+              href: zoneHref("weddings", `/services#${stage.id}`),
+            })),
+            { label: t(layoutContent.footer.milestoneLink), href: MILESTONE_BASE },
+          ],
           legalLinks: [{ label: t(footer.legalPrivacy), href: "/privacy-policy" }],
           showHours: weddings.showHours,
           copyright: footer.copyright.replace("{year}", String(new Date().getFullYear())),

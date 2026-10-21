@@ -5,13 +5,13 @@ import { LotusLine } from "@/components/graphics/LotusLine";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { contact, telHref, whatsappHref } from "@/config/contact";
 import { getCrossZone } from "@/config/crossZone";
-import { enquiryHref, contactHref, getNavbarItems, getNavItems } from "@/config/navigation";
+import { enquiryHref, contactHref, getNavbarItems, getFooterLinks } from "@/config/navigation";
 import { layoutContent } from "@/content/main/layout";
 import { sharedCta } from "@/content/main/shared-cta";
 import { t } from "@/lib/utils";
 
 export default function MainLayout({ children }: { children: ReactNode }) {
-  const items = getNavItems("main");
+  const footerLinks = getFooterLinks("main");
   const navbarItems = getNavbarItems("main");
   const waHref = whatsappHref(contact.whatsappDefaultMessage);
   const footer = layoutContent.footer;
@@ -52,13 +52,17 @@ export default function MainLayout({ children }: { children: ReactNode }) {
         }
         footer={{
           coinLogo: true,
-          quickLinksHeading: t(footer.quickLinksHeading),
-          contactHeading: t(footer.contactHeading),
-          servicesHeading: t(cross.footerHeading),
-          quickLinks: items,
+          headings: {
+            company: t(layoutContent.footer.companyHeading),
+            services: t(layoutContent.footer.servicesHeading),
+            resources: t(layoutContent.footer.resourcesHeading),
+          },
+          company: footerLinks.company,
+          resources: footerLinks.resources,
+          backToTopLabel: t(layoutContent.footer.backToTop),
+          services: cross.links.map((link) => ({ label: t(link.label), href: link.href })),
           legalLinks: [{ label: t(footer.legalPrivacy), href: "/privacy-policy" }],
           copyright: footer.copyright.replace("{year}", String(new Date().getFullYear())),
-          services: cross.links.map((link) => ({ label: t(link.label), href: link.href })),
         }}
         floatingWhatsapp={{
           href: waHref,

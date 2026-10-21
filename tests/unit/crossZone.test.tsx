@@ -43,11 +43,9 @@ describe("crossZone config", () => {
 
 describe("the footer shows the configured column without zone-specific logic", () => {
   const base = {
-    tagline: "Tagline",
-    note: "Note",
-    quickLinksHeading: "Quick Links",
-    contactHeading: "Contact Us",
-    quickLinks: [{ label: "Home", href: "/" }],
+    company: [{ label: "Home", href: "/" }],
+    resources: [],
+    backToTopLabel: "Back to top",
   };
 
   it.each(zones)("renders the %s column from config", (zone) => {
@@ -55,7 +53,7 @@ describe("the footer shows the configured column without zone-specific logic", (
     render(
       <Footer
         {...base}
-        servicesHeading={t(cross.footerHeading)}
+        headings={{ company: "Company", services: t(cross.footerHeading), resources: "Resources" }}
         services={cross.links.map((l) => ({ label: t(l.label), href: l.href }))}
       />,
     );

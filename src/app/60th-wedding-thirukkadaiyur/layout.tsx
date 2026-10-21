@@ -11,16 +11,18 @@ import {
   enquiryHref,
   contactHref,
   getNavbarItems,
-  getNavItems,
+  getFooterLinks,
 } from "@/config/navigation";
 import { layoutContent } from "@/content/main/layout";
 import { milestoneLayout } from "@/content/milestone/layout";
 import { sharedCta } from "@/content/milestone/shared-cta";
+import { milestoneCeremonies } from "@/content/milestone/home";
+import { zoneHref } from "@/lib/zoneHref";
 import { t } from "@/lib/utils";
 
 /** Zone 2 (Milestone Weddings). Same palette as Zone 1; only the chrome and content differ. */
 export default function MilestoneLayout({ children }: { children: ReactNode }) {
-  const items = getNavItems("milestone");
+  const footerLinks = getFooterLinks("milestone");
   const navbarItems = getNavbarItems("milestone");
   const footer = milestoneLayout.footer;
   const waHref = whatsappHref(milestone.whatsappMessage);
@@ -70,13 +72,21 @@ export default function MilestoneLayout({ children }: { children: ReactNode }) {
         }
         footer={{
           zoneLogo,
-          quickLinksHeading: t(footer.quickLinksHeading),
-          contactHeading: t(footer.contactHeading),
-          followHeading: t(footer.followHeading),
-          servicesHeading: t(cross.footerHeading),
-          services: cross.links.map((link) => ({ label: t(link.label), href: link.href })),
-          quickLinks: items,
-          backLink,
+          headings: {
+            company: t(layoutContent.footer.companyHeading),
+            services: t(layoutContent.footer.servicesHeading),
+            resources: t(layoutContent.footer.resourcesHeading),
+          },
+          company: footerLinks.company,
+          resources: footerLinks.resources,
+          backToTopLabel: t(layoutContent.footer.backToTop),
+          services: [
+            ...milestoneCeremonies.map((c) => ({
+              label: t(c.title),
+              href: zoneHref("milestone", `/services#${c.id}`),
+            })),
+            ...cross.links.map((link) => ({ label: t(link.label), href: link.href })),
+          ],
           legalLinks: [{ label: t(footer.legalPrivacy), href: "/privacy-policy" }],
           showHours: milestone.showHours,
           copyright: footer.copyright.replace("{year}", String(new Date().getFullYear())),

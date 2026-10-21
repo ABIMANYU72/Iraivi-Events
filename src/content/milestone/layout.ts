@@ -6,9 +6,6 @@ export const milestoneLayout = {
   ),
   breadcrumbRoot: en("60th, 70th & 80th Wedding Ceremonies"),
   footer: {
-    quickLinksHeading: en("Quick Links"),
-    contactHeading: en("Contact Us"),
-    followHeading: en("Follow Us"),
     legalPrivacy: en("Privacy Policy"),
     copyright: "© {year} Iraivi Events. All Rights Reserved.",
   },

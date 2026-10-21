@@ -95,23 +95,24 @@ describe("milestone navigation", () => {
 
 describe("Footer", () => {
   const base = {
-    quickLinksHeading: "Quick Links",
-    contactHeading: "Contact Us",
-    quickLinks: [{ label: "Home", href: "/60th-wedding-thirukkadaiyur" }],
+    headings: { company: "Company", services: "Services", resources: "Resources" },
+    company: [{ label: "Home", href: "/60th-wedding-thirukkadaiyur" }],
+    services: [],
+    resources: [],
+    backToTopLabel: "Back to top",
   };
 
   it("shows social icons, the back link, legal link, custom copyright and no hours", () => {
     render(
       <Footer
         {...base}
-        followHeading="Follow Us"
-        backLink={{ label: "Back to Iraivi Events", href: "/" }}
+        resources={[{ label: "Back to Iraivi Events", href: "/" }]}
         legalLinks={[{ label: "Privacy Policy", href: "/privacy-policy" }]}
         showHours={false}
         copyright="© 2026 Iraivi Events. All Rights Reserved."
       />,
     );
-    expect(screen.getByRole("heading", { name: "Follow Us" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Resources" })).toBeInTheDocument();
     for (const label of ["Facebook", "Instagram", "WhatsApp", "YouTube"]) {
       expect(screen.getByRole("link", { name: label })).toHaveAttribute("href");
     }
@@ -125,7 +126,11 @@ describe("Footer", () => {
     );
     expect(screen.getByText("© 2026 Iraivi Events. All Rights Reserved.")).toBeInTheDocument();
     expect(screen.queryByText(/9:00 AM/)).not.toBeInTheDocument();
-    expect(screen.getByText("159-A, Pattamangala Street")).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "159-A, Pattamangala Street, Next to TRENDS, Mayiladuthurai, Tamil Nadu, India",
+      ),
+    ).toBeInTheDocument();
   });
 
   it("puts the zone logo before the wordmark and shows no text under it", () => {
@@ -138,7 +143,6 @@ describe("Footer", () => {
           href: "/60th-wedding-thirukkadaiyur",
           label: "Iraivi Events 60th wedding home",
         }}
-        backLink={{ label: "Back to Iraivi Events", href: "/" }}
       />,
     );
     const brand = screen.getByRole("link", { name: "Iraivi Events 60th wedding home" });
