@@ -7,6 +7,10 @@ type MediaImageProps = {
   sizes: string;
   /** Eager, with high fetch priority (the first picture on a page) */
   priority?: boolean;
+  /** Eager, at normal priority (the rest of the first row) */
+  eager?: boolean;
+  /** next/image quality (60 or 75); thumbnails use 60 */
+  quality?: 60 | 75;
   /** Fill a box that has its own size and ratio; otherwise the image's own ratio is used */
   fill?: boolean;
   className?: string;
@@ -21,12 +25,14 @@ export function MediaImage({
   alt,
   sizes,
   priority = false,
+  eager = false,
+  quality,
   fill = false,
   className,
 }: MediaImageProps) {
   const loadProps = priority
     ? { fetchPriority: "high" as const, loading: "eager" as const }
-    : { loading: "lazy" as const };
+    : { loading: eager ? ("eager" as const) : ("lazy" as const) };
   const blurProps = image.blur ? { placeholder: "blur" as const, blurDataURL: image.blur } : {};
   const unoptimized = image.src.endsWith(".svg");
   return fill ? (
@@ -36,6 +42,7 @@ export function MediaImage({
       sizes={sizes}
       className={className}
       unoptimized={unoptimized}
+      quality={quality}
       {...loadProps}
       {...blurProps}
       fill
@@ -47,6 +54,7 @@ export function MediaImage({
       sizes={sizes}
       className={className}
       unoptimized={unoptimized}
+      quality={quality}
       {...loadProps}
       {...blurProps}
       width={image.width}

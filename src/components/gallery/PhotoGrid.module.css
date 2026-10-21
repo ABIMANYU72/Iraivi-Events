@@ -1,13 +1,13 @@
 .grid {
-  columns: 1;
-  column-gap: var(--space-4);
+  columns: 2;
+  column-gap: var(--space-3);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 @media (min-width: 40rem) {
   .grid {
-    columns: 2;
+    column-gap: var(--space-4);
   }
 }
 @media (min-width: 64rem) {
@@ -62,7 +62,8 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .grid li {
+  /* The first row is what the page paints first, so it appears at once; the rest fade up */
+  .grid li[data-first="false"] {
     animation: thumb-in var(--dur-slow) var(--ease-out) calc(var(--i, 0) * 40ms) both;
   }
   @media (hover: hover) {

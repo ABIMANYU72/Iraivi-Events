@@ -140,6 +140,10 @@
   font-weight: 600;
 }
 
+.duration::before {
+  content: attr(data-duration);
+}
+
 .watch {
   justify-self: start;
   color: var(--color-accent-text);

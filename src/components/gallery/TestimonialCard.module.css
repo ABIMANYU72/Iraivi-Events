@@ -63,6 +63,18 @@
   width: 100%;
   height: auto;
 }
+/* On phones a tall photo is cropped so it does not fill the first screen */
+@media (max-width: 63.99rem) {
+  .photo {
+    max-height: 22rem;
+    overflow: hidden;
+  }
+  .image {
+    height: 22rem;
+    object-fit: cover;
+    object-position: center 25%;
+  }
+}
 .badge {
   position: absolute;
   right: var(--space-3);

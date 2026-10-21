@@ -23,7 +23,7 @@ type PhotoGridProps = {
  * A masonry of thumbnails that opens the shared Lightbox. Each thumbnail has its real ratio, from
  * the manifest, so nothing shifts as the pictures load.
  */
-export function PhotoGrid({ photos, labels, eagerCount = 4, frame = "rounded" }: PhotoGridProps) {
+export function PhotoGrid({ photos, labels, eagerCount = 2, frame = "rounded" }: PhotoGridProps) {
   const [active, setActive] = useState<number | null>(null);
   // Where the thumbnail was when it was opened, so the lightbox can grow out of it
   const [origin, setOrigin] = useState<LightboxOrigin | null>(null);
@@ -39,7 +39,11 @@ export function PhotoGrid({ photos, labels, eagerCount = 4, frame = "rounded" }:
     <>
       <ul className={styles.grid} data-frame={frame}>
         {photos.map((photo, index) => (
-          <li key={photo.src} style={{ "--i": Math.min(index, 12) } as CSSProperties}>
+          <li
+            key={photo.src}
+            data-first={index < 4 ? "true" : "false"}
+            style={{ "--i": Math.min(index, 12) } as CSSProperties}
+          >
             <button
               type="button"
               className={styles.thumb}
@@ -56,8 +60,10 @@ export function PhotoGrid({ photos, labels, eagerCount = 4, frame = "rounded" }:
                 image={photo}
                 alt=""
                 fill
-                priority={index < eagerCount}
-                sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 45vw, 100vw"
+                priority={index === 0}
+                eager={index < eagerCount}
+                quality={60}
+                sizes="(min-width: 64rem) 30vw, 50vw"
                 className={styles.image}
               />
             </button>

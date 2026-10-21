@@ -126,9 +126,8 @@ export function Footer(props: FooterProps) {
           </div>
         </div>
       </div>
-      <div className={styles.mark} aria-hidden="true">
-        {site.name.toUpperCase()}
-      </div>
+      {/* The wordmark is drawn from an attribute (CSS content), so it is decoration, not page text */}
+      <div className={styles.mark} aria-hidden="true" data-text={site.name.toUpperCase()} />
     </footer>
   );
 }

@@ -155,7 +155,10 @@ export function VideoPlayer({
               <path d="M27 14l20 10-20 10z" className={styles.playTriangle} />
             </svg>
             <span className={styles.title}>{title}</span>
-            {duration ? <span className={styles.duration}>{duration}</span> : null}
+            {/* The duration is drawn from an attribute (CSS content): it is not part of the button's name */}
+            {duration ? (
+              <span className={styles.duration} aria-hidden="true" data-duration={duration} />
+            ) : null}
           </button>
         )}
       </div>

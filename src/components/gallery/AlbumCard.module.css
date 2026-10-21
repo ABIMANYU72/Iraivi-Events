@@ -26,6 +26,12 @@
   overflow: hidden;
   background: var(--color-surface);
 }
+/* On phones every cover is 4:3, so a tall portrait photo does not fill the first screen */
+@media (max-width: 39.99rem) {
+  .cover {
+    aspect-ratio: 4 / 3 !important;
+  }
+}
 .image {
   object-fit: cover;
   transition: transform var(--dur-slow) var(--ease-out);

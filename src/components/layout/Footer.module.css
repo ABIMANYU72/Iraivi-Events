@@ -213,6 +213,9 @@ a.contactLine:focus-visible {
   user-select: none;
   white-space: nowrap;
 }
+.mark::before {
+  content: attr(data-text);
+}
 @media (max-width: 56.25rem) {
   .bottom {
     justify-content: flex-start;

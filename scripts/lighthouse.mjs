@@ -40,6 +40,8 @@ try {
       accessibility: score("accessibility"),
       bestPractices: score("best-practices"),
       seo: score("seo"),
+      cls: Number((result?.lhr.audits["cumulative-layout-shift"]?.numericValue ?? 0).toFixed(3)),
+      lcpMs: Math.round(result?.lhr.audits["largest-contentful-paint"]?.numericValue ?? 0),
     });
   }
 } finally {
