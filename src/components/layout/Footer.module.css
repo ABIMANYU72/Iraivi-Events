@@ -54,13 +54,10 @@
     grid-template-columns: 1.3fr 1fr 1.3fr 1.2fr;
     padding-inline: var(--space-8);
   }
-}
-.tagline {
-  margin-top: var(--space-3);
-}
-.note {
-  color: var(--color-on-primary);
-  opacity: 0.85;
+  .five {
+    grid-template-columns: 1.5fr 0.9fr 1.2fr 0.9fr 1.1fr;
+    gap: var(--space-6);
+  }
 }
 .heading {
   color: var(--color-on-primary);

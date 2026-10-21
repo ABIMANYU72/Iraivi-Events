@@ -36,7 +36,6 @@ test.describe("zone 2 shell", () => {
   }) => {
     await page.goto(base);
     const footer = page.getByRole("contentinfo");
-    await expect(footer.getByText("Thirukkadaiyur Wedding Planner")).toBeVisible();
     for (const label of ["Facebook", "Instagram", "WhatsApp", "YouTube"]) {
       await expect(footer.getByRole("link", { name: label })).toBeVisible();
     }

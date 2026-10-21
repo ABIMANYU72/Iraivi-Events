@@ -10,12 +10,10 @@ export const layoutContent = {
   whatsappButton: en("WhatsApp"),
   stickyBar: { call: en("Call"), whatsapp: en("WhatsApp") },
   footer: {
-    tagline: en("Event management in Mayiladuthurai and Thirukkadaiyur, Tamil Nadu."),
     quickLinksHeading: en("Quick links"),
     contactHeading: en("Contact"),
     legalPrivacy: en("Privacy Policy"),
     copyright: "© {year} Iraivi Events. All Rights Reserved.",
-    note: en("Call or WhatsApp us to start planning."),
   },
   /** Buttons of the sliders (works carousel, testimonials) */
   carousel: {

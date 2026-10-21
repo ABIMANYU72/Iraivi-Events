@@ -16,6 +16,13 @@ export default function WeddingsLayout({ children }: { children: ReactNode }) {
   const cross = getCrossZone("weddings");
   const backLink = backLinks.weddings;
 
+  const zoneLogo = {
+    src: "/images/logos/Wedding_Logo.webp",
+    alt: "Iraivi Events wedding logo",
+    href: "/weddings",
+    label: "Iraivi Events weddings home",
+  };
+
   return (
     <div data-zone="weddings">
       <SiteShell
@@ -35,17 +42,10 @@ export default function WeddingsLayout({ children }: { children: ReactNode }) {
           zoneHeading: t(cross.footerHeading),
           zoneLinks: cross.links.map((link) => ({ label: t(link.label), href: link.href })),
           backLink,
-          zoneLogo: {
-            src: "/images/logos/Wedding_Logo.webp",
-            alt: "Iraivi Events wedding logo",
-            href: "/weddings",
-            label: "Iraivi Events weddings home",
-          },
+          zoneLogo,
         }}
         footer={{
-          tagline: t(footer.tagline),
-          description: t(footer.description),
-          note: t(footer.note),
+          zoneLogo,
           quickLinksHeading: t(footer.quickLinksHeading),
           contactHeading: t(footer.contactHeading),
           followHeading: t(footer.followHeading),

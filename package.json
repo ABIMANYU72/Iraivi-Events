@@ -18,6 +18,7 @@
     "test:e2e": "playwright test",
     "prepare": "husky",
     "assets:brand": "node scripts/generate-brand-assets.mjs",
+    "icons": "tsx scripts/generate-icons.ts",
     "lighthouse": "node scripts/lighthouse.mjs",
     "postbuild": "node scripts/copy-standalone-assets.mjs",
     "assets:blur": "node scripts/add-blur-placeholders.mjs",

@@ -33,8 +33,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
           coinLogo: true,
         }}
         footer={{
-          tagline: t(footer.tagline),
-          note: t(footer.note),
+          coinLogo: true,
           quickLinksHeading: t(footer.quickLinksHeading),
           contactHeading: t(footer.contactHeading),
           servicesHeading: t(cross.footerHeading),

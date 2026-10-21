@@ -38,3 +38,18 @@
     transition: none;
   }
 }
+/* Footer: large, with a thicker rim and a gold glow that shows on the deep maroon */
+.footer {
+  --mark-size: 5.5rem;
+}
+@media (min-width: 48rem) {
+  .footer {
+    --mark-size: 7rem;
+  }
+}
+.footer .image {
+  border-width: 3px;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-accent) 35%, transparent),
+    0 0 1.25rem color-mix(in srgb, var(--color-accent) 35%, transparent);
+}

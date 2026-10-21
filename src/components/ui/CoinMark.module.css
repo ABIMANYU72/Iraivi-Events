@@ -12,6 +12,22 @@
     --coin-size: 3rem;
   }
 }
+/* Footer size: large, with a gold glow so the rim and shadow read on the deep maroon */
+.footer {
+  --coin-size: 5.5rem;
+  --coin-shadow: color-mix(in srgb, var(--color-accent) 45%, transparent);
+}
+@media (min-width: 48rem) {
+  .footer {
+    --coin-size: 7rem;
+  }
+}
+.footer .face {
+  border-width: 3px;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-accent) 35%, transparent),
+    0 0 1.25rem color-mix(in srgb, var(--color-accent) 35%, transparent);
+}
 .spinner {
   position: absolute;
   inset: 0;
@@ -62,10 +78,10 @@
   position: absolute;
   left: 10%;
   right: 10%;
-  bottom: -0.25rem;
-  height: 0.3rem;
+  bottom: calc(var(--coin-size) * -0.07);
+  height: calc(var(--coin-size) * 0.1);
   border-radius: 50%;
-  background: color-mix(in srgb, var(--color-primary) 35%, transparent);
+  background: var(--coin-shadow, color-mix(in srgb, var(--color-primary) 35%, transparent));
   filter: blur(2px);
   animation: coin-shadow 6s infinite;
 }

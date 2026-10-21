@@ -16,6 +16,13 @@ export default function MilestoneLayout({ children }: { children: ReactNode }) {
   const cross = getCrossZone("milestone");
   const backLink = backLinks.milestone;
 
+  const zoneLogo = {
+    src: "/images/logos/Milestone_Wedding_Logo.webp",
+    alt: "Iraivi Events milestone wedding logo",
+    href: "/60th-wedding-thirukkadaiyur",
+    label: "Iraivi Events 60th wedding home",
+  };
+
   return (
     <div data-zone="milestone">
       <SiteShell
@@ -35,17 +42,10 @@ export default function MilestoneLayout({ children }: { children: ReactNode }) {
           zoneHeading: t(cross.footerHeading),
           zoneLinks: cross.links.map((link) => ({ label: t(link.label), href: link.href })),
           backLink,
-          zoneLogo: {
-            src: "/images/logos/Milestone_Wedding_Logo.webp",
-            alt: "Iraivi Events milestone wedding logo",
-            href: "/60th-wedding-thirukkadaiyur",
-            label: "Iraivi Events 60th wedding home",
-          },
+          zoneLogo,
         }}
         footer={{
-          tagline: t(footer.tagline),
-          description: t(footer.description),
-          note: t(footer.note),
+          zoneLogo,
           quickLinksHeading: t(footer.quickLinksHeading),
           contactHeading: t(footer.contactHeading),
           followHeading: t(footer.followHeading),

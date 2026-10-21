@@ -1,5 +1,6 @@
-// Generates public/og-default.png (1200x630) and src/app/icon.png from the colour tokens
+// Generates public/og-default.png (1200x630) from the colour tokens
 // in src/styles/tokens.css, so hex values are not duplicated anywhere else.
+// The site icons are made by scripts/generate-icons.ts (npm run icons).
 import { readFileSync } from "node:fs";
 import sharp from "sharp";
 
@@ -31,17 +32,9 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" vi
   <text x="600" y="465" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="${onPrimary}" opacity="0.9">Mayiladuthurai and Thirukkadaiyur, Tamil Nadu</text>
 </svg>`;
 
-const icon = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="${primary}"/>
-  ${lotus(accent, 1.15, 4.4, 4)}
-</svg>`;
-
 await sharp(Buffer.from(og))
   .png()
   .toFile(
     new URL("../public/og-default.png", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1"),
   );
-await sharp(Buffer.from(icon))
-  .png()
-  .toFile(new URL("../src/app/icon.png", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1"));
 process.stdout.write("Brand assets generated.\n");

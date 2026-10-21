@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/ui/Logo";
+import type { ZoneLogo } from "@/components/ui/ZoneLogoMark";
 import { TempleBorder } from "@/components/ui/ornaments/TempleBorder";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { contact, telHref } from "@/config/contact";
@@ -9,10 +10,10 @@ import { FooterWatermark } from "./FooterWatermark";
 import styles from "./Footer.module.css";
 
 export type FooterProps = {
-  tagline: string;
-  note: string;
-  /** Longer description shown under the tagline (Zone 2) */
-  description?: string;
+  /** The spinning two-faced coin (Zone 1) as the large brand logo */
+  coinLogo?: boolean;
+  /** The zone's own static round logo (Zones 2 and 3) as the large brand logo */
+  zoneLogo?: ZoneLogo;
   quickLinksHeading: string;
   contactHeading: string;
   /** Heading for the social column; when omitted, social links sit under the contact details */
@@ -55,16 +56,15 @@ export function Footer(props: FooterProps) {
   const year = props.year ?? new Date().getFullYear();
   const showServices = (props.services?.length ?? 0) > 0;
   const showHours = props.showHours ?? true;
+  // Brand, quick links, contact, social and services: five columns on wide screens
+  const hasFiveColumns = showServices && Boolean(props.followHeading) && contact.social.length > 0;
   return (
     <footer className={`${styles.footer} theme-on-primary`}>
       <TempleBorder />
       <FooterWatermark />
-      <div className={styles.inner}>
+      <div className={`${styles.inner} ${hasFiveColumns ? styles.five : ""}`}>
         <div className={styles.brand}>
-          <Logo tone="light" />
-          <p className={styles.tagline}>{props.tagline}</p>
-          {props.description ? <p>{props.description}</p> : null}
-          <p className={styles.note}>{props.note}</p>
+          <Logo tone="light" size="footer" coin={props.coinLogo} zoneLogo={props.zoneLogo} />
           {props.backLink ? (
             <Link href={props.backLink.href} className={styles.link}>
               {props.backLink.label}

@@ -37,3 +37,17 @@
     transition: none;
   }
 }
+
+/* Footer brand column: large mark and a wordmark 1.5 times the navbar size (1.375rem) */
+.footerLogo {
+  gap: var(--space-3);
+}
+.footerWord {
+  font-size: 1.875rem;
+  line-height: 1.1;
+}
+@media (min-width: 48rem) {
+  .footerWord {
+    font-size: 2.0625rem;
+  }
+}
