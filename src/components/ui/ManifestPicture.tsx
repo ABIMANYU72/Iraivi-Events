@@ -1,12 +1,15 @@
 import Image from "next/image";
 import { getManifestImage } from "@/lib/milestoneImages";
+import type { MediaImage } from "@/lib/media/manifest";
 import { KolamPattern } from "./ornaments/KolamPattern";
 import { LotusMark } from "./ornaments/LotusMark";
 import styles from "./ManifestPicture.module.css";
 
 type ManifestPictureProps = {
-  /** Key in image-manifest.json, for example "cover.webp" */
-  name: string;
+  /** Key in image-manifest.json, for example "cover.webp" (ignored when `image` is given) */
+  name?: string;
+  /** An image already resolved elsewhere, for example a testimonial photo from the media manifest */
+  image?: MediaImage;
   alt: string;
   priority?: boolean;
   sizes?: string;
@@ -25,6 +28,7 @@ type ManifestPictureProps = {
  */
 export function ManifestPicture({
   name,
+  image: given,
   alt,
   priority,
   sizes = "100vw",
@@ -32,7 +36,7 @@ export function ManifestPicture({
   className,
   decorative,
 }: ManifestPictureProps) {
-  const image = getManifestImage(name);
+  const image = given ?? (name ? getManifestImage(name) : undefined);
   if (image) {
     return (
       <Image

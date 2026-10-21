@@ -1,6 +1,6 @@
 import { milestone } from "@/config/milestone";
 import { site } from "@/config/site";
-import type { MilestoneTestimonial } from "@/content/milestone/testimonials";
+import type { ResolvedTestimonial } from "@/lib/media/testimonials";
 import { t } from "@/lib/utils";
 
 /**
@@ -9,7 +9,7 @@ import { t } from "@/lib/utils";
  * No AggregateRating is ever produced. Returns null when disabled or when nothing qualifies.
  */
 export function buildReviewJsonLd(
-  testimonials: MilestoneTestimonial[],
+  testimonials: ResolvedTestimonial[],
   enabled: boolean = milestone.ENABLE_REVIEW_SCHEMA,
 ) {
   if (!enabled) return null;
@@ -19,7 +19,7 @@ export function buildReviewJsonLd(
     "@context": "https://schema.org",
     "@type": "Review",
     reviewBody: t(item.quote),
-    author: { "@type": "Person", name: t(item.author) },
+    author: { "@type": "Person", name: t(item.name) },
     itemReviewed: { "@type": "LocalBusiness", name: site.name },
   }));
 }

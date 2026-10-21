@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { milestone } from "@/config/milestone";
-import { getConsentedTestimonials, milestoneTestimonials } from "@/content/milestone/testimonials";
+import { getAllTestimonials, getVisibleTestimonials } from "@/lib/media/testimonials";
 import { buildReviewJsonLd } from "@/lib/jsonld/milestoneReviews";
+
+const milestoneTestimonials = getAllTestimonials().filter((item) => item.zone === "milestone");
 
 describe("buildReviewJsonLd()", () => {
   it("is off by default: ENABLE_REVIEW_SCHEMA is false and nothing is emitted", () => {
@@ -27,7 +29,7 @@ describe("buildReviewJsonLd()", () => {
       consentGiven: index !== 0,
     }));
     expect(buildReviewJsonLd(list, true)).toHaveLength(3);
-    expect(getConsentedTestimonials(list)).toHaveLength(3);
+    expect(getVisibleTestimonials({ zone: "milestone", list })).toHaveLength(3);
     expect(
       buildReviewJsonLd(
         list.map((i) => ({ ...i, consentGiven: false })),

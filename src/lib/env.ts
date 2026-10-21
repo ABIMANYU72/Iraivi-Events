@@ -28,11 +28,20 @@ const baseSchema = z.object({
     .transform((v) => v === "true"),
   ENQUIRY_TO_EMAIL: z.string().email().default("hello@iraivievents.in"),
   ENQUIRY_FROM_EMAIL: z.string().email().default("no-reply@iraivievents.in"),
+  /** Development only: shows the clearly labelled dev fixtures in the gallery and testimonials. */
+  SHOW_DEV_FIXTURES: booleanString,
   LOG_LEVEL: z.enum(["fatal", "error", "warn", "info", "debug", "trace", "silent"]).default("info"),
 });
 
 const productionSchema = baseSchema.superRefine((env, ctx) => {
   if (env.NODE_ENV !== "production") return;
+  if (env.SHOW_DEV_FIXTURES) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["SHOW_DEV_FIXTURES"],
+      message: "must be false when NODE_ENV=production (the dev fixtures are never published)",
+    });
+  }
   for (const key of ["SMTP_HOST", "SMTP_USER", "SMTP_PASS"] as const) {
     if (!env[key]) {
       ctx.addIssue({

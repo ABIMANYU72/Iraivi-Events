@@ -18,7 +18,8 @@ import {
   premiumGallery,
   type GalleryEntry,
 } from "@/content/milestone/gallery";
-import { getConsentedTestimonials, testimonialsCopy } from "@/content/milestone/testimonials";
+import { testimonialsCopy } from "@/content/milestone/testimonial-copy";
+import { getVisibleTestimonials } from "@/lib/media/testimonials";
 import { getMilestoneCaseStudies } from "@/lib/caseStudies";
 import { toCaseStudyCard } from "@/lib/caseStudyCards";
 import { buildMilestoneBreadcrumb } from "@/lib/jsonld/milestoneBreadcrumb";
@@ -56,7 +57,7 @@ export default async function MilestoneOurWorksPage({ searchParams }: PageProps)
     next: t(ourWorks.detail.gallery.next),
   };
   const caseStudies = getMilestoneCaseStudies();
-  const testimonials = getConsentedTestimonials();
+  const testimonials = getVisibleTestimonials({ zone: "milestone" });
 
   return (
     <>
@@ -123,9 +124,9 @@ export default async function MilestoneOurWorksPage({ searchParams }: PageProps)
         variant="ivory"
         items={testimonials.map((item) => ({
           quote: t(item.quote),
-          author: t(item.author),
+          author: t(item.name),
           photo: (
-            <ManifestPicture name={item.photo} alt={t(testimonialsCopy.photoAlt)} sizes="88px" />
+            <ManifestPicture image={item.photo} alt={t(testimonialsCopy.photoAlt)} sizes="88px" />
           ),
         }))}
       />

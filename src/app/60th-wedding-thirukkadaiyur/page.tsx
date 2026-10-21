@@ -39,7 +39,8 @@ import {
   milestoneProcess,
   milestoneWhyUs,
 } from "@/content/milestone/home";
-import { getConsentedTestimonials, testimonialsCopy } from "@/content/milestone/testimonials";
+import { testimonialsCopy } from "@/content/milestone/testimonial-copy";
+import { getVisibleTestimonials } from "@/lib/media/testimonials";
 import { buildMilestoneLocalBusinessJsonLd } from "@/lib/jsonld/milestoneBusiness";
 import { buildReviewJsonLd } from "@/lib/jsonld/milestoneReviews";
 import { hasManifestImage } from "@/lib/milestoneImages";
@@ -94,7 +95,7 @@ export default function MilestoneHomePage() {
   const featuredFaqs = milestoneFaqs
     .filter((faq) => faq.featured)
     .map((faq) => ({ id: faq.id, question: t(faq.question), answer: t(faq.answer) }));
-  const testimonials = getConsentedTestimonials();
+  const testimonials = getVisibleTestimonials({ zone: "milestone" });
   const reviewJsonLd = buildReviewJsonLd(testimonials);
   const stats = milestone.stats.map((stat) => ({ ...stat }));
   const carousel = layoutContent.carousel;
@@ -192,9 +193,9 @@ export default function MilestoneHomePage() {
         }}
         items={testimonials.map((item) => ({
           quote: t(item.quote),
-          author: t(item.author),
+          author: t(item.name),
           photo: (
-            <ManifestPicture name={item.photo} alt={t(testimonialsCopy.photoAlt)} sizes="136px" />
+            <ManifestPicture image={item.photo} alt={t(testimonialsCopy.photoAlt)} sizes="136px" />
           ),
         }))}
       />

@@ -7,7 +7,9 @@
     "node": ">=22.9"
   },
   "scripts": {
+    "predev": "npm run media:build",
     "dev": "next dev",
+    "prebuild": "npm run media:build && npm run content:check -- --production",
     "build": "next build",
     "start": "node --env-file-if-exists=.env .next/standalone/server.js",
     "start:next": "next start",
@@ -22,7 +24,10 @@
     "lighthouse": "node scripts/lighthouse.mjs",
     "postbuild": "node scripts/copy-standalone-assets.mjs",
     "assets:blur": "node scripts/add-blur-placeholders.mjs",
-    "assets:fetch-milestone": "tsx scripts/fetch-milestone-assets.ts"
+    "assets:fetch-milestone": "tsx scripts/fetch-milestone-assets.ts",
+    "media:build": "tsx scripts/build-media-manifest.ts",
+    "media:covers": "tsx scripts/fetch-video-covers.ts",
+    "content:check": "tsx scripts/content-check.ts"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",

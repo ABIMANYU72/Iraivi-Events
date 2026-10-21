@@ -40,13 +40,7 @@ function buildAssetList(): Asset[] {
   for (let i = 1; i <= 5; i += 1) {
     assets.push({ remote: `images/gallery/gal${i}.webp`, local: `gal${i}.webp`, kind: "image" });
   }
-  for (let i = 1; i <= 4; i += 1) {
-    assets.push({
-      remote: `images/testimonial/test${i}.webp`,
-      local: `test${i}.webp`,
-      kind: "image",
-    });
-  }
+  // The testimonial photos now live in public/images/testimonials/milestone/ (owner-managed)
   for (let i = 1; i <= 19; i += 1) {
     assets.push({
       remote: `images/gallery/more-photos/basic/${pad(i)}.webp`,

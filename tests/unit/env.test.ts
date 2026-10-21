@@ -37,3 +37,27 @@ describe("parseEnv()", () => {
     expect(env.SITE_INDEXABLE).toBe(true);
   });
 });
+
+describe("SHOW_DEV_FIXTURES", () => {
+  const production = {
+    NODE_ENV: "production",
+    SMTP_HOST: "mail.example.com",
+    SMTP_USER: "user",
+    SMTP_PASS: "pass",
+  };
+
+  it("is off by default and allowed in development", () => {
+    expect(parseEnv({ NODE_ENV: "development" }).SHOW_DEV_FIXTURES).toBe(false);
+    expect(parseEnv({ NODE_ENV: "development", SHOW_DEV_FIXTURES: "true" }).SHOW_DEV_FIXTURES).toBe(
+      true,
+    );
+  });
+
+  it("makes a production environment invalid when true", () => {
+    expect(() => parseEnv({ ...production, SHOW_DEV_FIXTURES: "true" })).toThrow(
+      /SHOW_DEV_FIXTURES/,
+    );
+    expect(parseEnv({ ...production, SHOW_DEV_FIXTURES: "false" }).SHOW_DEV_FIXTURES).toBe(false);
+    expect(parseEnv(production).SHOW_DEV_FIXTURES).toBe(false);
+  });
+});

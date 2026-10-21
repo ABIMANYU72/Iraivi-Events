@@ -1,0 +1,203 @@
+.player {
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+}
+/* Portrait videos keep a 9:16 box and stay narrow, centred in their column */
+.player[data-ratio="portrait"] {
+  max-width: 20rem;
+  margin-inline: auto;
+}
+
+/* The box has its ratio before anything loads, so there is no layout shift */
+.frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--color-primary-dark);
+  border-radius: inherit;
+}
+.player[data-ratio="portrait"] .frame {
+  aspect-ratio: 9 / 16;
+}
+
+.cover {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: none;
+  border: 0;
+  border-radius: inherit;
+  color: var(--color-on-primary);
+  cursor: pointer;
+  text-align: left;
+}
+.cover:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+  box-shadow: inset 0 0 0 4px var(--color-on-primary);
+}
+.image {
+  object-fit: cover;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* No cover: a maroon panel with the zone's drawing */
+.panel {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-dark),
+    color-mix(in srgb, var(--color-primary) 80%, var(--color-primary-dark))
+  );
+}
+.graphic {
+  width: 70%;
+  max-width: 22rem;
+  height: auto;
+  color: var(--color-accent);
+  opacity: 0.35;
+}
+.panel svg[width] {
+  width: 5rem;
+  height: 5rem;
+}
+
+/* Dark gradient along the bottom so the title and duration read at 4.5:1 or better */
+.shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--color-primary-dark) 92%, transparent) 0%,
+    color-mix(in srgb, var(--color-primary-dark) 55%, transparent) 28%,
+    transparent 55%
+  );
+  transition: opacity var(--dur-base) ease;
+}
+
+/* The red rounded play button, drawn here; it is not the YouTube logo */
+.play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 56px;
+  height: 40px;
+  transform: translate(-50%, -50%);
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    filter var(--dur-base) ease;
+  filter: drop-shadow(0 2px 6px color-mix(in srgb, var(--color-primary-dark) 55%, transparent));
+}
+@media (min-width: 48rem) {
+  .play {
+    width: 68px;
+    height: 48px;
+  }
+}
+.playBack {
+  fill: var(--color-video-play);
+}
+.playTriangle {
+  fill: var(--color-on-primary);
+}
+
+.title {
+  position: absolute;
+  bottom: var(--space-3);
+  left: var(--space-3);
+  right: 5.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-shadow: 0 1px 2px color-mix(in srgb, var(--color-primary-dark) 80%, transparent);
+}
+.duration {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  padding: 0.1rem 0.5rem;
+  background: var(--color-primary-dark);
+  border-radius: var(--radius-sm);
+  color: var(--color-on-primary);
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.watch {
+  justify-self: start;
+  color: var(--color-accent-text);
+  font-size: var(--text-small);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Hover and focus: brighter, a little larger, the cover zooms, the shade lifts */
+@media (prefers-reduced-motion: no-preference) {
+  .cover:hover .play,
+  .cover:focus-visible .play {
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+  .cover:hover .image,
+  .cover:focus-visible .image {
+    transform: scale(1.04);
+  }
+}
+.cover:hover .play,
+.cover:focus-visible .play {
+  filter: brightness(1.15)
+    drop-shadow(0 2px 8px color-mix(in srgb, var(--color-primary-dark) 55%, transparent));
+}
+.cover:hover .shade,
+.cover:focus-visible .shade {
+  opacity: 0.8;
+}
+
+/* One soft pulse of the button the first time the player is seen */
+@keyframes play-pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  40% {
+    transform: translate(-50%, -50%) scale(1.14);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .play[data-pulse="true"] {
+    animation: play-pulse 1.1s var(--ease-out) 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .image,
+  .play,
+  .shade {
+    transition: none;
+  }
+}
