@@ -41,5 +41,8 @@ export const milestoneContactPage = {
     button: en("Load map"),
     note: en("The map loads from Google when you click."),
     title: en("Map showing the Iraivi Events location"),
+    /** Plain links to Google Maps; nothing is loaded from Google for them */
+    directions: en("Get directions"),
+    open: en("Open in Google Maps"),
   },
 } as const;

@@ -4,7 +4,6 @@ import { CtaBannerGate } from "@/components/layout/CtaBannerGate";
 import { LotusLine } from "@/components/graphics/LotusLine";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { telHref, whatsappHref } from "@/config/contact";
-import { getCrossZone } from "@/config/crossZone";
 import { enquiryHref, contactHref, getNavbarItems, getFooterLinks } from "@/config/navigation";
 import { weddings } from "@/config/weddings";
 import { layoutContent } from "@/content/main/layout";
@@ -21,7 +20,6 @@ export default function WeddingsLayout({ children }: { children: ReactNode }) {
   const navbarItems = getNavbarItems("weddings");
   const footer = weddingsLayout.footer;
   const waHref = whatsappHref(weddings.whatsappMessage);
-  const cross = getCrossZone("weddings");
 
   const zoneLogo = {
     src: "/images/logos/Wedding_Logo.webp",

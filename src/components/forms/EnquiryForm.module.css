@@ -14,6 +14,27 @@
   gap: var(--space-4);
 }
 
+/* On the Contact page the form sits inside the page's own form card: no chrome of its own, and the
+   short fields (name, phone, type, date, guests, venue) share rows of two when there is room */
+.card[data-bare="true"] {
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+@media (min-width: 40rem) {
+  .card[data-bare="true"] .form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .card[data-bare="true"] .form > * {
+    grid-column: 1 / -1;
+  }
+  .card[data-bare="true"] .form > .short {
+    grid-column: auto;
+  }
+}
+
 .field {
   position: relative;
   display: grid;
@@ -211,6 +232,7 @@
 /* Progress shimmer across the submit button while the enquiry is being sent */
 .submit {
   position: relative;
+  min-height: 3rem;
 }
 .submit[aria-busy="true"]::before {
   content: "";

@@ -50,8 +50,8 @@ test.describe("zone 2 contact", () => {
     const callBox = await call.boundingBox();
     const formBox = await page.getByRole("heading", { name: "Share your details" }).boundingBox();
     expect(callBox!.y).toBeLessThan(formBox!.y);
-    await expect(main.getByText("159-A, Pattamangala Street")).toBeVisible();
-    await expect(main.getByText("Next to TRENDS")).toBeVisible();
+    await expect(main.getByText("159-A, Pattamangala Street").first()).toBeVisible();
+    await expect(main.getByText("Next to TRENDS").first()).toBeVisible();
     await expect(main.getByRole("link", { name: "Instagram" })).toHaveAttribute(
       "href",
       "https://www.instagram.com/60th.80thwedding",

@@ -1,18 +1,12 @@
-import { MapPin, MessageCircle, Phone, Share2 } from "lucide-react";
+import { MapPin, MessageCircle, Phone } from "lucide-react";
 import type { Metadata } from "next";
+import { ContactLayout } from "@/components/contact/ContactLayout";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { DiyaGlow } from "@/components/graphics/DiyaGlow";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { FormSplit } from "@/components/sections/FormSplit";
 import { PageHero } from "@/components/sections/PageHero";
-import { SectionHeader } from "@/components/sections/SectionHeader";
 import { Button } from "@/components/ui/Button";
-import { Section } from "@/components/ui/Section";
-import { SocialIcon } from "@/components/ui/SocialIcon";
 import { BigPhone } from "@/components/zone1/BigPhone";
-import { ContactQuick } from "@/components/zone1/ContactQuick";
-import { MapCard } from "@/components/zone1/MapCard";
-import { NextStepper } from "@/components/zone1/NextStepper";
 import { contact, telHref, whatsappHref } from "@/config/contact";
 import { MILESTONE_BASE, milestone } from "@/config/milestone";
 import { milestoneContactPage as page } from "@/content/milestone/contact";
@@ -78,9 +72,31 @@ export default function MilestoneContactPage() {
         </div>
       </PageHero>
 
-      <ContactQuick
-        section="z2.contact.cards"
-        label={t(page.title)}
+      <ContactLayout
+        zone="milestone"
+        frame="scallop"
+        sections={{
+          form: "z2.contact.form",
+          cards: "z2.contact.cards",
+          next: "z2.contact.next",
+          map: "z2.contact.map",
+        }}
+        cardsLabel={t(page.title)}
+        followLabel={t(page.cards.follow)}
+        form={{
+          heading: t(page.form.heading),
+          helper: t(page.form.helper),
+          node: (
+            <EnquiryForm
+              bare
+              eventTypeOptions={milestoneEnquiry.eventTypeOptions.map((option) => t(option))}
+              source={page.form.source}
+              showGuestCount
+              queryOptions={queryOptions}
+              copy={milestoneEnquiry.copy}
+            />
+          ),
+        }}
         cards={[
           {
             id: "call",
@@ -118,70 +134,22 @@ export default function MilestoneContactPage() {
               </address>
             ),
           },
-          {
-            id: "follow",
-            label: t(cards.follow),
-            icon: <Share2 aria-hidden="true" size={24} />,
-            content: (
-              <ul className={styles.social}>
-                {contact.social.map((item) => (
-                  <li key={item.href}>
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={item.label}
-                      className={styles.socialLink}
-                    >
-                      <SocialIcon label={item.label} />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            ),
-          },
         ]}
+        next={{
+          heading: t(page.next.heading),
+          steps: page.next.steps.map((step) => t(step)),
+          numbered: true,
+        }}
+        map={{
+          heading: t(page.map.heading),
+          title: t(page.map.title),
+          button: t(page.map.button),
+          note: t(page.map.note),
+          directions: t(page.map.directions),
+          open: t(page.map.open),
+          ornament: true,
+        }}
       />
-
-      <Section
-        variant="ivory"
-        id="enquiry"
-        labelledBy="contact-form-heading"
-        dataSection="z2.contact.form"
-      >
-        <SectionHeader id="contact-form-heading" ornament heading={t(page.form.heading)} />
-        <FormSplit
-          helper={t(page.form.helper)}
-          form={
-            <EnquiryForm
-              eventTypeOptions={milestoneEnquiry.eventTypeOptions.map((option) => t(option))}
-              source={page.form.source}
-              showGuestCount
-              queryOptions={queryOptions}
-              copy={milestoneEnquiry.copy}
-            />
-          }
-          aside={
-            <NextStepper
-              section="z2.contact.next"
-              id="next-heading"
-              heading={t(page.next.heading)}
-              steps={page.next.steps.map((step) => t(step))}
-              numbered
-            />
-          }
-        />
-      </Section>
-
-      <Section variant="sandal" labelledBy="map-heading" dataSection="z2.contact.map">
-        <SectionHeader id="map-heading" ornament heading={t(page.map.heading)} />
-        <MapCard
-          src={contact.mapEmbedUrl}
-          title={t(page.map.title)}
-          buttonLabel={t(page.map.button)}
-          note={t(page.map.note)}
-        />
-      </Section>
     </>
   );
 }

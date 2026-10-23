@@ -1,18 +1,11 @@
-import { MapPin, MessageCircle, Phone, Share2 } from "lucide-react";
+import { MapPin, MessageCircle, Phone } from "lucide-react";
 import type { Metadata } from "next";
+import { ContactLayout } from "@/components/contact/ContactLayout";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { FormSplit } from "@/components/sections/FormSplit";
 import { PageHero } from "@/components/sections/PageHero";
-import { SectionHeader } from "@/components/sections/SectionHeader";
 import { Button } from "@/components/ui/Button";
-import { Section } from "@/components/ui/Section";
-import { SocialIcon } from "@/components/ui/SocialIcon";
-import { ArchScene } from "@/components/weddings/ArchScene";
 import { BigPhone } from "@/components/zone1/BigPhone";
-import { ContactQuick } from "@/components/zone1/ContactQuick";
-import { MapCard } from "@/components/zone1/MapCard";
-import { NextStepper } from "@/components/zone1/NextStepper";
 import { contact, telHref, whatsappHref } from "@/config/contact";
 import { WEDDINGS_BASE, weddings } from "@/config/weddings";
 import { weddingsContactPage as page } from "@/content/weddings/contact";
@@ -57,9 +50,33 @@ export default function WeddingsContactPage() {
         <BigPhone display={contact.phoneDisplay} href={telHref} />
       </PageHero>
 
-      <ContactQuick
-        section="z3.contact.cards"
-        label={t(page.title)}
+      <ContactLayout
+        zone="weddings"
+        frame="arch"
+        sections={{
+          form: "z3.contact.form",
+          cards: "z3.contact.cards",
+          next: "z3.contact.next",
+          map: "z3.contact.map",
+        }}
+        cardsLabel={t(page.title)}
+        followLabel={t(page.cards.follow)}
+        form={{
+          heading: t(page.form.heading),
+          helper: t(page.form.helper),
+          node: (
+            <EnquiryForm
+              bare
+              eventTypeOptions={weddingsEnquiry.eventTypeOptions.map((option) => t(option))}
+              source={page.form.source}
+              showGuestCount
+              showVenueStatus
+              showServiceInterest
+              queryOptions={queryOptions}
+              copy={weddingsEnquiry.copy}
+            />
+          ),
+        }}
         cards={[
           {
             id: "call",
@@ -95,77 +112,25 @@ export default function WeddingsContactPage() {
               </address>
             ),
           },
-          {
-            id: "follow",
-            label: t(cards.follow),
-            icon: <Share2 aria-hidden="true" size={24} />,
-            content: (
-              <ul className={styles.social}>
-                {contact.social.map((item) => (
-                  <li key={item.href}>
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={item.label}
-                      className={styles.socialLink}
-                    >
-                      <SocialIcon label={item.label} />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            ),
-          },
         ]}
+        next={{
+          heading: t(page.next.heading),
+          steps: page.next.steps.map((step) => t(step)),
+          numbered: true,
+          tone: "teal",
+          lamp: false,
+        }}
+        map={{
+          heading: t(page.map.heading),
+          title: t(page.map.title),
+          button: t(page.map.button),
+          note: t(page.map.note),
+          directions: t(page.map.directions),
+          open: t(page.map.open),
+
+          divider: "sprig",
+        }}
       />
-
-      <Section
-        variant="ivory"
-        id="enquiry"
-        labelledBy="contact-form-heading"
-        dataSection="z3.contact.form"
-      >
-        <SectionHeader divider="sprig" id="contact-form-heading" heading={t(page.form.heading)} />
-        <FormSplit
-          helper={t(page.form.helper)}
-          form={
-            <EnquiryForm
-              eventTypeOptions={weddingsEnquiry.eventTypeOptions.map((option) => t(option))}
-              source={page.form.source}
-              showGuestCount
-              showVenueStatus
-              showServiceInterest
-              queryOptions={queryOptions}
-              copy={weddingsEnquiry.copy}
-            />
-          }
-          aside={
-            <div className={styles.aside}>
-              <NextStepper
-                section="z3.contact.next"
-                id="next-heading"
-                heading={t(page.next.heading)}
-                steps={page.next.steps.map((step) => t(step))}
-                numbered
-                lamp={false}
-                tone="teal"
-              />
-              <ArchScene scene="mandapam" className={styles.arch} />
-            </div>
-          }
-        />
-      </Section>
-
-      <Section variant="sandal" labelledBy="map-heading" dataSection="z3.contact.map">
-        <SectionHeader divider="sprig" id="map-heading" heading={t(page.map.heading)} />
-        <MapCard
-          src={contact.mapEmbedUrl}
-          title={t(page.map.title)}
-          buttonLabel={t(page.map.button)}
-          note={t(page.map.note)}
-        />
-      </Section>
     </>
   );
 }

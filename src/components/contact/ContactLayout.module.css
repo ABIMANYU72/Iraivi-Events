@@ -1,0 +1,136 @@
+.section {
+  overflow: clip;
+  /* The anchor lands just below the sticky navbar */
+  scroll-margin-top: 0.5rem;
+}
+.kolam {
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: min(34rem, 80%);
+  height: 100%;
+  color: var(--color-primary);
+  pointer-events: none;
+}
+
+/* Desktop: form 58% on the left, details 42% on the right; one column below 1024px */
+.grid {
+  position: relative;
+  display: grid;
+  gap: var(--space-8);
+  align-items: start;
+}
+@media (min-width: 64rem) {
+  .grid {
+    grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+    gap: 2.5rem;
+  }
+}
+@media (min-width: 64rem) and (max-width: 74.99rem) {
+  .grid {
+    gap: 2rem;
+  }
+}
+
+/* The large form card */
+.formCard {
+  position: relative;
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-6) var(--space-5);
+  overflow: hidden;
+  background: var(--color-background);
+  border: 1px solid var(--color-accent);
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow-card);
+}
+@media (min-width: 48rem) {
+  .formCard {
+    padding: var(--space-10, 2.5rem) var(--space-8);
+  }
+}
+.formCard h2 {
+  margin: 0;
+}
+.helper {
+  margin: calc(-1 * var(--space-2)) 0 var(--space-2);
+  color: var(--color-text-muted);
+}
+/* Zone 2: a scalloped top edge on the form card */
+.grid[data-frame="scallop"] .formCard {
+  padding-top: calc(var(--space-6) + 0.75rem);
+  border-radius: 1.5rem;
+}
+.grid[data-frame="scallop"] .formCard::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 0.75rem;
+  background: radial-gradient(circle at 50% 0, var(--color-accent) 0 0.4rem, transparent 0.45rem) 0
+    0 / 1.1rem 0.75rem repeat-x;
+  pointer-events: none;
+}
+/* Zone 3: rose-gold border (the zone's accent) and a leaf sprig in the corner */
+.grid[data-frame="arch"] .formCard {
+  border-width: 2px;
+}
+.grid[data-frame="arch"] .formCard h2 {
+  padding-right: 4.5rem;
+}
+.sprig {
+  position: absolute;
+  top: 0;
+  right: 0;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+/* The right column: detail cards, Follow us, What happens next */
+.details {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.follow {
+  display: grid;
+}
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.socialLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap);
+  height: var(--tap);
+  color: var(--color-primary);
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  transition: background-color var(--dur-fast) ease;
+}
+.socialLink:hover {
+  background: var(--color-surface);
+}
+.socialLink:focus-visible {
+  outline: 2px solid var(--focus-color, var(--color-primary));
+  outline-offset: 2px;
+}
+
+/* Form card first, then the details, each rising in on load */
+@keyframes layout-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .formCard {
+    animation: layout-rise var(--dur-slow) var(--ease-out) both;
+  }
+}

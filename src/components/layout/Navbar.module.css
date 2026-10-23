@@ -91,7 +91,7 @@
 }
 /* Tighter links and buttons below 96rem so the whole bar (seven links) fits on one line with air */
 @media (min-width: 68.75rem) and (max-width: 95.99rem) {
-  .link {
+  .list .link {
     padding: 0 0.5rem;
     font-size: 0.9375rem;
   }
@@ -105,7 +105,7 @@
 }
 /* Narrower still: less padding first; the text never goes below 15px */
 @media (min-width: 68.75rem) and (max-width: 79.99rem) {
-  .link {
+  .list .link {
     padding: 0 0.35rem;
   }
   .cta :global(a) {
@@ -129,47 +129,87 @@
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
-  border-bottom: 2px solid transparent;
   transition: color var(--dur-fast) ease;
 }
-.link:hover {
-  color: var(--color-primary);
-  border-bottom-color: color-mix(in srgb, var(--color-accent) 50%, transparent);
-}
+.link:hover,
 .link[aria-current="page"] {
   color: var(--color-primary);
-  border-bottom-color: var(--color-accent);
+}
+.link:focus-visible {
+  outline: 2px solid var(--focus-color, var(--color-primary));
+  outline-offset: -2px;
+  border-radius: var(--radius-sm);
 }
 
-/* One gold underline that slides to the active link */
-.indicator {
+/*
+ * The underline is always exactly as wide as the link's text. Hover and keyboard focus draw it with
+ * a pseudo-element on the text itself (left 0, right 0, 6px under the glyphs: 3px under the text box); the active link's is
+ * the one sliding indicator below, which NavLinks measures from the link (minus its padding), so
+ * both have the same edges.
+ */
+.label {
+  position: relative;
+  display: inline-block;
+}
+.label::after {
+  content: "";
   position: absolute;
-  bottom: 0;
+  top: calc(100% + 3px);
+  right: 0;
   left: 0;
-  width: 1px;
   height: 2px;
   background: var(--color-accent);
+  border-radius: 2px;
   opacity: 0;
-  transform: translateX(var(--ind-x, 0px)) scaleX(var(--ind-w, 1));
-  transform-origin: left center;
+  transform: scaleX(0.6);
+  transition:
+    opacity var(--dur-fast) linear,
+    transform var(--dur-base) var(--ease-out);
+}
+.link:hover .label::after,
+.link:focus-visible .label::after {
+  opacity: 0.55;
+  transform: scaleX(1);
+}
+/* The current page: its underline is the indicator (or, without JavaScript, this pseudo-element) */
+.link[aria-current="page"] .label::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+.list[data-indicator="true"] .link[aria-current="page"] .label::after {
+  opacity: 0;
+}
+
+/* One gold underline that slides to the active link: 2px, rounded ends, as wide as the text */
+.indicator {
+  position: absolute;
+  top: var(--ind-y, 100%);
+  left: 0;
+  width: var(--ind-w, 0px);
+  height: 2px;
+  background: var(--color-accent);
+  border-radius: 2px;
+  opacity: 0;
+  transform: translateX(var(--ind-x, 0px));
   pointer-events: none;
   list-style: none;
 }
 .list[data-indicator="true"] .indicator {
   opacity: 1;
+}
+.list[data-ready="true"] .indicator {
   transition:
     transform var(--dur-base) var(--ease-out),
+    width var(--dur-base) var(--ease-out),
     opacity var(--dur-fast) linear;
-}
-.list[data-indicator="true"] .link[aria-current="page"] {
-  border-bottom-color: transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .bg,
   .bg::after,
   .bar > :not([data-menu]),
-  .list[data-indicator="true"] .indicator {
+  .list[data-ready="true"] .indicator,
+  .label::after {
     transition: none;
   }
 }

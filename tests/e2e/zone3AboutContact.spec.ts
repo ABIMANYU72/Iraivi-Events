@@ -58,7 +58,7 @@ test.describe("zone 3 contact", () => {
       .getByRole("heading", { name: "Tell us about your wedding" })
       .boundingBox();
     expect(callBox!.y).toBeLessThan(formBox!.y);
-    await expect(main.getByText("159-A, Pattamangala Street")).toBeVisible();
+    await expect(main.getByText("159-A, Pattamangala Street").first()).toBeVisible();
     await expect(main.getByRole("link", { name: "YouTube" })).toBeVisible();
     await expect(page.getByText(/9:00 AM/)).toHaveCount(0);
     await expect(page.getByRole("heading", { name: "Hours" })).toHaveCount(0);

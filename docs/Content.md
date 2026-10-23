@@ -54,6 +54,8 @@ The footer Quick links keep `Contact` and use the same labels, with `Projects` i
 | switchSite           | `Switch site` (heading in the mobile menu)                           |
 | switchLabel          | `Switch between Iraivi Events services` (name of the chevron button) |
 
+**Contact page layout and map buttons:** every Contact page has the form in one large card on the left (58%) and the detail cards, `Follow us` and `What happens next` stacked on the right (a single column, form first, below 1024px), with the same copy as before; the `Find us` map card adds two plain links, `Get directions` and `Open in Google Maps` (both open Google Maps in a new tab and load nothing before they are clicked).
+
 **Zone switcher** (`src/config/zones.ts`), three rows in this order: `Iraivi Events`, tagline `All our services`, to `/`; `Milestone Weddings`, tagline `60th, 70th and 80th ceremonies at Thirukkadaiyur`, to `/60th-wedding-thirukkadaiyur`; `Weddings`, tagline `Engagements, weddings and receptions`, to `/weddings`.
 
 ### 1.3 Announcement bar (top of every zone, can be switched off)

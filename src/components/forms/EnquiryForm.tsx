@@ -43,6 +43,11 @@ export type EnquiryFormProps = {
   queryOptions?: EnquiryQueryOptions;
   /** Zone-specific wording; anything omitted falls back to the shared copy */
   copy?: EnquiryCopyOverrides;
+  /**
+   * Draw no card of its own (no border, padding or shadow) and lay the short fields out in two
+   * columns: the Contact page puts the form inside its own large form card.
+   */
+  bare?: boolean;
 };
 
 export type EnquiryCopyOverrides = {
@@ -120,6 +125,7 @@ export function EnquiryForm({
   showServiceInterest = false,
   queryOptions,
   copy: overrides,
+  bare = false,
 }: EnquiryFormProps) {
   const copy = {
     ...defaultCopy,
@@ -228,7 +234,7 @@ export function EnquiryForm({
   if (status === "success") {
     const thanks = copy.thankYou;
     return (
-      <div className={cx(styles.card, "theme-default")}>
+      <div className={cx(styles.card, "theme-default")} data-bare={bare}>
         <div className={styles.thanks} role="status" aria-live="polite">
           {celebrate ? <ConfettiBurst /> : null}
           <DrawPath
@@ -264,7 +270,12 @@ export function EnquiryForm({
   }
 
   return (
-    <div ref={cardRef} data-state="visible" className={cx(styles.card, "theme-default")}>
+    <div
+      ref={cardRef}
+      data-state="visible"
+      data-bare={bare}
+      className={cx(styles.card, "theme-default")}
+    >
       <form ref={formRef} onSubmit={onSubmit} noValidate className={styles.form}>
         {queryOptions ? (
           <EnquiryQueryPrefill
@@ -274,7 +285,7 @@ export function EnquiryForm({
             }}
           />
         ) : null}
-        <div className={styles.field}>
+        <div className={cx(styles.field, styles.short)}>
           <input
             id={id("name")}
             placeholder=" "
@@ -291,7 +302,7 @@ export function EnquiryForm({
           {fieldError("name")}
         </div>
 
-        <div className={styles.field}>
+        <div className={cx(styles.field, styles.short)}>
           <input
             id={id("phone")}
             placeholder=" "
@@ -311,7 +322,7 @@ export function EnquiryForm({
           {fieldError("phone")}
         </div>
 
-        <div className={styles.field}>
+        <div className={cx(styles.field, styles.short)}>
           <select
             id={id("eventType")}
             name="eventType"
@@ -332,7 +343,7 @@ export function EnquiryForm({
           {fieldError("eventType")}
         </div>
 
-        <div className={styles.field}>
+        <div className={cx(styles.field, styles.short)}>
           <input
             id={id("preferredDate")}
             name="preferredDate"
@@ -346,7 +357,7 @@ export function EnquiryForm({
         </div>
 
         {showGuestCount ? (
-          <div className={styles.field}>
+          <div className={cx(styles.field, styles.short)}>
             <select
               id={id("guestCount")}
               name="guestCount"
@@ -368,7 +379,7 @@ export function EnquiryForm({
         ) : null}
 
         {showVenueStatus ? (
-          <div className={styles.field}>
+          <div className={cx(styles.field, styles.short)}>
             <select
               id={id("venueStatus")}
               name="venueStatus"

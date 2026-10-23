@@ -1,59 +1,275 @@
+/*
+ * The "Find us" feature card. 420px tall (340px on phones) from the first paint, so nothing shifts
+ * when the map loads. The frame carries the zone: plain rounded (Zone 1), scalloped (Zone 2),
+ * arch-cornered in rose gold (Zone 3).
+ */
 .frame {
-  overflow: hidden;
-  min-height: 20rem;
-  background: var(--color-background);
-  border: 1px solid var(--color-accent);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-soft);
-}
-.iframe {
-  display: block;
-  width: 100%;
-  height: 24rem;
-  border: 0;
-}
-.placeholder {
   position: relative;
-  display: grid;
-  min-height: 20rem;
-  place-items: center;
+  border: 2px solid var(--color-accent);
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow-card);
+}
+.stage {
+  position: relative;
+  height: 340px;
   overflow: hidden;
   background: var(--color-surface);
+  border-radius: calc(1.5rem - 2px);
+  isolation: isolate;
 }
-.roads {
+@media (min-width: 48rem) {
+  .stage {
+    height: 420px;
+  }
+}
+
+/* Zone 2: a scalloped gold edge along the top and the bottom */
+.frame[data-frame="scallop"] {
+  margin-block: 0.5rem;
+}
+.frame[data-frame="scallop"]::before,
+.frame[data-frame="scallop"]::after {
+  content: "";
+  position: absolute;
+  left: 1.5rem;
+  right: 1.5rem;
+  height: 0.75rem;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 100%, var(--color-accent) 0 0.4rem, transparent 0.45rem)
+    0 0 / 1.1rem 0.75rem repeat-x;
+}
+.frame[data-frame="scallop"]::before {
+  top: -0.8rem;
+}
+.frame[data-frame="scallop"]::after {
+  bottom: -0.8rem;
+  transform: scaleY(-1);
+}
+/* Zone 3: arch corners on top, in rose gold (the zone's accent) */
+.frame[data-frame="arch"] {
+  border-radius: 5rem 5rem 1.5rem 1.5rem;
+}
+.frame[data-frame="arch"] .stage {
+  border-radius: calc(5rem - 2px) calc(5rem - 2px) calc(1.5rem - 2px) calc(1.5rem - 2px);
+}
+@media (max-width: 47.99rem) {
+  .frame[data-frame="arch"] {
+    border-radius: 3rem 3rem 1.25rem 1.25rem;
+  }
+  .frame[data-frame="arch"] .stage {
+    border-radius: calc(3rem - 2px) calc(3rem - 2px) calc(1.25rem - 2px) calc(1.25rem - 2px);
+  }
+}
+
+/* The drawn map, in token colours */
+.art {
   position: absolute;
   inset: 0;
+  z-index: 0;
   width: 100%;
   height: 100%;
-  color: var(--color-primary);
 }
-.pin {
+.land {
+  fill: var(--color-surface);
+}
+.blocks rect {
+  fill: color-mix(in srgb, var(--color-accent) 12%, var(--color-surface));
+}
+.river {
+  fill: none;
+  stroke: color-mix(in srgb, var(--color-secondary) 22%, var(--color-surface));
+  stroke-width: 46;
+  stroke-linecap: round;
+}
+.riverLight {
+  fill: none;
+  stroke: color-mix(in srgb, var(--color-secondary) 12%, var(--color-background));
+  stroke-width: 20;
+  stroke-linecap: round;
+}
+.roads path {
+  fill: none;
+  stroke: var(--color-background);
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+.dashes path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--color-accent) 55%, transparent);
+  stroke-width: 1.5;
+  stroke-dasharray: 8 10;
+}
+.place circle,
+.townDot {
   fill: var(--color-primary);
 }
-.hole {
+.place text,
+.town text {
+  fill: var(--color-primary);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.pinBody {
+  fill: var(--color-primary);
+  stroke: var(--color-accent);
+  stroke-width: 3;
+}
+.pinHole {
   fill: var(--color-background);
 }
-.content {
-  position: relative;
+.glow {
+  fill: color-mix(in srgb, var(--color-accent) 35%, transparent);
+  filter: blur(8px);
+}
+.ring {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 3;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes pin-ring {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.6);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ring {
+    animation: pin-ring 3.2s var(--ease-out) infinite;
+  }
+  .ringLate {
+    animation-delay: 1.6s;
+  }
+}
+
+/* The embed: warmed towards the palette until it is hovered, fading in over the drawing */
+.iframe {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: sepia(0.35) saturate(0.9) hue-rotate(-6deg);
+  transition: filter var(--dur-base) ease;
+}
+.stage:hover .iframe,
+.iframe:focus {
+  filter: none;
+}
+@keyframes map-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .iframe {
+    animation: map-in var(--dur-slow) ease both;
+  }
+}
+/* A soft inner shadow around the edge, above the map but never in the way of it */
+.shadow {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  box-shadow: inset 0 0 36px color-mix(in srgb, var(--color-primary-dark) 22%, transparent);
+  pointer-events: none;
+}
+
+/* The frosted address card, bottom left */
+.address {
+  position: absolute;
+  bottom: var(--space-4);
+  left: var(--space-4);
+  z-index: 3;
   display: grid;
-  justify-items: center;
-  gap: var(--space-3);
-  max-width: 24rem;
-  padding: var(--space-6);
-  text-align: center;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-2) var(--space-3);
+  align-items: center;
+  max-width: min(23rem, calc(100% - 2rem));
+  padding: var(--space-3) var(--space-4);
+  background: color-mix(in srgb, var(--color-background) 72%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 60%, transparent);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(12px) saturate(1.2);
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    opacity var(--dur-base) ease;
+}
+.logo {
+  width: 2.75rem;
+  height: 2.75rem;
+  box-sizing: border-box;
+  border: 1px solid var(--color-accent);
+  border-radius: 50%;
+  background: var(--color-background);
+  object-fit: cover;
+}
+.addressText {
+  display: grid;
+  gap: 0.125rem;
+  min-width: 0;
+  color: var(--color-text);
+  font-size: var(--text-small);
+  line-height: 1.35;
+}
+.addressText address {
+  display: grid;
+  font-style: normal;
+}
+.phone {
+  color: var(--color-primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+.phone:hover {
+  text-decoration: underline;
+}
+.links {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.links > * {
+  flex: 1 1 auto;
+  min-height: 2.5rem;
+  padding: 0.4rem 0.9rem;
+  font-size: var(--text-small);
+}
+
+/* Before the click: the note and the Load map button, bottom right */
+.load {
+  position: absolute;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  z-index: 3;
+  display: grid;
+  justify-items: end;
+  gap: var(--space-2);
+  max-width: min(18rem, calc(100% - 2rem));
 }
 .note {
   margin: 0;
   padding: var(--space-1) var(--space-3);
-  background: var(--color-background);
+  background: color-mix(in srgb, var(--color-background) 80%, transparent);
   border-radius: var(--radius-sm);
   color: var(--color-text-muted);
   font-size: var(--text-small);
-}
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
+  text-align: right;
+  backdrop-filter: blur(6px);
 }
 @keyframes button-pulse {
   0%,
@@ -65,10 +281,56 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .iframe {
-    animation: fade-in var(--dur-slow) ease both;
-  }
   .button {
     animation: button-pulse 3.2s ease-in-out 3;
+  }
+}
+
+/* After the click: the address card is smaller and moves to the top left */
+.stage[data-loaded="true"] .address {
+  top: var(--space-3);
+  bottom: auto;
+  left: var(--space-3);
+  grid-template-columns: minmax(0, 1fr);
+  max-width: min(15rem, calc(100% - 1.5rem));
+  padding: var(--space-2) var(--space-3);
+}
+.stage[data-loaded="true"] .logo,
+.stage[data-loaded="true"] .phone {
+  display: none;
+}
+.stage[data-loaded="true"] .addressText {
+  font-size: 0.75rem;
+}
+.stage[data-loaded="true"] .links > * {
+  min-height: 2.25rem;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.75rem;
+}
+
+/* Phones: the address card spans the bottom and the Load map button sits above it */
+@media (max-width: 47.99rem) {
+  .address {
+    right: var(--space-3);
+    bottom: var(--space-3);
+    left: var(--space-3);
+    max-width: none;
+    padding: var(--space-2) var(--space-3);
+  }
+  .load {
+    right: var(--space-3);
+    bottom: auto;
+    top: var(--space-3);
+    max-width: calc(100% - 1.5rem);
+  }
+  .note {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iframe,
+  .address {
+    transition: none;
   }
 }

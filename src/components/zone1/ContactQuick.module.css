@@ -1,5 +1,5 @@
-.section {
-  padding-block: var(--space-8);
+.stack {
+  display: grid;
 }
 .row {
   display: grid;
@@ -8,18 +8,54 @@
   padding: 0;
   list-style: none;
 }
+
+/* A detail card: round gold-ringed icon on the left, the words on the right */
 .card {
+  position: relative;
   display: flex;
-  flex-direction: column;
   align-items: flex-start;
-  padding: var(--space-6);
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-5);
+  background: var(--color-background);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out);
+}
+@media (hover: hover) {
+  .card:hover {
+    border-color: var(--color-accent);
+    box-shadow: var(--shadow-card);
+    transform: translate3d(0, -2px, 0);
+  }
 }
 .icon {
-  margin-bottom: var(--space-2);
-  color: var(--color-accent-text);
+  display: grid;
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  background: var(--color-surface);
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  color: var(--color-primary);
+}
+/* Zones 2 and 3: arched badges (a rounded top, a squarer base) */
+:global([data-frame="scallop"]) .icon,
+:global([data-frame="arch"]) .icon {
+  border-radius: 999px 999px 0.6rem 0.6rem;
+}
+.text {
+  min-width: 0;
+}
+.text h3 {
+  margin: 0;
 }
 .hint {
-  margin: 0 0 var(--space-2);
+  margin: 0.125rem 0 var(--space-2);
   color: var(--color-text-muted);
   font-size: var(--text-small);
 }
@@ -28,7 +64,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-2);
-  margin-top: auto;
+  margin-top: var(--space-1);
   font-style: normal;
   overflow-wrap: anywhere;
 }
@@ -38,74 +74,69 @@
   min-height: var(--tap);
   font-weight: 600;
 }
+
+/* Call and WhatsApp: the most prominent, larger and with their buttons */
 .card[data-emphasis="true"] {
+  padding-block: var(--space-6);
   border-color: var(--color-accent);
+  box-shadow: var(--shadow-card);
 }
 .card[data-emphasis="true"] .icon {
-  color: var(--color-primary);
+  width: 3.5rem;
+  height: 3.5rem;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.card[data-emphasis="true"] .text h3 {
+  font-size: 1.375rem;
 }
 
-/* Phones: a scroll-snap strip with the next card peeking in */
+/* Below 1024px: Call and WhatsApp are two tiles side by side; the rest span the full width */
 @media (max-width: 63.99rem) {
   .row {
-    grid-auto-flow: column;
-    grid-auto-columns: min(78%, 17rem);
-    margin-inline: calc(-1 * var(--space-4));
-    padding: var(--space-2) var(--space-4) var(--space-4);
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--space-4);
-    scrollbar-width: thin;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .card {
-    scroll-snap-align: start;
-  }
-}
-/* Wide screens: five in a row, Call and WhatsApp wider */
-@media (min-width: 64rem) {
-  .row {
-    grid-template-columns: 1.3fr 1.3fr 1fr 1fr 1fr;
+  .card:not([data-emphasis="true"]) {
+    grid-column: 1 / -1;
   }
   .card[data-emphasis="true"] {
-    padding-block: var(--space-8);
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .card[data-emphasis="true"] .body :global(a) {
+    width: 100%;
+  }
+}
+/* Narrow phones: the tiles are about 150px wide at 360px, so the buttons use a little less room */
+@media (max-width: 29.99rem) {
+  .card[data-emphasis="true"] {
+    padding-inline: var(--space-3);
+  }
+  .card[data-emphasis="true"] .body :global(a) {
+    padding-inline: 0.5rem;
+    font-size: 0.875rem;
+    white-space: normal;
   }
 }
 
-@keyframes icon-bounce {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  40% {
-    transform: translateY(-7px);
-  }
-  70% {
-    transform: translateY(-2px);
-  }
-}
-@keyframes soft-pulse {
-  0% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 55%, transparent);
-  }
-  100% {
-    box-shadow: 0 0 0 1.25rem transparent;
+/* The cards rise in one after another on load */
+@keyframes card-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  @media (hover: hover) {
-    .card:hover .icon {
-      animation: icon-bounce 600ms var(--ease-out) 1;
-    }
-  }
-  .card[data-card="call"] {
-    animation: soft-pulse 1.6s ease-out 900ms 1 both;
+  .card {
+    animation: card-rise var(--dur-slow) var(--ease-out) both;
+    animation-delay: calc(180ms + var(--i, 0) * 70ms);
   }
 }
-
-/* Four cards (Zone 2): Call and WhatsApp stay the larger two */
-@media (min-width: 64rem) {
-  .row[data-count="4"] {
-    grid-template-columns: 1.3fr 1.3fr 1fr 1fr;
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+  .card:hover {
+    transform: none;
   }
 }

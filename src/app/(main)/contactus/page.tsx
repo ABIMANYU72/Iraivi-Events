@@ -1,16 +1,11 @@
 import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import type { Metadata } from "next";
+import { ContactLayout } from "@/components/contact/ContactLayout";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { FormSplit } from "@/components/sections/FormSplit";
 import { PageHero } from "@/components/sections/PageHero";
-import { SectionHeader } from "@/components/sections/SectionHeader";
 import { Button } from "@/components/ui/Button";
-import { Section } from "@/components/ui/Section";
 import { BigPhone } from "@/components/zone1/BigPhone";
-import { ContactQuick } from "@/components/zone1/ContactQuick";
-import { MapCard } from "@/components/zone1/MapCard";
-import { NextStepper } from "@/components/zone1/NextStepper";
 import { contact, telHref, whatsappHref } from "@/config/contact";
 import { contactPage } from "@/content/main/contact";
 import { enquiryContent } from "@/content/main/enquiry";
@@ -47,9 +42,28 @@ export default function ContactPage() {
         <BigPhone display={contact.phoneDisplay} href={telHref} />
       </PageHero>
 
-      <ContactQuick
-        section="z1.contact.quick"
-        label={t(contactPage.title)}
+      <ContactLayout
+        zone="main"
+        frame="plain"
+        sections={{
+          form: "z1.contact.form",
+          cards: "z1.contact.quick",
+          next: "z1.contact.form.next",
+          map: "z1.contact.map",
+        }}
+        cardsLabel={t(contactPage.title)}
+        followLabel={t(contactPage.cards.follow)}
+        form={{
+          heading: t(contactPage.form.heading),
+
+          node: (
+            <EnquiryForm
+              bare
+              eventTypeOptions={enquiryContent.eventTypeOptions.map((option) => t(option))}
+              source={contactPage.form.source}
+            />
+          ),
+        }}
         cards={[
           {
             id: "call",
@@ -102,42 +116,19 @@ export default function ContactPage() {
             content: <p>{contact.hours}</p>,
           },
         ]}
+        next={{
+          heading: t(contactPage.next.heading),
+          steps: contactPage.next.steps.map((step) => t(step)),
+        }}
+        map={{
+          heading: t(contactPage.map.heading),
+          title: t(contactPage.map.title),
+          button: t(contactPage.map.button),
+          note: t(contactPage.map.note),
+          directions: t(contactPage.map.directions),
+          open: t(contactPage.map.open),
+        }}
       />
-
-      <Section
-        variant="ivory"
-        id="enquiry"
-        labelledBy="contact-form-heading"
-        dataSection="z1.contact.form"
-      >
-        <SectionHeader id="contact-form-heading" heading={t(contactPage.form.heading)} />
-        <FormSplit
-          form={
-            <EnquiryForm
-              eventTypeOptions={enquiryContent.eventTypeOptions.map((option) => t(option))}
-              source={contactPage.form.source}
-            />
-          }
-          aside={
-            <NextStepper
-              section="z1.contact.form.next"
-              id="next-heading"
-              heading={t(contactPage.next.heading)}
-              steps={contactPage.next.steps.map((step) => t(step))}
-            />
-          }
-        />
-      </Section>
-
-      <Section variant="sandal" labelledBy="map-heading" dataSection="z1.contact.map">
-        <SectionHeader id="map-heading" heading={t(contactPage.map.heading)} />
-        <MapCard
-          src={contact.mapEmbedUrl}
-          title={t(contactPage.map.title)}
-          buttonLabel={t(contactPage.map.button)}
-          note={t(contactPage.map.note)}
-        />
-      </Section>
     </>
   );
 }
