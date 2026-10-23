@@ -33,9 +33,9 @@ export const contactPage = {
   next: {
     heading: en("What happens next"),
     steps: [
-      en("1. We read your enquiry."),
-      en("2. We call or message you to understand your plans."),
-      en("3. We send you a clear plan and quote."),
+      en("We read your enquiry."),
+      en("We call or message you to understand your plans."),
+      en("We send you a clear plan and quote."),
     ],
   },
   map: {

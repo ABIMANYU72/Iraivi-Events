@@ -8,7 +8,7 @@ import { PostCard } from "@/components/sections/PostCard";
 import { AreaBand } from "@/components/zone1/AreaBand";
 import { BigPhone } from "@/components/zone1/BigPhone";
 import { ComparePanel } from "@/components/zone1/ComparePanel";
-import { ContactQuick } from "@/components/zone1/ContactQuick";
+import { DetailsPanel } from "@/components/contact/DetailsPanel";
 import { FaqGroups } from "@/components/zone1/FaqGroups";
 import { JourneyTimeline } from "@/components/zone1/JourneyTimeline";
 import { NextStepper } from "@/components/zone1/NextStepper";
@@ -218,11 +218,14 @@ describe("Contact page parts", () => {
     expect(link.textContent?.replace(/ /g, " ")).toBe("+91 99628 40408");
   });
 
-  it("ContactQuick marks Call and WhatsApp as emphasised cards", () => {
+  it("DetailsPanel marks Call and WhatsApp as emphasised tiles", () => {
     const { container } = render(
-      <ContactQuick
+      <DetailsPanel
         section="z1.contact.quick"
         label="Contact"
+        followLabel="Follow us"
+        zone="main"
+        frame="plain"
         cards={[
           {
             id: "call",

@@ -61,6 +61,7 @@ src/components/sections/ shared page sections (Hero, PageHero, ZoneCards, WhyUs,
 src/components/motion/ motion primitives (Reveal, Stagger, Counter, Parallax, Tilt, Marquee, DrawPath, ...)
 src/components/graphics/ illustration kit (skyline, diya, scenes, garland, Tamil Nadu map, pin glow, ...)
 src/components/milestone/ Zone 2 page parts (hero with arch window, ceremony cards, moments ribbons, diya process, arrangement ticket, compare, ceremony blocks, care timeline, stay mosaic, ...)
+src/components/contact/ shared Contact page layout (form card and equal-height maroon details panel, the illustrated "What happens next" section, map)
 src/components/zone1/ Zone 1 page parts (approach, process timeline and stepper, works carousel, journey, values, contact cards, FAQ groups, ...)
 src/app/design-lab/    /design-lab review page (development only)
 src/components/forms/  EnquiryForm
@@ -477,7 +478,7 @@ ivory and sandal with one maroon closing band.
 New components live in `src/components/zone1/` (`ApproachBlock`, `ProcessTimeline`, `ProcessStepper`,
 `HomeWorks`, `WorksCarousel`, `QuoteSlider`, `ComparePanel`, `NoteBand`, `WorksEmpty`,
 `CaseStudyToc`, `AboutHeroStrip`, `AboutStory`, `JourneyTimeline`, `ValueCards`, `PromisePanel`, `TeamGrid`,
-`AreaBand`, `BigPhone`, `ContactQuick`, `NextStepper`, `MapCard`, `PostSidebarToc`, `FaqCategoryNav`,
+`AreaBand`, `BigPhone`, `NextStepper`, `MapCard`, `PostSidebarToc`, `FaqCategoryNav`,
 `FaqGroups`) and `src/components/sections/PageHero`. New graphics: `TamilNaduMap`, `PinGlow`, `NotebookLotus`,
 `SparkleDots`. Existing components gained opt-in variants (`ZoneCards layout`, `WhyUs layout`, `ServiceGrid
 layout`, `FaqTeaser layout`, `Accordion plus`, `CaseStudyGrid layout="masonry"`, `PostCard rich`, `Reveal

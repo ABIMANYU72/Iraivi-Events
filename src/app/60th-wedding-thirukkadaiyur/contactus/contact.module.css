@@ -1,6 +1,4 @@
 .address {
-  display: flex;
-  flex-direction: column;
   font-style: normal;
 }
 .social {

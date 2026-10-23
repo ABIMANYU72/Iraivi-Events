@@ -14,25 +14,63 @@
   gap: var(--space-4);
 }
 
-/* On the Contact page the form sits inside the page's own form card: no chrome of its own, and the
-   short fields (name, phone, type, date, guests, venue) share rows of two when there is room */
+/* The short fields (name, phone, type, date, guests, venue) sit in one block of their own */
+.shortRow {
+  display: grid;
+  gap: var(--space-4);
+  align-items: start;
+}
+.slot {
+  display: none;
+}
+
+/*
+ * On the Contact page the form sits inside the page's own form card: no chrome of its own. The
+ * short fields share rows of two when there is room, with their top edges aligned so the name and
+ * phone inputs are the same height; the phone helper line has a reserved slot (and the name field
+ * the same space), so no row is stretched. The form fills the card, and the message box grows to
+ * take up any extra height, so the card can match the details panel beside it.
+ */
 .card[data-bare="true"] {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
   padding: 0;
   background: none;
   border: 0;
   border-radius: 0;
   box-shadow: none;
 }
+.card[data-bare="true"] .form {
+  flex: 1 1 auto;
+  grid-template-rows: none;
+  align-content: start;
+}
 @media (min-width: 40rem) {
-  .card[data-bare="true"] .form {
+  .card[data-bare="true"] .shortRow {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .card[data-bare="true"] .form > * {
-    grid-column: 1 / -1;
+  .card[data-bare="true"] .shortRow .hint,
+  .card[data-bare="true"] .shortRow .slot {
+    min-height: 2.7em;
   }
-  .card[data-bare="true"] .form > .short {
-    grid-column: auto;
+  .card[data-bare="true"] .shortRow .slot {
+    display: block;
   }
+}
+/* The message box takes the spare height */
+.card[data-bare="true"] .form {
+  display: flex;
+  flex-direction: column;
+}
+.card[data-bare="true"] .grow {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+.card[data-bare="true"] .grow textarea {
+  flex: 1 1 auto;
+  min-height: 7rem;
 }
 
 .field {

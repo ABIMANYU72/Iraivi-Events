@@ -1,0 +1,334 @@
+/*
+ * The Contact details panel: one deep-maroon panel the same height as the form card beside it.
+ * Ivory text on maroon; the accent (gold, rose gold in Zone 3) is used for borders, rings and
+ * dividers only, never for small text.
+ */
+.panel {
+  --divider: color-mix(in srgb, var(--color-accent) 25%, transparent);
+  --ivory-muted: color-mix(in srgb, var(--color-on-primary) 80%, transparent);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--color-primary-dark), var(--color-primary));
+  border: 1px solid var(--color-accent);
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow-lift);
+  color: var(--color-on-primary);
+}
+/* Zone 3: the rose-gold border is a little heavier, like the form card's */
+.panel[data-frame="arch"] {
+  border-width: 2px;
+}
+/* Zone 2: a scalloped gold top edge */
+.panel[data-frame="scallop"]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 1;
+  height: 0.75rem;
+  background: radial-gradient(circle at 50% 0, var(--color-accent) 0 0.4rem, transparent 0.45rem) 0
+    0 / 1.1rem 0.75rem repeat-x;
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: 1.75rem;
+}
+@media (min-width: 48rem) {
+  .inner {
+    padding: 2rem;
+  }
+}
+.panel[data-frame="scallop"] .inner {
+  padding-top: calc(1.75rem + 0.5rem);
+}
+
+/* The faint drawing in the bottom-right corner, behind the content */
+.watermark {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  color: var(--color-on-primary);
+  opacity: 0.1;
+  pointer-events: none;
+}
+.lotus {
+  position: absolute;
+  right: -3rem;
+  bottom: -1.5rem;
+  width: 24rem;
+  height: auto;
+}
+.skyline {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 70%;
+}
+.diya {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1.5rem;
+}
+.sprig {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+}
+.garland {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3.5rem;
+  overflow: hidden;
+  transform: scaleY(-1);
+}
+.garland > * {
+  width: 100%;
+}
+
+/* ---------- Call and WhatsApp tiles ---------- */
+.tiles,
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: 1.25rem 0.75rem;
+  background: color-mix(in srgb, var(--color-on-primary) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 60%, transparent);
+  border-radius: 1.125rem;
+  text-align: center;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+@media (hover: hover) {
+  .tile:hover {
+    transform: translate3d(0, -2px, 0);
+  }
+}
+.action {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: auto;
+  padding-top: var(--space-2);
+}
+.action > * {
+  width: 100%;
+  padding-inline: 0.25rem;
+  font-size: 0.875rem;
+  white-space: normal;
+}
+@media (max-width: 29.99rem) {
+  .tiles {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Icon badges ---------- */
+.icon {
+  position: relative;
+  display: grid;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  background: color-mix(in srgb, var(--color-on-primary) 8%, transparent);
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  color: var(--color-on-primary);
+}
+.icon[data-size="lg"] {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+.icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.icon[data-size="lg"] svg {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+/* A soft glow round the ring, faded in with opacity so nothing but opacity animates */
+.icon::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--color-accent) 35%, transparent),
+    0 0 14px 2px color-mix(in srgb, var(--color-accent) 55%, transparent);
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+  pointer-events: none;
+}
+.row:hover .icon::after,
+.tile:hover .icon::after {
+  opacity: 1;
+}
+/* Zones 2 and 3: arched badges (a rounded top, a squarer base) */
+.panel[data-frame="scallop"] .icon,
+.panel[data-frame="arch"] .icon {
+  border-radius: 999px 999px 0.5rem 0.5rem;
+}
+
+/* ---------- Words ---------- */
+.label {
+  margin: 0;
+  color: var(--color-on-primary);
+  font-size: 1.125rem;
+  line-height: 1.25;
+}
+.hint {
+  margin: 0;
+  color: var(--ivory-muted);
+  font-size: var(--text-small);
+  line-height: 1.4;
+}
+
+/* ---------- Email, Visit, Hours ---------- */
+.rows {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  border-top: 1px solid var(--divider);
+}
+.row {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--space-4);
+  padding-block: var(--space-4);
+}
+.row + .row {
+  border-top: 1px solid var(--divider);
+}
+.text {
+  min-width: 0;
+}
+.value {
+  margin-top: var(--space-1);
+  font-style: normal;
+  overflow-wrap: anywhere;
+}
+.value :is(p, address) {
+  margin: 0;
+  font-style: normal;
+}
+.value a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--color-on-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--color-accent) 70%, transparent);
+  text-underline-offset: 4px;
+}
+.value a:hover {
+  text-decoration-color: var(--color-on-primary);
+}
+.value a:focus-visible,
+.socialLink:focus-visible {
+  outline: 2px solid var(--color-on-primary);
+  outline-offset: 2px;
+}
+
+/* ---------- Follow us ---------- */
+.follow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--divider);
+}
+.followLabel {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.socialLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap);
+  height: var(--tap);
+  color: var(--color-on-primary);
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  transition:
+    background-color var(--dur-fast) ease,
+    color var(--dur-fast) ease;
+}
+.socialLink:hover {
+  background: var(--color-gold-light);
+  border-color: var(--color-gold-light);
+  color: var(--color-primary-dark);
+}
+/* Zone 3: the teal accent on hover */
+.panel[data-zone-layout="weddings"] .socialLink:hover {
+  background: var(--color-secondary);
+  border-color: var(--color-secondary);
+  color: var(--color-on-secondary);
+}
+
+/* ---------- Motion: tiles, rows and Follow us fade up in sequence, 40ms apart ---------- */
+@keyframes panel-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tile,
+  .row,
+  .follow {
+    animation: panel-rise var(--dur-slow) var(--ease-out) both;
+    animation-delay: calc(160ms + var(--i, 0) * 40ms);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .icon::after,
+  .socialLink {
+    transition: none;
+  }
+  .tile:hover {
+    transform: none;
+  }
+}

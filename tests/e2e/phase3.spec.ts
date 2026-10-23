@@ -255,15 +255,12 @@ test.describe("Zone 2 about, contact, blog and FAQs", () => {
     await expect(page.locator('[data-section="z2.about.values"] h3')).toHaveCount(4);
   });
 
-  test("Contact has four cards and a stepper that follows the form", async ({ page }) => {
+  test("Contact has the details panel and a three-step What happens next section", async ({
+    page,
+  }) => {
     await page.goto(`${base}/contactus`);
-    await expect(page.locator('[data-section="z2.contact.cards"] ul[data-count] > li')).toHaveCount(
-      4,
-    );
-    const next = page.locator('[data-section="z2.contact.next"]');
-    await expect(next).toHaveAttribute("data-stage", "0");
-    await page.getByLabel("Your Name").fill("Asha");
-    await expect(next).not.toHaveAttribute("data-stage", "0");
+    await expect(page.locator('[data-section="z2.contact.cards"] li')).toHaveCount(3);
+    await expect(page.locator('[data-section="z2.contact.next"] ol > li')).toHaveCount(3);
   });
 
   test("a post has a gold drop cap lead, a contents list and a diya closing band", async ({

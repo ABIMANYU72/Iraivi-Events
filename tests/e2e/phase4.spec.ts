@@ -233,16 +233,12 @@ test.describe("Zone 3 services, works, about, contact and blog", () => {
     await expect(page.locator('[data-section="z3.about.team"]')).toHaveCount(0);
   });
 
-  test("Contact has four cards and a stepper that follows the form", async ({ page }) => {
+  test("Contact has the details panel and a three-step What happens next section", async ({
+    page,
+  }) => {
     await page.goto(`${base}/contactus`);
-    await expect(page.locator('[data-section="z3.contact.cards"] ul[data-count] > li')).toHaveCount(
-      4,
-    );
-    const next = page.locator('[data-section="z3.contact.next"]');
-    await expect(next).toHaveAttribute("data-tone", "teal");
-    await expect(next).toHaveAttribute("data-stage", "0");
-    await page.getByLabel("Your name").fill("Asha");
-    await expect(next).not.toHaveAttribute("data-stage", "0");
+    await expect(page.locator('[data-section="z3.contact.cards"] li')).toHaveCount(3);
+    await expect(page.locator('[data-section="z3.contact.next"] ol > li')).toHaveCount(3);
   });
 
   test("a post has the drop-cap lead, a contents list and a progress bar", async ({ page }) => {

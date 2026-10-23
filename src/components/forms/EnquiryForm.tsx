@@ -285,120 +285,124 @@ export function EnquiryForm({
             }}
           />
         ) : null}
-        <div className={cx(styles.field, styles.short)}>
-          <input
-            id={id("name")}
-            placeholder=" "
-            name="name"
-            type="text"
-            autoComplete="name"
-            maxLength={100}
-            required
-            aria-invalid={errors.name ? true : undefined}
-            aria-describedby={describedBy("name")}
-            disabled={sending}
-          />
-          <label htmlFor={id("name")}>{t(copy.labels.name)}</label>
-          {fieldError("name")}
-        </div>
+        <div className={styles.shortRow}>
+          <div className={styles.field}>
+            <input
+              id={id("name")}
+              placeholder=" "
+              name="name"
+              type="text"
+              autoComplete="name"
+              maxLength={100}
+              required
+              aria-invalid={errors.name ? true : undefined}
+              aria-describedby={describedBy("name")}
+              disabled={sending}
+            />
+            <label htmlFor={id("name")}>{t(copy.labels.name)}</label>
+            {/* Same reserved space as the phone field's helper line, so the two columns stay level */}
+            <span className={styles.slot} aria-hidden="true" />
+            {fieldError("name")}
+          </div>
 
-        <div className={cx(styles.field, styles.short)}>
-          <input
-            id={id("phone")}
-            placeholder=" "
-            name="phone"
-            type="tel"
-            inputMode="tel"
-            autoComplete="tel"
-            required
-            aria-invalid={errors.phone ? true : undefined}
-            aria-describedby={describedBy("phone")}
-            disabled={sending}
-          />
-          <label htmlFor={id("phone")}>{t(copy.labels.phone)}</label>
-          <p id={hintId("phone")} className={styles.hint}>
-            {t(copy.hints.phone)}
-          </p>
-          {fieldError("phone")}
-        </div>
+          <div className={styles.field}>
+            <input
+              id={id("phone")}
+              placeholder=" "
+              name="phone"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              required
+              aria-invalid={errors.phone ? true : undefined}
+              aria-describedby={describedBy("phone")}
+              disabled={sending}
+            />
+            <label htmlFor={id("phone")}>{t(copy.labels.phone)}</label>
+            <p id={hintId("phone")} className={styles.hint}>
+              {t(copy.hints.phone)}
+            </p>
+            {fieldError("phone")}
+          </div>
 
-        <div className={cx(styles.field, styles.short)}>
-          <select
-            id={id("eventType")}
-            name="eventType"
-            defaultValue=""
-            required
-            aria-invalid={errors.eventType ? true : undefined}
-            aria-describedby={describedBy("eventType")}
-            disabled={sending}
-          >
-            <option value="">{t(copy.selectPlaceholder)}</option>
-            {eventTypeOptions.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-          <label htmlFor={id("eventType")}>{t(copy.labels.eventType)}</label>
-          {fieldError("eventType")}
-        </div>
-
-        <div className={cx(styles.field, styles.short)}>
-          <input
-            id={id("preferredDate")}
-            name="preferredDate"
-            type="date"
-            aria-invalid={errors.preferredDate ? true : undefined}
-            aria-describedby={describedBy("preferredDate")}
-            disabled={sending}
-          />
-          <label htmlFor={id("preferredDate")}>{t(copy.labels.preferredDate)}</label>
-          {fieldError("preferredDate")}
-        </div>
-
-        {showGuestCount ? (
-          <div className={cx(styles.field, styles.short)}>
+          <div className={styles.field}>
             <select
-              id={id("guestCount")}
-              name="guestCount"
+              id={id("eventType")}
+              name="eventType"
               defaultValue=""
-              aria-invalid={errors.guestCount ? true : undefined}
-              aria-describedby={describedBy("guestCount")}
+              required
+              aria-invalid={errors.eventType ? true : undefined}
+              aria-describedby={describedBy("eventType")}
               disabled={sending}
             >
               <option value="">{t(copy.selectPlaceholder)}</option>
-              {copy.guestCountOptions.map((option) => (
-                <option key={t(option)} value={t(option)}>
-                  {t(option)}
+              {eventTypeOptions.map((option) => (
+                <option key={option} value={option}>
+                  {option}
                 </option>
               ))}
             </select>
-            <label htmlFor={id("guestCount")}>{t(copy.labels.guestCount)}</label>
-            {fieldError("guestCount")}
+            <label htmlFor={id("eventType")}>{t(copy.labels.eventType)}</label>
+            {fieldError("eventType")}
           </div>
-        ) : null}
 
-        {showVenueStatus ? (
-          <div className={cx(styles.field, styles.short)}>
-            <select
-              id={id("venueStatus")}
-              name="venueStatus"
-              defaultValue=""
-              aria-invalid={errors.venueStatus ? true : undefined}
-              aria-describedby={describedBy("venueStatus")}
+          <div className={styles.field}>
+            <input
+              id={id("preferredDate")}
+              name="preferredDate"
+              type="date"
+              aria-invalid={errors.preferredDate ? true : undefined}
+              aria-describedby={describedBy("preferredDate")}
               disabled={sending}
-            >
-              <option value="">{t(copy.selectPlaceholder)}</option>
-              {copy.venueStatusOptions.map((option) => (
-                <option key={t(option)} value={t(option)}>
-                  {t(option)}
-                </option>
-              ))}
-            </select>
-            <label htmlFor={id("venueStatus")}>{t(copy.labels.venueStatus)}</label>
-            {fieldError("venueStatus")}
+            />
+            <label htmlFor={id("preferredDate")}>{t(copy.labels.preferredDate)}</label>
+            {fieldError("preferredDate")}
           </div>
-        ) : null}
+
+          {showGuestCount ? (
+            <div className={styles.field}>
+              <select
+                id={id("guestCount")}
+                name="guestCount"
+                defaultValue=""
+                aria-invalid={errors.guestCount ? true : undefined}
+                aria-describedby={describedBy("guestCount")}
+                disabled={sending}
+              >
+                <option value="">{t(copy.selectPlaceholder)}</option>
+                {copy.guestCountOptions.map((option) => (
+                  <option key={t(option)} value={t(option)}>
+                    {t(option)}
+                  </option>
+                ))}
+              </select>
+              <label htmlFor={id("guestCount")}>{t(copy.labels.guestCount)}</label>
+              {fieldError("guestCount")}
+            </div>
+          ) : null}
+
+          {showVenueStatus ? (
+            <div className={styles.field}>
+              <select
+                id={id("venueStatus")}
+                name="venueStatus"
+                defaultValue=""
+                aria-invalid={errors.venueStatus ? true : undefined}
+                aria-describedby={describedBy("venueStatus")}
+                disabled={sending}
+              >
+                <option value="">{t(copy.selectPlaceholder)}</option>
+                {copy.venueStatusOptions.map((option) => (
+                  <option key={t(option)} value={t(option)}>
+                    {t(option)}
+                  </option>
+                ))}
+              </select>
+              <label htmlFor={id("venueStatus")}>{t(copy.labels.venueStatus)}</label>
+              {fieldError("venueStatus")}
+            </div>
+          ) : null}
+        </div>
 
         {showServiceInterest ? (
           <fieldset
@@ -420,7 +424,7 @@ export function EnquiryForm({
           </fieldset>
         ) : null}
 
-        <div className={styles.field}>
+        <div className={cx(styles.field, styles.grow)}>
           <textarea
             id={id("message")}
             placeholder=" "

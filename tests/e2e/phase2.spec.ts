@@ -194,12 +194,9 @@ test.describe("Contact page", () => {
     await expect(page.locator('[data-section="z1.contact.quick"] li')).toHaveCount(5);
   });
 
-  test("the stepper moves on as the form is filled in", async ({ page }) => {
+  test("What happens next is its own section with three steps", async ({ page }) => {
     await page.goto("/contactus");
-    const panel = page.locator('[data-section="z1.contact.form.next"]');
-    await expect(panel).toHaveAttribute("data-stage", "0");
-    await page.getByLabel("Your name").fill("Asha");
-    await expect(panel).not.toHaveAttribute("data-stage", "0");
+    await expect(page.locator('[data-section="z1.contact.form.next"] ol > li')).toHaveCount(3);
   });
 
   test("the map stays a drawing until Load map is pressed", async ({ page }) => {

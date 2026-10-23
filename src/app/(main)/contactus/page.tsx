@@ -102,11 +102,7 @@ export default function ContactPage() {
             hint: t(hints.visit),
             icon: <MapPin aria-hidden="true" size={24} />,
             content: (
-              <address className={styles.address}>
-                {contact.addressLines.map((line) => (
-                  <span key={line}>{line}</span>
-                ))}
-              </address>
+              <address className={styles.address}>{contact.addressLines.join(", ")}</address>
             ),
           },
           {

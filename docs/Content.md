@@ -203,7 +203,7 @@ The home page has no enquiry form. Its closing call to action is the shared bann
 
 **`z1.contact.hero`** H1 `Contact Iraivi Events` · intro (KEEP).
 **`z1.contact.quick`** Five cards (KEEP): Call us, WhatsApp, Email, Visit, Hours. NEW micro-lines: Call `Speak to us directly.` · WhatsApp `Send photos, dates or questions.` · Email `For longer messages.` · Visit `By appointment is best. Call first.` `[CONFIRM]`
-**`z1.contact.form`** Heading `Send us your enquiry`. NEW side panel: `What happens next` with three lines: `1. We read your enquiry.` / `2. We call or message you to understand your plans.` / `3. We send you a clear plan and quote.`
+**`z1.contact.form`** Heading `Send us your enquiry`. NEW side panel: `What happens next` with three lines: `We read your enquiry.` / `We call or message you to understand your plans.` / `We send you a clear plan and quote.`
 **`z1.contact.map`** (KEEP).
 
 ### 2.6 Blog `/blog`

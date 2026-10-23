@@ -127,18 +127,13 @@ export default function MilestoneContactPage() {
             label: t(cards.visit),
             icon: <MapPin aria-hidden="true" size={24} />,
             content: (
-              <address className={styles.address}>
-                {contact.addressLines.map((line) => (
-                  <span key={line}>{line}</span>
-                ))}
-              </address>
+              <address className={styles.address}>{contact.addressLines.join(", ")}</address>
             ),
           },
         ]}
         next={{
           heading: t(page.next.heading),
           steps: page.next.steps.map((step) => t(step)),
-          numbered: true,
         }}
         map={{
           heading: t(page.map.heading),

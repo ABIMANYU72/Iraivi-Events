@@ -105,20 +105,13 @@ export default function WeddingsContactPage() {
             label: t(cards.visit),
             icon: <MapPin aria-hidden="true" size={24} />,
             content: (
-              <address className={styles.address}>
-                {contact.addressLines.map((line) => (
-                  <span key={line}>{line}</span>
-                ))}
-              </address>
+              <address className={styles.address}>{contact.addressLines.join(", ")}</address>
             ),
           },
         ]}
         next={{
           heading: t(page.next.heading),
           steps: page.next.steps.map((step) => t(step)),
-          numbered: true,
-          tone: "teal",
-          lamp: false,
         }}
         map={{
           heading: t(page.map.heading),
