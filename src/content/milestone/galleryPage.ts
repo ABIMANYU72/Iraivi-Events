@@ -1,24 +1,18 @@
 import { en } from "@/lib/utils";
 
-/** Zone 2 Gallery (/60th-wedding-thirukkadaiyur/gallery) and its album pages. */
+/** Zone 2 Gallery (/60th-wedding-thirukkadaiyur/gallery): the services and their carousels. */
 export const galleryPage = {
   seo: {
     title: "Ceremony Photos and Videos, Thirukkadaiyur",
     description:
       "Photos and videos from the 60th, 70th and 80th wedding ceremonies arranged by Iraivi Events at Thirukkadaiyur.",
-    albumSuffix: "Photos and Videos",
   },
-  intro: en("Moments from the 60th, 70th and 80th wedding ceremonies we have arranged."),
+  intro: en("Photos and videos from the 60th, 70th and 80th wedding ceremonies we have arranged."),
   sections: {
     hero: "z2.gallery.hero",
-    filter: "z2.gallery.filter",
-    grid: "z2.gallery.grid",
+    nav: "z2.gallery.nav",
+    service: "z2.gallery.service",
     empty: "z2.gallery.empty",
-    albumHeader: "z2.gallery.album-header",
-    albumNav: "z2.gallery.album-nav",
-    albumVideos: "z2.gallery.album-videos",
-    albumPhotos: "z2.gallery.album-photos",
-    albumPager: "z2.gallery.album-pager",
   },
 } as const;
 

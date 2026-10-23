@@ -71,9 +71,12 @@ Where `docs/Content.md` and the build packs disagreed, `docs/Content.md` was fol
 
 ## 6. Gallery, Testimonials and videos
 
-- **Photos.** For each celebration you want in the Gallery: send photos (jpg, png or webp, under 4 MB each and not wider than 4000px),
-  a title, the type of celebration, the month, and a line of text for each photo if you want captions. No photos are in the
-  Zone 1 or Zone 3 gallery yet.
+- **Photos.** The Gallery is organised by service. For each service you want to show (see `src/content/gallery/services.ts`:
+  Zone 2 has Hall and Decoration, Pooja and Rituals, Procession and Temple, Stay and Rooms, Dining, Music and Family
+  Portraits; Zone 3 has Venue and Hall, Decoration and Stage, Catering, Photography and Videography, Guest Welcome and Stay,
+  On-the-day Coordination), send photos (jpg, png or webp, under 4 MB each and not wider than 4000px) and, if you want
+  captions, a line of text for each photo. You can rename, reorder, add or remove services in that file. No photos are in the
+  Zone 3 gallery yet.
 - **Family consent.** Before any photo, video, name or quote goes live, you need the family's agreement. Keep that
   record. The site only shows an item when it is marked `consentGiven: true`; leave it `false` until you have the
   agreement in writing or in a message you can show.
@@ -84,6 +87,8 @@ Where `docs/Content.md` and the build packs disagreed, `docs/Content.md` was fol
   the celebration, and, if they agree, a photo or a video. Longer stories are optional. Tell us which project (case
   study) a testimonial belongs to, if any.
 - **Check the migrated items.** The four Zone 2 testimonials and the 35 Zone 2 photos (15 Basic, 20 Premium) moved to
-  the new model. Captions exist for 19 Basic and 25 Premium pictures but the files for the other 9 were never downloaded;
-  send those photos if you want them in the albums.
-- **Zone 1 and Zone 3 gallery and testimonials** show a friendly empty message until you add content.
+  the new model: the photos are listed in the Zone 2 services by their live-site captions. Captions exist for 19 Basic and 25
+  Premium pictures but the files for the other 9 were never downloaded, among them every Dining picture, so the Dining
+  section stays hidden until you send Dining photos (or tell us they should go in another service).
+- **Zone 3 gallery and testimonials** show a friendly empty message until you add content. Zone 1's Gallery shows Zone 2's
+  and Zone 3's galleries as two groups, so there is nothing separate to send for it.

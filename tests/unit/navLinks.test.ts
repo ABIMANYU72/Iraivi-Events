@@ -1,0 +1,75 @@
+import { describe, expect, it } from "vitest";
+import { getFooterLinks, getNavbarItems, type Zone } from "@/config/navigation";
+
+const ZONES: Array<[Zone, string]> = [
+  ["main", ""],
+  ["milestone", "/60th-wedding-thirukkadaiyur"],
+  ["weddings", "/weddings"],
+];
+
+describe("navbar links with the Gallery", () => {
+  it.each(ZONES)("%s: Home, About, Services, Projects, Gallery, Blog, FAQs", (zone, base) => {
+    const items = getNavbarItems(zone, { ENABLE_BLOG: true, ENABLE_GALLERY: true });
+    expect(items.map((item) => item.label)).toEqual([
+      "Home",
+      "About",
+      "Services",
+      "Projects",
+      "Gallery",
+      "Blog",
+      "FAQs",
+    ]);
+    expect(items.find((item) => item.label === "Gallery")?.href).toBe(`${base}/gallery`);
+  });
+
+  it.each(ZONES)("%s: Gallery sits right after Projects and right before Blog", (zone) => {
+    const labels = getNavbarItems(zone).map((item) => item.label);
+    const gallery = labels.indexOf("Gallery");
+    expect(labels[gallery - 1]).toBe("Projects");
+    expect(labels[gallery + 1]).toBe("Blog");
+  });
+
+  it.each(ZONES)("%s: ENABLE_GALLERY=false hides the Gallery link and nothing else", (zone) => {
+    const labels = getNavbarItems(zone, { ENABLE_BLOG: true, ENABLE_GALLERY: false }).map(
+      (item) => item.label,
+    );
+    expect(labels).toEqual(["Home", "About", "Services", "Projects", "Blog", "FAQs"]);
+  });
+
+  it.each(ZONES)("%s: the Blog and Gallery flags work together", (zone) => {
+    expect(
+      getNavbarItems(zone, { ENABLE_BLOG: false, ENABLE_GALLERY: false }).map((i) => i.label),
+    ).toEqual(["Home", "About", "Services", "Projects", "FAQs"]);
+    expect(
+      getNavbarItems(zone, { ENABLE_BLOG: false, ENABLE_GALLERY: true }).map((i) => i.label),
+    ).toEqual(["Home", "About", "Services", "Projects", "Gallery", "FAQs"]);
+  });
+
+  it("leaves the Gallery on when only the blog flag is passed (the default is on)", () => {
+    expect(getNavbarItems("main", { ENABLE_BLOG: true }).map((i) => i.label)).toContain("Gallery");
+  });
+});
+
+describe("footer links with the Gallery", () => {
+  it.each(ZONES)(
+    "%s: COMPANY is Home, About, Contact, Projects, Gallery, Testimonials",
+    (zone, base) => {
+      const { company } = getFooterLinks(zone, { ENABLE_GALLERY: true, ENABLE_TESTIMONIALS: true });
+      expect(company.map((item) => item.label)).toEqual([
+        "Home",
+        "About",
+        "Contact",
+        "Projects",
+        "Gallery",
+        "Testimonials",
+      ]);
+      expect(company.find((item) => item.label === "Gallery")?.href).toBe(`${base}/gallery`);
+    },
+  );
+
+  it.each(ZONES)("%s: ENABLE_GALLERY=false hides the footer Gallery link", (zone) => {
+    const { company } = getFooterLinks(zone, { ENABLE_GALLERY: false });
+    expect(company.map((item) => item.label)).not.toContain("Gallery");
+    expect(company.map((item) => item.label)).toContain("Testimonials");
+  });
+});

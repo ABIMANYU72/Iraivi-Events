@@ -92,8 +92,8 @@ test.describe("footer links", () => {
   }
 });
 
-test.describe("Zone 3 has no albums or testimonials yet", () => {
-  test("the gallery shows its empty state with Call and WhatsApp, and no filters", async ({
+test.describe("Zone 3 has no gallery items or testimonials yet", () => {
+  test("the gallery shows its empty state with Call and WhatsApp, and no nav or carousel", async ({
     page,
   }) => {
     await page.goto("/weddings/gallery");
@@ -104,7 +104,8 @@ test.describe("Zone 3 has no albums or testimonials yet", () => {
     const empty = page.locator('[data-section="z3.gallery.empty"]');
     await expect(empty.getByRole("link", { name: "Call Now" })).toHaveAttribute("href", /^tel:/);
     await expect(empty.getByRole("link", { name: "WhatsApp us" })).toBeVisible();
-    await expect(page.locator('[data-section="z3.gallery.filter"]')).toHaveCount(0);
+    await expect(page.locator('[data-section="z3.gallery.nav"]')).toHaveCount(0);
+    await expect(page.locator('[aria-roledescription="carousel"]')).toHaveCount(0);
     // An empty page is not indexed
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
   });
@@ -117,10 +118,26 @@ test.describe("Zone 3 has no albums or testimonials yet", () => {
       page.locator('[data-section="z3.testimonials.empty"]').getByRole("link"),
     ).toHaveCount(2);
   });
+});
 
-  test("no album page exists there yet", async ({ page }) => {
-    expect((await page.goto("/weddings/gallery/anything"))?.status()).toBe(404);
-  });
+test.describe("old album addresses", () => {
+  for (const [from, to] of [
+    ["/gallery/basic-service-ceremonies", "/gallery"],
+    [
+      "/60th-wedding-thirukkadaiyur/gallery/basic-service-ceremonies",
+      "/60th-wedding-thirukkadaiyur/gallery",
+    ],
+    ["/weddings/gallery/anything", "/weddings/gallery"],
+  ] as const) {
+    test(`${from} goes to ${to} with a 301`, async ({ request, page }) => {
+      const response = await request.get(from, { maxRedirects: 0 });
+      expect(response.status()).toBe(301);
+      expect(response.headers()["location"]).toBe(to);
+      await page.goto(from);
+      await expect(page).toHaveURL(new RegExp(`${to}$`));
+      await expect(page.getByRole("heading", { level: 1, name: "Gallery" })).toBeVisible();
+    });
+  }
 });
 
 test.describe("Zone 2 real content", () => {
@@ -162,120 +179,145 @@ test.describe("Zone 2 real content", () => {
     await expect(page.locator("main")).not.toContainText(/★|aggregateRating/);
   });
 
-  test("the Basic and Premium albums hold the photos the Our Works tabs show", async ({ page }) => {
-    await page.goto("/60th-wedding-thirukkadaiyur/ourworks");
-    const tabCounts = await page.evaluate(() =>
-      Array.from(document.querySelectorAll('[role="tabpanel"]')).map(
-        (panel) => panel.querySelectorAll("button img, img").length,
-      ),
-    );
+  test("the gallery lists the migrated photos by service", async ({ page }) => {
     await page.goto("/60th-wedding-thirukkadaiyur/gallery");
-    const grid = page.getByTestId("album-grid");
-    await expect(grid.locator("article")).toHaveCount(2);
-    await expect(grid).toContainText("15 photos");
-    await expect(grid).toContainText("20 photos");
-
-    for (const [slug, expected] of [
-      ["basic-service-ceremonies", 15],
-      ["premium-service-ceremonies", 20],
-    ] as const) {
-      await page.goto(`/60th-wedding-thirukkadaiyur/gallery/${slug}`);
-      await expect(page.locator('[data-section="z2.gallery.album-photos"] ul > li')).toHaveCount(
-        expected,
+    const sections = page.locator("section[data-service]");
+    await expect(sections).toHaveCount(5);
+    expect(await sections.evaluateAll((els) => els.map((e) => e.id))).toEqual([
+      "hall-and-decoration",
+      "pooja-and-rituals",
+      "procession-and-temple",
+      "stay-and-rooms",
+      "music-and-portraits",
+    ]);
+    // Dining has no picture files yet, so it is left out
+    await expect(page.locator("#dining")).toHaveCount(0);
+    const nav = page.getByRole("navigation", { name: "Gallery services" });
+    await expect(nav.getByRole("link")).toHaveText([
+      "Hall and Decoration",
+      "Pooja and Rituals",
+      "Procession and Temple",
+      "Stay and Rooms",
+      "Music and Family Portraits",
+    ]);
+    // Each carousel opens a lightbox that holds every item of its service
+    const expected: Record<string, number> = {
+      "hall-and-decoration": 9,
+      "pooja-and-rituals": 10,
+      "procession-and-temple": 6,
+      "stay-and-rooms": 6,
+      "music-and-portraits": 4,
+    };
+    for (const [id, count] of Object.entries(expected)) {
+      const section = page.locator(`#${id}`);
+      await section.scrollIntoViewIfNeeded();
+      await section
+        .getByRole("button", { name: /^Open photo:/ })
+        .nth(2)
+        .click({ force: true });
+      await expect(page.getByTestId("lightbox-counter")).toHaveText(
+        new RegExp(`^\\d+ / ${count}$`),
       );
+      await page.keyboard.press("Escape");
+      await expect(page.getByRole("dialog")).toBeHidden();
     }
-    // The tabs were not touched: they still hold the same pictures
-    expect(tabCounts.some((count) => count > 0)).toBe(true);
+    // The Our Works tabs were not touched
     await page.goto("/60th-wedding-thirukkadaiyur/ourworks");
     await expect(page.getByRole("tab", { name: "Basic Service Ceremonies" })).toBeVisible();
     await expect(page.getByRole("tab", { name: "Premium Service Ceremonies" })).toBeVisible();
   });
 
-  test("an album page has a breadcrumb, a Photos anchor and previous and next albums", async ({
+  test("the lightbox opens from a slide, moves with the arrows, closes with Escape and returns focus", async ({
     page,
   }) => {
-    await page.goto("/60th-wedding-thirukkadaiyur/gallery/basic-service-ceremonies");
-    await expect(
-      page.getByRole("heading", { level: 1, name: "Basic Service Ceremonies" }),
-    ).toBeVisible();
-    const crumbs = page.getByRole("navigation", { name: "Breadcrumb" });
-    await expect(crumbs.getByRole("link")).toHaveText([
-      "Home",
-      "60th, 70th & 80th Wedding Ceremonies",
-      "Gallery",
-    ]);
-    // No videos yet, so no mini nav, and no "View the project" (no workSlug)
-    await expect(page.getByRole("link", { name: "View the project" })).toHaveCount(0);
-    await expect(page.locator("#videos")).toHaveCount(0);
-    const pager = page.getByRole("navigation", { name: "More albums" });
-    await expect(pager.getByRole("link", { name: /Next album/ })).toHaveAttribute(
-      "href",
-      "/60th-wedding-thirukkadaiyur/gallery/premium-service-ceremonies",
-    );
-    await expect(pager.getByRole("link", { name: "Back to gallery" })).toHaveAttribute(
-      "href",
-      "/60th-wedding-thirukkadaiyur/gallery",
-    );
-  });
-
-  test("the lightbox opens from a thumbnail, moves with the arrows, closes with Escape and returns focus", async ({
-    page,
-  }) => {
-    await page.goto("/60th-wedding-thirukkadaiyur/gallery/basic-service-ceremonies");
-    const thumb = page.getByRole("button", { name: /^Open photo:/ }).nth(2);
-    await thumb.scrollIntoViewIfNeeded();
-    await thumb.click();
+    await page.goto("/60th-wedding-thirukkadaiyur/gallery");
+    const section = page.locator("#hall-and-decoration");
+    await section.scrollIntoViewIfNeeded();
+    // The first slide is the centre one while the carousel has not moved
+    const slide = section.locator('li[data-role="centre"] button');
+    await slide.click({ force: true });
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
-    await expect(page.getByTestId("lightbox-counter")).toHaveText("3 / 15");
+    const counter = page.getByTestId("lightbox-counter");
+    await expect(counter).toHaveText(/^\d+ \/ 9$/);
+    const start = (await counter.textContent())!;
     await page.keyboard.press("ArrowRight");
-    await expect(page.getByTestId("lightbox-counter")).toHaveText("4 / 15");
+    await expect(counter).not.toHaveText(start);
     await page.keyboard.press("ArrowLeft");
-    await page.keyboard.press("ArrowLeft");
-    await expect(page.getByTestId("lightbox-counter")).toHaveText("2 / 15");
+    await expect(counter).toHaveText(start);
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
-    await expect(page.getByRole("button", { name: /^Open photo:/ }).nth(2)).toBeFocused();
+    await expect(page.locator("#hall-and-decoration button:focus")).toHaveCount(1);
   });
 });
 
 test.describe("Zone 1 gallery", () => {
-  test("lists the albums of both zones, and each card opens the album in the zone that owns it", async ({
+  test("shows the two groups, with Zone 2's services as they appear in its own Gallery", async ({
     page,
   }) => {
     await page.goto("/gallery");
     await expect(page.getByRole("heading", { level: 1, name: "Gallery" })).toBeVisible();
-    await expect(page.getByText("Photos and videos from the celebrations we plan.")).toBeVisible();
-    const cards = page.getByTestId("album-grid").locator("article a");
-    const hrefs = await cards.evaluateAll((els) => els.map((e) => e.getAttribute("href")));
-    expect(hrefs.length).toBeGreaterThanOrEqual(2);
-    for (const href of hrefs)
-      expect(href).toMatch(/^\/(60th-wedding-thirukkadaiyur|weddings)\/gallery\/[a-z0-9-]+$/);
-    await cards.first().click();
-    await expect(page).toHaveURL(/\/60th-wedding-thirukkadaiyur\/gallery\//);
-    // Zone 1 has no album page of its own
-    expect((await page.goto("/gallery/basic-service-ceremonies"))?.status()).toBe(404);
+    await expect(
+      page.getByText("Photos and videos from the celebrations we plan, organised by service."),
+    ).toBeVisible();
+    const milestone = page.locator("#milestone-weddings");
+    await expect(milestone).toHaveAttribute("data-zone", "milestone");
+    await expect(
+      milestone.getByRole("heading", { level: 2, name: "Milestone Weddings (60th, 70th, 80th)" }),
+    ).toBeVisible();
+    await expect(
+      milestone.getByRole("link", { name: "Open in Milestone Weddings" }),
+    ).toHaveAttribute("href", "/60th-wedding-thirukkadaiyur/gallery");
+    const grouped = await milestone
+      .locator("section[data-service]")
+      .evaluateAll((els) => els.map((e) => e.id));
+    expect(grouped).toEqual([
+      "hall-and-decoration-milestone",
+      "pooja-and-rituals-milestone",
+      "procession-and-temple-milestone",
+      "stay-and-rooms-milestone",
+      "music-and-portraits-milestone",
+    ]);
+    // The Weddings group has no content yet
+    const weddings = page.locator("#weddings");
+    await expect(weddings).toHaveAttribute("data-zone", "weddings");
+    await expect(
+      weddings.getByText(
+        "Our Weddings gallery is being added. Call or WhatsApp us to see photos and videos.",
+      ),
+    ).toBeVisible();
+    await expect(weddings.getByRole("link", { name: "Open in Weddings" })).toHaveAttribute(
+      "href",
+      "/weddings/gallery",
+    );
+    // The same service sections, in the same order, as Zone 2's own page
+    await page.goto("/60th-wedding-thirukkadaiyur/gallery");
+    const own = await page
+      .locator("section[data-service]")
+      .evaluateAll((els) => els.map((e) => `${e.id}-milestone`));
+    expect(own).toEqual(grouped);
   });
 
-  test("the filters change the URL, and the active pill is marked", async ({ page }) => {
+  test("the sticky nav has the two group anchors and the pills of the group in view", async ({
+    page,
+  }) => {
     await page.goto("/gallery");
-    const type = page.getByRole("navigation", { name: "Show photos or videos" });
-    await type.getByRole("link", { name: "Videos" }).click();
-    await expect(page).toHaveURL(/\/gallery\?type=videos$/);
-    await expect(page.getByText("No albums match these filters.")).toBeVisible();
-    await page.getByRole("link", { name: "Show everything" }).click();
-    await expect(page).toHaveURL(/\/gallery$/);
-    const service = page.getByRole("navigation", { name: "Show one service" });
-    await service.getByRole("link", { name: "Weddings", exact: true }).click();
-    await expect(page).toHaveURL(/\/gallery\?zone=weddings$/);
-    await expect(service.getByRole("link", { name: "Weddings", exact: true })).toHaveAttribute(
-      "aria-current",
-      "page",
+    const nav = page.getByRole("navigation", { name: "Gallery services" });
+    await expect(
+      nav.getByRole("link", { name: "Milestone Weddings", exact: true }),
+    ).toHaveAttribute("href", "#milestone-weddings");
+    await expect(nav.getByRole("link", { name: "Weddings", exact: true })).toHaveAttribute(
+      "href",
+      "#weddings",
+    );
+    await expect(nav.getByRole("link", { name: "Hall and Decoration" })).toHaveAttribute(
+      "href",
+      "#hall-and-decoration-milestone",
     );
   });
 
-  test("the canonical stays on the plain path whatever the filters are", async ({ page }) => {
-    await page.goto("/gallery?type=photos");
+  test("the canonical is /gallery", async ({ page }) => {
+    await page.goto("/gallery");
     await expect(page.locator("link[rel='canonical']")).toHaveAttribute("href", /\/gallery$/);
   });
 });
@@ -285,7 +327,6 @@ test.describe("no request to a video host before a play click", () => {
     "/gallery",
     "/testimonials",
     "/60th-wedding-thirukkadaiyur/gallery",
-    "/60th-wedding-thirukkadaiyur/gallery/basic-service-ceremonies",
     "/60th-wedding-thirukkadaiyur/testimonials",
     "/weddings/gallery",
     "/weddings/testimonials",
@@ -314,7 +355,9 @@ test.describe("production safety", () => {
   test("the sitemap lists the gallery and testimonials and no fixtures", async ({ request }) => {
     const text = await (await request.get("/sitemap.xml")).text();
     expect(text).toContain("/gallery</loc>");
-    expect(text).toContain("/60th-wedding-thirukkadaiyur/gallery/basic-service-ceremonies");
+    expect(text).toContain("/60th-wedding-thirukkadaiyur/gallery</loc>");
+    // There are no album pages
+    expect(text).not.toMatch(/\/gallery\/[^<]+<\/loc>/);
     expect(text).toContain("/60th-wedding-thirukkadaiyur/testimonials");
     expect(text).not.toContain("dev-fixture");
     // Zone 3 has nothing yet, so its empty pages are not listed

@@ -176,26 +176,41 @@ that pages no longer use were deleted rather than kept. Zone 1 is now built from
 
 ## Gallery, Testimonials and videos
 
-- **Content model.** `src/lib/media/schemas.ts` (zod) defines albums, videos and testimonials. One file per album
-  (`src/content/gallery/<slug>.ts`) or testimonial (`src/content/testimonials/<id>.ts`), each with a `zone`, like the case
-  studies. `npm run media:build` writes two generated index files so adding a file is enough.
-- **Photos are discovered, not listed.** `scripts/build-media-manifest.ts` reads `public/images/gallery/<zone>/<slug>/`
-  with sharp and writes `src/content/gallery/manifest.json` (size, tiny blur preview, captions.json merged). It also
-  indexes the owner's video covers, the cached YouTube covers and the testimonial photos. An album can set `folder` when
-  its photos already live elsewhere (the two Zone 2 albums do).
+- **Content model.** `src/lib/media/schemas.ts` (zod) defines the gallery services, their items (photos and videos) and the
+  testimonials. The owner's list of services per zone is `src/content/gallery/services.ts`; each service has one file,
+  `src/content/gallery/<zone>/<service-id>.ts`, with an ordered `items` list plus `consentGiven` and `isSample`. Testimonials
+  are one file each (`src/content/testimonials/<id>.ts`) with a `zone`. `npm run media:build` writes two generated index
+  files so adding a file is enough.
+- **Photos are discovered, not only listed.** `scripts/build-media-manifest.ts` reads
+  `public/images/gallery/<zone>/<service-id>/` with sharp and writes `src/content/gallery/manifest.json` (size, tiny blur
+  preview, captions.json merged), plus the size of every picture a service file points at by `src` (the Zone 2 photos that
+  already existed keep their paths). `src/lib/media/gallery.ts` joins the two: listed items first, then folder photos by file
+  name, with the service title as the fallback caption. It also indexes the owner's video covers, the cached YouTube covers
+  and the testimonial photos.
 - **Videos are YouTube only.** `src/lib/youtube.ts` parses a link or ID and decides portrait (Shorts) or landscape. The
   cover is resolved in this order: the owner's file, the thumbnail cached by `npm run media:covers`, an ornamental panel.
   The cache script is run by hand, downloads from `i.ytimg.com` once and refuses to run in a production build, so a
   visitor's browser never asks YouTube for an image. `VideoPlayer` loads nothing from YouTube until the click, then swaps
   the cover for a `youtube-nocookie.com` iframe; one video plays at a time. `next.config.ts` sets `frame-src`.
-- **One source for all zones.** Zone 1 lists the albums and testimonials of both zones and links each card to the zone
-  that owns it; album pages exist only in Zones 2 and 3, so an album is never published twice.
+- **One source for all zones.** Zone 1 renders the two zones' galleries as two groups with the very same
+  `GalleryServiceSection` components and data (each group wrapped in its zone's `data-zone` so the frames and accent colours
+  match); there are no album pages. Old `/gallery/<slug>` addresses redirect with a 301 (see `redirects()` in
+  `next.config.ts`).
+- **The carousel.** `src/lib/carousel/engine.ts` is plain TypeScript with no React or DOM: one number (the position in slide
+  units, never wrapped), the autoplay phases (dwell, move), scrub, snap, wrap, touch and reduced motion, driven by an
+  injected clock so it is unit-tested with fake timers. `GalleryCarousel` draws it by writing CSS variables
+  (`--d`, `--s`, `--o`) on the slides each frame, so React re-renders only when another slide becomes the centre; only five
+  slides are ever in the DOM. One `requestAnimationFrame` loop runs only while the track is easing, and autoplay is off while
+  the carousel is off screen, the tab is hidden or the lightbox is open. `GalleryNav` is the sticky scroll-spy navigation.
 - **Visibility.** `consentGiven: false` is never rendered, listed or in the sitemap; `isSample` follows
-  `SHOW_SAMPLE_CONTENT`. A `workSlug` ties an album or testimonial to a case study of the same zone; if that case study
-  exists but is hidden, only the button is hidden (never an error, never a link to a 404).
-- **Build checks.** `npm run content:check` (in `prebuild`) fails with the file name for duplicate slugs or ids, a missing
-  `consentGiven`, an unparsable YouTube value, a `workSlug` with no case study in the zone, and named photo, cover or caption
-  files that are not on disk. It warns about unused album folders, missing covers and a YouTube ID used twice.
+  `SHOW_SAMPLE_CONTENT`; a service with no visible item is left out. A testimonial's `workSlug` ties it to a case study of
+  the same zone; if that case study exists but is hidden, only the button is hidden (never an error, never a link to a 404).
+  A case study page shows "View the gallery" only when the Gallery is on and the zone has an item to show.
+- **Build checks.** `npm run content:check` (in `prebuild`) fails with the file name for a repeated or invalid service, a
+  gallery file for an unknown service or filed in the wrong place, a missing `consentGiven`, an unparsable YouTube value,
+  duplicate testimonial ids, a testimonial `workSlug` with no case study in the zone, and named photo, cover or testimonial
+  files that are not on disk. It warns about picture folders with no service or no file, a file with `consentGiven: false`
+  that has pictures, missing covers and a YouTube ID used twice.
 - **Dev fixtures.** `src/content/_dev-fixtures` and the `/dev-fixtures/[name]` image route exist only in development with
   `SHOW_DEV_FIXTURES=true`; the loader sits behind a `NODE_ENV` check the bundler removes in production, `parseEnv` rejects
   `true` in production and `content:check --production` fails on it.

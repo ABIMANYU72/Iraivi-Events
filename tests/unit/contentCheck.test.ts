@@ -1,15 +1,12 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 import { checkContent, type CheckInput } from "../../scripts/content-check";
-import type { AlbumInput, TestimonialInput } from "@/lib/media/schemas";
+import type { GalleryServiceInput, TestimonialInput } from "@/lib/media/schemas";
 
-const album = (patch: Partial<AlbumInput> = {}): AlbumInput => ({
-  slug: "wedding-one",
+const service = (patch: Partial<GalleryServiceInput> = {}): GalleryServiceInput => ({
   zone: "weddings",
-  title: { en: "Wedding one" },
-  eventType: { en: "Wedding" },
-  summary: { en: "Summary" },
-  videos: [],
+  service: "catering",
+  items: [],
   consentGiven: true,
   isSample: false,
   ...patch,
@@ -28,18 +25,32 @@ const testimonial = (patch: Partial<TestimonialInput> = {}): TestimonialInput =>
 
 function input(patch: Partial<CheckInput> = {}): CheckInput {
   return {
-    albums: [],
+    serviceDefs: {
+      milestone: [{ id: "dining", title: { en: "Dining" } }],
+      weddings: [
+        { id: "catering", title: { en: "Catering" } },
+        { id: "venue-and-hall", title: { en: "Venue and Hall" } },
+      ],
+    },
+    services: [],
     testimonials: [],
     caseStudies: [{ slug: "sample-family-wedding", zone: "weddings" }],
     fileExists: () => true,
     listFolders: () => [],
+    listPictures: () => [],
     hasCachedCover: () => true,
     ...patch,
   };
 }
 
-const withAlbums = (...values: AlbumInput[]) =>
-  input({ albums: values.map((value, i) => ({ file: `src/content/gallery/a${i}.ts`, value })) });
+/** Each value goes in the file its zone and service name. */
+const withServices = (...values: GalleryServiceInput[]) =>
+  input({
+    services: values.map((value) => ({
+      file: `src/content/gallery/${value.zone}/${value.service}.ts`,
+      value,
+    })),
+  });
 const withTestimonials = (...values: TestimonialInput[]) =>
   input({
     testimonials: values.map((value, i) => ({ file: `src/content/testimonials/t${i}.ts`, value })),
@@ -48,85 +59,151 @@ const withTestimonials = (...values: TestimonialInput[]) =>
 describe("checkContent() errors", () => {
   it("passes valid content with no messages", () => {
     const result = checkContent({
-      ...withAlbums(album()),
+      ...withServices(service()),
       testimonials: [{ file: "t.ts", value: testimonial() }],
     });
     expect(result).toEqual({ errors: [], warnings: [] });
   });
 
-  it("fails on a duplicate album slug in the same zone, naming the file", () => {
-    const result = checkContent(withAlbums(album(), album()));
+  it("fails on a second file for the same service, naming the file", () => {
+    const result = checkContent(
+      input({
+        services: [
+          { file: "src/content/gallery/weddings/catering.ts", value: service() },
+          { file: "src/content/gallery/weddings/catering-2.ts", value: service() },
+        ],
+      }),
+    );
+    expect(result.errors).toContain(
+      'src/content/gallery/weddings/catering-2.ts: a second file for service "catering" in weddings',
+    );
+  });
+
+  it("allows the same service id in two zones", () => {
+    const result = checkContent({
+      ...withServices(service({ zone: "milestone" }), service({ zone: "weddings" })),
+      serviceDefs: {
+        milestone: [{ id: "catering", title: { en: "Catering" } }],
+        weddings: [{ id: "catering", title: { en: "Catering" } }],
+      },
+    });
+    expect(result.errors).toEqual([]);
+  });
+
+  it("fails on a duplicate service id in the owner's list", () => {
+    const result = checkContent(
+      input({
+        serviceDefs: {
+          milestone: [],
+          weddings: [
+            { id: "catering", title: { en: "Catering" } },
+            { id: "catering", title: { en: "Catering again" } },
+          ],
+        },
+      }),
+    );
     expect(result.errors).toEqual([
-      'src/content/gallery/a1.ts: duplicate album slug "wedding-one" in zone weddings',
+      'src/content/gallery/services.ts (weddings): duplicate service id "catering"',
     ]);
   });
 
-  it("allows the same slug in two zones", () => {
-    expect(checkContent(withAlbums(album(), album({ zone: "milestone" }))).errors).toEqual([]);
+  it("fails on a service in the list with a bad id or an empty title", () => {
+    const result = checkContent(
+      input({
+        serviceDefs: {
+          milestone: [{ id: "Bad Id", title: { en: "Dining" } }],
+          weddings: [{ id: "catering", title: { en: "" } }],
+        },
+      }),
+    );
+    expect(result.errors).toHaveLength(2);
+    expect(result.errors[0]).toContain("services.ts (milestone)");
   });
 
-  it("fails on a duplicate testimonial id", () => {
+  it("fails on a file for a service that is not in the list", () => {
+    const result = checkContent(withServices(service({ service: "fireworks" })));
+    expect(result.errors).toEqual([
+      'src/content/gallery/weddings/fireworks.ts: service "fireworks" is not in the weddings list in src/content/gallery/services.ts',
+    ]);
+  });
+
+  it("fails on a file filed under the wrong zone or name", () => {
     const result = checkContent(
-      withTestimonials(testimonial(), testimonial({ zone: "milestone" })),
+      input({
+        services: [{ file: "src/content/gallery/milestone/catering.ts", value: service() }],
+      }),
     );
-    expect(result.errors[0]).toContain('duplicate testimonial id "the-family"');
+    expect(result.errors).toEqual([
+      "src/content/gallery/milestone/catering.ts: this file should be named src/content/gallery/weddings/catering.ts",
+    ]);
   });
 
   it("fails when consentGiven is missing", () => {
-    const { consentGiven: _consent, ...without } = album();
+    const { consentGiven: _consent, ...rest } = service();
     void _consent;
-    const result = checkContent(withAlbums(without as AlbumInput));
-    expect(result.errors[0]).toContain("src/content/gallery/a0.ts");
+    const result = checkContent(withServices(rest as GalleryServiceInput));
+    expect(result.errors).toHaveLength(1);
     expect(result.errors[0]).toContain("consentGiven");
-    const t = testimonial();
-    const { consentGiven: _c, ...noConsent } = t;
-    void _c;
-    expect(checkContent(withTestimonials(noConsent as TestimonialInput)).errors[0]).toContain(
-      "consentGiven",
-    );
+    expect(result.errors[0]).toContain("src/content/gallery/weddings/catering.ts");
+  });
+
+  it("fails on a duplicate testimonial id", () => {
+    const result = checkContent(withTestimonials(testimonial(), testimonial()));
+    expect(result.errors).toEqual([
+      'src/content/testimonials/t1.ts: duplicate testimonial id "the-family"',
+    ]);
   });
 
   it("fails on a YouTube value that cannot be parsed", () => {
     const result = checkContent(
-      withAlbums(
-        album({ videos: [{ id: "v", title: { en: "V" }, youtube: "https://vimeo.com/1" }] }),
+      withServices(
+        service({
+          items: [{ type: "video", id: "v", title: { en: "V" }, youtube: "https://vimeo.com/1" }],
+        }),
       ),
     );
+    expect(result.errors).toHaveLength(1);
     expect(result.errors[0]).toContain("not a YouTube link");
   });
 
-  it("fails on a workSlug that matches no case study in the same zone", () => {
-    const missing = checkContent(withAlbums(album({ workSlug: "no-such-work" })));
+  it("fails on a photo that names neither a file nor a path, or both", () => {
+    const neither = checkContent(
+      withServices(service({ items: [{ type: "photo", caption: { en: "x" } } as never] })),
+    );
+    expect(neither.errors[0]).toContain('exactly one of "file" and "src"');
+  });
+
+  it("fails on a testimonial workSlug that matches no case study in the same zone", () => {
+    const missing = checkContent(withTestimonials(testimonial({ workSlug: "no-such-work" })));
     expect(missing.errors[0]).toContain('workSlug "no-such-work" does not match any case study');
     const wrongZone = checkContent(
-      withAlbums(album({ zone: "milestone", workSlug: "sample-family-wedding" })),
+      withTestimonials(testimonial({ zone: "milestone", workSlug: "sample-family-wedding" })),
     );
     expect(wrongZone.errors).toHaveLength(1);
-    const forTestimonial = checkContent(withTestimonials(testimonial({ workSlug: "nope" })));
-    expect(forTestimonial.errors[0]).toContain("does not match any case study");
   });
 
   it("does not fail on a workSlug whose case study exists (even if it is hidden elsewhere)", () => {
-    expect(checkContent(withAlbums(album({ workSlug: "sample-family-wedding" }))).errors).toEqual(
-      [],
-    );
+    expect(
+      checkContent(withTestimonials(testimonial({ workSlug: "sample-family-wedding" }))).errors,
+    ).toEqual([]);
   });
 
-  it("fails on a named cover, caption file or testimonial photo that is not on disk", () => {
+  it("fails on a photo, linked picture or testimonial photo that is not on disk", () => {
     const missing = input({
-      ...withAlbums(
-        album({
-          cover: "cover.webp",
-          captions: { "07.webp": { caption: { en: "C" } } },
+      ...withServices(
+        service({
+          items: [
+            { type: "photo", file: "07.webp", caption: { en: "In the folder" } },
+            { type: "photo", src: "/images/old/01.webp", caption: { en: "Elsewhere" } },
+          ],
         }),
       ),
       testimonials: [{ file: "t.ts", value: testimonial({ photo: "family.webp" }) }],
       fileExists: () => false,
     });
-    const result = checkContent(missing);
-    expect(result.errors).toEqual([
-      'src/content/gallery/a0.ts: cover file "cover.webp" is not in public/images/gallery/weddings/wedding-one/',
-      'src/content/gallery/a0.ts: caption file "07.webp" is not in public/images/gallery/weddings/wedding-one/',
+    expect(checkContent(missing).errors).toEqual([
+      'src/content/gallery/weddings/catering.ts: photo file "07.webp" is not in public/images/gallery/weddings/catering/',
+      'src/content/gallery/weddings/catering.ts: photo "/images/old/01.webp" is not in public/',
       't.ts: photo "family.webp" is not in public/images/testimonials/weddings/',
     ]);
   });
@@ -145,25 +222,51 @@ describe("checkContent() errors", () => {
 });
 
 describe("checkContent() warnings", () => {
-  const video = { id: "v", title: { en: "V" }, youtube: "dQw4w9WgXcQ" };
+  const video = { type: "video" as const, id: "v", title: { en: "V" }, youtube: "dQw4w9WgXcQ" };
 
-  it("warns, without failing, about an album folder with no album file", () => {
+  it("warns, without failing, about a picture folder that is not a listed service", () => {
     const result = checkContent(
       input({
-        ...withAlbums(album()),
-        listFolders: (p) => (p === "images/gallery/weddings" ? ["wedding-one", "forgotten"] : []),
+        ...withServices(service()),
+        listFolders: (p) => (p === "images/gallery/weddings" ? ["catering", "forgotten"] : []),
       }),
     );
     expect(result.errors).toEqual([]);
     expect(result.warnings).toEqual([
-      "public/images/gallery/weddings/forgotten/ has no album file; add src/content/gallery/forgotten.ts (see _template.ts)",
+      "public/images/gallery/weddings/forgotten/ is not a service in src/content/gallery/services.ts (weddings); its pictures are not shown",
     ]);
+  });
+
+  it("warns about a service folder with pictures but no gallery file", () => {
+    const result = checkContent(
+      input({
+        listPictures: (p) => (p === "images/gallery/weddings/venue-and-hall" ? ["1.webp"] : []),
+      }),
+    );
+    expect(result.errors).toEqual([]);
+    expect(result.warnings).toEqual([
+      "public/images/gallery/weddings/venue-and-hall/ has pictures but there is no src/content/gallery/weddings/venue-and-hall.ts, so nothing shows (see src/content/gallery/_template.ts)",
+    ]);
+  });
+
+  it("warns when a file has consentGiven false but its folder has pictures", () => {
+    const result = checkContent(
+      input({
+        ...withServices(service({ consentGiven: false })),
+        listPictures: (p) => (p === "images/gallery/weddings/catering" ? ["1.webp", "2.webp"] : []),
+      }),
+    );
+    expect(result.warnings[0]).toContain("consentGiven false, so its 2 picture(s) are not shown");
+  });
+
+  it("does not warn about a service with no folder and no file yet", () => {
+    expect(checkContent(input()).warnings).toEqual([]);
   });
 
   it("warns about a video cover that is named but missing", () => {
     const result = checkContent(
       input({
-        ...withAlbums(album({ videos: [{ ...video, cover: "gone.webp" }] })),
+        ...withServices(service({ items: [{ ...video, cover: "gone.webp" }] })),
         fileExists: (p) => !p.includes("video-covers"),
       }),
     );
@@ -173,18 +276,18 @@ describe("checkContent() warnings", () => {
 
   it("warns about a video with no resolvable cover and suggests media:covers", () => {
     const result = checkContent(
-      input({ ...withAlbums(album({ videos: [video] })), hasCachedCover: () => false }),
+      input({ ...withServices(service({ items: [video] })), hasCachedCover: () => false }),
     );
     expect(result.errors).toEqual([]);
     expect(result.warnings[0]).toContain("npm run media:covers");
   });
 
   it("does not warn when the cover is cached or the own cover exists", () => {
-    expect(checkContent(withAlbums(album({ videos: [video] }))).warnings).toEqual([]);
+    expect(checkContent(withServices(service({ items: [video] }))).warnings).toEqual([]);
     expect(
       checkContent(
         input({
-          ...withAlbums(album({ videos: [{ ...video, cover: "own.webp" }] })),
+          ...withServices(service({ items: [{ ...video, cover: "own.webp" }] })),
           hasCachedCover: () => false,
         }),
       ).warnings,
@@ -193,7 +296,10 @@ describe("checkContent() warnings", () => {
 
   it("warns when a YouTube ID is used twice", () => {
     const result = checkContent(
-      withAlbums(album({ videos: [video] }), album({ slug: "wedding-two", videos: [video] })),
+      withServices(
+        service({ items: [video] }),
+        service({ service: "venue-and-hall", items: [video] }),
+      ),
     );
     expect(result.errors).toEqual([]);
     expect(result.warnings.some((w) => w.includes("YouTube ID dQw4w9WgXcQ is also used"))).toBe(

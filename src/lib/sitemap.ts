@@ -11,15 +11,16 @@ import {
   getWeddingsCaseStudies,
 } from "@/lib/caseStudies";
 import { getAllPosts, type BlogPost } from "@/lib/blog";
-import { getVisibleAlbums, type ResolvedAlbum } from "@/lib/media/albums";
+import { galleryHasItems, type GalleryOptions } from "@/lib/media/gallery";
 import { getVisibleTestimonials, type ResolvedTestimonial } from "@/lib/media/testimonials";
 import { absoluteUrl } from "@/lib/seo";
 
 export type SitemapEntry = MetadataRoute.Sitemap[number];
 
 /**
- * Gallery routes: the index (when there is at least one album) and every visible album. Albums
- * without consent, hidden samples and dev fixtures never appear. Nothing when the gallery is off.
+ * The Gallery route of a zone, when at least one item would show there. Items without consent,
+ * hidden samples and dev fixtures never count. There are no album pages. Nothing when the gallery
+ * is off.
  */
 function galleryPaths(
   zone: "milestone" | "weddings" | "all",
@@ -27,11 +28,9 @@ function galleryPaths(
   flags: NonNullable<SitemapSources["flags"]>,
 ): string[] {
   if (!isGalleryEnabled(flags)) return [];
-  const albums = getVisibleAlbums({ zone, list: sources.albums, flags }).filter(
-    (album) => !album.fixture,
-  );
-  if (albums.length === 0) return [];
-  return ["/gallery", ...(zone === "all" ? [] : albums.map((album) => `/gallery/${album.slug}`))];
+  return galleryHasItems(zone, { ...sources.gallery, flags, excludeFixtures: true })
+    ? ["/gallery"]
+    : [];
 }
 
 /** The Testimonials page, when there is at least one visible testimonial in scope. */
@@ -54,8 +53,8 @@ type SitemapSources = {
     ENABLE_GALLERY?: boolean;
     ENABLE_TESTIMONIALS?: boolean;
   };
-  /** Albums and testimonials; default to the content files. Dev fixtures are always left out. */
-  albums?: ResolvedAlbum[];
+  /** The gallery content (services, files, manifest) and testimonials; default to the content files. Dev fixtures are always left out. */
+  gallery?: Pick<GalleryOptions, "defs" | "inputs" | "manifest">;
   testimonials?: ResolvedTestimonial[];
   caseStudies?: CaseStudy[];
   posts?: BlogPost[];

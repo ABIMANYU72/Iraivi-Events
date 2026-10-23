@@ -1,45 +1,45 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { GalleryIndexView } from "@/components/gallery/GalleryIndexView";
+import { MainGalleryPage } from "@/components/gallery/GalleryPages";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { isGalleryEnabled } from "@/config/navigation";
 import { galleryCopy } from "@/content/gallery-copy";
 import { galleryPage } from "@/content/main/galleryPage";
-import { eventTypeOptions, getVisibleAlbums, parseGalleryQuery } from "@/lib/media/albums";
+import { galleryPage as milestonePage } from "@/content/milestone/galleryPage";
+import { galleryPage as weddingsPage } from "@/content/weddings/galleryPage";
 import { buildBreadcrumbJsonLd } from "@/lib/jsonld/breadcrumb";
+import { galleryHasItems, getGalleryGroups } from "@/lib/media/gallery";
 import { buildMetadata, isIndexable } from "@/lib/seo";
 import { t } from "@/lib/utils";
 
-// The canonical is always /gallery, whatever filters are set. An empty gallery is noindex.
+// An empty gallery is noindex.
 export function generateMetadata(): Metadata {
   if (!isGalleryEnabled()) return {};
   return buildMetadata({
     title: galleryPage.seo.title,
     description: galleryPage.seo.description,
     path: "/gallery",
-    indexable: isIndexable() && getVisibleAlbums().length > 0,
+    indexable: isIndexable() && galleryHasItems("all"),
   });
 }
 
-type PageProps = { searchParams: Promise<Record<string, string | string[] | undefined>> };
-
-/** Zone 1: the albums of both zones. Each card opens the album page in the zone that owns it. */
-export default async function GalleryPage({ searchParams }: PageProps) {
+/**
+ * Zone 1: both zones' galleries, grouped. Every group renders the same service sections as that
+ * zone's own Gallery, from the same data.
+ */
+export default function GalleryPage() {
   if (!isGalleryEnabled()) notFound();
-  const albums = getVisibleAlbums();
-  const query = parseGalleryQuery(
-    await searchParams,
-    eventTypeOptions(albums).map((event) => event.slug),
-  );
   return (
     <>
       <JsonLd data={buildBreadcrumbJsonLd([{ name: t(galleryCopy.title), path: "/gallery" }])} />
-      <GalleryIndexView
-        zone="main"
+      <MainGalleryPage
         intro={galleryPage.intro}
         sections={galleryPage.sections}
-        albums={albums}
-        query={query}
+        groups={getGalleryGroups()}
+        serviceSections={{
+          milestone: milestonePage.sections.service,
+          weddings: weddingsPage.sections.service,
+        }}
       />
     </>
   );

@@ -5,6 +5,25 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed (Gallery redesign: services and carousels)
+
+- **The Gallery is now tied to services.** Each zone has one Gallery page with the zone's services as subtitles and a
+  carousel of photos and videos under each; Zone 1 shows Zone 2's and Zone 3's galleries as two groups, drawn by the same
+  components from the same data. This replaces the album index, album cards, album pages, filters and masonry; old
+  `/gallery/<slug>` addresses redirect (301) to the zone's Gallery, and the sitemap lists only the three `/gallery` routes.
+- **Carousel** (`GalleryCarousel`, movement in `src/lib/carousel/engine.ts`): three slides at once with the centre one
+  largest, autoplay right to left (one second in the centre, a 700ms ease), cursor scrub with settle and resume, swipe on
+  touch, Previous, Next and Pause buttons, arrow keys, the shared Lightbox (now also for videos), and reduced-motion
+  behaviour. Only five slides are in the DOM and only `transform` and `opacity` animate.
+- **Navbar:** "Gallery" after Projects and before Blog in every zone (desktop and mobile menu), hidden when `ENABLE_GALLERY`
+  is false; the tighter link sizing now lasts up to 1536px so seven links fit with air from 1280px up.
+- **Data:** `src/content/gallery/services.ts` (the services, editable), one file per service and zone
+  (`src/content/gallery/<zone>/<service-id>.ts`), photos dropped in `public/images/gallery/<zone>/<service-id>/` are added
+  automatically. The 35 Zone 2 Basic and Premium photos moved into these services with their live-site captions (the Our
+  Works tabs are unchanged). `content:check` validates services, files and photo paths.
+- Case study pages show "View the gallery" (to the zone's Gallery) instead of "View the full gallery", only when there is
+  something to show.
+
 ### Added (Gallery, Testimonials and YouTube videos)
 
 - Gallery and Testimonials pages in all three zones, with album pages in Zones 2 and 3, a masonry of album cards, filters

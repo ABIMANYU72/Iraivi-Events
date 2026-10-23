@@ -59,6 +59,21 @@
 .full {
   object-fit: contain;
 }
+/* A video: its cover and play button, as large as the viewer allows */
+.videoBox {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(100%, calc((100svh - 12rem) * 16 / 9));
+  transform: translate(-50%, -50%);
+}
+/* The "Watch on YouTube" link sits on the dark viewer, not on a light page */
+.videoBox a {
+  color: var(--color-on-primary);
+}
+.videoBox[data-ratio="portrait"] {
+  width: min(20rem, 100%, calc((100svh - 12rem) * 9 / 16));
+}
 .caption {
   display: flex;
   flex-wrap: wrap;

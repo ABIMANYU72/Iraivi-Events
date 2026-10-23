@@ -12,7 +12,7 @@ import { existsSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
-import type { AlbumInput, TestimonialInput } from "../src/lib/media/schemas";
+import type { GalleryServiceInput, TestimonialInput } from "../src/lib/media/schemas";
 import { parseYoutube } from "../src/lib/youtube";
 import {
   GALLERY_DIR,
@@ -20,6 +20,7 @@ import {
   contentFiles,
   loadDefaults,
   run as buildManifest,
+  serviceFiles,
 } from "./build-media-manifest";
 
 export const COVER_DIR = "public/images/video-covers/_youtube";
@@ -69,7 +70,7 @@ export async function toCoverWebp(source: Buffer): Promise<Buffer> {
 
 /** Every YouTube ID in the content, once each. */
 export function collectYoutubeIds(
-  albums: AlbumInput[],
+  services: GalleryServiceInput[],
   testimonials: TestimonialInput[],
 ): string[] {
   const ids = new Set<string>();
@@ -77,7 +78,9 @@ export function collectYoutubeIds(
     const id = value ? parseYoutube(value)?.id : undefined;
     if (id) ids.add(id);
   };
-  for (const album of albums) for (const video of album.videos ?? []) add(video.youtube);
+  for (const service of services) {
+    for (const item of service.items ?? []) if (item.type === "video") add(item.youtube);
+  }
   for (const item of testimonials) add(item.video?.youtube);
   return Array.from(ids).sort();
 }
@@ -125,10 +128,10 @@ async function main(): Promise<number> {
     return 1;
   }
   const root = process.cwd();
-  const albumFiles = await contentFiles(path.join(root, GALLERY_DIR));
+  const serviceFileList = await serviceFiles(root);
   const testimonialFiles = await contentFiles(path.join(root, TESTIMONIALS_DIR));
   const ids = collectYoutubeIds(
-    loadDefaults<AlbumInput>(root, GALLERY_DIR, albumFiles),
+    loadDefaults<GalleryServiceInput>(root, GALLERY_DIR, serviceFileList),
     loadDefaults<TestimonialInput>(root, TESTIMONIALS_DIR, testimonialFiles),
   );
   if (ids.length === 0) {

@@ -4,6 +4,7 @@ const navTargets = [
   { label: "Home", path: "/", h1: /Celebrations planned with care/ },
   { label: "Services", path: "/services", h1: /Our Services/ },
   { label: "Projects", path: "/ourworks", h1: /Our Works/ },
+  { label: "Gallery", path: "/gallery", h1: /^Gallery$/ },
   { label: "About", path: "/aboutus", h1: /About Iraivi Events/ },
   { label: "Blog", path: "/blog", h1: /^Blog$/ },
   { label: "FAQs", path: "/faqs", h1: /Frequently Asked Questions/ },

@@ -8,6 +8,19 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   // pino spawns a worker thread for log rotation; it must not be bundled.
   serverExternalPackages: ["pino", "pino-roll", "nodemailer"],
+  // The album pages are gone: the Gallery is one page per zone, with a carousel per service. An old
+  // album address (/gallery/<slug>) goes to that zone's Gallery with a 301.
+  async redirects() {
+    return [
+      { source: "/gallery/:slug", destination: "/gallery", statusCode: 301 },
+      {
+        source: "/60th-wedding-thirukkadaiyur/gallery/:slug",
+        destination: "/60th-wedding-thirukkadaiyur/gallery",
+        statusCode: 301,
+      },
+      { source: "/weddings/gallery/:slug", destination: "/weddings/gallery", statusCode: 301 },
+    ];
+  },
   // Frames: only this site, the privacy-enhanced YouTube player (after a click), the Google Maps
   // embed on the Contact pages and the Tag Manager noscript frame. Images are all local.
   async headers() {

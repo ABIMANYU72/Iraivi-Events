@@ -15,11 +15,21 @@
   margin: 0 auto;
   padding: 0 var(--space-4);
   list-style: none;
+  /* One row of pills; on a narrow screen it scrolls sideways */
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.list::-webkit-scrollbar {
+  display: none;
 }
 @media (min-width: 64rem) {
   .list {
     padding-inline: var(--space-8);
   }
+}
+.list li {
+  flex: none;
 }
 .link {
   display: inline-flex;
@@ -29,10 +39,24 @@
   color: var(--color-text-muted);
   font-weight: 600;
   text-decoration: none;
+  white-space: nowrap;
 }
 .link:hover,
 .link[aria-current="location"] {
   color: var(--color-primary);
+}
+.link:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: -3px;
+  border-radius: var(--radius-sm);
+}
+/* Zone 1's first row: the two groups, in the heading font */
+.list[data-row="groups"] {
+  border-bottom: 1px solid var(--color-border);
+}
+.list[data-row="groups"] .link {
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
 }
 .underline {
   position: absolute;

@@ -14,7 +14,7 @@ import {
   toCoverWebp,
   type FetchLike,
 } from "../../scripts/fetch-video-covers";
-import type { AlbumInput } from "@/lib/media/schemas";
+import type { GalleryServiceDef, GalleryServiceInput, MediaZone } from "@/lib/media/schemas";
 
 let root: string;
 
@@ -34,17 +34,22 @@ async function picture(file: string, width: number, height: number, quality = 80
     .toFile(file);
 }
 
-const album = (patch: Partial<AlbumInput> = {}): AlbumInput => ({
-  slug: "wedding-one",
+const defs = (): Record<MediaZone, GalleryServiceDef[]> => ({
+  milestone: [],
+  weddings: [{ id: "catering", title: { en: "Catering" } }],
+});
+
+const service = (patch: Partial<GalleryServiceInput> = {}): GalleryServiceInput => ({
   zone: "weddings",
-  title: { en: "Wedding one" },
-  eventType: { en: "Wedding" },
-  summary: { en: "Summary" },
-  videos: [],
+  service: "catering",
+  items: [],
   consentGiven: true,
   isSample: false,
   ...patch,
 });
+
+const FOLDER = "public/images/gallery/weddings/catering";
+const KEY = "weddings/catering";
 
 describe("naturalSort()", () => {
   it("puts 2 before 10 and ignores case", () => {
@@ -59,17 +64,20 @@ describe("naturalSort()", () => {
 });
 
 describe("buildManifest()", () => {
-  it("lists photos in natural order with size and a blur preview", async () => {
-    const dir = path.join(root, "public/images/gallery/weddings/wedding-one");
+  const build = (services: GalleryServiceInput[] = [service()], serviceDefs = defs()) =>
+    buildManifest({ root, services, serviceDefs });
+
+  it("lists the photos of a service folder in natural order with size and a blur preview", async () => {
+    const dir = path.join(root, FOLDER);
     await picture(path.join(dir, "10.jpg"), 800, 600);
     await picture(path.join(dir, "2.jpg"), 600, 900);
     await picture(path.join(dir, "1.jpg"), 400, 400);
     await writeFile(path.join(dir, "notes.txt"), "not an image");
-    const { manifest } = await buildManifest({ root, albums: [album()] });
-    const photos = manifest.albums["weddings/wedding-one"]?.photos ?? [];
+    const { manifest } = await build();
+    const photos = manifest.services[KEY]?.photos ?? [];
     expect(photos.map((p) => p.file)).toEqual(["1.jpg", "2.jpg", "10.jpg"]);
     expect(photos[1]).toMatchObject({
-      src: "/images/gallery/weddings/wedding-one/2.jpg",
+      src: "/images/gallery/weddings/catering/2.jpg",
       width: 600,
       height: 900,
     });
@@ -77,79 +85,69 @@ describe("buildManifest()", () => {
   });
 
   it("merges captions.json into the photos", async () => {
-    const dir = path.join(root, "public/images/gallery/weddings/wedding-one");
+    const dir = path.join(root, FOLDER);
     await picture(path.join(dir, "1.jpg"), 400, 300);
     await picture(path.join(dir, "2.jpg"), 400, 300);
     await writeFile(
       path.join(dir, "captions.json"),
-      JSON.stringify({
-        "1.jpg": { caption: "Garland exchange", alt: "The couple exchange garlands" },
-      }),
+      JSON.stringify({ "1.jpg": { caption: "Buffet counter", alt: "The buffet counter" } }),
     );
-    const { manifest, warnings } = await buildManifest({ root, albums: [album()] });
-    const photos = manifest.albums["weddings/wedding-one"]?.photos ?? [];
-    expect(photos[0]).toMatchObject({
-      caption: "Garland exchange",
-      alt: "The couple exchange garlands",
-    });
+    const { manifest, warnings } = await build();
+    const photos = manifest.services[KEY]?.photos ?? [];
+    expect(photos[0]).toMatchObject({ caption: "Buffet counter", alt: "The buffet counter" });
     expect(photos[1]?.caption).toBeUndefined();
-    // Only the photo without alt text is reported, with the fallback it will use
-    expect(warnings.filter((w) => w.includes("no alt text"))).toHaveLength(1);
-    expect(warnings.find((w) => w.includes("no alt text"))).toContain(
-      'using "Wedding one, photo 2"',
-    );
+    // Only the photo with no caption is reported, with the fallback it will use
+    expect(warnings.filter((w) => w.includes("no caption or alt"))).toHaveLength(1);
+    expect(warnings.find((w) => w.includes("no caption or alt"))).toContain('using "Catering"');
   });
 
-  it("does not warn about alt text that the album file supplies", async () => {
-    const dir = path.join(root, "public/images/gallery/weddings/wedding-one");
-    await picture(path.join(dir, "1.jpg"), 400, 300);
-    const { warnings } = await buildManifest({
-      root,
-      albums: [
-        album({ captions: { "1.jpg": { caption: { en: "Caption" }, alt: { en: "Alt text" } } } }),
-      ],
-    });
-    expect(warnings.filter((w) => w.includes("alt"))).toEqual([]);
+  it("does not warn about a photo the service file names with a caption", async () => {
+    await picture(path.join(root, FOLDER, "1.jpg"), 400, 300);
+    const { warnings } = await build([
+      service({ items: [{ type: "photo", file: "1.jpg", caption: { en: "Caption" } }] }),
+    ]);
+    expect(warnings.filter((w) => w.includes("no caption"))).toEqual([]);
+  });
+
+  it("reads the pictures a service file points at by public path", async () => {
+    await picture(path.join(root, "public/images/old/place/01.jpg"), 300, 200);
+    const { manifest, warnings } = await build([
+      service({
+        items: [
+          { type: "photo", src: "/images/old/place/01.jpg", caption: { en: "Old" } },
+          { type: "photo", src: "/images/old/place/missing.jpg", caption: { en: "Gone" } },
+        ],
+      }),
+    ]);
+    expect(manifest.images["/images/old/place/01.jpg"]).toMatchObject({ width: 300, height: 200 });
+    expect(manifest.images["/images/old/place/missing.jpg"]).toBeUndefined();
+    expect(warnings.some((w) => w.includes("missing.jpg could not be read"))).toBe(true);
   });
 
   it("warns, but does not fail, for photos wider than 4000px", async () => {
-    const dir = path.join(root, "public/images/gallery/weddings/wedding-one");
-    await picture(path.join(dir, "wide.jpg"), 4200, 100, 20);
-    const { manifest, warnings } = await buildManifest({ root, albums: [album()] });
-    expect(manifest.albums["weddings/wedding-one"]?.photos).toHaveLength(1);
+    await picture(path.join(root, FOLDER, "wide.jpg"), 4200, 100, 20);
+    const { manifest, warnings } = await build();
+    expect(manifest.services[KEY]?.photos).toHaveLength(1);
     expect(warnings.some((w) => w.includes("4200px wide"))).toBe(true);
   });
 
   it("warns for photos over 4 MB", async () => {
-    const dir = path.join(root, "public/images/gallery/weddings/wedding-one");
+    const dir = path.join(root, FOLDER);
     await mkdir(dir, { recursive: true });
     // Random noise does not compress, so a modest PNG passes 4 MB
     const noise = randomBytes(1500 * 1100 * 3);
     await sharp(noise, { raw: { width: 1500, height: 1100, channels: 3 } })
       .png({ compressionLevel: 1 })
       .toFile(path.join(dir, "big.png"));
-    const { warnings } = await buildManifest({ root, albums: [album()] });
+    const { warnings } = await build();
     expect(warnings.some((w) => w.includes("over 4 MB"))).toBe(true);
-  });
-
-  it("reads an album from the folder override", async () => {
-    const dir = path.join(root, "public/images/old/place");
-    await picture(path.join(dir, "01.jpg"), 300, 200);
-    const { manifest } = await buildManifest({
-      root,
-      albums: [album({ folder: "images/old/place" })],
-    });
-    expect(manifest.albums["weddings/wedding-one"]?.folder).toBe("images/old/place");
-    expect(manifest.albums["weddings/wedding-one"]?.photos[0]?.src).toBe(
-      "/images/old/place/01.jpg",
-    );
   });
 
   it("collects video covers, cached YouTube covers and testimonial photos", async () => {
     await picture(path.join(root, "public/images/video-covers/weddings/clip.jpg"), 640, 360);
     await picture(path.join(root, "public/images/video-covers/_youtube/dQw4w9WgXcQ.jpg"), 640, 360);
     await picture(path.join(root, "public/images/testimonials/milestone/family.jpg"), 300, 300);
-    const { manifest } = await buildManifest({ root, albums: [] });
+    const { manifest } = await build([], { milestone: [], weddings: [] });
     expect(Object.keys(manifest.videoCovers).sort()).toEqual([
       "_youtube/dQw4w9WgXcQ.jpg",
       "weddings/clip.jpg",
@@ -157,18 +155,22 @@ describe("buildManifest()", () => {
     expect(manifest.testimonialPhotos["milestone/family.jpg"]?.width).toBe(300);
   });
 
-  it("gives an album with no folder an empty photo list", async () => {
-    const { manifest } = await buildManifest({ root, albums: [album()] });
-    expect(manifest.albums["weddings/wedding-one"]?.photos).toEqual([]);
+  it("gives a listed service with no folder an empty photo list, and ignores unlisted folders", async () => {
+    await picture(path.join(root, "public/images/gallery/weddings/not-listed/1.jpg"), 300, 200);
+    const { manifest } = await build();
+    expect(manifest.services[KEY]?.photos).toEqual([]);
+    expect(Object.keys(manifest.services)).toEqual([KEY]);
   });
 });
 
 describe("indexSource()", () => {
   it("imports each content file in order", () => {
-    const source = indexSource("albums", ["a.ts", "b.ts"]);
-    expect(source).toContain('import item0 from "./a";');
-    expect(source).toContain('import item1 from "./b";');
-    expect(source).toContain("export const albumInputs: AlbumInput[] = [item0, item1];");
+    const source = indexSource("services", ["milestone/a.ts", "weddings/b.ts"]);
+    expect(source).toContain('import item0 from "./milestone/a";');
+    expect(source).toContain('import item1 from "./weddings/b";');
+    expect(source).toContain(
+      "export const galleryServiceInputs: GalleryServiceInput[] = [item0, item1];",
+    );
     expect(indexSource("testimonials", [])).toContain(
       "testimonialInputs: TestimonialInput[] = [];",
     );
@@ -199,13 +201,14 @@ describe("fetch-video-covers", () => {
       return { ok: true, status: 200, arrayBuffer: async () => copy };
     });
 
-  it("collects every YouTube ID once, from albums and testimonials", () => {
+  it("collects every YouTube ID once, from gallery services and testimonials", () => {
     const ids = collectYoutubeIds(
       [
-        album({
-          videos: [
-            { id: "a", title: { en: "A" }, youtube: "https://youtu.be/dQw4w9WgXcQ" },
-            { id: "b", title: { en: "B" }, youtube: "aaaaaaaaaaa" },
+        service({
+          items: [
+            { type: "photo", file: "a.webp", caption: { en: "Not a video" } },
+            { type: "video", id: "a", title: { en: "A" }, youtube: "https://youtu.be/dQw4w9WgXcQ" },
+            { type: "video", id: "b", title: { en: "B" }, youtube: "aaaaaaaaaaa" },
           ],
         }),
       ],

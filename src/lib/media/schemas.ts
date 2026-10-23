@@ -36,37 +36,66 @@ export const videoSchema = z.object({
 });
 export type VideoInput = z.infer<typeof videoSchema>;
 
-export const captionSchema = z.object({
-  caption: localizedSchema,
-  alt: localizedSchema.optional(),
+/** "Basic" or "Premium" service level of a Zone 2 photo; shown as a small chip on the slide. */
+export const levelSchema = z.enum(["Basic", "Premium"]);
+export type GalleryLevel = z.infer<typeof levelSchema>;
+
+/** A public path to a picture that already lives somewhere under /public, such as /images/... */
+const publicSrcSchema = z
+  .string()
+  .regex(/^\/images\/[^?#]+\.(jpe?g|png|webp)$/i, "a public path such as /images/folder/01.webp")
+  .refine((value) => !value.includes(".."), { message: 'no ".." in a path' });
+
+/**
+ * A photo of a gallery service: `file` names a picture in the service's folder
+ * (public/images/gallery/<zone>/<service>/), `src` points at one that lives elsewhere. Exactly one
+ * of the two. Photos dropped in the folder without an entry here are added after the listed ones.
+ */
+export const photoItemSchema = z
+  .object({
+    type: z.literal("photo"),
+    file: fileNameSchema.optional(),
+    src: publicSrcSchema.optional(),
+    caption: localizedSchema,
+    alt: localizedSchema.optional(),
+    level: levelSchema.optional(),
+  })
+  .refine((photo) => Boolean(photo.file) !== Boolean(photo.src), {
+    message: 'give exactly one of "file" and "src"',
+  });
+
+/** A YouTube video of a gallery service; same rules (and cover resolution) as every other video. */
+export const videoItemSchema = videoSchema.extend({
+  type: z.literal("video"),
+  caption: localizedSchema.optional(),
 });
 
-export const albumSchema = z.object({
-  slug: slugSchema,
-  zone: zoneSchema,
+export const galleryItemSchema = z.union([photoItemSchema, videoItemSchema]);
+export type GalleryItemInput = z.input<typeof galleryItemSchema>;
+export type PhotoItemInput = z.input<typeof photoItemSchema>;
+export type VideoItemInput = z.input<typeof videoItemSchema>;
+
+/** One service in the owner's list (src/content/gallery/services.ts), in display order. */
+export const galleryServiceDefSchema = z.object({
+  id: slugSchema,
   title: localizedSchema,
-  eventType: localizedSchema,
-  summary: localizedSchema,
-  /** "YYYY-MM" */
-  date: monthSchema.optional(),
-  /** The case study (in the same zone) this album belongs to */
-  workSlug: slugSchema.optional(),
-  /** File name of the cover photo; defaults to the first photo */
-  cover: fileNameSchema.optional(),
-  /**
-   * Public folder of the photos, relative to /public. Defaults to images/gallery/<zone>/<slug>.
-   * Only needed when the photos already live somewhere else.
-   */
-  folder: z.string().optional(),
-  /** Captions kept in the content file (merged over the folder's captions.json) */
-  captions: z.record(z.string(), captionSchema).optional(),
-  videos: z.array(videoSchema).default([]),
-  /** Required: nothing is shown without the family's consent */
+  summary: localizedSchema.optional(),
+});
+export type GalleryServiceDef = z.infer<typeof galleryServiceDefSchema>;
+
+/** One content file per service and zone: src/content/gallery/<zone>/<service-id>.ts */
+export const galleryServiceSchema = z.object({
+  zone: zoneSchema,
+  /** The id of the service in services.ts */
+  service: slugSchema,
+  /** Shown first, in this order; photos found in the folder follow, sorted by file name */
+  items: z.array(galleryItemSchema).default([]),
+  /** Required: nothing in this file is shown without the family's consent */
   consentGiven: z.boolean(),
   isSample: z.boolean(),
 });
-export type AlbumInput = z.input<typeof albumSchema>;
-export type AlbumData = z.output<typeof albumSchema>;
+export type GalleryServiceInput = z.input<typeof galleryServiceSchema>;
+export type GalleryServiceData = z.output<typeof galleryServiceSchema>;
 
 export const testimonialSchema = z.object({
   id: slugSchema,
@@ -92,14 +121,14 @@ export type TestimonialInput = z.input<typeof testimonialSchema>;
 export type TestimonialData = z.output<typeof testimonialSchema>;
 
 /** Typed helpers for the content files. Validation happens in `npm run content:check` and on load. */
-export function defineAlbum(album: AlbumInput): AlbumInput {
-  return album;
+export function defineGalleryService(service: GalleryServiceInput): GalleryServiceInput {
+  return service;
 }
 export function defineTestimonial(testimonial: TestimonialInput): TestimonialInput {
   return testimonial;
 }
 
-/** Folder (relative to /public) that holds an album's photos. */
-export function albumFolder(album: Pick<AlbumData, "zone" | "slug" | "folder">): string {
-  return (album.folder ?? `images/gallery/${album.zone}/${album.slug}`).replace(/^\/+|\/+$/g, "");
+/** Folder (relative to /public) that holds a gallery service's own photos. */
+export function serviceFolder(service: { zone: MediaZone; service: string }): string {
+  return `images/gallery/${service.zone}/${service.service}`;
 }

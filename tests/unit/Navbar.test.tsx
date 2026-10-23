@@ -25,7 +25,7 @@ function renderNavbar(zone: "main" | "milestone" | "weddings", enableBlog = true
 }
 
 describe("Navbar", () => {
-  it("orders the links Home, About, Services, Projects, Blog, FAQs", () => {
+  it("orders the links Home, About, Services, Projects, Gallery, Blog, FAQs", () => {
     renderNavbar("main");
     const nav = screen.getByRole("navigation", { name: "Main navigation" });
     const links = within(nav).getAllByRole("link");
@@ -34,6 +34,7 @@ describe("Navbar", () => {
       "About",
       "Services",
       "Projects",
+      "Gallery",
       "Blog",
       "FAQs",
     ]);
@@ -42,6 +43,7 @@ describe("Navbar", () => {
       "/aboutus",
       "/services",
       "/ourworks",
+      "/gallery",
       "/blog",
       "/faqs",
     ]);
@@ -89,6 +91,7 @@ describe("Navbar", () => {
       `${base}/aboutus`,
       `${base}/services`,
       `${base}/ourworks`,
+      `${base}/gallery`,
       `${base}/blog`,
       `${base}/faqs`,
     ]);

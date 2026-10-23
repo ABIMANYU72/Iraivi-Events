@@ -6,6 +6,7 @@ const targets = [
   { label: "Home", path: base, h1: /60th, 70th & 80th wedding ceremonies at Thirukkadaiyur/ },
   { label: "Services", path: `${base}/services`, h1: /^Our Services$/ },
   { label: "Projects", path: `${base}/ourworks`, h1: /^Our Gallery$/ },
+  { label: "Gallery", path: `${base}/gallery`, h1: /^Gallery$/ },
   { label: "About", path: `${base}/aboutus`, h1: /^About Iraivi Events$/ },
   { label: "Blog", path: `${base}/blog`, h1: /^Blog$/ },
   { label: "FAQs", path: `${base}/faqs`, h1: /^Frequently Asked Questions$/ },

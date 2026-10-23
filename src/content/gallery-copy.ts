@@ -22,42 +22,41 @@ export const mediaCopy = {
 
 export const galleryCopy = {
   title: en("Gallery"),
-  filters: {
-    typeLabel: en("Show photos or videos"),
-    eventLabel: en("Show one kind of celebration"),
-    zoneLabel: en("Show one service"),
-    all: en("All"),
-    photos: en("Photos"),
-    videos: en("Videos"),
-    allEvents: en("All events"),
-    milestone: en("Milestone Weddings"),
-    weddings: en("Weddings"),
+  breadcrumbLabel: en("Breadcrumb"),
+  /** Accessible name of the sticky in-page navigation */
+  navLabel: en("Gallery services"),
+  /** Zone 1's two groups: the heading, the nav label, the link to the zone's own page, the empty state */
+  groups: {
+    milestone: {
+      title: en("Milestone Weddings (60th, 70th, 80th)"),
+      navLabel: en("Milestone Weddings"),
+      open: en("Open in Milestone Weddings"),
+      empty: en(
+        "Our Milestone Weddings gallery is being added. Call or WhatsApp us to see photos and videos.",
+      ),
+    },
+    weddings: {
+      title: en("Weddings"),
+      navLabel: en("Weddings"),
+      open: en("Open in Weddings"),
+      empty: en(
+        "Our Weddings gallery is being added. Call or WhatsApp us to see photos and videos.",
+      ),
+    },
   },
-  card: {
-    photo: en("photo"),
-    photos: en("photos"),
-    video: en("video"),
-    videos: en("videos"),
-    project: en("Project"),
-  },
-  album: {
-    breadcrumbLabel: en("Breadcrumb"),
-    subnavLabel: en("On this page"),
-    videosHeading: en("Videos"),
-    photosHeading: en("Photos"),
-    viewProject: en("View the project"),
-    backToGallery: en("Back to gallery"),
-    previous: en("Previous album"),
-    next: en("Next album"),
-    pagerLabel: en("More albums"),
+  carousel: {
+    previous: en("Previous slide"),
+    next: en("Next slide"),
+    pause: en("Pause slideshow"),
+    play: en("Play slideshow"),
+    slideOf: en("{n} of {total}"),
+    video: en("Video"),
   },
   caseStudy: {
-    gallery: en("View the full gallery"),
+    gallery: en("View the gallery"),
     testimonial: en("Read their testimonial"),
   },
   empty: en("Our gallery is being added. Call or WhatsApp us to see photos and videos."),
-  noMatch: en("No albums match these filters."),
-  resetFilters: en("Show everything"),
 } as const;
 
 export const testimonialPageCopy = {

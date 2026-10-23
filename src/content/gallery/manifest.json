@@ -1,259 +1,264 @@
 {
-  "albums": {
-    "milestone/basic-service-ceremonies": {
-      "folder": "images/milestone/gallery/basic",
-      "photos": [
-        {
-          "file": "01.webp",
-          "src": "/images/milestone/gallery/basic/01.webp",
-          "width": 1280,
-          "height": 1920,
-          "blur": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAABQAgCdASoKAA8AA8BgJYgCdAEflA+Kee0UsIAA/Xicu7xZsLCR0ZkLeg1s0H3MHAFZ5POeY9iKoAFvFVt+w6KunezBYlgDwVsmK5UJBLUnMcm04qrIAA=="
-        },
-        {
-          "file": "02.webp",
-          "src": "/images/milestone/gallery/basic/02.webp",
-          "width": 1280,
-          "height": 854,
-          "blur": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAAAQAgCdASoKAAcAA8BgJZwC7AEU9MkwHQMAAP3jErA8v0137dAOqHrO7t7dtEbdTv/gAAAA"
-        },
-        {
-          "file": "03.webp",
-          "src": "/images/milestone/gallery/basic/03.webp",
-          "width": 1280,
-          "height": 850,
-          "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoKAAcAA8BgJQBOgBu1ThxQ7AD+3Nx1N6b3pK/OZ/m78EIyVW+OBYAUDC2T0VLpZbfRsK87hQAAAA=="
-        },
-        {
-          "file": "04.webp",
-          "src": "/images/milestone/gallery/basic/04.webp",
-          "width": 1280,
-          "height": 853,
-          "blur": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACwAQCdASoKAAcAA8BgJQBOgBt1iWwAAPllGBxNd3exxbOg4rk2pOfoySOqS+fVdVsrSp9gmU0R7w7AAAA="
-        },
-        {
-          "file": "05.webp",
-          "src": "/images/milestone/gallery/basic/05.webp",
-          "width": 1280,
-          "height": 853,
-          "blur": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAACwAQCdASoKAAcAA8BgJQBOgB6EGJGAAM33XOeSw0DPJbIfD3Vy/d6+Q+aPUOjQnMTcRrbD90EAAA=="
-        },
-        {
-          "file": "06.webp",
-          "src": "/images/milestone/gallery/basic/06.webp",
-          "width": 1280,
-          "height": 853,
-          "blur": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADQAQCdASoKAAcAA8BgJQBOgCFpcahYAAD+oU5Eouo5raExU1XkQWr2HigG/rokZrBSgZgIAAA="
-        },
-        {
-          "file": "07.webp",
-          "src": "/images/milestone/gallery/basic/07.webp",
-          "width": 1280,
-          "height": 850,
-          "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoKAAcAA8BgJaACdADbROqNwAD+fqdPo+PNcz9AJAggbPQkLsVSh0yBAwyy5l8kYJ4E8h5MpGURx1y6fgAAAA=="
-        },
-        {
-          "file": "08.webp",
-          "src": "/images/milestone/gallery/basic/08.webp",
-          "width": 1280,
-          "height": 850,
-          "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoKAAcAA8BgJaACdADzXjhIAAD9dyg3tL/9m498j0Oof97K2PbB6QL8JgbSa7PbphNaNpd3pr8a+yJ9dgAAAA=="
-        },
-        {
-          "file": "09.webp",
-          "src": "/images/milestone/gallery/basic/09.webp",
-          "width": 1280,
-          "height": 854,
-          "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAQCdASoKAAcAA8BgJZQCw7C6BMD4AADifYw3xMdk8wIYuxvJqCeLfWU+Q1zJWDtgwsE/lSmOekkEKoOho6F9QAA="
-        },
-        {
-          "file": "10.webp",
-          "src": "/images/milestone/gallery/basic/10.webp",
-          "width": 1280,
-          "height": 850,
-          "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAwAgCdASoKAAcAA8BgJbACdIExFlyJXPkFgADOOGymvaZOzTovZoK6/XHzQSeaflkK0GLAZd2njGn43KwshrTT5vp9IYmPx3sMDg9qPCPDhyCkITBHPTy/P2UgAA=="
-        },
-        {
-          "file": "11.webp",
-          "src": "/images/milestone/gallery/basic/11.webp",
-          "width": 1280,
-          "height": 850,
-          "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAQAgCdASoKAAcAA8BgJagCdAE2PVKOqg4AAP7c/fjG9l4uhD6P1RcPzEwhfosL1H+2C7hKmOrXHULnOoq84AAA"
-        },
-        {
-          "file": "12.webp",
-          "src": "/images/milestone/gallery/basic/12.webp",
-          "width": 1280,
-          "height": 854,
-          "blur": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADQAQCdASoKAAcAA8BgJZACdADZlwEEAAD97TR5MDw6Deir/g90Wb5ltZusVQSNmSlaVVvcXgAAAA=="
-        },
-        {
-          "file": "13.webp",
-          "src": "/images/milestone/gallery/basic/13.webp",
-          "width": 1280,
-          "height": 853,
-          "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoKAAcAA8BgJZQAAlz2O6wiwADNmtkBBvkC/GpBWmGnzMgPD3nRHuX+0M1XGWajjRRmg0NuXIQAAA=="
-        },
-        {
-          "file": "14.webp",
-          "src": "/images/milestone/gallery/basic/14.webp",
-          "width": 1280,
-          "height": 853,
-          "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoKAAcAA8BgJZwC7ADhbdyCCIAA/sBZStLmKEGVPPpGlUkZsGPb32mNr4jat2vhIxGtEaS5HAAAAA=="
-        },
-        {
-          "file": "15.webp",
-          "src": "/images/milestone/gallery/basic/15.webp",
-          "width": 1280,
-          "height": 853,
-          "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoKAAcAA8BgJZQC7AELZYk+h4AA/t//AdUVfd3iUfFij0Z48R8AbNEoQyE8iawhVgVnitRcM/gAAA=="
-        }
-      ]
+  "services": {
+    "milestone/hall-and-decoration": {
+      "folder": "images/gallery/milestone/hall-and-decoration",
+      "photos": []
     },
-    "milestone/premium-service-ceremonies": {
-      "folder": "images/milestone/gallery/premium",
-      "photos": [
-        {
-          "file": "01.webp",
-          "src": "/images/milestone/gallery/premium/01.webp",
-          "width": 1280,
-          "height": 1920,
-          "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAwAgCdASoKAA8AA8BgJQBOgCBv21yZKrHHAAD5D7Ktt+UJZKF9EQL7V9F7gMPWp1GLFxnel9ok/DJ1WNrSgZXgtQyOW6CvJ9inEONwJqxf/Q8CYAA="
-        },
-        {
-          "file": "02.webp",
-          "src": "/images/milestone/gallery/premium/02.webp",
-          "width": 1280,
-          "height": 1920,
-          "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAQCdASoKAA8AA8BgJYgC7AEOZggmxgAA/vRRnc+VSQNM/N+G1R3NO8eQR6gV/ga4Kilvqk7t1D22PtLMVKg7ZUxaA7dn/gvrCEVwAAA="
-        },
-        {
-          "file": "03.webp",
-          "src": "/images/milestone/gallery/premium/03.webp",
-          "width": 1280,
-          "height": 853,
-          "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoKAAcAA8BgJbACdAD0uqCjItAA/mDjhAzMw5+aP2LmbII3zA6u0JXHbcvyH5o8nVHM5uE+BJWNqAAA"
-        },
-        {
-          "file": "04.webp",
-          "src": "/images/milestone/gallery/premium/04.webp",
-          "width": 1280,
-          "height": 853,
-          "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAwAgCdASoKAAcAA8BgJbACdAEfn66WsgCoAAD+YW2HyfoPpWKj6q2BX5b6xpus+2XL+nLyQE9fE9JmedaPyNw9WhHgAA=="
-        },
-        {
-          "file": "05.webp",
-          "src": "/images/milestone/gallery/premium/05.webp",
-          "width": 1280,
-          "height": 853,
-          "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoKAAcAA8BgJbACdADydfu7sADiUUYYVQZmsVgELcPaT2SuL1xcnS/kCMAojevoMVbv5kTXPC4HY/jU3jTwAA=="
-        },
-        {
-          "file": "06.webp",
-          "src": "/images/milestone/gallery/premium/06.webp",
-          "width": 1280,
-          "height": 850,
-          "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoKAAcAA8BgJbACdADcSTBIGWgA/CGI2fVpNFfqBBy+FhHixWHp/xzKNr6OEqnTNZPpV64GaVgxgAAA"
-        },
-        {
-          "file": "08.webp",
-          "src": "/images/milestone/gallery/premium/08.webp",
-          "width": 1280,
-          "height": 854,
-          "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQAgCdASoKAAcAA8BgJbACdAEe2PgYQYcgAP2zEmJ12y/TIVR6dbxjQf2Wrt0iCmqZUHBlHi0bOWmzDPlR4oMiL5u+DAAA"
-        },
-        {
-          "file": "09.webp",
-          "src": "/images/milestone/gallery/premium/09.webp",
-          "width": 1280,
-          "height": 850,
-          "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAQCdASoKAAcAA8BgJbACdADbITz7dAD+qh1ii1r8lCP/tZMZTTGXFiZPYtodrIpyk2FyatQobs+NXzFzA94AAAA="
-        },
-        {
-          "file": "10.webp",
-          "src": "/images/milestone/gallery/premium/10.webp",
-          "width": 1280,
-          "height": 850,
-          "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACwAQCdASoKAAcAA8BgJbACdADZgwUAAP7b6kz2dvSBMZH0O/5IercUHrugUL+mJBMDQcjnp8MrbW1VGiQRwEuhS9KfcgAA"
-        },
-        {
-          "file": "11.webp",
-          "src": "/images/milestone/gallery/premium/11.webp",
-          "width": 1280,
-          "height": 854,
-          "blur": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADwAQCdASoKAAcAA8BgJQBOgCIBYvrUhAAA/uGrj7AQCb6ivb1dTDK72BM52tttCFcwaucFRcXYA8fJAAA="
-        },
-        {
-          "file": "12.webp",
-          "src": "/images/milestone/gallery/premium/12.webp",
-          "width": 1280,
-          "height": 853,
-          "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAQCdASoKAAcAA8BgJZgCdAEDd1DkEAAA3QCQ472EPzlekmG/RfBEc32EmsIuNst4gpKSthEG2CNMFksA+uPQEAA="
-        },
-        {
-          "file": "13.webp",
-          "src": "/images/milestone/gallery/premium/13.webp",
-          "width": 1280,
-          "height": 854,
-          "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoKAAcAA8BgJbACdAEDoghQ2FgAykFQC/etIovsoYRwFbkLJkV4J4vD9yhaIop4awDAia1m+iK6WhwOLu9INSndgvSlAAAA"
-        },
-        {
-          "file": "14.webp",
-          "src": "/images/milestone/gallery/premium/14.webp",
-          "width": 1280,
-          "height": 854,
-          "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAwAgCdASoKAAcAA8BgJaACdAYt9nZGb4YOkAD9vcD140voQAYV0PwwjIHj3q4O9bS5t7CIFstK8z6VuSQDAP2kGgOLuS2XoutdBcqlD9D7/gSwAAA="
-        },
-        {
-          "file": "15.webp",
-          "src": "/images/milestone/gallery/premium/15.webp",
-          "width": 1280,
-          "height": 854,
-          "blur": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADwAQCdASoKAAcAA8BgJZACdADcqsgKXAAA/mZWrfZAfF8PhEsBbEoW/wnxcveqmpjeDL3OYAAAAA=="
-        },
-        {
-          "file": "16.webp",
-          "src": "/images/milestone/gallery/premium/16.webp",
-          "width": 1280,
-          "height": 854,
-          "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAQCdASoKAAcAA8BgJZgCdADdF96aAAD838BN0RVmGayx0W33IOKhy6HSTpy7RiUDhgxAEcJD8mEPyHe5vgXJJ28rAAAA"
-        },
-        {
-          "file": "17.webp",
-          "src": "/images/milestone/gallery/premium/17.webp",
-          "width": 1280,
-          "height": 1917,
-          "blur": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADQAQCdASoKAA8AA8BgJbACdADceDjGoAD91bt9Fw7selhuPLlkJQvIw7CSvXcTVP1NBD2IOxTGWU3uz8QsDCOafI0YzJ0jxhBTplmtRyk990+LHI53uiaeop5YwAAA"
-        },
-        {
-          "file": "18.webp",
-          "src": "/images/milestone/gallery/premium/18.webp",
-          "width": 1280,
-          "height": 854,
-          "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACQAgCdASoKAAcAA8BgJagCdG1/igAFV94DmxuGAAD3eS2xqzcafmwTIMuQxWOoDUCXPJowpNIqsAFiz4Y7UJHg4LkqnlUc3zCDaXP9wAA="
-        },
-        {
-          "file": "19.webp",
-          "src": "/images/milestone/gallery/premium/19.webp",
-          "width": 1280,
-          "height": 853,
-          "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoKAAcAA8BgJZwAAt0G0VT8SADNmtibu4LVqybQilXjLjgkDtTStZ65Q5X406/R12CZDAuEDJgQAA=="
-        },
-        {
-          "file": "20.webp",
-          "src": "/images/milestone/gallery/premium/20.webp",
-          "width": 1280,
-          "height": 853,
-          "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoKAAcAA8BgJZwC7ADhbdyCCIAA/sBZStY9CsBO24jVe7kpQPFpiavI9Hbz/BmWQYhRtzQl2AAAAA=="
-        },
-        {
-          "file": "21.webp",
-          "src": "/images/milestone/gallery/premium/21.webp",
-          "width": 1280,
-          "height": 853,
-          "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoKAAcAA8BgJZQC7AELMSkhmAAA/t/gQtEGc37+scfSgbBPbX1rB/5EiVwx5U6B7NfBYprM3HMT4AAA"
-        }
-      ]
+    "milestone/pooja-and-rituals": {
+      "folder": "images/gallery/milestone/pooja-and-rituals",
+      "photos": []
+    },
+    "milestone/procession-and-temple": {
+      "folder": "images/gallery/milestone/procession-and-temple",
+      "photos": []
+    },
+    "milestone/stay-and-rooms": {
+      "folder": "images/gallery/milestone/stay-and-rooms",
+      "photos": []
+    },
+    "milestone/dining": {
+      "folder": "images/gallery/milestone/dining",
+      "photos": []
+    },
+    "milestone/music-and-portraits": {
+      "folder": "images/gallery/milestone/music-and-portraits",
+      "photos": []
+    },
+    "weddings/venue-and-hall": {
+      "folder": "images/gallery/weddings/venue-and-hall",
+      "photos": []
+    },
+    "weddings/decoration-and-stage": {
+      "folder": "images/gallery/weddings/decoration-and-stage",
+      "photos": []
+    },
+    "weddings/catering": {
+      "folder": "images/gallery/weddings/catering",
+      "photos": []
+    },
+    "weddings/photography-and-videography": {
+      "folder": "images/gallery/weddings/photography-and-videography",
+      "photos": []
+    },
+    "weddings/guest-welcome-and-stay": {
+      "folder": "images/gallery/weddings/guest-welcome-and-stay",
+      "photos": []
+    },
+    "weddings/on-the-day-coordination": {
+      "folder": "images/gallery/weddings/on-the-day-coordination",
+      "photos": []
+    }
+  },
+  "images": {
+    "/images/milestone/gallery/basic/03.webp": {
+      "src": "/images/milestone/gallery/basic/03.webp",
+      "width": 1280,
+      "height": 850,
+      "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoKAAcAA8BgJQBOgBu1ThxQ7AD+3Nx1N6b3pK/OZ/m78EIyVW+OBYAUDC2T0VLpZbfRsK87hQAAAA=="
+    },
+    "/images/milestone/gallery/basic/05.webp": {
+      "src": "/images/milestone/gallery/basic/05.webp",
+      "width": 1280,
+      "height": 853,
+      "blur": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAACwAQCdASoKAAcAA8BgJQBOgB6EGJGAAM33XOeSw0DPJbIfD3Vy/d6+Q+aPUOjQnMTcRrbD90EAAA=="
+    },
+    "/images/milestone/gallery/basic/06.webp": {
+      "src": "/images/milestone/gallery/basic/06.webp",
+      "width": 1280,
+      "height": 853,
+      "blur": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADQAQCdASoKAAcAA8BgJQBOgCFpcahYAAD+oU5Eouo5raExU1XkQWr2HigG/rokZrBSgZgIAAA="
+    },
+    "/images/milestone/gallery/premium/01.webp": {
+      "src": "/images/milestone/gallery/premium/01.webp",
+      "width": 1280,
+      "height": 1920,
+      "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAwAgCdASoKAA8AA8BgJQBOgCBv21yZKrHHAAD5D7Ktt+UJZKF9EQL7V9F7gMPWp1GLFxnel9ok/DJ1WNrSgZXgtQyOW6CvJ9inEONwJqxf/Q8CYAA="
+    },
+    "/images/milestone/gallery/premium/02.webp": {
+      "src": "/images/milestone/gallery/premium/02.webp",
+      "width": 1280,
+      "height": 1920,
+      "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAQCdASoKAA8AA8BgJYgC7AEOZggmxgAA/vRRnc+VSQNM/N+G1R3NO8eQR6gV/ga4Kilvqk7t1D22PtLMVKg7ZUxaA7dn/gvrCEVwAAA="
+    },
+    "/images/milestone/gallery/premium/03.webp": {
+      "src": "/images/milestone/gallery/premium/03.webp",
+      "width": 1280,
+      "height": 853,
+      "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoKAAcAA8BgJbACdAD0uqCjItAA/mDjhAzMw5+aP2LmbII3zA6u0JXHbcvyH5o8nVHM5uE+BJWNqAAA"
+    },
+    "/images/milestone/gallery/premium/04.webp": {
+      "src": "/images/milestone/gallery/premium/04.webp",
+      "width": 1280,
+      "height": 853,
+      "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAwAgCdASoKAAcAA8BgJbACdAEfn66WsgCoAAD+YW2HyfoPpWKj6q2BX5b6xpus+2XL+nLyQE9fE9JmedaPyNw9WhHgAA=="
+    },
+    "/images/milestone/gallery/premium/05.webp": {
+      "src": "/images/milestone/gallery/premium/05.webp",
+      "width": 1280,
+      "height": 853,
+      "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoKAAcAA8BgJbACdADydfu7sADiUUYYVQZmsVgELcPaT2SuL1xcnS/kCMAojevoMVbv5kTXPC4HY/jU3jTwAA=="
+    },
+    "/images/milestone/gallery/premium/12.webp": {
+      "src": "/images/milestone/gallery/premium/12.webp",
+      "width": 1280,
+      "height": 853,
+      "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAQCdASoKAAcAA8BgJZgCdAEDd1DkEAAA3QCQ472EPzlekmG/RfBEc32EmsIuNst4gpKSthEG2CNMFksA+uPQEAA="
+    },
+    "/images/milestone/gallery/premium/15.webp": {
+      "src": "/images/milestone/gallery/premium/15.webp",
+      "width": 1280,
+      "height": 854,
+      "blur": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADwAQCdASoKAAcAA8BgJZACdADcqsgKXAAA/mZWrfZAfF8PhEsBbEoW/wnxcveqmpjeDL3OYAAAAA=="
+    },
+    "/images/milestone/gallery/premium/16.webp": {
+      "src": "/images/milestone/gallery/premium/16.webp",
+      "width": 1280,
+      "height": 854,
+      "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAQCdASoKAAcAA8BgJZgCdADdF96aAAD838BN0RVmGayx0W33IOKhy6HSTpy7RiUDhgxAEcJD8mEPyHe5vgXJJ28rAAAA"
+    },
+    "/images/milestone/gallery/premium/17.webp": {
+      "src": "/images/milestone/gallery/premium/17.webp",
+      "width": 1280,
+      "height": 1917,
+      "blur": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADQAQCdASoKAA8AA8BgJbACdADceDjGoAD91bt9Fw7selhuPLlkJQvIw7CSvXcTVP1NBD2IOxTGWU3uz8QsDCOafI0YzJ0jxhBTplmtRyk990+LHI53uiaeop5YwAAA"
+    },
+    "/images/milestone/gallery/premium/18.webp": {
+      "src": "/images/milestone/gallery/premium/18.webp",
+      "width": 1280,
+      "height": 854,
+      "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACQAgCdASoKAAcAA8BgJagCdG1/igAFV94DmxuGAAD3eS2xqzcafmwTIMuQxWOoDUCXPJowpNIqsAFiz4Y7UJHg4LkqnlUc3zCDaXP9wAA="
+    },
+    "/images/milestone/gallery/basic/01.webp": {
+      "src": "/images/milestone/gallery/basic/01.webp",
+      "width": 1280,
+      "height": 1920,
+      "blur": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAABQAgCdASoKAA8AA8BgJYgCdAEflA+Kee0UsIAA/Xicu7xZsLCR0ZkLeg1s0H3MHAFZ5POeY9iKoAFvFVt+w6KunezBYlgDwVsmK5UJBLUnMcm04qrIAA=="
+    },
+    "/images/milestone/gallery/basic/02.webp": {
+      "src": "/images/milestone/gallery/basic/02.webp",
+      "width": 1280,
+      "height": 854,
+      "blur": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAAAQAgCdASoKAAcAA8BgJZwC7AEU9MkwHQMAAP3jErA8v0137dAOqHrO7t7dtEbdTv/gAAAA"
+    },
+    "/images/milestone/gallery/basic/10.webp": {
+      "src": "/images/milestone/gallery/basic/10.webp",
+      "width": 1280,
+      "height": 850,
+      "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAwAgCdASoKAAcAA8BgJbACdIExFlyJXPkFgADOOGymvaZOzTovZoK6/XHzQSeaflkK0GLAZd2njGn43KwshrTT5vp9IYmPx3sMDg9qPCPDhyCkITBHPTy/P2UgAA=="
+    },
+    "/images/milestone/gallery/basic/11.webp": {
+      "src": "/images/milestone/gallery/basic/11.webp",
+      "width": 1280,
+      "height": 850,
+      "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAQAgCdASoKAAcAA8BgJagCdAE2PVKOqg4AAP7c/fjG9l4uhD6P1RcPzEwhfosL1H+2C7hKmOrXHULnOoq84AAA"
+    },
+    "/images/milestone/gallery/basic/12.webp": {
+      "src": "/images/milestone/gallery/basic/12.webp",
+      "width": 1280,
+      "height": 854,
+      "blur": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADQAQCdASoKAAcAA8BgJZACdADZlwEEAAD97TR5MDw6Deir/g90Wb5ltZusVQSNmSlaVVvcXgAAAA=="
+    },
+    "/images/milestone/gallery/premium/06.webp": {
+      "src": "/images/milestone/gallery/premium/06.webp",
+      "width": 1280,
+      "height": 850,
+      "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoKAAcAA8BgJbACdADcSTBIGWgA/CGI2fVpNFfqBBy+FhHixWHp/xzKNr6OEqnTNZPpV64GaVgxgAAA"
+    },
+    "/images/milestone/gallery/premium/09.webp": {
+      "src": "/images/milestone/gallery/premium/09.webp",
+      "width": 1280,
+      "height": 850,
+      "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAQCdASoKAAcAA8BgJbACdADbITz7dAD+qh1ii1r8lCP/tZMZTTGXFiZPYtodrIpyk2FyatQobs+NXzFzA94AAAA="
+    },
+    "/images/milestone/gallery/premium/08.webp": {
+      "src": "/images/milestone/gallery/premium/08.webp",
+      "width": 1280,
+      "height": 854,
+      "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQAgCdASoKAAcAA8BgJbACdAEe2PgYQYcgAP2zEmJ12y/TIVR6dbxjQf2Wrt0iCmqZUHBlHi0bOWmzDPlR4oMiL5u+DAAA"
+    },
+    "/images/milestone/gallery/premium/13.webp": {
+      "src": "/images/milestone/gallery/premium/13.webp",
+      "width": 1280,
+      "height": 854,
+      "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoKAAcAA8BgJbACdAEDoghQ2FgAykFQC/etIovsoYRwFbkLJkV4J4vD9yhaIop4awDAia1m+iK6WhwOLu9INSndgvSlAAAA"
+    },
+    "/images/milestone/gallery/premium/14.webp": {
+      "src": "/images/milestone/gallery/premium/14.webp",
+      "width": 1280,
+      "height": 854,
+      "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAwAgCdASoKAAcAA8BgJaACdAYt9nZGb4YOkAD9vcD140voQAYV0PwwjIHj3q4O9bS5t7CIFstK8z6VuSQDAP2kGgOLuS2XoutdBcqlD9D7/gSwAAA="
+    },
+    "/images/milestone/gallery/basic/04.webp": {
+      "src": "/images/milestone/gallery/basic/04.webp",
+      "width": 1280,
+      "height": 853,
+      "blur": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACwAQCdASoKAAcAA8BgJQBOgBt1iWwAAPllGBxNd3exxbOg4rk2pOfoySOqS+fVdVsrSp9gmU0R7w7AAAA="
+    },
+    "/images/milestone/gallery/basic/07.webp": {
+      "src": "/images/milestone/gallery/basic/07.webp",
+      "width": 1280,
+      "height": 850,
+      "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoKAAcAA8BgJaACdADbROqNwAD+fqdPo+PNcz9AJAggbPQkLsVSh0yBAwyy5l8kYJ4E8h5MpGURx1y6fgAAAA=="
+    },
+    "/images/milestone/gallery/basic/08.webp": {
+      "src": "/images/milestone/gallery/basic/08.webp",
+      "width": 1280,
+      "height": 850,
+      "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoKAAcAA8BgJaACdADzXjhIAAD9dyg3tL/9m498j0Oof97K2PbB6QL8JgbSa7PbphNaNpd3pr8a+yJ9dgAAAA=="
+    },
+    "/images/milestone/gallery/basic/09.webp": {
+      "src": "/images/milestone/gallery/basic/09.webp",
+      "width": 1280,
+      "height": 854,
+      "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAQCdASoKAAcAA8BgJZQCw7C6BMD4AADifYw3xMdk8wIYuxvJqCeLfWU+Q1zJWDtgwsE/lSmOekkEKoOho6F9QAA="
+    },
+    "/images/milestone/gallery/premium/10.webp": {
+      "src": "/images/milestone/gallery/premium/10.webp",
+      "width": 1280,
+      "height": 850,
+      "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACwAQCdASoKAAcAA8BgJbACdADZgwUAAP7b6kz2dvSBMZH0O/5IercUHrugUL+mJBMDQcjnp8MrbW1VGiQRwEuhS9KfcgAA"
+    },
+    "/images/milestone/gallery/premium/11.webp": {
+      "src": "/images/milestone/gallery/premium/11.webp",
+      "width": 1280,
+      "height": 854,
+      "blur": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADwAQCdASoKAAcAA8BgJQBOgCIBYvrUhAAA/uGrj7AQCb6ivb1dTDK72BM52tttCFcwaucFRcXYA8fJAAA="
+    },
+    "/images/milestone/gallery/basic/13.webp": {
+      "src": "/images/milestone/gallery/basic/13.webp",
+      "width": 1280,
+      "height": 853,
+      "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoKAAcAA8BgJZQAAlz2O6wiwADNmtkBBvkC/GpBWmGnzMgPD3nRHuX+0M1XGWajjRRmg0NuXIQAAA=="
+    },
+    "/images/milestone/gallery/basic/14.webp": {
+      "src": "/images/milestone/gallery/basic/14.webp",
+      "width": 1280,
+      "height": 853,
+      "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoKAAcAA8BgJZwC7ADhbdyCCIAA/sBZStLmKEGVPPpGlUkZsGPb32mNr4jat2vhIxGtEaS5HAAAAA=="
+    },
+    "/images/milestone/gallery/basic/15.webp": {
+      "src": "/images/milestone/gallery/basic/15.webp",
+      "width": 1280,
+      "height": 853,
+      "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoKAAcAA8BgJZQC7AELZYk+h4AA/t//AdUVfd3iUfFij0Z48R8AbNEoQyE8iawhVgVnitRcM/gAAA=="
+    },
+    "/images/milestone/gallery/premium/19.webp": {
+      "src": "/images/milestone/gallery/premium/19.webp",
+      "width": 1280,
+      "height": 853,
+      "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoKAAcAA8BgJZwAAt0G0VT8SADNmtibu4LVqybQilXjLjgkDtTStZ65Q5X406/R12CZDAuEDJgQAA=="
+    },
+    "/images/milestone/gallery/premium/20.webp": {
+      "src": "/images/milestone/gallery/premium/20.webp",
+      "width": 1280,
+      "height": 853,
+      "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoKAAcAA8BgJZwC7ADhbdyCCIAA/sBZStY9CsBO24jVe7kpQPFpiavI9Hbz/BmWQYhRtzQl2AAAAA=="
+    },
+    "/images/milestone/gallery/premium/21.webp": {
+      "src": "/images/milestone/gallery/premium/21.webp",
+      "width": 1280,
+      "height": 853,
+      "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoKAAcAA8BgJZQC7AELMSkhmAAA/t/gQtEGc37+scfSgbBPbX1rB/5EiVwx5U6B7NfBYprM3HMT4AAA"
     }
   },
   "videoCovers": {},

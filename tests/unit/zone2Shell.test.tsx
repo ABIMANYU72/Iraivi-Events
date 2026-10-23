@@ -54,13 +54,14 @@ describe("milestone navigation", () => {
     expect(items[6]?.href).toBe("/60th-wedding-thirukkadaiyur/contactus");
   });
 
-  it("orders the navbar Home, About, Services, Projects, Blog, FAQs under the zone path", () => {
+  it("orders the navbar Home, About, Services, Projects, Gallery, Blog, FAQs under the zone path", () => {
     const items = getNavbarItems("milestone", { ENABLE_BLOG: true });
     expect(items.map((i) => i.label)).toEqual([
       "Home",
       "About",
       "Services",
       "Projects",
+      "Gallery",
       "Blog",
       "FAQs",
     ]);
@@ -69,6 +70,7 @@ describe("milestone navigation", () => {
       "/60th-wedding-thirukkadaiyur/aboutus",
       "/60th-wedding-thirukkadaiyur/services",
       "/60th-wedding-thirukkadaiyur/ourworks",
+      "/60th-wedding-thirukkadaiyur/gallery",
       "/60th-wedding-thirukkadaiyur/blog",
       "/60th-wedding-thirukkadaiyur/faqs",
     ]);

@@ -6,7 +6,7 @@ import { Section } from "@/components/ui/Section";
 import { WorksEmpty } from "@/components/zone1/WorksEmpty";
 import { telHref, whatsappHref } from "@/config/contact";
 import { mediaCopy, testimonialPageCopy } from "@/content/gallery-copy";
-import { eventTypeOptions, getVisibleWork } from "@/lib/media/albums";
+import { eventTypeOptions, getVisibleWork } from "@/lib/media/shared";
 import { projectHref, testimonialsHref, withQuery } from "@/lib/media/links";
 import { filterTestimonials, type ResolvedTestimonial } from "@/lib/media/testimonials";
 import type { MediaZone } from "@/lib/media/schemas";

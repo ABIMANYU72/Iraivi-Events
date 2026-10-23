@@ -1,0 +1,23 @@
+/*
+ * Where a section lands when its anchor is followed: just under the sticky bars. --gallery-offset is
+ * the height of the header and the nav; the page already keeps 5rem free (html scroll-padding-top).
+ */
+.service {
+  scroll-margin-top: calc(var(--gallery-offset, 8.5rem) - 5rem);
+  padding-bottom: var(--space-12);
+  overflow: clip;
+}
+.head {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.ornament {
+  width: min(16rem, 70%);
+  margin-block: var(--space-3) 0;
+}
+.summary {
+  max-width: 40rem;
+  margin: var(--space-3) 0 0;
+  color: var(--color-text-muted);
+}

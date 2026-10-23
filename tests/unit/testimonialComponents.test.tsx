@@ -292,37 +292,96 @@ describe("TestimonialsView", () => {
 });
 
 describe("CaseStudyMediaLinks", () => {
-  it("shows nothing when there is no album and no testimonial", () => {
+  it("shows nothing when there is no gallery item and no testimonial", () => {
     const { container } = render(
       <CaseStudyMediaLinks zone="weddings" study={{ slug: "nothing-here", zone: "weddings" }} />,
     );
     expect(container).toBeEmptyDOMElement();
   });
 
-  it("shows both links when an album and a testimonial belong to the case study", async () => {
+  async function renderLinks(options: {
+    zone: "main" | "milestone" | "weddings";
+    study: { slug: string; zone: "milestone" | "weddings" };
+    hasItems?: boolean;
+    galleryOn?: boolean;
+    testimonialId?: string;
+  }) {
     vi.resetModules();
-    vi.doMock("@/lib/media/albums", async (original) => {
-      const real = await original<typeof import("@/lib/media/albums")>();
-      return {
-        ...real,
-        getAlbumForWork: () => ({ zone: "weddings", slug: "the-album" }),
-      };
+    vi.doMock("@/lib/media/gallery", async (original) => {
+      const real = await original<typeof import("@/lib/media/gallery")>();
+      return { ...real, galleryHasItems: () => options.hasItems ?? true };
+    });
+    vi.doMock("@/config/navigation", async (original) => {
+      const real = await original<typeof import("@/config/navigation")>();
+      return { ...real, isGalleryEnabled: () => options.galleryOn ?? true };
     });
     vi.doMock("@/lib/media/testimonials", async (original) => {
       const real = await original<typeof import("@/lib/media/testimonials")>();
-      return { ...real, getTestimonialForWork: () => ({ id: "the-family" }) };
+      return {
+        ...real,
+        getTestimonialForWork: () =>
+          options.testimonialId ? { id: options.testimonialId } : undefined,
+      };
     });
     const { CaseStudyMediaLinks: Links } = await import("@/components/gallery/CaseStudyMediaLinks");
-    render(<Links zone="main" study={{ slug: "x", zone: "weddings" }} />);
-    expect(screen.getByRole("link", { name: "View the full gallery" })).toHaveAttribute(
+    return render(<Links zone={options.zone} study={options.study} />);
+  }
+
+  it("shows View the gallery (to that zone's Gallery) and the testimonial link", async () => {
+    await renderLinks({
+      zone: "weddings",
+      study: { slug: "x", zone: "weddings" },
+      testimonialId: "the-family",
+    });
+    expect(screen.getByRole("link", { name: "View the gallery" })).toHaveAttribute(
       "href",
-      "/weddings/gallery/the-album",
+      "/weddings/gallery",
     );
     expect(screen.getByRole("link", { name: "Read their testimonial" })).toHaveAttribute(
       "href",
-      "/testimonials#the-family",
+      "/weddings/testimonials#the-family",
     );
-    vi.doUnmock("@/lib/media/albums");
+  });
+
+  it("on Zone 1 the gallery link goes to the group of the study's zone", async () => {
+    await renderLinks({ zone: "main", study: { slug: "x", zone: "weddings" } });
+    expect(screen.getByRole("link", { name: "View the gallery" })).toHaveAttribute(
+      "href",
+      "/gallery#weddings",
+    );
+  });
+
+  it("on Zone 1 a milestone study links to the Milestone Weddings group", async () => {
+    await renderLinks({ zone: "main", study: { slug: "x", zone: "milestone" } });
+    expect(screen.getByRole("link", { name: "View the gallery" })).toHaveAttribute(
+      "href",
+      "/gallery#milestone-weddings",
+    );
+  });
+
+  it("leaves the gallery link out when the zone's gallery has no item to show", async () => {
+    await renderLinks({
+      zone: "weddings",
+      study: { slug: "x", zone: "weddings" },
+      hasItems: false,
+      testimonialId: "the-family",
+    });
+    expect(screen.queryByRole("link", { name: "View the gallery" })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Read their testimonial" })).toBeInTheDocument();
+  });
+
+  it("leaves the gallery link out when ENABLE_GALLERY is false", async () => {
+    const { container } = await renderLinks({
+      zone: "weddings",
+      study: { slug: "x", zone: "weddings" },
+      galleryOn: false,
+    });
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  afterEach(() => {
+    vi.doUnmock("@/lib/media/gallery");
+    vi.doUnmock("@/config/navigation");
     vi.doUnmock("@/lib/media/testimonials");
     vi.resetModules();
   });

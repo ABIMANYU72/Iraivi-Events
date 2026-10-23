@@ -97,8 +97,8 @@
     display: none;
   }
 }
-/* Tighter links and buttons below 90rem so the whole bar fits on one line */
-@media (min-width: 68.75rem) and (max-width: 89.99rem) {
+/* Tighter links and buttons below 96rem so the whole bar (seven links) fits on one line with air */
+@media (min-width: 68.75rem) and (max-width: 95.99rem) {
   .link {
     padding: 0 0.5rem;
     font-size: 0.9375rem;

@@ -1,40 +1,19 @@
 /**
- * DEV FIXTURE content: fake albums and testimonials with placeholder pictures and fake YouTube IDs,
- * so the gallery and testimonial pages can be built, tested and photographed before real content
- * exists. It is loaded only in development with SHOW_DEV_FIXTURES=true, is never in the sitemap and
- * never ships in a production build. Nothing here is real: no names, places, quotes or videos.
- * The fake IDs are never requested from YouTube until a player is clicked, and the tests stub that.
+ * DEV FIXTURE content: fake gallery items and testimonials with placeholder pictures and fake
+ * YouTube IDs, so the gallery and testimonial pages can be built, tested and photographed before
+ * real content exists. It is loaded only in development with SHOW_DEV_FIXTURES=true, is never in the
+ * sitemap and never ships in a production build. Nothing here is real: no names, places, quotes or
+ * videos. The fake IDs are never requested from YouTube until a player is clicked, and the tests
+ * stub that.
  */
 import type { ResolvedVideo } from "@/lib/media/covers";
-import type { ResolvedAlbum, ResolvedPhoto } from "@/lib/media/albums";
+import type { ServiceItem } from "@/lib/media/gallery";
 import type { ResolvedTestimonial } from "@/lib/media/testimonials";
 import type { MediaImage } from "@/lib/media/manifest";
 import type { MediaZone } from "@/lib/media/schemas";
 
-const SIZES: Array<[number, number]> = [
-  [1200, 800],
-  [800, 1200],
-  [1000, 1000],
-  [1200, 900],
-  [900, 1200],
-  [1400, 800],
-];
-
 function image(label: string, index: number, width: number, height: number): MediaImage {
   return { src: `/dev-fixtures/${label}-${index}-${width}x${height}.svg`, width, height };
-}
-
-function photos(prefix: string, count: number): ResolvedPhoto[] {
-  return Array.from({ length: count }, (_, i) => {
-    const [width, height] = SIZES[i % SIZES.length]!;
-    const picture = image("photo", i + 1, width, height);
-    return {
-      ...picture,
-      file: `${prefix}-${String(i + 1).padStart(2, "0")}.svg`,
-      alt: `DEV FIXTURE photo ${i + 1}`,
-      caption: { en: `DEV FIXTURE caption ${i + 1}` },
-    };
-  });
 }
 
 function video(
@@ -56,102 +35,109 @@ function video(
   };
 }
 
-function album(
-  zone: MediaZone,
-  slug: string,
-  title: string,
-  eventType: string,
-  date: string,
-  photoCount: number,
-  videos: ResolvedVideo[],
-  workSlug?: string,
-): ResolvedAlbum {
-  const list = photos(slug, photoCount);
+function photoItem(
+  index: number,
+  caption: string,
+  size: [number, number],
+  options: { level?: "Basic" | "Premium" } = {},
+): ServiceItem {
+  const picture = image("photo", index, size[0], size[1]);
   return {
-    slug,
-    zone,
-    title: { en: title },
-    eventType: { en: eventType },
-    summary: { en: "DEV FIXTURE album. Nothing here is real content." },
-    date,
-    ...(workSlug ? { workSlug } : {}),
-    photos: list,
-    videos,
-    ...((list[0] ?? videos.find((v) => v.cover)?.cover)
-      ? { cover: list[0] ?? videos.find((v) => v.cover)?.cover }
-      : {}),
-    consentGiven: true,
-    isSample: false,
+    kind: "photo",
+    key: `p:${picture.src}`,
+    image: picture,
+    alt: `DEV FIXTURE photo ${index}`,
+    caption: `DEV FIXTURE ${caption}`,
+    ...(options.level ? { level: options.level } : {}),
+    sample: false,
     fixture: true,
   };
 }
 
-export const fixtureAlbums: ResolvedAlbum[] = [
-  // Zone 2. The work exists but is hidden there, so the "View the project" button stays away.
-  album(
-    "milestone",
-    "dev-fixture-ceremony",
-    "DEV FIXTURE ceremony album",
-    "80th wedding (Sadabishekam)",
-    "2026-04",
-    14,
-    [
-      video("fx-landscape", "DEVFIXTUR01", "DEV FIXTURE landscape video", {
+function videoItem(resolved: ResolvedVideo, caption: string): ServiceItem {
+  return {
+    kind: "video",
+    key: `v:${resolved.id}`,
+    video: resolved,
+    title: resolved.title.en,
+    caption,
+    sample: false,
+    fixture: true,
+  };
+}
+
+const LANDSCAPE: [number, number] = [1200, 800];
+const SQUARE: [number, number] = [1000, 1000];
+const TALL: [number, number] = [800, 1200];
+const WIDE: [number, number] = [1400, 800];
+
+/**
+ * Fixture items by "<zone>/<service-id>". Zone 3 has no real content, so every service gets a few
+ * (one to five, so a lone slide, a pair and a longer loop can all be reviewed) and two services
+ * have a video, one landscape and one portrait. Zone 2 gets a video in one service and a whole
+ * service (Dining) that has no real pictures yet.
+ */
+export const fixtureServiceItems: Record<string, ServiceItem[]> = {
+  "weddings/venue-and-hall": [
+    photoItem(1, "venue entrance", LANDSCAPE),
+    photoItem(2, "hall seating", TALL),
+    photoItem(3, "stage view", WIDE),
+    photoItem(4, "garden lawn", SQUARE),
+    photoItem(5, "evening lights", LANDSCAPE),
+  ],
+  "weddings/decoration-and-stage": [
+    photoItem(6, "stage flowers", LANDSCAPE),
+    videoItem(
+      video("fx-w-decor", "DEVFIXTUR21", "DEV FIXTURE stage walkthrough", {
         cover: true,
-        duration: "2:35",
+        duration: "1:20",
       }),
-      video("fx-portrait", "DEVFIXTUR02", "DEV FIXTURE portrait video", { portrait: true }),
-    ],
-    "sample-60th-wedding-ceremony",
-  ),
-  album(
-    "milestone",
-    "dev-fixture-photos-only",
-    "DEV FIXTURE photos-only album",
-    "60th wedding (Shashtiapthapoorthi)",
-    "2026-02",
-    6,
-    [],
-  ),
-  // Zone 3. The sample work is visible there, so "View the project" shows.
-  album(
-    "weddings",
-    "dev-fixture-wedding",
-    "DEV FIXTURE wedding album",
-    "Wedding",
-    "2026-05",
-    24,
-    [
-      video("fx-w-landscape", "DEVFIXTUR03", "DEV FIXTURE wedding video", {
-        cover: true,
-        duration: "4:10",
-      }),
-      video("fx-w-portrait", "DEVFIXTUR04", "DEV FIXTURE wedding short", {
+      "DEV FIXTURE stage walkthrough",
+    ),
+    photoItem(7, "mandap details", TALL),
+    photoItem(8, "entrance arch", SQUARE),
+  ],
+  "weddings/catering": [
+    photoItem(9, "buffet counter", LANDSCAPE),
+    photoItem(10, "banana leaf meal", SQUARE),
+    photoItem(11, "dessert table", WIDE),
+  ],
+  "weddings/photography-and-videography": [
+    photoItem(12, "couple portrait", TALL),
+    videoItem(
+      video("fx-w-short", "DEVFIXTUR22", "DEV FIXTURE highlight short", {
         portrait: true,
         cover: true,
       }),
-    ],
-    "sample-family-wedding",
-  ),
-  album(
-    "weddings",
-    "dev-fixture-engagement",
-    "DEV FIXTURE engagement album",
-    "Engagement",
-    "2026-03",
-    9,
-    [video("fx-e-video", "DEVFIXTUR05", "DEV FIXTURE engagement video", { duration: "1:48" })],
-  ),
-  album(
-    "weddings",
-    "dev-fixture-videos-only",
-    "DEV FIXTURE videos-only album",
-    "Reception",
-    "2026-01",
-    0,
-    [video("fx-r-video", "DEVFIXTUR06", "DEV FIXTURE reception video", { cover: true })],
-  ),
-];
+      "DEV FIXTURE highlight short",
+    ),
+    photoItem(13, "family group", LANDSCAPE),
+    photoItem(14, "candid moment", SQUARE),
+  ],
+  "weddings/guest-welcome-and-stay": [
+    photoItem(15, "welcome desk", LANDSCAPE),
+    photoItem(16, "guest room", WIDE),
+  ],
+  "weddings/on-the-day-coordination": [photoItem(17, "coordination team", LANDSCAPE)],
+  "milestone/pooja-and-rituals": [
+    videoItem(
+      video("fx-m-pooja", "DEVFIXTUR23", "DEV FIXTURE pooja video", {
+        cover: true,
+        duration: "2:35",
+      }),
+      "DEV FIXTURE pooja video",
+    ),
+  ],
+  "milestone/dining": [
+    photoItem(18, "dining hall", LANDSCAPE, { level: "Basic" }),
+    photoItem(19, "traditional meal", SQUARE, { level: "Premium" }),
+    photoItem(20, "family lunch", WIDE),
+    videoItem(
+      video("fx-m-dining", "DEVFIXTUR24", "DEV FIXTURE dining video", { portrait: true }),
+      "DEV FIXTURE dining video",
+    ),
+  ],
+};
 
 function testimonial(
   zone: MediaZone,

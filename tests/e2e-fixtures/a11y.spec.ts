@@ -8,12 +8,8 @@ const PAGES = [
   "/gallery",
   "/testimonials",
   `${ZONE2}/gallery`,
-  `${ZONE2}/gallery/dev-fixture-ceremony`,
-  `${ZONE2}/gallery/basic-service-ceremonies`,
   `${ZONE2}/testimonials`,
   `${ZONE3}/gallery`,
-  `${ZONE3}/gallery/dev-fixture-wedding`,
-  `${ZONE3}/gallery/dev-fixture-videos-only`,
   `${ZONE3}/testimonials`,
 ];
 
@@ -41,11 +37,24 @@ test.describe("accessibility (axe)", () => {
   }
 
   test("the open lightbox has no serious or critical violations", async ({ page }) => {
-    await page.goto(`${ZONE3}/gallery/dev-fixture-wedding`);
-    const thumb = page.getByRole("button", { name: /^Open photo:/ }).first();
-    await thumb.scrollIntoViewIfNeeded();
-    await thumb.click();
+    await page.goto(`${ZONE3}/gallery`);
+    const slide = page.locator("#venue-and-hall").getByRole("button", { name: /^Open photo:/ });
+    await slide.nth(2).scrollIntoViewIfNeeded();
+    await slide.nth(2).click({ force: true });
     await expect(page.getByRole("dialog")).toBeVisible();
+    expect(await serious(page)).toEqual([]);
+  });
+
+  test("a video opened from a slide has no serious or critical violations", async ({ page }) => {
+    await page.goto(`${ZONE3}/gallery`);
+    await page.locator("#decoration-and-stage").scrollIntoViewIfNeeded();
+    await page
+      .locator('#decoration-and-stage li[data-kind="video"] button')
+      .first()
+      .dispatchEvent("click");
+    await expect(
+      page.getByRole("dialog").getByRole("button", { name: /^Play video:/ }),
+    ).toBeVisible();
     expect(await serious(page)).toEqual([]);
   });
 
@@ -69,6 +78,20 @@ test.describe("accessibility (axe)", () => {
   test("an opened Read more has no serious or critical violations", async ({ page }) => {
     await page.goto(`${ZONE3}/testimonials`);
     await page.getByRole("button", { name: "Read more" }).first().click();
+    expect(await serious(page)).toEqual([]);
+  });
+});
+
+test.describe("accessibility (axe) with the carousels moving", () => {
+  test.use({ reducedMotion: "no-preference" });
+
+  test("a gallery page with the carousels mid-slide has no serious or critical violations", async ({
+    page,
+  }) => {
+    await page.goto(`${ZONE3}/gallery`);
+    await page.locator("#venue-and-hall").scrollIntoViewIfNeeded();
+    await page.mouse.move(2, 2);
+    await page.waitForTimeout(1500);
     expect(await serious(page)).toEqual([]);
   });
 });

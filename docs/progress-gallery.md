@@ -121,3 +121,19 @@ the first unfinished part. Each part ends with a Conventional Commit.
   photos.
 - Docs updated: README (adding an album, a testimonial and a YouTube video), Content.md, Design_Prompt.md,
   architecture.md, CHANGELOG.md, owner-checklist.md, `.env.example`, performance.md.
+
+### Redesign: the Gallery tied to services, with carousels (done)
+
+Replaces the album-based Gallery of Parts 2, 3 and 5 above (index, album cards, album pages, filters, masonry). Testimonials,
+the video player and cover logic, the footers, heroes, the shared CTA banner and env are unchanged.
+
+- Data: `src/content/gallery/services.ts` (services per zone), one file per service (`src/content/gallery/<zone>/<id>.ts`),
+  folder photos discovered by `npm run media:build`; the 35 Zone 2 photos migrated by their live-site captions
+  (hall-and-decoration 9, pooja-and-rituals 10, procession-and-temple 6, stay-and-rooms 6, music-and-portraits 4, dining 0).
+- Pages: one Gallery per zone; Zone 1 renders the two zones' galleries as groups with the same components. Old album
+  addresses redirect with a 301. The navbar has "Gallery" between Projects and Blog in every zone.
+- Carousel engine in `src/lib/carousel/engine.ts`, drawn by `GalleryCarousel`; sticky scroll-spy `GalleryNav`.
+- Found and fixed while testing: the `html` scroll-padding (5rem) added to the sections' scroll-margin so a followed anchor
+  landed too low and the nav picked the section before; slides as `li role="group"` broke the list rule (the slide is now a
+  `div role="group"` inside the `li`); slide buttons are named by their content so the visible caption is in the name;
+  the dimmed side slides need dark chip text; the "Watch on YouTube" link needed a light colour on the dark viewer.

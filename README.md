@@ -244,41 +244,71 @@ The service descriptions and the "Why families choose us" points are written as 
 
 ## Gallery, Testimonials and videos
 
-Every zone has a Gallery (`/gallery`, `/60th-wedding-thirukkadaiyur/gallery`, `/weddings/gallery`) and a
-Testimonials page. Zones 2 and 3 also have an album page per album (`.../gallery/<slug>`). Zone 1 lists the albums
-of both zones and each card opens the album in the zone that owns it, so an album is published once. The footer links
-to both pages. Switch them off in `src/config/features.ts` with `ENABLE_GALLERY` and `ENABLE_TESTIMONIALS` (default
-`true`): the routes return 404 and the footer links and sitemap entries go away.
+Every zone has one Gallery page (`/gallery`, `/60th-wedding-thirukkadaiyur/gallery`, `/weddings/gallery`) and a
+Testimonials page. **The Gallery is tied to services.** Zones 2 and 3 list their services as subtitles (Zone 2: Hall and
+Decoration, Pooja and Rituals, Procession and Temple, Stay and Rooms, Dining, Music and Family Portraits; Zone 3: Venue and
+Hall, Decoration and Stage, Catering, Photography and Videography, Guest Welcome and Stay, On-the-day Coordination), and
+under each one is a carousel of that service's photos and videos. Zone 1 shows Zone 2's gallery and Zone 3's gallery, one
+after the other and grouped, drawn by the same components from the same data, so a photo is published once. There are no
+album pages (an old `/gallery/<slug>` address redirects with a 301 to that zone's Gallery). The navbar and the footer link to
+the Gallery and the Testimonials. Switch them off in `src/config/features.ts` with `ENABLE_GALLERY` and
+`ENABLE_TESTIMONIALS` (default `true`): the routes return 404 and the links and sitemap entries go away.
 
-Nothing is shown without consent: an album or testimonial with `consentGiven: false` is never rendered, listed or put in
-the sitemap. `isSample: true` items follow `SHOW_SAMPLE_CONTENT` and show a "Sample" badge. Zones 1 and 3 have no
-real albums or testimonials yet, so they show an empty state.
+Nothing is shown without consent: a gallery file or testimonial with `consentGiven: false` is never rendered, listed or put
+in the sitemap. `isSample: true` items follow `SHOW_SAMPLE_CONTENT` and show a "Sample" badge. A service with nothing
+visible is left out of the page. Zone 3 has no photos or videos yet, so its page shows an empty state.
 
 ### Media folders
 
 ```
-public/images/gallery/<zone>/<album-slug>/       photos: jpg, png or webp, shown in natural file name order
-public/images/gallery/<zone>/<album-slug>/captions.json   optional: { "01.jpg": { "caption": "...", "alt": "..." } }
-public/images/video-covers/<zone>/               your own video covers
-public/images/video-covers/_youtube/<id>.webp    YouTube thumbnails cached by npm run media:covers
-public/images/testimonials/<zone>/               testimonial photos
+src/content/gallery/services.ts                          the services of each zone, in display order (you edit this)
+src/content/gallery/<zone>/<service-id>.ts               the items of one service (you edit this)
+public/images/gallery/<zone>/<service-id>/               photos: jpg, png or webp, shown after the listed items, by file name
+public/images/gallery/<zone>/<service-id>/captions.json  optional: { "01.jpg": { "caption": "...", "alt": "..." } }
+public/images/video-covers/<zone>/                       your own video covers
+public/images/video-covers/_youtube/<id>.webp            YouTube thumbnails cached by npm run media:covers
+public/images/testimonials/<zone>/                       testimonial photos
 ```
 
 `<zone>` is `milestone` (60th, 70th, 80th ceremonies) or `weddings`. `npm run media:build` (it also runs before
 `npm run dev` and `npm run build`) reads the folders and writes `src/content/gallery/manifest.json` with each photo's
 size and a tiny blurred preview. It warns, and does not fail, for photos over 4 MB or wider than 4000px, and for photos
-with no alt text (it then uses "<album title>, photo <n>"), so add `alt` in `captions.json`.
+with no caption (the carousel then shows the service title), so add the captions in `captions.json`.
 
-### How to add a gallery album
+### How to add photos and videos to a gallery service
 
-1. Put the photos in `public/images/gallery/<zone>/<slug>/` (the slug is lower-case words with dashes).
-2. Copy `src/content/gallery/_template.ts` to `src/content/gallery/<slug>.ts`, change `export const albumTemplate`
-   to `export default`, and fill it in: `slug`, `zone`, `title`, `eventType`, `summary`, and optionally `date`
-   (`"YYYY-MM"`), `workSlug` (the case study it belongs to), `cover` (a file name; the default is the first photo)
-   and `videos`. Set `consentGiven: true` only when the family agreed.
-3. Optional: `public/images/gallery/<zone>/<slug>/captions.json` for captions and alt text.
-4. Run `npm run dev`. The album appears on the zone's Gallery, and on Zone 1's. `npm run content:check` tells you
-   what is wrong, naming the file (a duplicate slug, a `workSlug` with no case study in the zone, a missing file ...).
+1. **Pick the service.** Open `src/content/gallery/services.ts`. Each zone has a list of `{ id, title, summary? }` in the
+   order they appear on the page. Rename, reorder, add or remove services there. The `id` is lower-case words with
+   dashes; it is the page anchor (`#<id>`), the photo folder name and the content file name. `summary` is one optional
+   line under the title.
+2. **Drop photos into the service folder.** Put the pictures in `public/images/gallery/<zone>/<service-id>/` (jpg, png or
+   webp). They appear in the carousel after any listed items, sorted by file name (`2.webp` before `10.webp`). For
+   captions, add an optional `captions.json` next to them: `{ "01.webp": { "caption": "Welcome decoration", "alt": "..." } }`.
+   A photo with no caption uses the service title.
+3. **Make sure the service has a content file** at `src/content/gallery/<zone>/<service-id>.ts` (the ones in the list
+   already exist; to add one, copy `src/content/gallery/_template.ts`, change `export const serviceTemplate` to
+   `export default`, and set `zone` and `service`). Set `consentGiven: true` only when the family agreed to be shown;
+   with `false` nothing in that service is shown, not even the photos in its folder.
+4. **To add a video**, put it in the same file's `items`:
+   `{ type: "video", id: "ceremony-highlights", title: en("Ceremony highlights"), youtube: "https://youtu.be/XXXXXXXXXXX", duration: "2:35", caption: en("...") }`
+   (`cover` and `caption` are optional). Videos are YouTube only, see "How to add a YouTube video" below.
+5. **Run `npm run media:build`** (it also runs before `npm run dev` and `npm run build`), and `npm run media:covers` once if a
+   video has no cover of its own. Then `npm run content:check` tells you what is wrong, naming the file (an unknown service,
+   a duplicate file, a photo that is not on disk ...).
+
+A listed photo is `{ type: "photo", file: "01.webp", caption: en("..."), alt: en("..."), level: "Premium" }`. `file` names a
+picture in the service's folder; use `src: "/images/..."` instead for a picture that lives somewhere else under `public/`
+(the Zone 2 photos that were already published are listed this way). `alt` and `level` (`"Basic"` or `"Premium"`, shown as
+a small chip) are optional.
+
+### How the carousel behaves
+
+Three slides show at once, the centre one largest. They travel from right to left on their own, one second in the
+centre and then an eased move. With the mouse over the carousel they stop and follow the cursor (moving left shows the next
+slides, right the previous ones) and settle on a slide when the cursor stops; on a touch screen you swipe. There are
+Previous, Next and Pause buttons, and the arrow keys work while the carousel has focus. A click opens the lightbox with all
+of that service's photos and videos. With "reduce motion" on a device, the carousel never moves by itself or follows the
+cursor; the buttons, keys and swipe still work, instantly. The movement is in `src/lib/carousel/engine.ts`.
 
 ### How to add a testimonial
 
@@ -296,7 +326,8 @@ with no alt text (it then uses "<album title>, photo <n>"), so add `alt` in `cap
 Videos are YouTube only (no mp4 files, no `<video>` element).
 
 1. Upload the video to YouTube as **Unlisted** or **Public**, and turn on **Allow embedding** in YouTube Studio.
-2. Add it to an album's `videos` or a testimonial's `video`: `{ id, title, youtube, duration? , cover? }`. `youtube` is
+2. Add it to a gallery service's `items` (`{ type: "video", id, title, youtube, duration?, cover?, caption? }`) or to a
+   testimonial's `video` (`{ id, title, youtube, duration?, cover? }`). `youtube` is
    the full link (watch, youtu.be, embed, shorts, live) or the 11-character ID. A Shorts link is shown 9:16, everything
    else 16:9. `title` is required.
 3. Give it a cover, either way: put your own file in `public/images/video-covers/<zone>/` and name it in `cover`, or

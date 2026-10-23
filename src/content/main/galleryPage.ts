@@ -1,18 +1,20 @@
 import { en } from "@/lib/utils";
 
-/** Zone 1 Gallery (/gallery): albums from both zones, each linking to the zone that owns it. */
+/** Zone 1 Gallery (/gallery): both zones galleries, grouped, with the same sections as their own pages. */
 export const galleryPage = {
   seo: {
     title: "Gallery",
     description:
       "Photos and videos from the milestone wedding ceremonies and weddings planned by Iraivi Events in Mayiladuthurai and Thirukkadaiyur.",
   },
-  intro: en("Photos and videos from the celebrations we plan."),
+  intro: en("Photos and videos from the celebrations we plan, organised by service."),
   sections: {
     hero: "z1.gallery.hero",
-    filter: "z1.gallery.filter",
-    grid: "z1.gallery.grid",
-    empty: "z1.gallery.empty",
+    nav: "z1.gallery.nav",
+    groupMilestone: "z1.gallery.group-milestone",
+    groupWeddings: "z1.gallery.group-weddings",
+    emptyMilestone: "z1.gallery.empty-milestone",
+    emptyWeddings: "z1.gallery.empty-weddings",
   },
 } as const;
 

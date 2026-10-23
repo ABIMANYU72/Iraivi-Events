@@ -1,14 +1,20 @@
 import { zoneHref, type HrefZone } from "@/lib/zoneHref";
 import type { MediaZone } from "./schemas";
 
-/** The gallery index of a zone, optionally with filters: ?type=videos&event=wedding */
-export function galleryHref(zone: HrefZone, params: Record<string, string> = {}): string {
-  return withQuery(zoneHref(zone, "/gallery"), params);
+/** The Gallery page of a zone. There are no album pages; each service is an anchor on it. */
+export function galleryHref(zone: HrefZone): string {
+  return zoneHref(zone, "/gallery");
 }
 
-/** An album page lives in the zone that owns the album. */
-export function albumHref(album: { zone: MediaZone; slug: string }): string {
-  return zoneHref(album.zone, `/gallery/${album.slug}`);
+/** Zone 1's Gallery has a group per zone; these are their anchors. */
+export const GROUP_IDS: Record<MediaZone, string> = {
+  milestone: "milestone-weddings",
+  weddings: "weddings",
+};
+
+/** The id of a service section: plain in its own zone's Gallery, with the zone on Zone 1's. */
+export function serviceAnchor(serviceId: string, zone: MediaZone, onMain: boolean): string {
+  return onMain ? `${serviceId}-${zone}` : serviceId;
 }
 
 /** The case study page of a project. */

@@ -10,7 +10,7 @@ import {
   type TestimonialData,
   type TestimonialInput,
 } from "./schemas";
-import { slugifyEventType, type MediaFlags } from "./albums";
+import { slugifyEventType, type MediaFlags } from "./shared";
 
 export type ResolvedTestimonial = Omit<TestimonialData, "video" | "photo"> & {
   photo?: MediaImage;

@@ -1,24 +1,18 @@
 import { en } from "@/lib/utils";
 
-/** Zone 3 Gallery (/weddings/gallery) and its album pages. */
+/** Zone 3 Gallery (/weddings/gallery): the services and their carousels. */
 export const galleryPage = {
   seo: {
     title: "Wedding Photos and Videos",
     description:
       "Photos and videos from the weddings, engagements and receptions planned by Iraivi Events in Mayiladuthurai and Thirukkadaiyur.",
-    albumSuffix: "Photos and Videos",
   },
-  intro: en("Moments from the weddings, engagements and receptions we have planned."),
+  intro: en("Photos and videos from the weddings, engagements and receptions we have planned."),
   sections: {
     hero: "z3.gallery.hero",
-    filter: "z3.gallery.filter",
-    grid: "z3.gallery.grid",
+    nav: "z3.gallery.nav",
+    service: "z3.gallery.service",
     empty: "z3.gallery.empty",
-    albumHeader: "z3.gallery.album-header",
-    albumNav: "z3.gallery.album-nav",
-    albumVideos: "z3.gallery.album-videos",
-    albumPhotos: "z3.gallery.album-photos",
-    albumPager: "z3.gallery.album-pager",
   },
 } as const;
 

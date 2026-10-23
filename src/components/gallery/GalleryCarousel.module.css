@@ -1,0 +1,250 @@
+/*
+ * Three slides at once. Each slide gets --d (its distance from the centre in slides), --s (scale)
+ * and --o (opacity) from the component; only transform and opacity ever change while it moves.
+ */
+.carousel {
+  /* Slide width and the gap between a slide and its smaller neighbour. Phones: the centre slide
+     is about 74vw wide, so the neighbours peek in at both edges. */
+  --w: 74vw;
+  --gap: 12px;
+  --step: calc(var(--w) * 0.9 + var(--gap));
+  position: relative;
+  width: 100%;
+  margin-top: var(--space-6);
+}
+@media (min-width: 48rem) {
+  .carousel {
+    --w: clamp(240px, 34vw, 460px);
+    --gap: 20px;
+  }
+}
+
+/* The ratios are fixed (4:3 picture, two lines of caption), so nothing shifts as pictures load */
+.viewport {
+  position: relative;
+  height: calc(var(--w) * 0.75 + 6rem);
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.track {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.slide {
+  position: absolute;
+  top: 1.25rem;
+  left: 50%;
+  width: var(--w);
+  margin-left: calc(var(--w) / -2);
+  transform: translate3d(calc(var(--d, 0) * var(--step)), 0, 0) scale(var(--s, 1));
+  opacity: var(--o, 1);
+}
+.slide[data-role="hidden"] {
+  pointer-events: none;
+}
+.carousel[data-moving="true"] .slide {
+  will-change: transform, opacity;
+}
+/* Reduced motion: slides jump into place and only fade */
+.carousel[data-reduced="true"] .slide {
+  transition: opacity var(--dur-base) ease;
+}
+
+.open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: center;
+}
+.open:focus-visible {
+  outline: none;
+}
+.open:focus-visible .frame {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.frame {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  transition: box-shadow var(--dur-base) var(--ease-out);
+}
+.slide[data-role="centre"] .frame {
+  box-shadow: 0 18px 40px color-mix(in srgb, var(--color-primary-dark) 28%, transparent);
+}
+/* Zone 2: an arched top with a gold border, and a thin inner line like a scalloped edge */
+.carousel[data-frame="scallop"] .frame {
+  border: 2px solid var(--color-accent);
+  border-radius: 2.5rem 2.5rem var(--radius-lg) var(--radius-lg);
+  outline: 1px solid color-mix(in srgb, var(--color-accent) 55%, transparent);
+  outline-offset: 3px;
+}
+/* Zone 3: a full arch with a rose-gold border */
+.carousel[data-frame="arch"] .frame {
+  border: 2px solid var(--color-accent);
+  border-radius: 50% 50% var(--radius-lg) var(--radius-lg) / 46% 46% var(--radius-lg)
+    var(--radius-lg);
+}
+.carousel[data-frame="scallop"] .open:focus-visible .frame,
+.carousel[data-frame="arch"] .open:focus-visible .frame {
+  outline-color: var(--color-accent);
+  outline-offset: 5px;
+}
+
+.image {
+  object-fit: cover;
+}
+
+/* A video with no cover: a maroon panel with the zone's drawing */
+.panel {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-dark),
+    color-mix(in srgb, var(--color-primary) 80%, var(--color-primary-dark))
+  );
+}
+.graphic {
+  width: 70%;
+  height: auto;
+  color: var(--color-accent);
+  opacity: 0.35;
+}
+.panel svg[width] {
+  width: 5rem;
+  height: 5rem;
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--color-primary-dark) 70%, transparent) 0%,
+    transparent 55%
+  );
+}
+/* The red rounded play button, drawn here; it is not the YouTube logo */
+.play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 56px;
+  height: 40px;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 2px 6px color-mix(in srgb, var(--color-primary-dark) 55%, transparent));
+  transition: transform var(--dur-base) var(--ease-out);
+}
+@media (min-width: 48rem) {
+  .play {
+    width: 68px;
+    height: 48px;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .open:hover .play {
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+.playBack {
+  fill: var(--color-video-play);
+}
+.playTriangle {
+  fill: var(--color-on-primary);
+}
+
+.chips {
+  position: absolute;
+  bottom: 0.6rem;
+  left: 0.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.chip {
+  padding: 0.1rem 0.6rem;
+  background: var(--color-background);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-pill);
+  color: var(--color-primary-dark);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.sample {
+  background: var(--color-primary-dark);
+  color: var(--color-on-primary);
+}
+
+/* Two lines at most; the box keeps its height so the slides never jump */
+.caption {
+  display: -webkit-box;
+  min-height: 2.7em;
+  margin: 0.75rem 0.25rem 0;
+  overflow: hidden;
+  color: var(--color-text);
+  font-size: 0.875rem;
+  line-height: 1.35;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+.control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: var(--color-background);
+  border: 1px solid var(--color-accent);
+  border-radius: 50%;
+  color: var(--color-primary);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) ease,
+    color var(--dur-fast) ease;
+}
+.control:hover {
+  background: var(--color-accent);
+  color: var(--color-primary-dark);
+}
+.control:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Read by assistive technology only: the start of the slide button's name */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

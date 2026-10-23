@@ -153,7 +153,7 @@ test.describe("the shared CTA above the footer", () => {
 
 test.describe("navbar", () => {
   for (const zone of ZONES) {
-    test(`${zone.name}: Home, About, Services, Projects, Blog, FAQs, then the buttons`, async ({
+    test(`${zone.name}: Home, About, Services, Projects, Gallery, Blog, FAQs, then the buttons`, async ({
       page,
       isMobile,
     }) => {
@@ -162,13 +162,22 @@ test.describe("navbar", () => {
       const header = page.getByRole("banner");
       const nav = header.getByRole("navigation", { name: "Main navigation" });
       const links = nav.getByRole("link");
-      await expect(links).toHaveText(["Home", "About", "Services", "Projects", "Blog", "FAQs"]);
+      await expect(links).toHaveText([
+        "Home",
+        "About",
+        "Services",
+        "Projects",
+        "Gallery",
+        "Blog",
+        "FAQs",
+      ]);
       const hrefs = await links.evaluateAll((els) => els.map((el) => el.getAttribute("href")));
       expect(hrefs).toEqual([
         zone.home,
         `${zone.base}/aboutus`,
         `${zone.base}/services`,
         `${zone.base}/ourworks`,
+        `${zone.base}/gallery`,
         `${zone.base}/blog`,
         `${zone.base}/faqs`,
       ]);
@@ -265,6 +274,7 @@ test.describe("navbar", () => {
         "About",
         "Services",
         "Projects",
+        "Gallery",
         "Blog",
         "FAQs",
       ]);
@@ -273,7 +283,7 @@ test.describe("navbar", () => {
       if (zone.hasBack) expect(tail[0]).toBe("Iraivi Events");
       const iSend = tail.indexOf("Send an Enquiry");
       const iCall = tail.indexOf("Call us");
-      expect(iSend).toBeGreaterThan(5);
+      expect(iSend).toBeGreaterThan(6);
       expect(iCall).toBe(iSend + 1);
       if (zone.hasBack) {
         expect(tail[tail.length - 1]).toContain("Back to Iraivi Events");

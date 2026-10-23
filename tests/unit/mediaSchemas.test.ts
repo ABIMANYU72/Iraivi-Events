@@ -1,20 +1,18 @@
 import { describe, expect, it } from "vitest";
 import {
-  albumFolder,
-  albumSchema,
+  galleryServiceDefSchema,
+  galleryServiceSchema,
+  serviceFolder,
   testimonialSchema,
   videoSchema,
-  type AlbumInput,
+  type GalleryServiceInput,
   type TestimonialInput,
 } from "@/lib/media/schemas";
 
-const album: AlbumInput = {
-  slug: "sample-album",
+const service: GalleryServiceInput = {
   zone: "milestone",
-  title: { en: "Sample album" },
-  eventType: { en: "80th wedding" },
-  summary: { en: "A summary." },
-  videos: [],
+  service: "hall-and-decoration",
+  items: [],
   consentGiven: true,
   isSample: false,
 };
@@ -29,29 +27,32 @@ const testimonial: TestimonialInput = {
   isSample: false,
 };
 
-describe("albumSchema", () => {
-  it("accepts a minimal album and defaults videos to an empty list", () => {
-    const { videos: _videos, ...withoutVideos } = album;
-    void _videos;
-    const parsed = albumSchema.parse(withoutVideos);
-    expect(parsed.videos).toEqual([]);
+describe("galleryServiceSchema", () => {
+  it("accepts an empty service and defaults items to an empty list", () => {
+    const { items: _items, ...withoutItems } = service;
+    void _items;
+    expect(galleryServiceSchema.parse(withoutItems).items).toEqual([]);
   });
 
-  it("accepts every optional field", () => {
-    const parsed = albumSchema.safeParse({
-      ...album,
-      date: "2026-03",
-      workSlug: "sample-family-wedding",
-      cover: "01.webp",
-      folder: "images/elsewhere",
-      captions: { "01.webp": { caption: { en: "Caption" }, alt: { en: "Alt" } } },
-      videos: [
+  it("accepts photos by file or by path, and videos, with every optional field", () => {
+    const parsed = galleryServiceSchema.safeParse({
+      ...service,
+      items: [
+        { type: "photo", file: "01.webp", caption: { en: "One" }, alt: { en: "Alt" } },
         {
+          type: "photo",
+          src: "/images/milestone/gallery/basic/01.webp",
+          caption: { en: "Two" },
+          level: "Basic",
+        },
+        {
+          type: "video",
           id: "v1",
           title: { en: "Video" },
           youtube: "https://youtu.be/dQw4w9WgXcQ",
           cover: "v1.webp",
           duration: "2:35",
+          caption: { en: "A caption" },
         },
       ],
     });
@@ -62,27 +63,70 @@ describe("albumSchema", () => {
     ["no consentGiven", { consentGiven: undefined }],
     ["no isSample", { isSample: undefined }],
     ["a string consentGiven", { consentGiven: "yes" }],
-    ["a bad slug", { slug: "Not A Slug" }],
+    ["a bad service id", { service: "Not A Slug" }],
     ["a bad zone", { zone: "main" }],
-    ["a bad date", { date: "2026-13" }],
-    ["a date with a day", { date: "2026-03-01" }],
-    ["a cover with a path", { cover: "folder/01.webp" }],
-    ["a cover that is not an image", { cover: "01.txt" }],
-    ["an empty title", { title: { en: "" } }],
-    ["a title that is a plain string", { title: "Title" }],
+    ["an item of an unknown type", { items: [{ type: "audio", file: "a.webp" }] }],
+    ["a photo with neither file nor src", { items: [{ type: "photo", caption: { en: "x" } }] }],
+    [
+      "a photo with both file and src",
+      {
+        items: [{ type: "photo", file: "a.webp", src: "/images/a.webp", caption: { en: "x" } }],
+      },
+    ],
+    [
+      "a photo file with a path",
+      { items: [{ type: "photo", file: "a/b.webp", caption: { en: "x" } }] },
+    ],
+    [
+      "a photo src that is not under /images",
+      { items: [{ type: "photo", src: "/etc/a.webp", caption: { en: "x" } }] },
+    ],
+    [
+      "a photo src that climbs out with ..",
+      { items: [{ type: "photo", src: "/images/../a.webp", caption: { en: "x" } }] },
+    ],
+    ["a photo with no caption", { items: [{ type: "photo", file: "a.webp" }] }],
+    [
+      "a level that is not Basic or Premium",
+      { items: [{ type: "photo", file: "a.webp", caption: { en: "x" }, level: "Gold" }] },
+    ],
+    ["a plain-string caption", { items: [{ type: "photo", file: "a.webp", caption: "x" }] }],
   ])("rejects %s", (_label, patch) => {
-    expect(albumSchema.safeParse({ ...album, ...patch }).success).toBe(false);
+    expect(galleryServiceSchema.safeParse({ ...service, ...patch }).success).toBe(false);
   });
 
   it("rejects a video whose YouTube value cannot be parsed", () => {
-    const result = albumSchema.safeParse({
-      ...album,
-      videos: [{ id: "v1", title: { en: "Video" }, youtube: "https://vimeo.com/1" }],
+    const result = galleryServiceSchema.safeParse({
+      ...service,
+      items: [{ type: "video", id: "v1", title: { en: "Video" }, youtube: "https://vimeo.com/1" }],
     });
     expect(result.success).toBe(false);
     if (!result.success) {
-      expect(result.error.issues[0]?.message).toContain("YouTube");
+      expect(JSON.stringify(result.error.issues)).toContain("YouTube");
     }
+  });
+});
+
+describe("galleryServiceDefSchema", () => {
+  it("accepts an id and title, and an optional summary", () => {
+    expect(
+      galleryServiceDefSchema.safeParse({ id: "dining", title: { en: "Dining" } }).success,
+    ).toBe(true);
+    expect(
+      galleryServiceDefSchema.safeParse({
+        id: "dining",
+        title: { en: "Dining" },
+        summary: { en: "Meals." },
+      }).success,
+    ).toBe(true);
+  });
+  it("rejects a bad id and an empty title", () => {
+    expect(
+      galleryServiceDefSchema.safeParse({ id: "Dining Hall", title: { en: "x" } }).success,
+    ).toBe(false);
+    expect(galleryServiceDefSchema.safeParse({ id: "dining", title: { en: "" } }).success).toBe(
+      false,
+    );
   });
 });
 
@@ -132,13 +176,10 @@ describe("testimonialSchema", () => {
   });
 });
 
-describe("albumFolder()", () => {
-  it("defaults to images/gallery/<zone>/<slug>", () => {
-    expect(albumFolder({ zone: "weddings", slug: "x" })).toBe("images/gallery/weddings/x");
-  });
-  it("uses the folder override, trimmed of slashes", () => {
-    expect(
-      albumFolder({ zone: "milestone", slug: "x", folder: "/images/milestone/gallery/basic/" }),
-    ).toBe("images/milestone/gallery/basic");
+describe("serviceFolder()", () => {
+  it("is images/gallery/<zone>/<service-id>", () => {
+    expect(serviceFolder({ zone: "weddings", service: "catering" })).toBe(
+      "images/gallery/weddings/catering",
+    );
   });
 });

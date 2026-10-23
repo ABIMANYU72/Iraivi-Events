@@ -3,10 +3,32 @@
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
 import { MediaImage } from "./MediaImage";
+import { VideoPlayer, type VideoPlayerLabels } from "./VideoPlayer";
 import type { MediaImage as MediaImageData } from "@/lib/media/manifest";
 import styles from "./Lightbox.module.css";
 
 export type LightboxPhoto = MediaImageData & { alt: string; caption?: string };
+
+/** A video in the viewer: its cover and play button, never an iframe until the play click. */
+export type LightboxVideo = {
+  kind: "video";
+  alt: string;
+  caption?: string;
+  youtubeId: string;
+  title: string;
+  portrait?: boolean;
+  duration?: string;
+  cover?: MediaImageData;
+};
+
+/** A photo, or a video (told apart by `kind: "video"`). */
+export type LightboxItem = LightboxPhoto | LightboxVideo;
+
+const isVideo = (item: LightboxItem): item is LightboxVideo =>
+  "kind" in item && item.kind === "video";
+
+/** What the viewer needs to draw a video */
+export type LightboxPlayer = { labels: VideoPlayerLabels; fallback: "lotus" | "sprig" };
 
 export type LightboxLabels = { close: string; previous: string; next: string };
 
@@ -14,7 +36,9 @@ export type LightboxLabels = { close: string; previous: string; next: string };
 export type LightboxOrigin = { x: number; y: number; width: number; height: number };
 
 type LightboxProps = {
-  photos: LightboxPhoto[];
+  photos: LightboxItem[];
+  /** Needed when `photos` has videos */
+  player?: LightboxPlayer;
   /** The photo shown */
   index: number;
   labels: LightboxLabels;
@@ -32,14 +56,24 @@ const SWIPE_DISTANCE = 50;
  * the viewer, the picture grows out of its thumbnail (where the browser allows), the caption and a
  * "3 / 25" counter sit below, and the next photo is fetched ahead of time.
  */
-export function Lightbox({ photos, index, labels, origin, onIndexChange, onClose }: LightboxProps) {
+export function Lightbox({
+  photos,
+  player,
+  index,
+  labels,
+  origin,
+  onIndexChange,
+  onClose,
+}: LightboxProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const figureRef = useRef<HTMLElement>(null);
   const swipeStart = useRef<number | null>(null);
   const originRef = useRef<LightboxOrigin | null | undefined>(origin);
   const count = photos.length;
   const current = photos[index];
-  const next = count > 1 ? photos[(index + 1) % count] : undefined;
+  const upcoming = count > 1 ? photos[(index + 1) % count] : undefined;
+  // Only a photo is fetched ahead of time
+  const next = upcoming && !isVideo(upcoming) ? upcoming : undefined;
 
   const step = useCallback(
     (delta: number) => onIndexChange((index + delta + count) % count),
@@ -138,14 +172,34 @@ export function Lightbox({ photos, index, labels, origin, onIndexChange, onClose
         }}
       >
         <div className={styles.picture}>
-          <MediaImage
-            image={current}
-            alt={current.alt}
-            fill
-            sizes="100vw"
-            priority
-            className={styles.full}
-          />
+          {isVideo(current) && player ? (
+            <div
+              className={styles.videoBox}
+              data-ratio={current.portrait ? "portrait" : "landscape"}
+            >
+              <VideoPlayer
+                key={current.youtubeId}
+                youtubeId={current.youtubeId}
+                title={current.title}
+                portrait={current.portrait}
+                duration={current.duration}
+                cover={current.cover}
+                fallback={player.fallback}
+                priority
+                sizes="(min-width: 64rem) 70vw, 100vw"
+                labels={player.labels}
+              />
+            </div>
+          ) : !isVideo(current) ? (
+            <MediaImage
+              image={current}
+              alt={current.alt}
+              fill
+              sizes="100vw"
+              priority
+              className={styles.full}
+            />
+          ) : null}
         </div>
         <figcaption className={styles.caption}>
           {current.caption ? <span>{current.caption}</span> : null}
