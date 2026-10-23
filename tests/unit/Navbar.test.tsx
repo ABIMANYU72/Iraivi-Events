@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { Navbar, type NavbarProps } from "@/components/layout/Navbar";
-import { backLinks, getNavbarItems } from "@/config/navigation";
+import { getNavbarItems } from "@/config/navigation";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/" }));
 
@@ -14,7 +14,6 @@ function props(zone: "main" | "milestone" | "weddings", enableBlog = true): Navb
     callLabel: "Call us",
     callHref: "tel:+919962840408",
     whatsappHref: "https://wa.me/919962840408",
-    backLink: zone === "main" ? undefined : backLinks[zone],
   };
 }
 
@@ -69,15 +68,21 @@ describe("Navbar", () => {
     expect(screen.queryByRole("link", { name: "Send an Enquiry" })).not.toBeInTheDocument();
   });
 
-  it("Zone 1 has no golden Back button", () => {
-    renderNavbar("main");
-    expect(screen.queryByRole("link", { name: /Back to Iraivi Events/ })).not.toBeInTheDocument();
+  it("has no golden Back button in any zone: the zone switcher replaces it", () => {
+    for (const zone of ["main", "milestone", "weddings"] as const) {
+      const { unmount } = renderNavbar(zone);
+      expect(screen.queryByRole("link", { name: /Back to Iraivi Events/ })).not.toBeInTheDocument();
+      expect(
+        screen.getByRole("button", { name: "Switch between Iraivi Events services" }),
+      ).toBeInTheDocument();
+      unmount();
+    }
   });
 
   it.each([
     ["milestone", "/60th-wedding-thirukkadaiyur"],
     ["weddings", "/weddings"],
-  ] as const)("%s uses zone-aware links and adds the golden Back button first", (zone, base) => {
+  ] as const)("%s uses zone-aware links", (zone, base) => {
     renderNavbar(zone);
     const nav = screen.getByRole("navigation", { name: "Main navigation" });
     expect(
@@ -94,10 +99,6 @@ describe("Navbar", () => {
       `${base}/blog`,
       `${base}/faqs`,
     ]);
-    const back = screen.getByRole("link", { name: "Back to Iraivi Events" });
-    const call = screen.getByRole("link", { name: "Call us" });
-    expect(back).toHaveAttribute("href", "/");
-    expect(back.compareDocumentPosition(call) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.queryByRole("link", { name: "Send an Enquiry" })).not.toBeInTheDocument();
   });
 });

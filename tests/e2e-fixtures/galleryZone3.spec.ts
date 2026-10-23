@@ -97,7 +97,7 @@ test.describe("navbar", () => {
             right: b.right,
           })),
       );
-      expect(buttons.length).toBeGreaterThanOrEqual(2);
+      expect(buttons.length).toBeGreaterThanOrEqual(1);
       for (const button of buttons) {
         expect(button.height).toBeLessThan(60);
         expect(Math.abs(button.top - buttons[0]!.top)).toBeLessThan(20);

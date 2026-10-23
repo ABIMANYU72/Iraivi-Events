@@ -112,7 +112,7 @@ test.describe("navbar", () => {
 });
 
 test.describe("mobile menu sheet", () => {
-  test("opens from the right with the other zones as cards and Call us", async ({
+  test("opens from the right with the Switch site cards and Call us", async ({
     page,
     isMobile,
   }) => {
@@ -121,11 +121,12 @@ test.describe("mobile menu sheet", () => {
     await page.getByRole("button", { name: "Open menu" }).click();
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
-    await expect(dialog.getByText("Our services")).toBeVisible();
-    await expect(
-      dialog.getByRole("link", { name: "Milestone Weddings (60th, 70th, 80th)" }),
-    ).toHaveAttribute("href", "/60th-wedding-thirukkadaiyur");
-    await expect(dialog.getByRole("link", { name: "Weddings", exact: true })).toHaveAttribute(
+    await expect(dialog.getByText("Switch site")).toBeVisible();
+    await expect(dialog.getByRole("link", { name: /^Milestone Weddings/ })).toHaveAttribute(
+      "href",
+      "/60th-wedding-thirukkadaiyur",
+    );
+    await expect(dialog.getByRole("link", { name: /^Weddings/ })).toHaveAttribute(
       "href",
       "/weddings",
     );
@@ -138,16 +139,14 @@ test.describe("mobile menu sheet", () => {
     await expect(dialog).toBeHidden();
   });
 
-  test("a zone page lists the other zone and the way back", async ({ page, isMobile }) => {
+  test("a zone page marks its own site and links the others", async ({ page, isMobile }) => {
     test.skip(!isMobile, "mobile only");
     await page.goto("/weddings");
     await page.getByRole("button", { name: "Open menu" }).click();
     const dialog = page.getByRole("dialog");
-    await expect(dialog.getByText("Other services")).toBeVisible();
-    await expect(dialog.getByRole("link", { name: "Back to Iraivi Events" })).toHaveAttribute(
-      "href",
-      "/",
-    );
+    await expect(dialog.getByText("You are here")).toBeVisible();
+    await expect(dialog.locator("a[aria-current='true']")).toHaveAttribute("href", "/weddings");
+    await expect(dialog.getByRole("link", { name: /^Iraivi Events/ })).toHaveAttribute("href", "/");
   });
 });
 

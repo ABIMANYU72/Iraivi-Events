@@ -191,20 +191,11 @@ test.describe("navbar", () => {
       // "Send an Enquiry" moved from the navbar to the hero
       await expect(header.getByRole("link", { name: "Send an Enquiry" })).toHaveCount(0);
 
-      const back = header.getByRole("link", { name: "Back to Iraivi Events" });
-      if (zone.hasBack) {
-        await expect(back).toHaveAttribute("href", "/");
-        const [backBox, callBox] = await Promise.all([back.boundingBox(), call.boundingBox()]);
-        expect(backBox!.x).toBeLessThan(callBox!.x);
-        // Golden: the gradient is built from the gold tokens
-        const image = await back.evaluate((el) => getComputedStyle(el).backgroundImage);
-        expect(image).toContain("linear-gradient");
-        expect(image).toContain("rgb(232, 198, 106)");
-        expect(image).toContain("rgb(201, 150, 43)");
-        expect(image).toContain("rgb(168, 118, 26)");
-      } else {
-        await expect(back).toHaveCount(0);
-      }
+      // The golden Back button is gone from every zone: the zone switcher beside the logo replaces it
+      await expect(header.getByRole("link", { name: "Back to Iraivi Events" })).toHaveCount(0);
+      await expect(
+        header.getByRole("button", { name: "Switch between Iraivi Events services" }),
+      ).toBeVisible();
     });
 
     test(`${zone.name}: the hero's Send an Enquiry opens the Contact form`, async ({ page }) => {
@@ -226,7 +217,7 @@ test.describe("navbar", () => {
         await page.setViewportSize({ width, height: 800 });
         await page.goto(zone.home);
         const header = page.getByRole("banner");
-        const compact = zone.hasBack ? width < 1200 : width < 1100;
+        const compact = width < 1100;
         if (compact) {
           await expect(header.getByRole("button", { name: "Open menu" })).toBeVisible();
           await expect(header.getByRole("navigation", { name: "Main navigation" })).toBeHidden();
@@ -254,7 +245,7 @@ test.describe("navbar", () => {
       }
     });
 
-    test(`${zone.name}: mobile menu lists the links, Call us${zone.hasBack ? " and the golden Back button" : ""}`, async ({
+    test(`${zone.name}: mobile menu lists the links, Switch site and Call us`, async ({
       page,
       isMobile,
     }) => {
@@ -275,18 +266,12 @@ test.describe("navbar", () => {
       ]);
       const names = await dialog.getByRole("link").allTextContents();
       const tail = names.map((n) => n.trim());
-      if (zone.hasBack) expect(tail[0]).toBe("Iraivi Events");
       expect(tail).not.toContain("Send an Enquiry");
-      expect(tail.indexOf("Call us")).toBeGreaterThan(7);
-      if (zone.hasBack) {
-        expect(tail[tail.length - 1]).toContain("Back to Iraivi Events");
-        const back = dialog.getByRole("link", { name: "Back to Iraivi Events" });
-        await expect(back).toHaveAttribute("href", "/");
-        const [backBox, dialogBox] = await Promise.all([back.boundingBox(), dialog.boundingBox()]);
-        expect(backBox!.width).toBeGreaterThan(dialogBox!.width - 70);
-      } else {
-        expect(tail).not.toContain("Back to Iraivi Events");
-      }
+      expect(tail.some((name) => name.includes("Back to Iraivi Events"))).toBe(false);
+      // The links, then the three sites of "Switch site", then Call us last
+      expect(tail[tail.length - 1]).toBe("Call us");
+      await expect(dialog.getByText("Switch site")).toBeVisible();
+      await expect(dialog.locator("a[aria-current='true']")).toHaveCount(1);
     });
   }
 });

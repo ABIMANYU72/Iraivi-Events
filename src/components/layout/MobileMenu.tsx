@@ -1,14 +1,17 @@
 "use client";
 
-import { ArrowRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { Button } from "@/components/ui/Button";
-import { GoldButton } from "@/components/ui/GoldButton";
 import { ZoneLogoMark, type ZoneLogo } from "@/components/ui/ZoneLogoMark";
 import { site } from "@/config/site";
 import type { NavItem } from "@/config/navigation";
+import { zoneSwitcherCopy, zones } from "@/config/zones";
+import { zoneFromPathname } from "@/lib/zoneFromPath";
+import { announceOverlay, closeOnOtherOverlay } from "./overlayBus";
+import { ZoneRow } from "./ZoneRow";
 import styles from "./MobileMenu.module.css";
 
 export type MobileMenuProps = {
@@ -18,11 +21,6 @@ export type MobileMenuProps = {
   navLabel: string;
   callLabel: string;
   callHref: string;
-  /** Shown as a full-width golden button at the bottom of the sheet */
-  backLink?: NavItem;
-  /** Heading and links of the other zones, shown as cards at the bottom of the sheet */
-  zoneHeading?: string;
-  zoneLinks?: NavItem[];
   /** When set, the sheet opens with this logo and the wordmark, linking to the zone home */
   zoneLogo?: ZoneLogo;
 };
@@ -30,23 +28,12 @@ export type MobileMenuProps = {
 const FOCUSABLE = "a[href], button:not([disabled]), [tabindex]:not([tabindex='-1'])";
 
 /**
- * Full-height sheet from the right: large serif links that stagger in, the other zones as cards,
- * and the Call button (and, in Zones 2 and 3, the golden Back button). A dimmed backdrop fades in behind it. Focus is trapped in
+ * Full-height sheet from the right: large serif links that stagger in, a "Switch site" section
+ * with the three sites as full-width cards, and the Call button. A dimmed backdrop fades in behind it. Focus is trapped in
  * the sheet, Escape closes it, and the page behind does not scroll.
  */
 export function MobileMenu(props: MobileMenuProps) {
-  const {
-    items,
-    openLabel,
-    closeLabel,
-    navLabel,
-    callLabel,
-    callHref,
-    backLink,
-    zoneHeading,
-    zoneLinks = [],
-    zoneLogo,
-  } = props;
+  const { items, openLabel, closeLabel, navLabel, callLabel, callHref, zoneLogo } = props;
   // The menu counts as open only on the page it was opened on, so navigating closes it.
   const [openPath, setOpenPath] = useState<string | null>(null);
   const [topInset, setTopInset] = useState(72);
@@ -55,7 +42,11 @@ export function MobileMenu(props: MobileMenuProps) {
   const toggleRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
   const open = openPath === pathname;
+  const currentZone = zoneFromPathname(pathname);
   const setOpen = useCallback((value: boolean) => setOpenPath(value ? pathname : null), [pathname]);
+
+  // Another overlay (the zone switcher) opened: close
+  useEffect(() => closeOnOtherOverlay("mobile-menu", () => setOpenPath(null)), []);
 
   const close = useCallback(() => {
     setOpen(false);
@@ -70,6 +61,7 @@ export function MobileMenu(props: MobileMenuProps) {
     // Start the sheet's content below the header, wherever the announcement bar has left it
     const header = toggleRef.current?.closest("header");
     if (header) setTopInset(Math.max(0, Math.round(header.getBoundingClientRect().bottom)));
+    announceOverlay("mobile-menu");
     setOpen(true);
   }
 
@@ -165,39 +157,29 @@ export function MobileMenu(props: MobileMenuProps) {
                 ))}
               </ul>
             </nav>
-            {zoneLinks.length > 0 ? (
-              <section className={styles.zones} aria-label={zoneHeading}>
-                {zoneHeading ? <p className={styles.zonesHeading}>{zoneHeading}</p> : null}
-                <ul className={styles.zoneList}>
-                  {zoneLinks.map((zone) => (
-                    <li key={zone.href}>
-                      <Link
-                        className={`card-surface ${styles.zoneCard}`}
-                        href={zone.href}
-                        onClick={() => setOpen(false)}
-                      >
-                        <span>{zone.label}</span>
-                        <ArrowRight aria-hidden="true" size={18} />
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ) : null}
+            <section className={styles.zones} aria-labelledby={`${panelId}-switch`}>
+              <p id={`${panelId}-switch`} className={styles.zonesHeading}>
+                {zoneSwitcherCopy.mobileHeading}
+              </p>
+              <ul className={styles.zoneList}>
+                {zones.map((zone, index) => (
+                  <li key={zone.id}>
+                    <ZoneRow
+                      zone={zone}
+                      current={zone.id === currentZone}
+                      variant="card"
+                      index={index}
+                      onNavigate={() => setOpen(false)}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </section>
             <div className={styles.actions}>
               <Button href={callHref} variant="primary" fullWidth data-cta="call">
                 {callLabel}
               </Button>
             </div>
-            {backLink ? (
-              <GoldButton
-                label={backLink.label}
-                href={backLink.href}
-                fullWidth
-                delay={1000}
-                onClick={() => setOpen(false)}
-              />
-            ) : null}
           </div>
         </>
       ) : null}

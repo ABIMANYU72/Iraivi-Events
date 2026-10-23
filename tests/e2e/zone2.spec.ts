@@ -12,7 +12,10 @@ test.describe("zone 2 shell", () => {
     );
   });
 
-  test("shows the Zone 2 header with the back link, and data-zone", async ({ page, isMobile }) => {
+  test("shows the Zone 2 header with the zone switcher, and data-zone", async ({
+    page,
+    isMobile,
+  }) => {
     await page.goto(base);
     await expect(page.locator("[data-zone='milestone']")).toHaveCount(1);
     if (!isMobile) {
@@ -21,11 +24,12 @@ test.describe("zone 2 shell", () => {
         "href",
         `${base}/services`,
       );
-      await expect(banner.getByRole("link", { name: "Back to Iraivi Events" })).toHaveAttribute(
-        "href",
-        "/",
-      );
-      await banner.getByRole("link", { name: "Back to Iraivi Events" }).click();
+      await expect(banner.getByRole("link", { name: "Back to Iraivi Events" })).toHaveCount(0);
+      await banner.getByRole("button", { name: "Switch between Iraivi Events services" }).click();
+      await banner
+        .getByRole("link", { name: /^Iraivi Events/ })
+        .last()
+        .click();
       await expect(page).toHaveURL(/\/$/);
       await expect(page.locator("[data-zone='main']")).toHaveCount(1);
     }

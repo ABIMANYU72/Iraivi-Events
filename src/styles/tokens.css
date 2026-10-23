@@ -16,6 +16,8 @@
   --color-gold-light: #e8c66a;
   --color-gold: #c9962b;
   --color-gold-deep: #a8761a;
+  /* Zone 3 rose gold, available everywhere (the zone switcher shows it in every zone) */
+  --color-rose-gold: #b76e79;
   /* The red of the video play button. The one colour that is not part of the palette. */
   --color-video-play: #d3201a;
   /* The automatic glow sweep on buttons (.btn-shine in motion.css): the streak and the ring */

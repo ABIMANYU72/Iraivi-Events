@@ -53,10 +53,10 @@ test.describe("zone 3 shell and theme", () => {
         "href",
         "/weddings/services",
       );
-      await expect(banner.getByRole("link", { name: "Back to Iraivi Events" })).toHaveAttribute(
-        "href",
-        "/",
-      );
+      await expect(banner.getByRole("link", { name: "Back to Iraivi Events" })).toHaveCount(0);
+      await expect(
+        banner.getByRole("button", { name: "Switch between Iraivi Events services" }),
+      ).toBeVisible();
     }
     const footer = page.getByRole("contentinfo");
     // The brand column is the logo before the wordmark, with no tagline or paragraph under it

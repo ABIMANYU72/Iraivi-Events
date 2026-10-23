@@ -1,0 +1,179 @@
+/* Desktop only: below the navbar's breakpoint the mobile menu has its own "Switch site" section */
+.root {
+  position: relative;
+  display: none;
+  flex: none;
+}
+@media (min-width: 68.75rem) {
+  .root {
+    display: block;
+  }
+}
+
+/* 44px tap area around a 32px chip */
+.button {
+  display: grid;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  place-items: center;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.button:focus-visible {
+  outline: none;
+}
+.button:focus-visible .chip {
+  outline: 2px solid var(--focus-color, var(--color-primary));
+  outline-offset: 3px;
+}
+
+/* A small golden glossy chip: three-stop gold, a gloss over the top half, a 1px inner highlight */
+.chip {
+  position: relative;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-on-primary) 65%, transparent),
+      transparent 50%
+    ),
+    linear-gradient(
+      180deg,
+      var(--color-gold-light) 0%,
+      var(--color-gold) 60%,
+      var(--color-gold-deep) 100%
+    );
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--color-gold-light) 70%, var(--color-on-primary)),
+    0 3px 10px color-mix(in srgb, var(--color-gold) 45%, transparent);
+  color: var(--color-primary-dark);
+  transition: box-shadow var(--dur-base) var(--ease-out);
+}
+@media (hover: hover) {
+  .button:hover .chip {
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--color-gold-light) 70%, var(--color-on-primary)),
+      0 5px 14px color-mix(in srgb, var(--color-gold) 60%, transparent);
+  }
+}
+.chevron {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.button[aria-expanded="true"] .chevron {
+  transform: rotate(180deg);
+}
+
+/* The one soft gold ring pulse, once per browser session (set by the component) */
+.chip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--color-gold);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+@keyframes chip-pulse {
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chip[data-pulse="true"]::after {
+    animation: chip-pulse 1.4s var(--ease-out) 1 both;
+  }
+}
+
+/* The panel: an ivory card under the chevron, with a gold notch pointing at it */
+.panel {
+  --panel-width: min(21.25rem, calc(100vw - 2rem));
+  position: absolute;
+  top: calc(100% + 0.75rem);
+  left: 50%;
+  z-index: 60;
+  width: var(--panel-width);
+  margin-left: calc(var(--panel-width) / -2);
+  padding: var(--space-2);
+  background: var(--color-background);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lift);
+  transform-origin: top center;
+}
+.panel[hidden] {
+  display: none;
+}
+.panel::before {
+  content: "";
+  position: absolute;
+  top: -0.4375rem;
+  left: 50%;
+  width: 0.8125rem;
+  height: 0.8125rem;
+  margin-left: -0.40625rem;
+  background: var(--color-background);
+  border-top: 1px solid var(--color-accent);
+  border-left: 1px solid var(--color-accent);
+  transform: rotate(45deg);
+}
+.heading {
+  margin: 0;
+  padding: var(--space-2) var(--space-4) var(--space-1);
+  color: var(--color-accent-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.list {
+  display: grid;
+  gap: 0.125rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* A thin gold divider between the first row and the other two */
+.list li:first-child {
+  margin-bottom: 0.25rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-accent) 55%, transparent);
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .panel[data-open="true"] {
+    animation: panel-in 180ms var(--ease-out) both;
+  }
+  .panel[data-open="true"] li {
+    animation: row-in 180ms var(--ease-out) both;
+    animation-delay: calc(60ms + var(--i, 0) * 40ms);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chip,
+  .chevron {
+    transition: none;
+  }
+}

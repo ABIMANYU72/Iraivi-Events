@@ -26,29 +26,35 @@ This file is the single source of truth for **all page and section copy**. It ex
 
 Navbar and mobile menu, in this order in every zone: `Home` · `About` · `Services` · `Projects` · `Gallery` · `Testimonials` · `Blog` · `FAQs`, then one button on the right: `Call us` (tel: link, the current look). `Send an Enquiry` is no longer in the navbar; it is the one button of each home page hero (see the hero sections). `Projects` is only the label of the existing `/ourworks` route. `Gallery` is the zone's `/gallery` page and is hidden when `ENABLE_GALLERY` is false; `Testimonials` is the zone's `/testimonials` page and is hidden when `ENABLE_TESTIMONIALS` is false. `Blog` is hidden when `ENABLE_BLOG` is false. There is no `Contact` link and no WhatsApp button in the navbar (the floating WhatsApp button and the mobile call bar stay).
 
-Zones 2 and 3 add a golden, glossy button `Back to Iraivi Events` (links to `/`) at the start of the right-hand group, before `Call us`. In the mobile menu the order is the links, then `Call us` (primary), and in Zones 2 and 3 a full-width golden `Back to Iraivi Events` at the bottom. The bar turns into the hamburger below 1100px (Zone 1) or 1200px (Zones 2 and 3).
+The navbar is the same in every zone: the logo and wordmark (one link to the zone's home) with the zone switcher beside them (a small golden chevron button, see 1.2), then the links, then `Call us`. The golden `Back to Iraivi Events` button is gone from the navbar and the mobile menu (the footer link stays in Zones 2 and 3). In the mobile menu the order is the links, a `Switch site` section with the three sites as cards, then `Call us` (primary). The bar turns into the hamburger below 1100px in every zone.
 
 The footer Quick links keep `Contact` and use the same labels, with `Projects` instead of `Our Works`.
 
 ### 1.2 Buttons and microcopy
 
-| Key                  | Text                                        |
-| -------------------- | ------------------------------------------- |
-| call                 | `Call us` (header), `Call Now` (hero)       |
-| whatsapp             | `WhatsApp us`                               |
-| enquire              | `Send an Enquiry` (home hero)               |
-| learnMore            | `Learn more`                                |
-| viewAll              | `View all`                                  |
-| skip                 | `Skip to main content`                      |
-| openMenu / closeMenu | `Open menu` / `Close menu`                  |
-| loadMap              | `Load map`                                  |
-| mapNote              | `The map loads from Google when you click.` |
-| formSending          | `Sending...`                                |
-| readTime             | `{n} min read`                              |
-| backToTop            | `Back to top`                               |
-| breadcrumbHome       | `Home`                                      |
-| sampleBadge          | `Sample`                                    |
-| scrollHint           | `Scroll`                                    |
+| Key                  | Text                                                                 |
+| -------------------- | -------------------------------------------------------------------- |
+| call                 | `Call us` (header), `Call Now` (hero)                                |
+| whatsapp             | `WhatsApp us`                                                        |
+| enquire              | `Send an Enquiry` (home hero)                                        |
+| learnMore            | `Learn more`                                                         |
+| viewAll              | `View all`                                                           |
+| skip                 | `Skip to main content`                                               |
+| openMenu / closeMenu | `Open menu` / `Close menu`                                           |
+| loadMap              | `Load map`                                                           |
+| mapNote              | `The map loads from Google when you click.`                          |
+| formSending          | `Sending...`                                                         |
+| readTime             | `{n} min read`                                                       |
+| backToTop            | `Back to top`                                                        |
+| breadcrumbHome       | `Home`                                                               |
+| sampleBadge          | `Sample`                                                             |
+| scrollHint           | `Scroll`                                                             |
+| switchTo             | `Switch to` (heading of the zone switcher panel, shown in capitals)  |
+| youAreHere           | `You are here` (badge on the current site)                           |
+| switchSite           | `Switch site` (heading in the mobile menu)                           |
+| switchLabel          | `Switch between Iraivi Events services` (name of the chevron button) |
+
+**Zone switcher** (`src/config/zones.ts`), three rows in this order: `Iraivi Events`, tagline `All our services`, to `/`; `Milestone Weddings`, tagline `60th, 70th and 80th ceremonies at Thirukkadaiyur`, to `/60th-wedding-thirukkadaiyur`; `Weddings`, tagline `Engagements, weddings and receptions`, to `/weddings`.
 
 ### 1.3 Announcement bar (top of every zone, can be switched off)
 

@@ -5,6 +5,14 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed (zone switcher)
+
+- The golden "Back to Iraivi Events" button is removed from the navbar and the mobile menu (the footer link stays in Zones
+  2 and 3). The navbar is now identical in every zone, with one hamburger breakpoint, 1100px.
+- A `ZoneSwitcher` sits beside the logo: a golden chevron button that opens a disclosure panel with the three sites
+  (Iraivi Events, Milestone Weddings, Weddings), "You are here" on the current one. The sites are in `src/config/zones.ts`.
+  The mobile menu gets a "Switch site" section with the same three rows as cards, above "Call us".
+
 ### Changed (navbar, home hero and button effects)
 
 - **Navbar:** "Send an Enquiry" is gone from the desktop navbar and the mobile menu in all three zones (Zone 1 keeps

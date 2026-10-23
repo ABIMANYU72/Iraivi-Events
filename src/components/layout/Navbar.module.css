@@ -45,7 +45,7 @@
   justify-content: space-between;
   gap: var(--space-4);
   height: 100%;
-  /* A little wider than the page so the zone back link fits on large screens */
+  /* A little wider than the page so the logo, the switcher and eight links fit */
   max-width: calc(var(--container) + 8rem);
   margin-inline: auto;
   padding-inline: var(--space-4);
@@ -63,37 +63,29 @@
 .cta {
   display: none;
 }
+/* The logo and the zone switcher beside it: one block, so the links never move */
+.brand {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1);
+}
 /*
- * The bar turns into the hamburger below 1100px (Zone 1) or 1200px (Zones 2 and 3, which have the
- * extra Back button), so nothing ever wraps or overflows.
+ * One breakpoint for every zone: below 1100px the bar turns into the hamburger, so nothing ever
+ * wraps or overflows. (The zone switcher hides itself at the same width; see ZoneSwitcher.module.css.)
  */
 @media (min-width: 68.75rem) {
-  .header[data-wide="false"] .desktopNav {
+  .desktopNav {
     display: block;
     margin-inline: auto;
   }
-  .header[data-wide="false"] .cta {
+  .cta {
     display: flex;
     align-items: center;
     gap: var(--space-2);
     white-space: nowrap;
   }
-  .header[data-wide="false"] .bar > [data-menu] {
-    display: none;
-  }
-}
-@media (min-width: 75rem) {
-  .header[data-wide="true"] .desktopNav {
-    display: block;
-    margin-inline: auto;
-  }
-  .header[data-wide="true"] .cta {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    white-space: nowrap;
-  }
-  .header[data-wide="true"] .bar > [data-menu] {
+  .bar > [data-menu] {
     display: none;
   }
 }

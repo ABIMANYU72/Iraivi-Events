@@ -32,8 +32,6 @@ export default function MainLayout({ children }: { children: ReactNode }) {
           callLabel: t(layoutContent.callButton),
           callHref: telHref,
           whatsappHref: waHref,
-          zoneHeading: t(cross.footerHeading),
-          zoneLinks: cross.links.map((link) => ({ label: t(link.label), href: link.href })),
           coinLogo: true,
         }}
         cta={

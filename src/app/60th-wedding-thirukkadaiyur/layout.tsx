@@ -6,13 +6,7 @@ import { SiteShell } from "@/components/layout/SiteShell";
 import { telHref, whatsappHref } from "@/config/contact";
 import { getCrossZone } from "@/config/crossZone";
 import { milestone } from "@/config/milestone";
-import {
-  backLinks,
-  enquiryHref,
-  contactHref,
-  getNavbarItems,
-  getFooterLinks,
-} from "@/config/navigation";
+import { enquiryHref, contactHref, getNavbarItems, getFooterLinks } from "@/config/navigation";
 import { layoutContent } from "@/content/main/layout";
 import { milestoneLayout } from "@/content/milestone/layout";
 import { sharedCta } from "@/content/milestone/shared-cta";
@@ -27,7 +21,6 @@ export default function MilestoneLayout({ children }: { children: ReactNode }) {
   const footer = milestoneLayout.footer;
   const waHref = whatsappHref(milestone.whatsappMessage);
   const cross = getCrossZone("milestone");
-  const backLink = backLinks.milestone;
 
   const zoneLogo = {
     src: "/images/logos/Milestone_Wedding_Logo.webp",
@@ -51,9 +44,6 @@ export default function MilestoneLayout({ children }: { children: ReactNode }) {
           callLabel: t(layoutContent.callButton),
           callHref: telHref,
           whatsappHref: waHref,
-          zoneHeading: t(cross.footerHeading),
-          zoneLinks: cross.links.map((link) => ({ label: t(link.label), href: link.href })),
-          backLink,
           zoneLogo,
         }}
         cta={

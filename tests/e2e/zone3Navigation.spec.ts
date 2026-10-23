@@ -32,16 +32,27 @@ test.describe("zone 3 navigation", () => {
     });
   }
 
-  test('"Back to Iraivi Events" returns to Zone 1 from the header and the footer', async ({
+  test("the zone switcher and the footer's Back to Iraivi Events return to Zone 1", async ({
     page,
     isMobile,
   }) => {
     await page.goto(`${base}/faqs`);
     if (isMobile) {
       await page.getByRole("button", { name: "Open menu" }).click();
-      await page.getByRole("dialog").getByRole("link", { name: "Back to Iraivi Events" }).click();
+      await page
+        .getByRole("dialog")
+        .getByRole("link", { name: /^Iraivi Events/ })
+        .click();
     } else {
-      await page.getByRole("banner").getByRole("link", { name: "Back to Iraivi Events" }).click();
+      await page
+        .getByRole("banner")
+        .getByRole("button", { name: "Switch between Iraivi Events services" })
+        .click();
+      await page
+        .getByRole("banner")
+        .getByRole("link", { name: /^Iraivi Events/ })
+        .last()
+        .click();
     }
     await expect(page).toHaveURL(/\/$/);
     await expect(page.locator("[data-zone='main']")).toHaveCount(1);

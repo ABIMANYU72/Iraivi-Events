@@ -60,25 +60,31 @@ describe("MobileMenu", () => {
     expect(screen.getByRole("link", { name: "Call us" })).toHaveFocus();
   });
 
-  it("lists the links, then Call us, with no Send an Enquiry and no WhatsApp button", async () => {
+  it("lists the links, Switch site, then Call us, with no Send an Enquiry and no WhatsApp button", async () => {
     const user = userEvent.setup();
     render(<MobileMenu {...props} />);
     await user.click(screen.getByRole("button", { name: "Open menu" }));
     const names = within(screen.getByRole("dialog"))
       .getAllByRole("link")
       .map((link) => link.textContent);
-    expect(names).toEqual(["Home", "Services", "Call us"]);
+    // The links, then the three sites of "Switch site", then Call us
+    expect(names).toEqual([
+      "Home",
+      "Services",
+      "Iraivi EventsYou are hereAll our services",
+      "Milestone Weddings60th, 70th and 80th ceremonies at Thirukkadaiyur",
+      "WeddingsEngagements, weddings and receptions",
+      "Call us",
+    ]);
     expect(screen.queryByRole("link", { name: "Send an Enquiry" })).not.toBeInTheDocument();
   });
 
-  it("ends with a full-width golden Back button when the zone has one", async () => {
+  it("has no golden Back button: the Switch site section replaces it", async () => {
     const user = userEvent.setup();
-    render(<MobileMenu {...props} backLink={{ label: "Back to Iraivi Events", href: "/" }} />);
+    render(<MobileMenu {...props} />);
     await user.click(screen.getByRole("button", { name: "Open menu" }));
-    const links = within(screen.getByRole("dialog")).getAllByRole("link");
-    const last = links[links.length - 1];
-    expect(last).toHaveTextContent("Back to Iraivi Events");
-    expect(last).toHaveAttribute("href", "/");
-    expect(last).toHaveAttribute("data-cta", "back-to-site");
+    const dialog = within(screen.getByRole("dialog"));
+    expect(dialog.queryByRole("link", { name: /Back to Iraivi Events/ })).not.toBeInTheDocument();
+    expect(dialog.getByText("Switch site")).toBeInTheDocument();
   });
 });

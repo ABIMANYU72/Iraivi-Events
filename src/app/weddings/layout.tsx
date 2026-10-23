@@ -5,13 +5,7 @@ import { LotusLine } from "@/components/graphics/LotusLine";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { telHref, whatsappHref } from "@/config/contact";
 import { getCrossZone } from "@/config/crossZone";
-import {
-  backLinks,
-  enquiryHref,
-  contactHref,
-  getNavbarItems,
-  getFooterLinks,
-} from "@/config/navigation";
+import { enquiryHref, contactHref, getNavbarItems, getFooterLinks } from "@/config/navigation";
 import { weddings } from "@/config/weddings";
 import { layoutContent } from "@/content/main/layout";
 import { weddingsLayout } from "@/content/weddings/layout";
@@ -28,7 +22,6 @@ export default function WeddingsLayout({ children }: { children: ReactNode }) {
   const footer = weddingsLayout.footer;
   const waHref = whatsappHref(weddings.whatsappMessage);
   const cross = getCrossZone("weddings");
-  const backLink = backLinks.weddings;
 
   const zoneLogo = {
     src: "/images/logos/Wedding_Logo.webp",
@@ -52,9 +45,6 @@ export default function WeddingsLayout({ children }: { children: ReactNode }) {
           callLabel: t(layoutContent.callButton),
           callHref: telHref,
           whatsappHref: waHref,
-          zoneHeading: t(cross.footerHeading),
-          zoneLinks: cross.links.map((link) => ({ label: t(link.label), href: link.href })),
-          backLink,
           zoneLogo,
         }}
         cta={

@@ -86,20 +86,6 @@
   padding: 0;
   list-style: none;
 }
-.zoneCard.zoneCard::before {
-  display: none;
-}
-.zoneCard {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  min-height: var(--tap);
-  padding: var(--space-3) var(--space-4);
-  color: var(--color-primary);
-  font-weight: 600;
-  text-decoration: none;
-}
 .actions {
   display: grid;
   gap: var(--space-3);

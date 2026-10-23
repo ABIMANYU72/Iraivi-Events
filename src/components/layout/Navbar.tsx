@@ -1,11 +1,11 @@
 import { Button } from "@/components/ui/Button";
-import { GoldButton } from "@/components/ui/GoldButton";
 import { Logo } from "@/components/ui/Logo";
 import type { ZoneLogo } from "@/components/ui/ZoneLogoMark";
 import type { NavItem } from "@/config/navigation";
 import { HeaderShell } from "./HeaderShell";
 import { MobileMenu } from "./MobileMenu";
 import { NavLinks } from "./NavLinks";
+import { ZoneSwitcher } from "./ZoneSwitcher";
 import styles from "./Navbar.module.css";
 
 export type NavbarProps = {
@@ -17,27 +17,27 @@ export type NavbarProps = {
   callHref: string;
   /** Not shown in the navbar; the mobile sticky bar reads it */
   whatsappHref: string;
-  /** "Back to Iraivi Events": a golden button before "Call us" (Zones 2 and 3) */
-  backLink?: NavItem;
-  /** Zone cards at the bottom of the mobile menu, with their heading */
-  zoneHeading?: string;
-  zoneLinks?: NavItem[];
   /** Use the spinning two-faced coin as the logo mark (Zone 1 only) */
   coinLogo?: boolean;
   /** The zone's own static round logo, in the bar and the mobile menu header */
   zoneLogo?: ZoneLogo;
 };
 
+/**
+ * The navbar, the same in every zone: the logo and the zone switcher, the links, then "Call us".
+ * Below the breakpoint the links, the switcher (as "Switch site") and the button live in the menu.
+ */
 export function Navbar(props: NavbarProps) {
-  const { items, navLabel, callLabel, callHref, backLink } = props;
+  const { items, navLabel, callLabel, callHref } = props;
   return (
-    <HeaderShell wide={Boolean(backLink)}>
-      <Logo coin={props.coinLogo} zoneLogo={props.zoneLogo} />
+    <HeaderShell>
+      <div className={styles.brand}>
+        <Logo coin={props.coinLogo} zoneLogo={props.zoneLogo} />
+        <ZoneSwitcher />
+      </div>
       <NavLinks items={items} label={navLabel} />
       <div className={styles.cta}>
-        {/* The two sweeps are half a cycle apart, so they never play at the same time */}
-        {backLink ? <GoldButton label={backLink.label} href={backLink.href} delay={0} /> : null}
-        <Button href={callHref} variant="primary" data-cta="call" shineDelay={backLink ? 1000 : 0}>
+        <Button href={callHref} variant="primary" data-cta="call" shineDelay={0}>
           {callLabel}
         </Button>
       </div>
@@ -48,9 +48,6 @@ export function Navbar(props: NavbarProps) {
         navLabel={navLabel}
         callLabel={callLabel}
         callHref={callHref}
-        backLink={backLink}
-        zoneHeading={props.zoneHeading}
-        zoneLinks={props.zoneLinks}
         zoneLogo={props.zoneLogo}
       />
     </HeaderShell>
