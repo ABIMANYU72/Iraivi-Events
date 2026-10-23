@@ -15,9 +15,6 @@ export type NavbarProps = {
   menuCloseLabel: string;
   callLabel: string;
   callHref: string;
-  /** "Send an Enquiry": the zone's Contact page, at the form */
-  enquiryLabel: string;
-  enquiryHref: string;
   /** Not shown in the navbar; the mobile sticky bar reads it */
   whatsappHref: string;
   /** "Back to Iraivi Events": a golden button before "Call us" (Zones 2 and 3) */
@@ -32,18 +29,16 @@ export type NavbarProps = {
 };
 
 export function Navbar(props: NavbarProps) {
-  const { items, navLabel, callLabel, callHref, enquiryLabel, enquiryHref, backLink } = props;
+  const { items, navLabel, callLabel, callHref, backLink } = props;
   return (
     <HeaderShell wide={Boolean(backLink)}>
       <Logo coin={props.coinLogo} zoneLogo={props.zoneLogo} />
       <NavLinks items={items} label={navLabel} />
       <div className={styles.cta}>
-        {backLink ? <GoldButton label={backLink.label} href={backLink.href} /> : null}
-        <Button href={callHref} variant="primary" data-cta="call">
+        {/* The two sweeps are half a cycle apart, so they never play at the same time */}
+        {backLink ? <GoldButton label={backLink.label} href={backLink.href} delay={0} /> : null}
+        <Button href={callHref} variant="primary" data-cta="call" shineDelay={backLink ? 1000 : 0}>
           {callLabel}
-        </Button>
-        <Button href={enquiryHref} variant="secondary" data-cta="send-enquiry">
-          {enquiryLabel}
         </Button>
       </div>
       <MobileMenu
@@ -53,8 +48,6 @@ export function Navbar(props: NavbarProps) {
         navLabel={navLabel}
         callLabel={callLabel}
         callHref={callHref}
-        enquiryLabel={enquiryLabel}
-        enquiryHref={enquiryHref}
         backLink={backLink}
         zoneHeading={props.zoneHeading}
         zoneLinks={props.zoneLinks}

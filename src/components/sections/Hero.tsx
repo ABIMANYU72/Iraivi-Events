@@ -6,6 +6,7 @@ import { LotusLine } from "@/components/graphics/LotusLine";
 import { SceneFamilyBlessing } from "@/components/graphics/SceneFamilyBlessing";
 import { Parallax } from "@/components/motion/Parallax";
 import { SplitHeading } from "@/components/motion/SplitHeading";
+import { Button } from "@/components/ui/Button";
 import { MediaSlot } from "@/components/ui/MediaSlot";
 import { TempleBorder } from "@/components/ui/ornaments/TempleBorder";
 import type { MediaSlot as MediaSlotData } from "@/content/media";
@@ -17,6 +18,8 @@ type HeroProps = {
   subline: string;
   highlights: string[];
   media: MediaSlotData;
+  /** The only button in the hero: "Send an Enquiry", to the Contact page at the form */
+  enquiry?: { label: string; href: string };
 };
 
 const HIGHLIGHT_ICONS = [UserCheck, Flower2, PhoneCall];
@@ -26,7 +29,7 @@ const HIGHLIGHT_ICONS = [UserCheck, Flower2, PhoneCall];
  * (or a real photo, once `media.src` is set). The illustration's three depth layers and the
  * backdrop lotus move at different speeds on desktop with a mouse.
  */
-export function Hero({ eyebrow, title, subline, highlights, media }: HeroProps) {
+export function Hero({ eyebrow, title, subline, highlights, media, enquiry }: HeroProps) {
   return (
     <section className={styles.hero} aria-labelledby="hero-title" data-section="z1.home.hero">
       <GradientMesh tone="maroon" />
@@ -44,6 +47,17 @@ export function Hero({ eyebrow, title, subline, highlights, media }: HeroProps) 
             {title}
           </SplitHeading>
           <p className={styles.subline}>{subline}</p>
+          {enquiry ? (
+            <Button
+              href={enquiry.href}
+              variant="primary"
+              arrow
+              data-cta="send-enquiry"
+              className={styles.cta}
+            >
+              {enquiry.label}
+            </Button>
+          ) : null}
           <ul className={styles.highlights}>
             {highlights.map((text, index) => {
               const Icon = HIGHLIGHT_ICONS[index % HIGHLIGHT_ICONS.length] ?? UserCheck;

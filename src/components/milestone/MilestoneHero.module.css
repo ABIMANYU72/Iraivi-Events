@@ -48,6 +48,18 @@
   margin-bottom: var(--space-4);
   font-size: 1.125rem;
 }
+/* The hero's one button: under the subline, above the diya and the chips; full width on small phones */
+.cta {
+  display: flex;
+  width: fit-content;
+  min-height: 3rem;
+  margin: calc(var(--space-2) - var(--space-4)) 0 var(--space-4);
+}
+@media (max-width: 29.99rem) {
+  .cta {
+    width: 100%;
+  }
+}
 /* The lit diya sits on its own row between the words and the rating badge */
 .diya {
   display: block;
@@ -102,7 +114,9 @@
     width: min(100%, 30rem);
   }
 }
-.photo {
+/* Two classes, so the picture fills the arch whatever order the stylesheets load in (the shared
+   picture sets height: auto with one class) */
+.arch .photo {
   display: block;
   width: 100%;
   height: 100%;
@@ -183,6 +197,10 @@
     background: var(--color-primary-dark);
     border-color: var(--color-accent);
     color: var(--color-on-primary);
+  }
+  /* The maroon button on the dark wash gets a gold edge so it stands out */
+  .cta {
+    border-color: var(--color-accent);
   }
   .reassurance li {
     background: color-mix(in srgb, var(--color-primary-dark) 70%, transparent);

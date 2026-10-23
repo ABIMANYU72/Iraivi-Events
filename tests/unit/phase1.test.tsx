@@ -203,10 +203,10 @@ describe("Button", () => {
     );
     const go = screen.getByRole("link", { name: "Go" });
     expect(go.querySelector("svg")).not.toBeNull();
-    expect(go).toHaveAttribute("data-sweep");
+    expect(go).toHaveClass("btn-shine");
     expect(screen.getByRole("link", { name: "Chat" }).querySelector("svg")).not.toBeNull();
     expect(screen.getByRole("link", { name: "Plain" }).querySelector("svg")).toBeNull();
-    expect(screen.getByRole("link", { name: "Plain" })).not.toHaveAttribute("data-sweep");
+    expect(screen.getByRole("link", { name: "Plain" })).toHaveClass("btn-shine");
   });
 });
 

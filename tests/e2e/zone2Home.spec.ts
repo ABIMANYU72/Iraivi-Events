@@ -28,7 +28,7 @@ test.describe("zone 2 home", () => {
   test("has no hero buttons; shows the rating badge and trust stats", async ({ page }) => {
     await page.goto(base);
     const hero = page.locator('[data-section="z2.home.hero"]');
-    await expect(hero.getByRole("link")).toHaveCount(0);
+    await expect(hero.getByRole("link")).toHaveCount(1); // Send an Enquiry
     await expect(hero.getByRole("button")).toHaveCount(0);
     await expect(page.getByText("Google 4.8 ★")).toBeVisible();
     for (const text of ["15+", "250+", "100%"]) {

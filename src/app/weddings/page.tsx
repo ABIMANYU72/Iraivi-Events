@@ -1,3 +1,4 @@
+import { enquiryHref } from "@/config/navigation";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildWeddingsLocalBusinessJsonLd } from "@/lib/jsonld/milestoneBusiness";
@@ -79,6 +80,7 @@ export default function WeddingsHomePage() {
         subline={t(home.hero.subline)}
         highlights={home.hero.highlights.map((item) => t(item))}
         media={media.weddings.hero}
+        enquiry={{ label: t(home.hero.cta), href: enquiryHref("weddings") }}
       />
       <WeddingStageCards
         heading={t(home.stages.heading)}

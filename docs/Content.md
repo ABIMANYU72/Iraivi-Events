@@ -24,9 +24,9 @@ This file is the single source of truth for **all page and section copy**. It ex
 
 ### 1.1 Navigation labels
 
-Navbar and mobile menu, in this order in every zone: `Home` · `About` · `Services` · `Projects` · `Gallery` · `Blog` · `FAQs`, then two buttons on the right: `Call us` (tel: link, the current look) and `Send an Enquiry` (the zone's `/contactus#enquiry`, gold outline with maroon text). `Projects` is only the label of the existing `/ourworks` route. `Gallery` is the zone's `/gallery` page and is hidden when `ENABLE_GALLERY` is false. `Blog` is hidden when `ENABLE_BLOG` is false. There is no `Contact` link and no WhatsApp button in the navbar (the floating WhatsApp button and the mobile call bar stay).
+Navbar and mobile menu, in this order in every zone: `Home` · `About` · `Services` · `Projects` · `Gallery` · `Testimonials` · `Blog` · `FAQs`, then one button on the right: `Call us` (tel: link, the current look). `Send an Enquiry` is no longer in the navbar; it is the one button of each home page hero (see the hero sections). `Projects` is only the label of the existing `/ourworks` route. `Gallery` is the zone's `/gallery` page and is hidden when `ENABLE_GALLERY` is false; `Testimonials` is the zone's `/testimonials` page and is hidden when `ENABLE_TESTIMONIALS` is false. `Blog` is hidden when `ENABLE_BLOG` is false. There is no `Contact` link and no WhatsApp button in the navbar (the floating WhatsApp button and the mobile call bar stay).
 
-Zones 2 and 3 add a golden, glossy button `Back to Iraivi Events` (links to `/`) at the start of the right-hand group, before `Call us`. In the mobile menu the order is the links, then `Send an Enquiry` (primary), `Call us` (secondary), and in Zones 2 and 3 a full-width golden `Back to Iraivi Events` at the bottom. The bar turns into the hamburger below 1100px (Zone 1) or 1200px (Zones 2 and 3).
+Zones 2 and 3 add a golden, glossy button `Back to Iraivi Events` (links to `/`) at the start of the right-hand group, before `Call us`. In the mobile menu the order is the links, then `Call us` (primary), and in Zones 2 and 3 a full-width golden `Back to Iraivi Events` at the bottom. The bar turns into the hamburger below 1100px (Zone 1) or 1200px (Zones 2 and 3).
 
 The footer Quick links keep `Contact` and use the same labels, with `Projects` instead of `Our Works`.
 
@@ -36,7 +36,7 @@ The footer Quick links keep `Contact` and use the same labels, with `Projects` i
 | -------------------- | ------------------------------------------- |
 | call                 | `Call us` (header), `Call Now` (hero)       |
 | whatsapp             | `WhatsApp us`                               |
-| enquire              | `Send an Enquiry` (header)                  |
+| enquire              | `Send an Enquiry` (home hero)               |
 | learnMore            | `Learn more`                                |
 | viewAll              | `View all`                                  |
 | skip                 | `Skip to main content`                      |
@@ -112,7 +112,7 @@ One banner above the footer on every page of a zone, except that zone's Contact 
 - Eyebrow: `Event management in Mayiladuthurai & Thirukkadaiyur` (KEEP)
 - H1: `Celebrations planned with care, devotion and attention to every detail` (KEEP)
 - Sub: `From milestone wedding ceremonies to family weddings, Iraivi Events takes care of the planning so your family can be present in every moment.` (KEEP)
-- No buttons in the hero (the call to action is in the navbar and the shared banner above the footer)
+- Hero button (the only one): `Send an Enquiry` (`data-cta="send-enquiry"`), to the zone's `/contactus#enquiry`; directly under the subline, above the chips. Maroon primary button, small arrow that slides 4px on hover, at least 48px tall, full width below 480px
 - Reassurance chips (KEEP): `One point of contact` · `Planned around your family's traditions` · `Easy to reach by call or WhatsApp`
 
 **`z1.home.promise`** (NEW, slim strip under hero, four short phrases)
@@ -232,7 +232,7 @@ Copy rule: the live-site wording is kept wherever it exists. New sections reuse 
 - Eyebrow `Thirukkadaiyur Wedding Planner` (KEEP)
 - H1 `60th, 70th & 80th wedding ceremonies at Thirukkadaiyur` (KEEP)
 - Sub (KEEP) `Shashtiapthapoorthi and Sadabishekam ceremonies arranged with care, tradition and respect for elders and family customs.`
-- No buttons in the hero (the diya glow and the rating badge stay)
+- Hero button (the only one): `Send an Enquiry` (`data-cta="send-enquiry"`), to the zone's `/contactus#enquiry`; directly under the subline, above the chips. Maroon primary button, small arrow that slides 4px on hover, at least 48px tall, full width below 480px (the diya glow and the rating badge stay)
 - Badge (flag) `Google 4.8 ★`
 - NEW three-line reassurance under buttons: `Arranged around your family's customs` · `Stay and meals for your guests` · `Plan from anywhere by call or WhatsApp`
 
@@ -355,7 +355,7 @@ Copy rule: pack wording kept; new sections use general planning language only. N
 
 **`z3.home.hero`**
 
-- Eyebrow `Weddings by Iraivi Events` · H1 `Your wedding, planned with warmth and attention to every detail` · Sub (KEEP) · No buttons in the hero
+- Eyebrow `Weddings by Iraivi Events` · H1 `Your wedding, planned with warmth and attention to every detail` · Sub (KEEP) · Hero button (the only one): `Send an Enquiry` (`data-cta="send-enquiry"`), to `/weddings/contactus#enquiry`, under the subline and above the chips; maroon primary, arrow slides 4px on hover, at least 48px tall, full width below 480px
 - Chips (KEEP) `One point of contact` · `Traditional and contemporary styles` · `Easy to reach by call or WhatsApp`
 
 **`z3.home.stages`** (KEEP) `Every stage of your celebration`: Engagement, Wedding, Reception cards with `Plan this` and `Details`.

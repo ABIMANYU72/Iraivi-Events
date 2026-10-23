@@ -15,8 +15,6 @@ const props = {
   navLabel: "Mobile navigation",
   callLabel: "Call us",
   callHref: "tel:+919962840408",
-  enquiryLabel: "Send an Enquiry",
-  enquiryHref: "/contactus#enquiry",
 };
 
 describe("MobileMenu", () => {
@@ -62,18 +60,15 @@ describe("MobileMenu", () => {
     expect(screen.getByRole("link", { name: "Call us" })).toHaveFocus();
   });
 
-  it("lists the links, then Send an Enquiry, then Call us, with no WhatsApp button", async () => {
+  it("lists the links, then Call us, with no Send an Enquiry and no WhatsApp button", async () => {
     const user = userEvent.setup();
     render(<MobileMenu {...props} />);
     await user.click(screen.getByRole("button", { name: "Open menu" }));
     const names = within(screen.getByRole("dialog"))
       .getAllByRole("link")
       .map((link) => link.textContent);
-    expect(names).toEqual(["Home", "Services", "Send an Enquiry", "Call us"]);
-    expect(screen.getByRole("link", { name: "Send an Enquiry" })).toHaveAttribute(
-      "href",
-      "/contactus#enquiry",
-    );
+    expect(names).toEqual(["Home", "Services", "Call us"]);
+    expect(screen.queryByRole("link", { name: "Send an Enquiry" })).not.toBeInTheDocument();
   });
 
   it("ends with a full-width golden Back button when the zone has one", async () => {

@@ -47,12 +47,21 @@ async function sectionsIn(page: Page, scope: string) {
   );
 }
 
-test("the navbar reads Home, About, Services, Projects, Gallery, Blog, FAQs", async ({
+test("the navbar reads Home, About, Services, Projects, Gallery, Testimonials, Blog, FAQs", async ({
   page,
   isMobile,
 }) => {
   await page.goto("/gallery");
-  const labels = ["Home", "About", "Services", "Projects", "Gallery", "Blog", "FAQs"];
+  const labels = [
+    "Home",
+    "About",
+    "Services",
+    "Projects",
+    "Gallery",
+    "Testimonials",
+    "Blog",
+    "FAQs",
+  ];
   if (isMobile) {
     await page.getByRole("button", { name: "Open menu" }).click();
     await expect(page.getByRole("dialog").getByRole("navigation").getByRole("link")).toHaveText(
@@ -78,7 +87,7 @@ for (const width of [1280, 1366, 1440]) {
       .getByRole("navigation", { name: "Main navigation" })
       .getByRole("link")
       .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().top));
-    expect(tops).toHaveLength(7);
+    expect(tops).toHaveLength(8);
     for (const top of tops) expect(Math.abs(top - tops[0]!)).toBeLessThan(3);
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),

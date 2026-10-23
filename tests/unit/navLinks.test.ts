@@ -8,41 +8,64 @@ const ZONES: Array<[Zone, string]> = [
 ];
 
 describe("navbar links with the Gallery", () => {
-  it.each(ZONES)("%s: Home, About, Services, Projects, Gallery, Blog, FAQs", (zone, base) => {
-    const items = getNavbarItems(zone, { ENABLE_BLOG: true, ENABLE_GALLERY: true });
-    expect(items.map((item) => item.label)).toEqual([
-      "Home",
-      "About",
-      "Services",
-      "Projects",
-      "Gallery",
-      "Blog",
-      "FAQs",
-    ]);
-    expect(items.find((item) => item.label === "Gallery")?.href).toBe(`${base}/gallery`);
-  });
+  it.each(ZONES)(
+    "%s: Home, About, Services, Projects, Gallery, Testimonials, Blog, FAQs",
+    (zone, base) => {
+      const items = getNavbarItems(zone, {
+        ENABLE_BLOG: true,
+        ENABLE_GALLERY: true,
+        ENABLE_TESTIMONIALS: true,
+      });
+      expect(items.map((item) => item.label)).toEqual([
+        "Home",
+        "About",
+        "Services",
+        "Projects",
+        "Gallery",
+        "Testimonials",
+        "Blog",
+        "FAQs",
+      ]);
+      expect(items.find((item) => item.label === "Gallery")?.href).toBe(`${base}/gallery`);
+      expect(items.find((item) => item.label === "Testimonials")?.href).toBe(
+        `${base}/testimonials`,
+      );
+    },
+  );
 
-  it.each(ZONES)("%s: Gallery sits right after Projects and right before Blog", (zone) => {
-    const labels = getNavbarItems(zone).map((item) => item.label);
-    const gallery = labels.indexOf("Gallery");
-    expect(labels[gallery - 1]).toBe("Projects");
-    expect(labels[gallery + 1]).toBe("Blog");
-  });
+  it.each(ZONES)(
+    "%s: Gallery sits right after Projects, Testimonials between Gallery and Blog",
+    (zone) => {
+      const labels = getNavbarItems(zone).map((item) => item.label);
+      const gallery = labels.indexOf("Gallery");
+      expect(labels[gallery - 1]).toBe("Projects");
+      expect(labels[gallery + 1]).toBe("Testimonials");
+      expect(labels[gallery + 2]).toBe("Blog");
+    },
+  );
 
   it.each(ZONES)("%s: ENABLE_GALLERY=false hides the Gallery link and nothing else", (zone) => {
     const labels = getNavbarItems(zone, { ENABLE_BLOG: true, ENABLE_GALLERY: false }).map(
       (item) => item.label,
     );
-    expect(labels).toEqual(["Home", "About", "Services", "Projects", "Blog", "FAQs"]);
+    expect(labels).toEqual([
+      "Home",
+      "About",
+      "Services",
+      "Projects",
+      "Testimonials",
+      "Blog",
+      "FAQs",
+    ]);
   });
 
   it.each(ZONES)("%s: the Blog and Gallery flags work together", (zone) => {
     expect(
       getNavbarItems(zone, { ENABLE_BLOG: false, ENABLE_GALLERY: false }).map((i) => i.label),
-    ).toEqual(["Home", "About", "Services", "Projects", "FAQs"]);
+    ).toEqual(["Home", "About", "Services", "Projects", "Testimonials", "FAQs"]);
     expect(
       getNavbarItems(zone, { ENABLE_BLOG: false, ENABLE_GALLERY: true }).map((i) => i.label),
-    ).toEqual(["Home", "About", "Services", "Projects", "Gallery", "FAQs"]);
+    ).toEqual(["Home", "About", "Services", "Projects", "Gallery", "Testimonials", "FAQs"]);
   });
 
   it("leaves the Gallery on when only the blog flag is passed (the default is on)", () => {

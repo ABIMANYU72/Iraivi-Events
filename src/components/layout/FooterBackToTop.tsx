@@ -10,7 +10,7 @@ export function FooterBackToTop({ label }: { label: string }) {
     window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
   }
   return (
-    <button type="button" className={styles.toTop} onClick={toTop}>
+    <button type="button" className={`btn-shine ${styles.toTop}`} onClick={toTop}>
       {label}
       <ArrowUp aria-hidden="true" size={16} />
     </button>

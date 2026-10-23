@@ -1,3 +1,4 @@
+import { enquiryHref } from "@/config/navigation";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { FaqTeaser } from "@/components/sections/FaqTeaser";
@@ -64,6 +65,7 @@ export default function HomePage() {
         subline={t(home.hero.subline)}
         highlights={home.hero.highlights.map((item) => t(item))}
         media={media.hero}
+        enquiry={{ label: t(home.hero.cta), href: enquiryHref("main") }}
       />
       <PhraseStrip section="z1.home.promise" phrases={home.promise.phrases.map((p) => t(p))} />
       <ZoneCards

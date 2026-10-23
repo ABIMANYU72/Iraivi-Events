@@ -102,6 +102,8 @@ export const weddingsHome = {
     subline: en(
       "From the first conversation to the last guest's farewell, we coordinate the arrangements so both families can enjoy every moment.",
     ),
+    /** The one hero button: goes to the Contact page at the form */
+    cta: en("Send an Enquiry"),
     highlights: [
       en("One point of contact"),
       en("Traditional and contemporary styles"),

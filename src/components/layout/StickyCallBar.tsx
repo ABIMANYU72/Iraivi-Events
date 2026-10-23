@@ -2,7 +2,7 @@
 
 import { MessageCircle, Phone } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import styles from "./StickyCallBar.module.css";
 
 type StickyCallBarProps = {
@@ -71,12 +71,17 @@ export function StickyCallBar(props: StickyCallBarProps) {
       data-print="hide"
       inert
     >
-      <a className={`${styles.action} ${styles.call}`} href={props.callHref}>
+      <a
+        className={`btn-shine ${styles.action} ${styles.call}`}
+        style={{ "--shine-delay": "0ms" } as CSSProperties}
+        href={props.callHref}
+      >
         <Phone aria-hidden="true" size={20} />
         {props.callLabel}
       </a>
       <a
-        className={`${styles.action} ${styles.whatsapp}`}
+        className={`btn-shine ${styles.action} ${styles.whatsapp}`}
+        style={{ "--shine-delay": "300ms" } as CSSProperties}
         href={props.whatsappHref}
         target="_blank"
         rel="noopener noreferrer"

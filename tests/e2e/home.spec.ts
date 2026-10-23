@@ -32,11 +32,13 @@ test.describe("home page", () => {
     await expect(milestone).toBeFocused();
   });
 
-  test("the hero has no buttons and the home page has no form", async ({ page }) => {
+  test("the hero has only the Send an Enquiry button and the home page has no form", async ({
+    page,
+  }) => {
     await page.goto("/");
     const hero = page.locator('[data-section="z1.home.hero"]');
     await expect(hero.getByRole("heading", { level: 1 })).toBeVisible();
-    await expect(hero.getByRole("link")).toHaveCount(0);
+    await expect(hero.getByRole("link")).toHaveCount(1); // Send an Enquiry
     await expect(hero.getByRole("button")).toHaveCount(0);
     await expect(page.locator("form")).toHaveCount(0);
     await expect(page.locator("#enquiry")).toHaveCount(0);

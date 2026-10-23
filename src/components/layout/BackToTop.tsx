@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowUp } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { prefersReducedMotion } from "@/components/motion/motionPreferences";
 import styles from "./BackToTop.module.css";
 
@@ -43,7 +43,8 @@ export function BackToTop({ label }: { label: string }) {
       ref={ref}
       data-print="hide"
       type="button"
-      className={styles.button}
+      className={`btn-shine ${styles.button}`}
+      style={{ "--shine-delay": "200ms" } as CSSProperties}
       data-state="hidden"
       aria-label={label}
       title={label}

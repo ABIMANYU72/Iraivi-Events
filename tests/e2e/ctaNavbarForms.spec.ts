@@ -153,7 +153,7 @@ test.describe("the shared CTA above the footer", () => {
 
 test.describe("navbar", () => {
   for (const zone of ZONES) {
-    test(`${zone.name}: Home, About, Services, Projects, Gallery, Blog, FAQs, then the buttons`, async ({
+    test(`${zone.name}: Home, About, Services, Projects, Gallery, Testimonials, Blog, FAQs, then the buttons`, async ({
       page,
       isMobile,
     }) => {
@@ -168,6 +168,7 @@ test.describe("navbar", () => {
         "Services",
         "Projects",
         "Gallery",
+        "Testimonials",
         "Blog",
         "FAQs",
       ]);
@@ -178,6 +179,7 @@ test.describe("navbar", () => {
         `${zone.base}/services`,
         `${zone.base}/ourworks`,
         `${zone.base}/gallery`,
+        `${zone.base}/testimonials`,
         `${zone.base}/blog`,
         `${zone.base}/faqs`,
       ]);
@@ -185,21 +187,15 @@ test.describe("navbar", () => {
       await expect(header.getByRole("link", { name: "WhatsApp" })).toHaveCount(0);
 
       const call = header.getByRole("link", { name: "Call us" });
-      const enquiry = header.getByRole("link", { name: "Send an Enquiry" });
       await expect(call).toHaveAttribute("href", "tel:+919962840408");
-      await expect(enquiry).toHaveAttribute("href", `${zone.contact}#enquiry`);
-      await expect(enquiry).toHaveAttribute("data-cta", "send-enquiry");
+      // "Send an Enquiry" moved from the navbar to the hero
+      await expect(header.getByRole("link", { name: "Send an Enquiry" })).toHaveCount(0);
 
       const back = header.getByRole("link", { name: "Back to Iraivi Events" });
       if (zone.hasBack) {
         await expect(back).toHaveAttribute("href", "/");
-        const [backBox, callBox, enquiryBox] = await Promise.all([
-          back.boundingBox(),
-          call.boundingBox(),
-          enquiry.boundingBox(),
-        ]);
+        const [backBox, callBox] = await Promise.all([back.boundingBox(), call.boundingBox()]);
         expect(backBox!.x).toBeLessThan(callBox!.x);
-        expect(callBox!.x).toBeLessThan(enquiryBox!.x);
         // Golden: the gradient is built from the gold tokens
         const image = await back.evaluate((el) => getComputedStyle(el).backgroundImage);
         expect(image).toContain("linear-gradient");
@@ -211,14 +207,12 @@ test.describe("navbar", () => {
       }
     });
 
-    test(`${zone.name}: Send an Enquiry opens the Contact form`, async ({ page, isMobile }) => {
+    test(`${zone.name}: the hero's Send an Enquiry opens the Contact form`, async ({ page }) => {
       await page.goto(zone.home);
-      if (isMobile) {
-        await page.getByRole("button", { name: "Open menu" }).click();
-        await page.getByRole("dialog").getByRole("link", { name: "Send an Enquiry" }).click();
-      } else {
-        await page.getByRole("banner").getByRole("link", { name: "Send an Enquiry" }).click();
-      }
+      await page
+        .locator(`[data-section$=".home.hero"]`)
+        .getByRole("link", { name: "Send an Enquiry" })
+        .click();
       await expect(page).toHaveURL(new RegExp(`${zone.contact}#enquiry$`));
       await expect(page.locator("#enquiry form")).toBeVisible();
     });
@@ -253,14 +247,14 @@ test.describe("navbar", () => {
             );
           expect(tall, `${width}px`).toBe(0);
           // The right edge of the last button stays inside the bar
-          const last = header.getByRole("link", { name: "Send an Enquiry" });
+          const last = header.getByRole("link", { name: "Call us" });
           const box = await last.boundingBox();
           expect(box!.x + box!.width, `${width}px`).toBeLessThanOrEqual(width);
         }
       }
     });
 
-    test(`${zone.name}: mobile menu lists the links, Send an Enquiry, Call us${zone.hasBack ? " and the golden Back button" : ""}`, async ({
+    test(`${zone.name}: mobile menu lists the links, Call us${zone.hasBack ? " and the golden Back button" : ""}`, async ({
       page,
       isMobile,
     }) => {
@@ -275,16 +269,15 @@ test.describe("navbar", () => {
         "Services",
         "Projects",
         "Gallery",
+        "Testimonials",
         "Blog",
         "FAQs",
       ]);
       const names = await dialog.getByRole("link").allTextContents();
       const tail = names.map((n) => n.trim());
       if (zone.hasBack) expect(tail[0]).toBe("Iraivi Events");
-      const iSend = tail.indexOf("Send an Enquiry");
-      const iCall = tail.indexOf("Call us");
-      expect(iSend).toBeGreaterThan(6);
-      expect(iCall).toBe(iSend + 1);
+      expect(tail).not.toContain("Send an Enquiry");
+      expect(tail.indexOf("Call us")).toBeGreaterThan(7);
       if (zone.hasBack) {
         expect(tail[tail.length - 1]).toContain("Back to Iraivi Events");
         const back = dialog.getByRole("link", { name: "Back to Iraivi Events" });
@@ -294,22 +287,23 @@ test.describe("navbar", () => {
       } else {
         expect(tail).not.toContain("Back to Iraivi Events");
       }
-      await expect(dialog.getByRole("link", { name: "Send an Enquiry" })).toHaveAttribute(
-        "href",
-        `${zone.contact}#enquiry`,
-      );
     });
   }
 });
 
-test.describe("heroes have no buttons", () => {
+test.describe("heroes have one button", () => {
   for (const zone of ZONES) {
-    test(`${zone.name}: no buttons or links in the hero, and it stays steady`, async ({ page }) => {
+    test(`${zone.name}: Send an Enquiry is the only button in the hero, and it stays steady`, async ({
+      page,
+    }) => {
       await page.goto(zone.home);
       const hero = page.locator(`[data-section$=".home.hero"]`);
       await expect(hero.getByRole("heading", { level: 1 })).toBeVisible();
-      await expect(hero.getByRole("link")).toHaveCount(0);
+      await expect(hero.getByRole("link")).toHaveCount(1);
       await expect(hero.getByRole("button")).toHaveCount(0);
+      const enquiry = hero.getByRole("link", { name: "Send an Enquiry" });
+      await expect(enquiry).toHaveAttribute("href", `${zone.contact}#enquiry`);
+      await expect(enquiry).toHaveAttribute("data-cta", "send-enquiry");
       const before = await hero.boundingBox();
       await page.waitForTimeout(600);
       const after = await hero.boundingBox();

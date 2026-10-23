@@ -18,9 +18,6 @@ export type MobileMenuProps = {
   navLabel: string;
   callLabel: string;
   callHref: string;
-  /** "Send an Enquiry" is the primary button; "Call us" is the secondary one */
-  enquiryLabel: string;
-  enquiryHref: string;
   /** Shown as a full-width golden button at the bottom of the sheet */
   backLink?: NavItem;
   /** Heading and links of the other zones, shown as cards at the bottom of the sheet */
@@ -34,7 +31,7 @@ const FOCUSABLE = "a[href], button:not([disabled]), [tabindex]:not([tabindex='-1
 
 /**
  * Full-height sheet from the right: large serif links that stagger in, the other zones as cards,
- * and the Call and WhatsApp buttons. A dimmed backdrop fades in behind it. Focus is trapped in
+ * and the Call button (and, in Zones 2 and 3, the golden Back button). A dimmed backdrop fades in behind it. Focus is trapped in
  * the sheet, Escape closes it, and the page behind does not scroll.
  */
 export function MobileMenu(props: MobileMenuProps) {
@@ -45,8 +42,6 @@ export function MobileMenu(props: MobileMenuProps) {
     navLabel,
     callLabel,
     callHref,
-    enquiryLabel,
-    enquiryHref,
     backLink,
     zoneHeading,
     zoneLinks = [],
@@ -190,16 +185,7 @@ export function MobileMenu(props: MobileMenuProps) {
               </section>
             ) : null}
             <div className={styles.actions}>
-              <Button
-                href={enquiryHref}
-                variant="primary"
-                fullWidth
-                data-cta="send-enquiry"
-                onClick={() => setOpen(false)}
-              >
-                {enquiryLabel}
-              </Button>
-              <Button href={callHref} variant="secondary" fullWidth data-cta="call">
+              <Button href={callHref} variant="primary" fullWidth data-cta="call">
                 {callLabel}
               </Button>
             </div>
@@ -208,6 +194,7 @@ export function MobileMenu(props: MobileMenuProps) {
                 label={backLink.label}
                 href={backLink.href}
                 fullWidth
+                delay={1000}
                 onClick={() => setOpen(false)}
               />
             ) : null}

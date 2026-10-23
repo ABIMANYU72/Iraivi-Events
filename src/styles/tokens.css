@@ -18,6 +18,9 @@
   --color-gold-deep: #a8761a;
   /* The red of the video play button. The one colour that is not part of the palette. */
   --color-video-play: #d3201a;
+  /* The automatic glow sweep on buttons (.btn-shine in motion.css): the streak and the ring */
+  --shine-white: rgba(255, 255, 255, 0.45);
+  --shine-glow: rgba(255, 255, 255, 0.5);
   /* Fallback so zone-agnostic components still render in Zones 1 and 2 */
   --color-secondary: var(--color-primary);
   --color-on-secondary: #fff9ee;

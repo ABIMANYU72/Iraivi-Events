@@ -2,13 +2,14 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
+import { observeInView } from "@/components/motion/useInView";
 import { usePointerEffectsAllowed } from "@/components/motion/useMotionPreferences";
 import { motionLimits } from "@/config/motion";
 
 /**
  * Two small page-wide behaviours that do not belong to any one component:
- * 1. The light sweep on primary buttons: each `[data-sweep]` button is marked `data-swept` the
- *    first time it scrolls into view, which starts its one-time CSS animation.
+ * 1. The glow sweep on buttons runs in CSS on its own; this only pauses it (class
+ *    `btn-shine-paused`) for buttons that are scrolled out of view, so off-screen buttons do not animate.
  * 2. Card tilt: while the mouse is over a `.card-surface`, it tilts toward the pointer (6 degrees
  *    at most) through two CSS variables. One listener on the document serves every card, and it
  *    only exists on desktop with a mouse and no reduced-motion setting.
@@ -18,24 +19,15 @@ export function MotionEnhancer() {
   const pathname = usePathname();
   const pointerEffects = usePointerEffectsAllowed();
 
-  // Light sweep: look again after each navigation, because the page content is new
-  useEffect(() => {
-    if (typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          (entry.target as HTMLElement).dataset.swept = "true";
-          observer.unobserve(entry.target);
-        }
-      },
-      { threshold: 0.6 },
-    );
-    document.querySelectorAll<HTMLElement>("[data-sweep]:not([data-swept])").forEach((node) => {
-      observer.observe(node);
-    });
-    return () => observer.disconnect();
-  }, [pathname]);
+  // Glow sweep: buttons that are off screen stop animating (.btn-shine-paused). Look again after each
+  // navigation, because the page content is new.
+  useEffect(
+    () =>
+      observeInView(".btn-shine", (node, inView) => {
+        node.classList.toggle("btn-shine-paused", !inView);
+      }),
+    [pathname],
+  );
 
   // Card tilt
   useEffect(() => {

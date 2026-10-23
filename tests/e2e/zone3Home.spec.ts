@@ -22,13 +22,13 @@ test.describe("zone 3 home", () => {
     await expect(page.getByText("Words from families")).toHaveCount(0);
   });
 
-  test("hero shows the eyebrow and highlights with no buttons; the image slot is the arch fallback", async ({
+  test("hero shows the eyebrow and highlights with only the Send an Enquiry button; the image slot is the arch fallback", async ({
     page,
   }) => {
     await page.goto("/weddings");
     await expect(page.getByText("Weddings by Iraivi Events").first()).toBeVisible();
     const hero = page.locator('[data-section="z3.home.hero"]');
-    await expect(hero.getByRole("link")).toHaveCount(0);
+    await expect(hero.getByRole("link")).toHaveCount(1); // Send an Enquiry
     await expect(hero.getByRole("button")).toHaveCount(0);
     for (const text of [
       "One point of contact",

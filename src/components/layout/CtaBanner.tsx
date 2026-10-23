@@ -19,8 +19,10 @@ export type CtaBannerProps = {
 /**
  * The one closing call to action of every page: a large rounded maroon box with a thin gold border,
  * a faint watermark, a few gold sparkles, a centred heading, one line and one button. It holds no
- * form; the button goes to the zone's Contact page. The hover and focus sweep is pure CSS; the
- * gate around it (CtaBannerGate) hides it on the Contact page and replays the sweep once on touch.
+ * form; the button goes to the zone's Contact page. Its gold sweep and the gold fill of the button
+ * loop on a 2-second cycle in pure CSS while the banner is on screen (the gate around it,
+ * CtaBannerGate, sets data-cta-live and hides the banner on the Contact page); hover and focus
+ * make the sweep run without a rest. This banner does not use the white .btn-shine effect.
  */
 export function CtaBanner({
   section,

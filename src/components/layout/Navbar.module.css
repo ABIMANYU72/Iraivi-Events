@@ -111,14 +111,13 @@
     font-size: 0.9375rem;
   }
 }
+/* Narrower still: less padding first; the text never goes below 15px */
 @media (min-width: 68.75rem) and (max-width: 79.99rem) {
   .link {
     padding: 0 0.35rem;
-    font-size: 0.875rem;
   }
   .cta :global(a) {
     padding-inline: 0.75rem;
-    font-size: 0.875rem;
   }
 }
 .list {

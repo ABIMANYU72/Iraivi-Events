@@ -61,6 +61,8 @@
   box-shadow:
     inset 0 1px 0 color-mix(in srgb, var(--color-accent) 65%, transparent),
     var(--shadow-soft);
+  /* The glow streak is held to 0.27 over this dark fill, so the label stays at 4.5:1 or better */
+  --shine-strength: 0.6;
 }
 .primary:hover:not(:disabled),
 .primary:active:not(:disabled) {
@@ -68,36 +70,13 @@
   color: var(--btn-primary-hover-fg);
 }
 
-/* One slow light sweep across a primary button the first time it comes into view */
-.primary::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    105deg,
-    transparent 30%,
-    color-mix(in srgb, var(--color-accent) 55%, transparent) 50%,
-    transparent 70%
-  );
-  transform: translateX(-130%);
-  pointer-events: none;
-}
-@keyframes sweep {
-  to {
-    transform: translateX(130%);
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .primary[data-swept="true"]::after {
-    animation: sweep 1.4s var(--ease-in-out) 0.4s 1 both;
-  }
-}
-
 /* Secondary: gold outline */
 .secondary {
   background: transparent;
   border-color: var(--color-accent);
   color: var(--btn-secondary-fg);
+  /* On a dark section the label is ivory: hold the streak at 0.27 so it stays at 4.5:1 */
+  --shine-strength: 0.6;
 }
 .secondary:hover:not(:disabled),
 .secondary:active:not(:disabled) {

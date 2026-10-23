@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { Navbar, type NavbarProps } from "@/components/layout/Navbar";
-import { backLinks, enquiryHref, getNavbarItems } from "@/config/navigation";
+import { backLinks, getNavbarItems } from "@/config/navigation";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/" }));
 
@@ -13,8 +13,6 @@ function props(zone: "main" | "milestone" | "weddings", enableBlog = true): Navb
     menuCloseLabel: "Close menu",
     callLabel: "Call us",
     callHref: "tel:+919962840408",
-    enquiryLabel: "Send an Enquiry",
-    enquiryHref: enquiryHref(zone),
     whatsappHref: "https://wa.me/919962840408",
     backLink: zone === "main" ? undefined : backLinks[zone],
   };
@@ -25,7 +23,7 @@ function renderNavbar(zone: "main" | "milestone" | "weddings", enableBlog = true
 }
 
 describe("Navbar", () => {
-  it("orders the links Home, About, Services, Projects, Gallery, Blog, FAQs", () => {
+  it("orders the links Home, About, Services, Projects, Gallery, Testimonials, Blog, FAQs", () => {
     renderNavbar("main");
     const nav = screen.getByRole("navigation", { name: "Main navigation" });
     const links = within(nav).getAllByRole("link");
@@ -35,6 +33,7 @@ describe("Navbar", () => {
       "Services",
       "Projects",
       "Gallery",
+      "Testimonials",
       "Blog",
       "FAQs",
     ]);
@@ -44,6 +43,7 @@ describe("Navbar", () => {
       "/services",
       "/ourworks",
       "/gallery",
+      "/testimonials",
       "/blog",
       "/faqs",
     ]);
@@ -61,14 +61,12 @@ describe("Navbar", () => {
     expect(screen.getByRole("link", { name: "Services" })).toHaveAttribute("href", "/services");
   });
 
-  it("has the Call us and Send an Enquiry buttons, in that order", () => {
+  it("has only the Call us button on the right, and no Send an Enquiry button", () => {
     renderNavbar("main");
     const call = screen.getByRole("link", { name: "Call us" });
-    const enquiry = screen.getByRole("link", { name: "Send an Enquiry" });
     expect(call).toHaveAttribute("href", "tel:+919962840408");
-    expect(enquiry).toHaveAttribute("href", "/contactus#enquiry");
-    expect(enquiry).toHaveAttribute("data-cta", "send-enquiry");
-    expect(call.compareDocumentPosition(enquiry) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(call).toHaveAttribute("data-cta", "call");
+    expect(screen.queryByRole("link", { name: "Send an Enquiry" })).not.toBeInTheDocument();
   });
 
   it("Zone 1 has no golden Back button", () => {
@@ -92,6 +90,7 @@ describe("Navbar", () => {
       `${base}/services`,
       `${base}/ourworks`,
       `${base}/gallery`,
+      `${base}/testimonials`,
       `${base}/blog`,
       `${base}/faqs`,
     ]);
@@ -99,9 +98,6 @@ describe("Navbar", () => {
     const call = screen.getByRole("link", { name: "Call us" });
     expect(back).toHaveAttribute("href", "/");
     expect(back.compareDocumentPosition(call) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Send an Enquiry" })).toHaveAttribute(
-      "href",
-      `${base}/contactus#enquiry`,
-    );
+    expect(screen.queryByRole("link", { name: "Send an Enquiry" })).not.toBeInTheDocument();
   });
 });

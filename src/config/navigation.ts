@@ -36,19 +36,20 @@ const navigation: Record<Zone, NavItem[]> = {
 };
 
 /**
- * Navbar order for every zone: Home, About, Services, Projects, Gallery, Blog, FAQs (Contact lives
- * in the footer). `flag` hides a link while that feature is off.
+ * Navbar order for every zone: Home, About, Services, Projects, Gallery, Testimonials, Blog, FAQs
+ * (Contact lives in the footer). `flag` hides a link while that feature is off.
  */
 const NAVBAR_PATHS: Array<{
   label: string;
   path: string;
-  flag?: "ENABLE_BLOG" | "ENABLE_GALLERY";
+  flag?: "ENABLE_BLOG" | "ENABLE_GALLERY" | "ENABLE_TESTIMONIALS";
 }> = [
   { label: "Home", path: "/" },
   { label: "About", path: "/aboutus" },
   { label: "Services", path: "/services" },
   { label: "Projects", path: "/ourworks" },
   { label: "Gallery", path: "/gallery", flag: "ENABLE_GALLERY" },
+  { label: "Testimonials", path: "/testimonials", flag: "ENABLE_TESTIMONIALS" },
   { label: "Blog", path: "/blog", flag: "ENABLE_BLOG" },
   { label: "FAQs", path: "/faqs" },
 ];
@@ -85,19 +86,23 @@ export function getNavItems(
 }
 
 /**
- * The links of the top navbar and the mobile menu. The Blog link is hidden when the blog is off and
- * the Gallery link when the gallery is off. A flag left out falls back to the site config.
+ * The links of the top navbar and the mobile menu. The Blog, Gallery and Testimonials links are
+ * hidden when their feature is off. A flag left out falls back to the site config.
  */
 export function getNavbarItems(
   zone: Zone = "main",
-  flags: { ENABLE_BLOG: boolean; ENABLE_GALLERY?: boolean } = features,
+  flags: {
+    ENABLE_BLOG: boolean;
+    ENABLE_GALLERY?: boolean;
+    ENABLE_TESTIMONIALS?: boolean;
+  } = features,
 ): NavItem[] {
-  const blogOn = isBlogEnabled(zone, flags);
-  const galleryOn = flags.ENABLE_GALLERY ?? features.ENABLE_GALLERY;
-  return NAVBAR_PATHS.filter(
-    (item) =>
-      (item.flag !== "ENABLE_BLOG" || blogOn) && (item.flag !== "ENABLE_GALLERY" || galleryOn),
-  ).map((item) => ({
+  const on = {
+    ENABLE_BLOG: isBlogEnabled(zone, flags),
+    ENABLE_GALLERY: flags.ENABLE_GALLERY ?? features.ENABLE_GALLERY,
+    ENABLE_TESTIMONIALS: flags.ENABLE_TESTIMONIALS ?? features.ENABLE_TESTIMONIALS,
+  };
+  return NAVBAR_PATHS.filter((item) => !item.flag || on[item.flag]).map((item) => ({
     label: item.label,
     href: zoneHref(zone, item.path),
   }));

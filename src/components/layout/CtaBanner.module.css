@@ -30,7 +30,8 @@
   }
 }
 
-/* A soft golden band that crosses the box from left to right, once per hover or focus */
+/* A soft golden band that crosses the box from left to right: on a 2-second loop while the banner is
+   on screen, and continuously and faster on hover or focus */
 .sweep {
   position: absolute;
   inset: 0;
@@ -53,6 +54,51 @@
   100% {
     opacity: 1;
     transform: translateX(100%);
+  }
+}
+
+/* The loop: a 0.9s sweep, then a rest, on a 2-second cycle (transform and opacity only) */
+@keyframes cta-sweep-loop {
+  0% {
+    opacity: 1;
+    transform: translateX(-100%);
+  }
+  45% {
+    opacity: 1;
+    transform: translateX(100%);
+  }
+  46%,
+  100% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+/* The gold fill of the button crosses it left to right on the same cycle, holds, then leaves right */
+@keyframes cta-fill-loop {
+  0% {
+    transform: translateX(-100%);
+  }
+  35%,
+  55% {
+    transform: translateX(0);
+  }
+  90%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+/* The arrow nudges 4px while the fill holds */
+@keyframes cta-arrow-loop {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  35%,
+  55% {
+    transform: translateX(4px);
+  }
+  90% {
+    transform: translateX(0);
   }
 }
 
@@ -111,7 +157,8 @@
   background: var(--color-on-primary);
   border-radius: var(--radius-pill);
   box-shadow: var(--shadow-soft);
-  color: var(--color-primary);
+  /* Dark maroon from the start: the label stays at 4.5:1 or better while the gold fill crosses it */
+  color: var(--color-primary-dark);
   font-weight: 700;
   line-height: 1.2;
   text-decoration: none;
@@ -144,15 +191,28 @@
   outline-offset: 3px;
 }
 
-/* Hover and keyboard focus anywhere in the box */
+/* The loop, only while the banner is on screen (CtaBannerGate sets data-cta-live) */
+@media (prefers-reduced-motion: no-preference) {
+  :global([data-cta-live="true"]) .sweep {
+    animation: cta-sweep-loop 2s var(--ease-in-out) infinite;
+  }
+  :global([data-cta-live="true"]) .button::before {
+    animation: cta-fill-loop 2s var(--ease-in-out) infinite;
+  }
+  :global([data-cta-live="true"]) .arrow {
+    animation: cta-arrow-loop 2s var(--ease-in-out) infinite;
+  }
+}
+
+/* Hover and keyboard focus anywhere in the box: the sweep runs without a rest, and faster */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .box:hover .sweep {
-    animation: cta-sweep 900ms var(--ease-out) 1 both;
+    animation: cta-sweep 700ms linear infinite;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
   .box:focus-within .sweep {
-    animation: cta-sweep 900ms var(--ease-out) 1 both;
+    animation: cta-sweep 700ms linear infinite;
   }
 }
 .box:hover,
@@ -162,25 +222,16 @@
     0 0 0 1px color-mix(in srgb, var(--color-gold-light) 55%, transparent),
     0 14px 44px color-mix(in srgb, var(--color-gold) 45%, transparent);
 }
-/* Dark maroon on the gold fill keeps the label at 4.5:1 or better */
-.button:hover,
-.button:focus-visible {
-  color: var(--color-primary-dark);
-}
-.button:hover::before,
-.button:focus-visible::before {
+/* On the button itself the fill stays full (no loop) and the arrow stays out */
+.box .button:hover::before,
+.box .button:focus-visible::before {
+  animation: none;
   transform: scaleX(1);
 }
-.button:hover .arrow,
-.button:focus-visible .arrow {
+.box .button:hover .arrow,
+.box .button:focus-visible .arrow {
+  animation: none;
   transform: translateX(4px);
-}
-
-/* Touch screens have no hover: the gate marks the box as seen and the sweep plays once */
-@media (hover: none) and (prefers-reduced-motion: no-preference) {
-  :global([data-cta-seen="true"]) .sweep {
-    animation: cta-sweep 900ms var(--ease-out) 1 both;
-  }
 }
 
 /* Reduced motion: no sweeps, a still golden glow along the edge instead */

@@ -5,6 +5,20 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed (navbar, home hero and button effects)
+
+- **Navbar:** "Send an Enquiry" is gone from the desktop navbar and the mobile menu in all three zones (Zone 1 keeps
+  "Call us"; Zones 2 and 3 keep the golden "Back to Iraivi Events" and "Call us"; the mobile menu is the links, then "Call us",
+  then the golden button). "Testimonials" is added between Gallery and Blog and hidden when `ENABLE_TESTIMONIALS` is false.
+  The links stay at 15px: the padding tightens first. The hamburger still takes over below 1100px (Zone 1) and 1200px
+  (Zones 2 and 3).
+- **Home hero:** each zone's hero has one "Send an Enquiry" button (to that zone's `/contactus#enquiry`) under the subline.
+- **Button effects:** every button gets an automatic white glow sweep on a 2-second loop through one shared utility,
+  `.btn-shine` (`src/styles/motion.css`, tokens `--shine-white` and `--shine-glow`); the old first-view sweep on primary
+  buttons and the golden button's own shine are replaced by it. `data-no-shine` opts a `Button` out.
+- **CTA banner:** its gold sweep and the gold fill of its button now loop automatically while the banner is on screen
+  (`useInView`); hover and focus make the sweep run without a rest. The touch-only "once when scrolled into view" is gone.
+
 ### Changed (Gallery redesign: services and carousels)
 
 - **The Gallery is now tied to services.** Each zone has one Gallery page with the zone's services as subtitles and a

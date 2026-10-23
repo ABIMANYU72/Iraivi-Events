@@ -201,6 +201,8 @@ export const milestoneHome = {
     subline: en(
       "Shashtiapthapoorthi and Sadabishekam ceremonies arranged with care, tradition and respect for elders and family customs.",
     ),
+    /** The one hero button: goes to the Contact page at the form */
+    cta: en("Send an Enquiry"),
     reassurance: [
       en("Arranged around your family's customs"),
       en("Stay and meals for your guests"),

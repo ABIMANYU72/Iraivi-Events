@@ -5,6 +5,7 @@ import { MarigoldPetals } from "@/components/graphics/MarigoldPetals";
 import { SunburstMandala } from "@/components/graphics/SunburstMandala";
 import { Parallax } from "@/components/motion/Parallax";
 import { SplitHeading } from "@/components/motion/SplitHeading";
+import { Button } from "@/components/ui/Button";
 import { ManifestPicture } from "@/components/ui/ManifestPicture";
 import { TempleBorder } from "@/components/ui/ornaments/TempleBorder";
 import styles from "./MilestoneHero.module.css";
@@ -18,6 +19,8 @@ type MilestoneHeroProps = {
   /** Three short reassurance lines under the buttons, shown as chips */
   reassurance?: string[];
   image: { file: string; alt: string };
+  /** The only button in the hero: "Send an Enquiry", to the Contact page at the form */
+  enquiry?: { label: string; href: string };
 };
 
 /**
@@ -33,6 +36,7 @@ export function MilestoneHero({
   ratingText,
   reassurance = [],
   image,
+  enquiry,
 }: MilestoneHeroProps) {
   return (
     <section className={styles.hero} aria-labelledby="hero-title" data-section="z2.home.hero">
@@ -46,6 +50,17 @@ export function MilestoneHero({
             {title}
           </SplitHeading>
           <p className={styles.subline}>{subline}</p>
+          {enquiry ? (
+            <Button
+              href={enquiry.href}
+              variant="primary"
+              arrow
+              data-cta="send-enquiry"
+              className={styles.cta}
+            >
+              {enquiry.label}
+            </Button>
+          ) : null}
           <DiyaGlow size={48} className={styles.diya} />
           {ratingText ? <p className={styles.rating}>{ratingText}</p> : null}
           {reassurance.length > 0 ? (

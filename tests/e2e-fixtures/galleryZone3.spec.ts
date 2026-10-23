@@ -33,7 +33,7 @@ async function freeze(page: Page, id: string): Promise<number> {
 }
 
 test.describe("navbar", () => {
-  test("reads Home, About, Services, Projects, Gallery, Blog, FAQs with Gallery between Projects and Blog", async ({
+  test("reads Home, About, Services, Projects, Gallery, Testimonials, Blog, FAQs with Gallery between Projects and Blog", async ({
     page,
     isMobile,
   }) => {
@@ -47,6 +47,7 @@ test.describe("navbar", () => {
         "Services",
         "Projects",
         "Gallery",
+        "Testimonials",
         "Blog",
         "FAQs",
       ]);
@@ -59,6 +60,7 @@ test.describe("navbar", () => {
         "Services",
         "Projects",
         "Gallery",
+        "Testimonials",
         "Blog",
         "FAQs",
       ]);
@@ -84,7 +86,7 @@ test.describe("navbar", () => {
             return { top: box.top, bottom: box.bottom, right: box.right };
           }),
         );
-      expect(links).toHaveLength(7);
+      expect(links).toHaveLength(8);
       for (const link of links) expect(Math.abs(link.top - links[0]!.top)).toBeLessThan(3);
       const buttons = await header.locator("a[data-cta]").evaluateAll((els) =>
         els

@@ -18,6 +18,8 @@ export const home = {
     subline: en(
       "From milestone wedding ceremonies to family weddings, Iraivi Events takes care of the planning so your family can be present in every moment.",
     ),
+    /** The one hero button: goes to the Contact page at the form */
+    cta: en("Send an Enquiry"),
     highlights: [
       en("One point of contact"),
       en("Planned around your family's traditions"),

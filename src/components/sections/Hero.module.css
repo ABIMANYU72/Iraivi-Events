@@ -64,6 +64,18 @@
   margin-bottom: var(--space-8);
   font-size: 1.125rem;
 }
+/* The hero's one button: under the subline, above the chips; full width on small phones */
+.cta {
+  display: flex;
+  width: fit-content;
+  min-height: 3rem;
+  margin: calc(var(--space-4) - var(--space-8)) 0 var(--space-6);
+}
+@media (max-width: 29.99rem) {
+  .cta {
+    width: 100%;
+  }
+}
 .highlights {
   display: grid;
   gap: var(--space-2);

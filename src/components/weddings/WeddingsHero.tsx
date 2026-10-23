@@ -7,6 +7,7 @@ import { RingsInterlock } from "@/components/graphics/RingsInterlock";
 import { SceneMandapam } from "@/components/graphics/SceneMandapam";
 import { Parallax } from "@/components/motion/Parallax";
 import { SplitHeading } from "@/components/motion/SplitHeading";
+import { Button } from "@/components/ui/Button";
 import { MediaSlot } from "@/components/ui/MediaSlot";
 import { ArchFrame } from "@/components/ui/ornaments/ArchFrame";
 import { SprigDivider } from "@/components/ui/ornaments/SprigDivider";
@@ -20,6 +21,8 @@ type WeddingsHeroProps = {
   subline: string;
   highlights: string[];
   media: MediaSlotData;
+  /** The only button in the hero: "Send an Enquiry", to the Contact page at the form */
+  enquiry?: { label: string; href: string };
 };
 
 const ICONS = [UserCheck, Palette, PhoneCall];
@@ -30,7 +33,14 @@ const ICONS = [UserCheck, Palette, PhoneCall];
  * floating over its edge: interlocking rings and a flower sprig. The frames drift at different
  * speeds on desktop. Soft rose-gold light, scattered dots and a corner sprig sit behind.
  */
-export function WeddingsHero({ eyebrow, title, subline, highlights, media }: WeddingsHeroProps) {
+export function WeddingsHero({
+  eyebrow,
+  title,
+  subline,
+  highlights,
+  media,
+  enquiry,
+}: WeddingsHeroProps) {
   return (
     <section className={styles.hero} aria-labelledby="hero-title" data-section="z3.home.hero">
       <ChampagneGlowBlob anchor="top-right" />
@@ -44,6 +54,17 @@ export function WeddingsHero({ eyebrow, title, subline, highlights, media }: Wed
             {title}
           </SplitHeading>
           <p className={styles.subline}>{subline}</p>
+          {enquiry ? (
+            <Button
+              href={enquiry.href}
+              variant="primary"
+              arrow
+              data-cta="send-enquiry"
+              className={styles.cta}
+            >
+              {enquiry.label}
+            </Button>
+          ) : null}
           <ul className={styles.highlights}>
             {highlights.map((text, index) => {
               const Icon = ICONS[index % ICONS.length] ?? UserCheck;

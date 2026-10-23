@@ -29,8 +29,16 @@
   }
 }
 
+/* The face fills the button and clips the glow sweep; the tooltip sits outside it */
+.face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
 /* The ring: a copy of the button that grows and fades, three times in all */
-.fab::before {
+.pulse {
   content: "";
   position: absolute;
   inset: 0;
@@ -51,7 +59,7 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .fab[data-pulsing="true"]::before {
+  .fab[data-pulsing="true"] .pulse {
     animation: ring 8s ease-out 2s var(--pulses, 3) both;
   }
 }

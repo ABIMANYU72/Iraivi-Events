@@ -1,3 +1,4 @@
+import { enquiryHref } from "@/config/navigation";
 import type { Metadata } from "next";
 import { TempleBell } from "@/components/graphics/TempleBell";
 import { AboutBlock } from "@/components/milestone/AboutBlock";
@@ -111,6 +112,7 @@ export default function MilestoneHomePage() {
         ratingText={milestone.SHOW_GOOGLE_RATING ? milestone.googleRatingText : undefined}
         reassurance={home.hero.reassurance.map((line) => t(line))}
         image={{ file: home.hero.image.file, alt: t(home.hero.image.alt) }}
+        enquiry={{ label: t(home.hero.cta), href: enquiryHref("milestone") }}
       />
       <TrustBlock
         heading={t(home.trust.heading)}

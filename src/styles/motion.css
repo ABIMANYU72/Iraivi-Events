@@ -27,3 +27,104 @@
     stroke-dashoffset: 0 !important;
   }
 }
+
+/*
+ * Automatic glow sweep on buttons (.btn-shine). The shared Button adds the class, and the few
+ * button-like controls with their own CSS add it themselves; opt out with data-no-shine on a Button.
+ *
+ * A 2-second loop with no hover needed: a soft diagonal white streak crosses the button from left
+ * to right in 0.8s (::after), then it rests for 1.2s; a faint ring on the inside edge (::before)
+ * brightens and fades in the same rhythm. Only transform and opacity animate. Both pieces sit at
+ * z-index -1 inside an isolated stacking context, above the button's fill and below its label,
+ * so the text is never covered. --shine-strength (default 1) lets a dark fill keep its label at
+ * 4.5:1 at the brightest moment (the streak is 0.45 alpha at full strength).
+ * --shine-delay (set per button, 0 to 400ms) keeps neighbours from flashing at the same instant.
+ */
+@keyframes btn-shine-sweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  40%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+@keyframes btn-shine-halo {
+  0%,
+  40%,
+  100% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+}
+/* Zero specificity for the position, so a button that is fixed or absolute keeps its own */
+:where(.btn-shine) {
+  position: relative;
+}
+.btn-shine {
+  isolation: isolate;
+  overflow: hidden;
+}
+.btn-shine::before,
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.btn-shine::after {
+  background: linear-gradient(110deg, transparent 35%, var(--shine-white) 50%, transparent 65%);
+  opacity: var(--shine-strength, 1);
+  transform: translateX(-120%);
+}
+.btn-shine::before {
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 2px var(--shine-glow),
+    inset 0 0 14px var(--shine-glow);
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn-shine::after {
+    animation: btn-shine-sweep 2s var(--ease-in-out) var(--shine-delay, 0ms) infinite;
+  }
+  .btn-shine::before {
+    animation: btn-shine-halo 2s var(--ease-in-out) var(--shine-delay, 0ms) infinite;
+  }
+  /* Still while the visitor is aiming at the button, and while it is off screen */
+  .btn-shine:hover::before,
+  .btn-shine:hover::after,
+  .btn-shine:focus-visible::before,
+  .btn-shine:focus-visible::after,
+  :focus-visible > .btn-shine::before,
+  :focus-visible > .btn-shine::after,
+  .btn-shine-paused::before,
+  .btn-shine-paused::after {
+    animation-play-state: paused;
+  }
+}
+/* Reduced motion: no sweep, no animation; a static, subtle glow along the edge */
+@media (prefers-reduced-motion: reduce) {
+  .btn-shine::before {
+    opacity: 0.35;
+  }
+}
+/* A disabled or sending button does not shine */
+.btn-shine:disabled::before,
+.btn-shine:disabled::after,
+.btn-shine[aria-disabled="true"]::before,
+.btn-shine[aria-disabled="true"]::after,
+.btn-shine[aria-busy="true"]::before,
+.btn-shine[aria-busy="true"]::after {
+  animation: none;
+  opacity: 0;
+}
+@media print {
+  .btn-shine::before,
+  .btn-shine::after {
+    display: none;
+  }
+}

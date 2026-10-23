@@ -112,7 +112,7 @@ test.describe("navbar", () => {
 });
 
 test.describe("mobile menu sheet", () => {
-  test("opens from the right with the other zones as cards, Send an Enquiry and Call us", async ({
+  test("opens from the right with the other zones as cards and Call us", async ({
     page,
     isMobile,
   }) => {

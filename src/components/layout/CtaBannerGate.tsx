@@ -1,7 +1,8 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import { useInView } from "@/components/motion/useInView";
 
 type CtaBannerGateProps = {
   /** The Contact page of the zone: the banner is not shown there, where the form itself is */
@@ -13,36 +14,23 @@ function trim(path: string): string {
   return path.length > 1 ? path.replace(/\/+$/, "") : path;
 }
 
-/**
- * Client wrapper around the banner. It hides the banner on the Contact page, and on devices
- * without hover it marks the banner as seen the first time it scrolls into view so the CSS can
- * play the light sweep once (there is no hover to trigger it).
- */
-export function CtaBannerGate({ hideOnPath, children }: CtaBannerGateProps) {
-  const pathname = usePathname();
-  const hidden = trim(pathname) === trim(hideOnPath);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const node = ref.current;
-    if (!node || hidden || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          node.dataset.ctaSeen = "true";
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.4 },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [hidden, pathname]);
-
-  if (hidden) return null;
+/** The banner's wrapper while it is shown: it tells the CSS whether the banner is on screen. */
+function LiveBox({ children }: { children: ReactNode }) {
+  const [ref, inView] = useInView<HTMLDivElement>({ threshold: 0.2 });
   return (
-    <div ref={ref} data-cta-gate="" data-print="hide">
+    <div ref={ref} data-cta-gate="" data-cta-live={inView ? "true" : "false"} data-print="hide">
       {children}
     </div>
   );
+}
+
+/**
+ * Client wrapper around the banner. It hides the banner on the Contact page, and marks it
+ * `data-cta-live="true"` while it is on screen, which is when the CSS plays its 2-second loop
+ * (so nothing animates below the fold, and the banner is static until it is seen).
+ */
+export function CtaBannerGate({ hideOnPath, children }: CtaBannerGateProps) {
+  const pathname = usePathname();
+  if (trim(pathname) === trim(hideOnPath)) return null;
+  return <LiveBox>{children}</LiveBox>;
 }

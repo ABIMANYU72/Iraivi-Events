@@ -51,8 +51,6 @@ export default function WeddingsLayout({ children }: { children: ReactNode }) {
           menuCloseLabel: t(layoutContent.menuClose),
           callLabel: t(layoutContent.callButton),
           callHref: telHref,
-          enquiryLabel: t(layoutContent.enquiryButton),
-          enquiryHref: enquiryHref("weddings"),
           whatsappHref: waHref,
           zoneHeading: t(cross.footerHeading),
           zoneLinks: cross.links.map((link) => ({ label: t(link.label), href: link.href })),

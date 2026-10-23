@@ -173,6 +173,8 @@ a.contactLine:focus-visible {
   font-size: var(--text-small);
 }
 .toTop {
+  /* Ivory label on the maroon footer: the streak is held to 0.27 so the label stays at 4.5:1 */
+  --shine-strength: 0.6;
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
