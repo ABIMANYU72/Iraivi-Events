@@ -92,9 +92,9 @@ export const weddingProcess = {
 
 export const weddingsHome = {
   seo: {
-    title: "Wedding Planner in Mayiladuthurai & Thirukkadaiyur | Iraivi Events",
+    title: "Wedding Planner in Mayiladuthurai & Thirukadaiyur | Iraivi Events",
     description:
-      "Iraivi Events plans weddings, engagements and receptions in Mayiladuthurai and Thirukkadaiyur, Tamil Nadu. Call or WhatsApp to start planning.",
+      "Iraivi Events plans weddings, engagements and receptions in Mayiladuthurai and Thirukadaiyur, Tamil Nadu. Call or WhatsApp to start planning.",
   },
   hero: {
     eyebrow: en("Weddings by Iraivi Events"),
@@ -176,8 +176,8 @@ export const weddingsHome = {
   },
   works: {
     heading: en("Recent celebrations"),
-    subheading: en("A look at the kind of weddings we plan."),
-    linkLabel: en("View all our works"),
+    subheading: en("A look at the kind of celebrations we plan."),
+    linkLabel: en("View all celebrations"),
   },
   testimonials: { heading: en("Words from families") },
   faqTeaser: {

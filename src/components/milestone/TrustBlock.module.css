@@ -26,3 +26,12 @@
   height: 100%;
   object-fit: cover;
 }
+.tagline {
+  color: var(--color-accent-text);
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.call {
+  margin-top: var(--space-6);
+}

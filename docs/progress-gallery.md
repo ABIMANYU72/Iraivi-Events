@@ -64,7 +64,7 @@ the first unfinished part. Each part ends with a Conventional Commit.
 ### Part 3: Gallery pages (done)
 
 - Routes: `/gallery` (Zone 1, albums of both zones, each card linking to the owning zone's album page),
-  `/60th-wedding-thirukkadaiyur/gallery`, `.../gallery/[slug]`, `/weddings/gallery`, `/weddings/gallery/[slug]`.
+  `/60th-wedding-thirukadaiyur/gallery`, `.../gallery/[slug]`, `/weddings/gallery`, `/weddings/gallery/[slug]`.
   `ENABLE_GALLERY=false` gives a 404 on all of them, removes the footer link and the sitemap entries.
 - Shared components in `src/components/gallery/`: `GalleryIndexView` (hero, filter pills reusing the sliding-pill
   `CaseStudyFilter`, masonry of `AlbumCard`s, empty state), `AlbumPageView` (breadcrumb, header, "View the project"
@@ -84,7 +84,7 @@ the first unfinished part. Each part ends with a Conventional Commit.
 
 ### Part 4: Testimonials pages (done)
 
-- Routes: `/testimonials` (Zone 1, both zones' testimonials), `/60th-wedding-thirukkadaiyur/testimonials`,
+- Routes: `/testimonials` (Zone 1, both zones' testimonials), `/60th-wedding-thirukadaiyur/testimonials`,
   `/weddings/testimonials`. `ENABLE_TESTIMONIALS=false` gives 404 and removes the footer link and sitemap entry.
 - `TestimonialsView` + `TestimonialCard`: one large split card each, alternating sides on wide screens, media on
   top on phones. Variants: video (cover and play button, 9:16 frame centred for portrait videos), photo (with a

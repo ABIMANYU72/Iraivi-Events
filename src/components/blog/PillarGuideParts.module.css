@@ -1,0 +1,208 @@
+.tableWrap {
+  margin: var(--space-6) 0;
+  overflow-x: auto;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  background: var(--color-background);
+  box-shadow: var(--shadow-card);
+}
+.tableWrap table {
+  width: 100%;
+  min-width: 34rem;
+  border-collapse: collapse;
+  font-size: 0.97rem;
+}
+.tableWrap th {
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-family: var(--font-heading);
+  text-align: left;
+}
+.tableWrap td {
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--color-border);
+  vertical-align: top;
+}
+.tableWrap tbody tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--color-surface) 45%, transparent);
+}
+.tableWrap td:first-child {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* Quick facts: a card with a gold top edge */
+.quickFacts {
+  margin: var(--space-6) 0;
+  border-top: 5px solid var(--color-accent);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+.quickFacts .tableWrap {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.quickFacts .tableWrap table {
+  min-width: 0;
+}
+.quickFacts .tableWrap th {
+  background: transparent;
+  color: var(--color-accent-text);
+  font-size: var(--text-small);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.quickFacts .tableWrap td {
+  border-top-color: color-mix(in srgb, var(--color-accent) 30%, transparent);
+}
+.quickFacts .tableWrap tbody tr:nth-child(even) td {
+  background: transparent;
+}
+.quickFacts .tableWrap td:first-child {
+  width: 34%;
+}
+
+/* Two-day timeline */
+.timeline {
+  margin: var(--space-8) 0;
+}
+.timelineGrid {
+  display: grid;
+  gap: var(--space-4);
+}
+.timelineDay {
+  padding: var(--space-6);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-background);
+  box-shadow: var(--shadow-card);
+}
+.timelineDay:first-child {
+  border-top: 5px solid var(--color-accent);
+}
+.timelineDay:last-child {
+  border-top: 5px solid var(--color-primary);
+}
+.timelineDayLabel {
+  margin: 0;
+  color: var(--color-accent-text);
+  font-size: var(--text-small);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.timelineDayTitle {
+  margin: var(--space-1) 0 var(--space-4);
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: var(--text-h3);
+}
+.timelineSteps {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.timelineSteps::before {
+  content: "";
+  position: absolute;
+  top: 0.9rem;
+  bottom: 0.9rem;
+  left: 0.9rem;
+  width: 2px;
+  background: var(--color-border);
+}
+.timelineSteps li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 1.8rem;
+  margin: 0 0 var(--space-3);
+  padding-left: 2.75rem;
+  counter-increment: step;
+}
+.timelineSteps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  display: grid;
+  width: 1.8rem;
+  height: 1.8rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.timelineDay:first-child .timelineSteps li::before {
+  background: var(--color-accent);
+  color: var(--color-primary-dark);
+}
+.timeline figcaption,
+.dress figcaption {
+  margin-top: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  text-align: center;
+}
+@media (min-width: 40rem) {
+  .timelineGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Dress code illustration */
+.dress {
+  margin: var(--space-6) 0;
+  padding: var(--space-6);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+.dressSvg {
+  display: block;
+  width: 100%;
+  max-width: 22rem;
+  margin: 0 auto;
+}
+
+.skin {
+  fill: color-mix(in srgb, var(--color-gold-deep) 60%, var(--color-text-muted));
+}
+.hair {
+  fill: var(--color-text);
+}
+.cloth {
+  fill: var(--color-background);
+}
+.clothEdge {
+  fill: var(--color-background);
+  stroke: var(--color-accent);
+  stroke-width: 3;
+}
+.maroon {
+  fill: var(--color-primary);
+}
+.goldDeep {
+  fill: var(--color-gold-deep);
+}
+.gold {
+  fill: var(--color-accent);
+}
+.goldLight {
+  fill: var(--color-gold-light);
+}
+.strokeGold {
+  stroke: var(--color-accent);
+}
+.strokeLight {
+  stroke: var(--color-gold-light);
+}

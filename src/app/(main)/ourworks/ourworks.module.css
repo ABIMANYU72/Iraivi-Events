@@ -13,3 +13,20 @@
   text-align: center;
   font-size: 1.125rem;
 }
+
+/* Both sites' celebrations, one group under the other */
+.groups {
+  display: grid;
+  gap: var(--space-16, 4rem);
+}
+.group {
+  display: grid;
+  gap: var(--space-8);
+}
+.groupHeading {
+  text-align: center;
+}
+.stories {
+  display: grid;
+  gap: var(--space-10, 2.5rem);
+}

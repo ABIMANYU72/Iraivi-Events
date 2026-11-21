@@ -14,10 +14,10 @@ describe("buildReviewJsonLd()", () => {
 
   it("emits one Review per consented testimonial when switched on, never a rating", () => {
     const data = buildReviewJsonLd(milestoneTestimonials, true);
-    expect(data).toHaveLength(4);
+    expect(data).toHaveLength(milestoneTestimonials.length);
     expect(data?.[0]).toMatchObject({
       "@type": "Review",
-      author: { name: "Mr. & Mrs. Govidharajulu" },
+      author: { name: "Function 1 couple" },
     });
     expect(JSON.stringify(data)).not.toContain("AggregateRating");
     expect(JSON.stringify(data)).not.toContain("aggregateRating");
@@ -28,8 +28,10 @@ describe("buildReviewJsonLd()", () => {
       ...item,
       consentGiven: index !== 0,
     }));
-    expect(buildReviewJsonLd(list, true)).toHaveLength(3);
-    expect(getVisibleTestimonials({ zone: "milestone", list })).toHaveLength(3);
+    expect(buildReviewJsonLd(list, true)).toHaveLength(milestoneTestimonials.length - 1);
+    expect(getVisibleTestimonials({ zone: "milestone", list })).toHaveLength(
+      milestoneTestimonials.length - 1,
+    );
     expect(
       buildReviewJsonLd(
         list.map((i) => ({ ...i, consentGiven: false })),

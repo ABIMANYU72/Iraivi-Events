@@ -8,12 +8,12 @@ export type Testimonial = {
 
 export const home = {
   seo: {
-    title: "Iraivi Events | Event Management in Mayiladuthurai & Thirukkadaiyur",
+    title: "Iraivi Events | Event Management in Mayiladuthurai & Thirukadaiyur",
     description:
-      "Iraivi Events plans milestone wedding ceremonies and weddings in Mayiladuthurai and Thirukkadaiyur, Tamil Nadu. Call or WhatsApp to begin.",
+      "Iraivi Events plans milestone wedding ceremonies and weddings in Mayiladuthurai and Thirukadaiyur, Tamil Nadu. Call or WhatsApp to begin.",
   },
   hero: {
-    eyebrow: en("Event management in Mayiladuthurai & Thirukkadaiyur"),
+    eyebrow: en("Event management in Mayiladuthurai & Thirukadaiyur"),
     title: en("Celebrations planned with care, devotion and attention to every detail"),
     subline: en(
       "From milestone wedding ceremonies to family weddings, Iraivi Events takes care of the planning so your family can be present in every moment.",
@@ -45,12 +45,12 @@ export const home = {
           "Honour your parents and grandparents with a ceremony arranged with dignity and comfort, planned around the traditions your family follows.",
         ),
         list: [
-          en("Ceremonies at Thirukkadaiyur"),
+          en("Ceremonies at Thirukadaiyur"),
           en("Stay and meals for your guests"),
           en("Planned around your priest and family"),
         ],
         buttonLabel: en("Explore Milestone Weddings"),
-        href: "/60th-wedding-thirukkadaiyur",
+        href: "/60th-wedding-thirukadaiyur",
       },
       {
         title: en("Weddings"),
@@ -172,7 +172,7 @@ export const home = {
   works: {
     heading: en("Recent celebrations"),
     subheading: en("A look at the kind of celebrations we plan."),
-    linkLabel: en("View all our works"),
+    linkLabel: en("View all celebrations"),
     href: "/ourworks",
   },
   testimonials: {

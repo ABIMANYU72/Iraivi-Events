@@ -8,16 +8,25 @@ import { ServiceGrid } from "@/components/sections/ServiceGrid";
 import { WhyUs } from "@/components/sections/WhyUs";
 import { ZoneCards, type ZoneScene } from "@/components/sections/ZoneCards";
 import { ApproachBlock } from "@/components/zone1/ApproachBlock";
-import { HomeWorks } from "@/components/zone1/HomeWorks";
+import { CelebrationSpotlight, type SpotlightItem } from "@/components/zone1/CelebrationSpotlight";
 import { ProcessTimeline } from "@/components/zone1/ProcessTimeline";
 import { QuoteSlider } from "@/components/zone1/QuoteSlider";
+import { ourWorks } from "@/content/main/ourworks";
+import {
+  celebrations,
+  celebrationsPage as milestonePage,
+  getCelebrationImages,
+} from "@/content/milestone/celebrations";
+import {
+  getWeddingCelebrationImages,
+  weddingCelebrations,
+  weddingCelebrationsPage as weddingsPage,
+} from "@/content/weddings/celebrations";
 import { faqs } from "@/content/main/faqs";
 import { home } from "@/content/main/home";
 import { layoutContent } from "@/content/main/layout";
 import { media } from "@/content/media";
 import { buildLocalBusinessJsonLd } from "@/lib/jsonld/localBusiness";
-import { getVisibleCaseStudies } from "@/lib/caseStudies";
-import { toCaseStudyCard, withScenes } from "@/lib/caseStudyCards";
 import { buildMetadata } from "@/lib/seo";
 import { t } from "@/lib/utils";
 
@@ -29,15 +38,39 @@ export const metadata: Metadata = buildMetadata({
 
 /** Which small illustration each zone card gets (the card data carries only copy). */
 const SCENES: Record<string, ZoneScene> = {
-  "/60th-wedding-thirukkadaiyur": "diya",
+  "/60th-wedding-thirukadaiyur": "diya",
   "/weddings": "mandapam",
 };
 
 export default function HomePage() {
-  const works = withScenes(
-    getVisibleCaseStudies()
-      .slice(0, 3)
-      .map((study) => toCaseStudyCard(study)),
+  // The same celebrations as the Celebrations page: Milestone weddings first, then Weddings
+  const works: SpotlightItem[] = [
+    ...celebrations.map((item) => ({
+      item,
+      page: milestonePage,
+      images: getCelebrationImages(item.id),
+      eventType: t(ourWorks.filters.milestone),
+    })),
+    ...weddingCelebrations.map((item) => ({
+      item,
+      page: weddingsPage,
+      images: getWeddingCelebrationImages(item.id),
+      eventType: t(item.eventType),
+    })),
+  ].flatMap(({ item, page, images, eventType }) =>
+    images
+      ? [
+          {
+            id: item.id,
+            href: `/ourworks#${item.id}`,
+            title: t(item.label),
+            eyebrow: eventType,
+            summary: t(item.summary),
+            image: images.couple,
+            alt: `${t(item.label)}: ${t(page.coupleAlt)}`,
+          },
+        ]
+      : [],
   );
   const featuredFaqs = faqs
     .filter((faq) => faq.featured)
@@ -123,14 +156,15 @@ export default function HomePage() {
           text: t(item.text),
         }))}
       />
-      <HomeWorks
+      <CelebrationSpotlight
         section="z1.home.works"
         heading={t(home.works.heading)}
         subheading={t(home.works.subheading)}
+        items={works}
+        readLabel={t(milestonePage.readLabel)}
         linkLabel={t(home.works.linkLabel)}
         href={home.works.href}
-        items={works}
-        carouselLabels={carouselLabels}
+        labels={carouselLabels}
         variant="sandal"
       />
       <QuoteSlider

@@ -15,7 +15,7 @@ describe("buildMilestoneLocalBusinessJsonLd()", () => {
       addressRegion: "Tamil Nadu",
       addressCountry: "IN",
     });
-    expect(data.areaServed).toEqual(["Thirukkadaiyur", "Mayiladuthurai"]);
+    expect(data.areaServed).toEqual(["Thirukadaiyur", "Mayiladuthurai"]);
     expect(data.sameAs).toContain("https://www.instagram.com/60th.80thwedding");
     expect(data.sameAs).toHaveLength(4);
   });
@@ -32,14 +32,14 @@ describe("buildMilestoneLocalBusinessJsonLd()", () => {
 describe("buildMilestoneBreadcrumb()", () => {
   it("is Home > Milestone Weddings > page", () => {
     const data = buildMilestoneBreadcrumb([
-      { name: "Our Works", path: "/60th-wedding-thirukkadaiyur/ourworks" },
+      { name: "Our Works", path: "/60th-wedding-thirukadaiyur/ourworks" },
     ]);
     expect(data.itemListElement.map((i) => i.name)).toEqual([
       "Home",
       "60th, 70th & 80th Wedding Ceremonies",
       "Our Works",
     ]);
-    expect(data.itemListElement[1]?.item).toMatch(/\/60th-wedding-thirukkadaiyur$/);
+    expect(data.itemListElement[1]?.item).toMatch(/\/60th-wedding-thirukadaiyur$/);
   });
 });
 
@@ -50,7 +50,7 @@ describe("Zone 3 structured data", () => {
   it("LocalBusiness uses the real address and the weddings URL, with no hours or rating", () => {
     const data = buildWeddingsLocalBusinessJsonLd();
     expect(data.url).toMatch(/\/weddings$/);
-    expect(data.areaServed).toEqual(["Mayiladuthurai", "Thirukkadaiyur"]);
+    expect(data.areaServed).toEqual(["Mayiladuthurai", "Thirukadaiyur"]);
     expect(data.address.streetAddress).toBe("159-A, Pattamangala Street, Next to TRENDS");
     expect(data.sameAs).toHaveLength(4);
     expect(Object.keys(data)).not.toContain("openingHours");

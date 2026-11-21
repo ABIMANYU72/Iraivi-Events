@@ -5,44 +5,40 @@ vi.mock("next/navigation", () => ({ usePathname: () => "/ourworks", notFound: vi
 
 afterEach(() => {
   vi.resetModules();
-  vi.doUnmock("@/config/features");
 });
 
-async function renderPage(samples: boolean, zone?: string) {
-  vi.doMock("@/config/features", () => ({
-    features: {
-      ENABLE_BLOG: true,
-      SHOW_SAMPLE_CONTENT: samples,
-      DIRECT_GA4: false,
-      DIRECT_CLARITY: false,
-    },
+async function renderPage(zone?: string) {
+  vi.stubGlobal("matchMedia", (query: string) => ({
+    matches: false,
+    media: query,
+    addEventListener: () => {},
+    removeEventListener: () => {},
   }));
+  vi.stubGlobal(
+    "IntersectionObserver",
+    class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    },
+  );
   const { default: OurWorksPage } = await import("@/app/(main)/ourworks/page");
   const element = await OurWorksPage({ searchParams: Promise.resolve(zone ? { zone } : {}) });
   return render(element);
 }
 
-describe("Our Works page", () => {
-  it("shows Sample badges and the sample note while samples are visible", async () => {
-    await renderPage(true);
-    expect(screen.getAllByText("Sample")).toHaveLength(5);
-    expect(
-      screen.getByText(/These are sample entries that show how each celebration is presented/),
-    ).toBeInTheDocument();
+describe("Celebrations page on the main site", () => {
+  it("lists every Milestone and Weddings celebration, each linking to its testimonial", async () => {
+    await renderPage();
+    expect(screen.getAllByRole("article")).toHaveLength(9);
+    const hrefs = screen.getAllByRole("link").map((link) => link.getAttribute("href"));
+    expect(hrefs).toContain("/testimonials#function-5");
+    expect(hrefs).toContain("/testimonials#wedding-function-4");
   });
 
-  it("filters by zone", async () => {
-    await renderPage(true, "weddings");
-    expect(screen.getAllByRole("article")).toHaveLength(3);
+  it("filters by site", async () => {
+    await renderPage("weddings");
+    expect(screen.getAllByRole("article")).toHaveLength(4);
     expect(screen.getByRole("link", { name: "Weddings" })).toHaveAttribute("aria-current", "page");
-  });
-
-  it("shows the empty state copy when the flag hides every sample", async () => {
-    await renderPage(false);
-    expect(
-      screen.getByText("Our recent work is being added. Call or WhatsApp us to see examples."),
-    ).toBeInTheDocument();
-    expect(screen.queryByText("Sample")).not.toBeInTheDocument();
-    expect(screen.queryByRole("article")).not.toBeInTheDocument();
   });
 });

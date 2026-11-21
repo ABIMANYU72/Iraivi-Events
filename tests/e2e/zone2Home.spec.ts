@@ -1,24 +1,22 @@
 import { expect, test } from "@playwright/test";
 import { readMails, useFreshIp } from "./helpers";
 
-const base = "/60th-wedding-thirukkadaiyur";
+const base = "/60th-wedding-thirukadaiyur";
 
 test.describe("zone 2 home", () => {
   test("has one H1 and the sections in the specified order", async ({ page }) => {
     await page.goto(base);
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
-    await expect(page).toHaveTitle("Thirukkadaiyur 60th & 80th Wedding Planner | Iraivi Events");
+    await expect(page).toHaveTitle("Thirukadaiyur 60th & 80th Wedding Planner | Iraivi Events");
     const headings = await page.locator("main h2").allTextContents();
     expect(headings).toEqual([
-      "Trusted for 60th & 80th Ceremonies",
+      "About Us",
       "Ceremonies we arrange",
       "Moments from our ceremonies",
       "How it works",
       "Ceremony Arrangement Options",
       "See the difference in our gallery",
-      "Our Photo Gallery",
       "Client Testimonials",
-      "About Us",
       "Why Families Trust Us",
       "Planning from another city?",
       "Common questions",
@@ -57,7 +55,7 @@ test.describe("zone 2 home", () => {
 
   test("images use next/image; the hero image is eager and the rest lazy", async ({ page }) => {
     await page.goto(base);
-    const hero = page.getByRole("img", { name: "60th & 80th wedding ceremony at Thirukkadaiyur" });
+    const hero = page.getByRole("img", { name: "60th & 80th wedding ceremony at Thirukadaiyur" });
     await expect(hero).toBeVisible();
     expect(await hero.getAttribute("loading")).not.toBe("lazy");
     expect(await hero.getAttribute("src")).toContain("/_next/image");
@@ -79,11 +77,9 @@ test.describe("zone 2 home", () => {
     await expect(summary).toHaveText("50 Guests · Oru Kaalam · Basic");
     await expect(summary).toHaveAttribute("aria-live", "polite");
     await expect(page.getByText("Your selection")).toBeVisible();
-    await expect(
-      page.getByText(
-        "We will share what this arrangement includes and the cost when we talk. Call or send your details.",
-      ),
-    ).toBeVisible();
+    await expect(page.getByTestId("package-details")).toContainText(
+      "Pooja and Homam with 16 Kalasam",
+    );
 
     await page.getByRole("radio", { name: "Oru Kaalam" }).focus();
     await page.keyboard.press("ArrowDown");
@@ -116,7 +112,7 @@ test.describe("zone 2 home", () => {
     await page.getByLabel("Your Phone Number").fill("+91 99628 40408");
     await page
       .getByLabel("Ceremony", { exact: true })
-      .selectOption("60th wedding (Shashtiapthapoorthi)");
+      .selectOption("60th wedding (Shashtiabdapoorthi)");
     await page.getByLabel("Number of guests").selectOption("More than 100");
     await page.getByLabel("I agree to be contacted about my enquiry.").check();
     await page.getByRole("button", { name: "Send Message" }).click();

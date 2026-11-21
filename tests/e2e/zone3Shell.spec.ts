@@ -25,7 +25,7 @@ test.describe("zone 3 shell and theme", () => {
   test("Zones 1 and 2 keep the gold palette and secondary falls back to maroon", async ({
     page,
   }) => {
-    for (const path of ["/", "/60th-wedding-thirukkadaiyur"]) {
+    for (const path of ["/", "/60th-wedding-thirukadaiyur"]) {
       await page.goto(path);
       expect(await token(page, "--color-accent"), path).toBe("#c9962b");
       expect(await token(page, "--color-accent-text"), path).toBe("#8a5f10");
@@ -82,7 +82,7 @@ test.describe("zone 3 shell and theme", () => {
   test("has a metadata title that bypasses the template", async ({ page }) => {
     await page.goto("/weddings");
     await expect(page).toHaveTitle(
-      "Wedding Planner in Mayiladuthurai & Thirukkadaiyur | Iraivi Events",
+      "Wedding Planner in Mayiladuthurai & Thirukadaiyur | Iraivi Events",
     );
   });
 });

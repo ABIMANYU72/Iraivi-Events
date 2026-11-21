@@ -90,14 +90,14 @@ describe("PackageSelector", () => {
     const ask = screen.getByRole("link", { name: "Ask about this arrangement" });
     expect(ask).toHaveAttribute(
       "href",
-      "/60th-wedding-thirukkadaiyur/contactus?guests=g50&kaalam=oru&service=basic#enquiry",
+      "/60th-wedding-thirukadaiyur/contactus?guests=g50&kaalam=oru&service=basic#enquiry",
     );
     await user.click(screen.getByRole("radio", { name: "100 Guests" }));
     await user.click(screen.getByRole("radio", { name: "Irandu Kaalam" }));
     await user.click(screen.getByRole("radio", { name: "Premium" }));
     expect(screen.getByRole("link", { name: "Ask about this arrangement" })).toHaveAttribute(
       "href",
-      "/60th-wedding-thirukkadaiyur/contactus?guests=g100&kaalam=irandu&service=premium#enquiry",
+      "/60th-wedding-thirukadaiyur/contactus?guests=g100&kaalam=irandu&service=premium#enquiry",
     );
   });
 });
@@ -114,11 +114,9 @@ describe("ArrangementOptions", () => {
       screen.getByText("Exact inclusions are confirmed in your personalised plan."),
     ).toBeInTheDocument();
     expect(screen.getByText("Your selection")).toBeInTheDocument();
-    expect(
-      screen.getByText(
-        "We will share what this arrangement includes and the cost when we talk. Call or send your details.",
-      ),
-    ).toBeInTheDocument();
+    // The result card lists the full arrangement details for the chosen combination
+    expect(screen.getByText("Seating for 50 guests to receive Aashirvaadham")).toBeInTheDocument();
+    expect(screen.getByText("Morning session only")).toBeInTheDocument();
     // The "price shared on call" line is replaced by the result card text
     expect(screen.queryByTestId("package-price")).not.toBeInTheDocument();
   });

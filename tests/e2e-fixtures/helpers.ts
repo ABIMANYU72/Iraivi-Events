@@ -36,7 +36,7 @@ export async function scrollThrough(page: Page): Promise<void> {
 }
 
 export const ZONE3 = "/weddings";
-export const ZONE2 = "/60th-wedding-thirukkadaiyur";
+export const ZONE2 = "/60th-wedding-thirukadaiyur";
 
 export const ZONE1 = "";
 

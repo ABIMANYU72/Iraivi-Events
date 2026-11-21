@@ -352,7 +352,7 @@ describe("Zone 1 groups", () => {
 describe("links and anchors", () => {
   it("builds the gallery address of each zone, with no album pages", () => {
     expect(galleryHref("main")).toBe("/gallery");
-    expect(galleryHref("milestone")).toBe("/60th-wedding-thirukkadaiyur/gallery");
+    expect(galleryHref("milestone")).toBe("/60th-wedding-thirukadaiyur/gallery");
     expect(galleryHref("weddings")).toBe("/weddings/gallery");
   });
 

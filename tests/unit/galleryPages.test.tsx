@@ -197,7 +197,7 @@ describe("MainGalleryPage (Zone 1)", () => {
     render(<MainGalleryPage {...both} />);
     expect(screen.getByRole("link", { name: "Open in Milestone Weddings" })).toHaveAttribute(
       "href",
-      "/60th-wedding-thirukkadaiyur/gallery",
+      "/60th-wedding-thirukadaiyur/gallery",
     );
     expect(screen.getByRole("link", { name: "Open in Weddings" })).toHaveAttribute(
       "href",

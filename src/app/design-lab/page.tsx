@@ -392,7 +392,7 @@ export default function DesignLabPage() {
               <ScallopBorder aspectRatio="4 / 3">
                 <ManifestPicture
                   name="cover.webp"
-                  alt="A ceremony at Thirukkadaiyur"
+                  alt="A ceremony at Thirukadaiyur"
                   sizes="20rem"
                 />
               </ScallopBorder>

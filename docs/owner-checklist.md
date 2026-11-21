@@ -19,7 +19,7 @@ Everything here needs a decision or a fact from the business owner before launch
 - [ ] **`q-language`: "Which languages do you speak?"** The answer says Tamil and English (`src/content/main/faqs.ts`).
 - [ ] **`q-small`: "Do you plan small, family-only celebrations?"** The answer says yes (`src/content/main/faqs.ts`).
 
-### Zone 2: Milestone Weddings (`/60th-wedding-thirukkadaiyur`)
+### Zone 2: Milestone Weddings (`/60th-wedding-thirukadaiyur`)
 
 - [ ] **`z2.home.ceremonies` and `z2.services.ceremonies`: the name "Bheema Ratha Shanthi"** for the 70th ceremony. Check the name and spelling with your priest (`src/content/milestone/home.ts`).
 - [ ] **`z2.services.care`: "After"**. "Seeing guests off and making sure nothing is left for your family to manage." Is this something you do (`src/content/milestone/services.ts`)?
@@ -48,7 +48,7 @@ These sections are built and hide themselves until you give them content.
 - [ ] Basic and Premium inclusions and pricing (`inclusions` in `src/content/milestone/packages.ts`; the pricing switch is in `src/config/milestone.ts`). Until then the site says the cost is shared when you talk.
 - [ ] Real case studies, blog posts, more testimonials, wedding photos, and team photos and names.
 - [ ] One consistent Instagram handle. The footer and contact pages show social links from `social` in `src/config/contact.ts`.
-- [ ] Confirm the spelling of the ceremony names with your priest: Shashtiapthapoorthi, Bheema Ratha Shanthi, Sadabishekam.
+- [ ] Confirm the spelling of the ceremony names with your priest: Shashtiabdapoorthi, Bheema Ratha Shanthi, Sadabishekam.
 - [ ] Confirm that the email `hello@iraivievents.in` exists and is read.
 - [ ] Review the Privacy Policy (`src/content/main/privacy.ts`) before launch.
 

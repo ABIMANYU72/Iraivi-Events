@@ -11,11 +11,38 @@ const nextConfig: NextConfig = {
   // The album pages are gone: the Gallery is one page per zone, with a carousel per service. An old
   // album address (/gallery/<slug>) goes to that zone's Gallery with a 301.
   async redirects() {
+    const zone = "/60th-wedding-thirukadaiyur";
     return [
+      // Old spellings keep working with a 301 now that every page uses one spelling.
+      {
+        source: `${zone}/blog/60th-marriage-thirukadaiyur-sashtiabdapoorthi-guide`,
+        destination: `${zone}/blog/60th-marriage-thirukadaiyur-shashtiabdapoorthi-guide`,
+        statusCode: 301,
+      },
+      {
+        source: `${zone}/blog/70th-marriage-thirukadaiyur-bheemaratha-shanthi`,
+        destination: `${zone}/blog/70th-marriage-thirukadaiyur-bheema-ratha-shanthi`,
+        statusCode: 301,
+      },
+      {
+        source: `${zone}/blog/80th-marriage-thirukadaiyur-sadabhishekam`,
+        destination: `${zone}/blog/80th-marriage-thirukadaiyur-sathabhishekam`,
+        statusCode: 301,
+      },
+      {
+        source: `${zone}/blog/sashtiabdapoorthi-vs-bheemaratha-shanthi-vs-sadabhishekam`,
+        destination: `${zone}/blog/shashtiabdapoorthi-vs-bheema-ratha-shanthi-vs-sathabhishekam`,
+        statusCode: 301,
+      },
+      {
+        source: "/60th-wedding-thirukkadaiyur/:path*",
+        destination: `${zone}/:path*`,
+        statusCode: 301,
+      },
       { source: "/gallery/:slug", destination: "/gallery", statusCode: 301 },
       {
-        source: "/60th-wedding-thirukkadaiyur/gallery/:slug",
-        destination: "/60th-wedding-thirukkadaiyur/gallery",
+        source: "/60th-wedding-thirukadaiyur/gallery/:slug",
+        destination: "/60th-wedding-thirukadaiyur/gallery",
         statusCode: 301,
       },
       { source: "/weddings/gallery/:slug", destination: "/weddings/gallery", statusCode: 301 },

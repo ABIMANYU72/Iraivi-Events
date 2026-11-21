@@ -1,0 +1,25 @@
+.skyline {
+  width: min(100%, 72rem);
+  margin-inline: auto;
+  overflow: hidden;
+}
+
+/* The two big buttons (Basic, Premium) sit centred above the category sections */
+.tabs {
+  padding-top: var(--space-8);
+  scroll-margin-top: 5rem;
+}
+.tabs [role="tablist"] {
+  gap: var(--space-4);
+}
+.tabs [role="tab"] {
+  min-width: 10rem;
+  padding-inline: var(--space-8);
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+}
+.tabs [role="tabpanel"] > p {
+  max-width: 40rem;
+  margin: 0 auto var(--space-6);
+  padding-inline: var(--space-4);
+}

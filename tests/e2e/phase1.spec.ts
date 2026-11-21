@@ -5,8 +5,8 @@ const ZONES = [
   { name: "zone 1", path: "/", contact: "/contactus", send: "Send enquiry" },
   {
     name: "zone 2",
-    path: "/60th-wedding-thirukkadaiyur",
-    contact: "/60th-wedding-thirukkadaiyur/contactus",
+    path: "/60th-wedding-thirukadaiyur",
+    contact: "/60th-wedding-thirukadaiyur/contactus",
     send: "Send Message",
   },
   { name: "zone 3", path: "/weddings", contact: "/weddings/contactus", send: "Send enquiry" },
@@ -102,9 +102,9 @@ test.describe("navbar", () => {
       .not.toBe(x1);
   });
 
-  test("a blog post keeps Blog active", async ({ page, isMobile }) => {
+  test("the blog page keeps Blog active", async ({ page, isMobile }) => {
     test.skip(isMobile, "desktop navigation only");
-    await page.goto("/blog/choosing-an-event-planner");
+    await page.goto("/blog");
     await expect(
       page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Blog" }),
     ).toHaveAttribute("aria-current", "page");
@@ -124,7 +124,7 @@ test.describe("mobile menu sheet", () => {
     await expect(dialog.getByText("Switch site")).toBeVisible();
     await expect(dialog.getByRole("link", { name: /^Milestone Weddings/ })).toHaveAttribute(
       "href",
-      "/60th-wedding-thirukkadaiyur",
+      "/60th-wedding-thirukadaiyur",
     );
     await expect(dialog.getByRole("link", { name: /^Weddings/ })).toHaveAttribute(
       "href",
@@ -285,7 +285,7 @@ test.describe("cards, headings and images", () => {
   test("Zone 2 photos sit in gold frames and the trust photo has the scalloped crop", async ({
     page,
   }) => {
-    await page.goto("/60th-wedding-thirukkadaiyur");
+    await page.goto("/60th-wedding-thirukadaiyur");
     expect(await page.locator(".image-frame img").count()).toBeGreaterThan(3);
     await expect(
       page.locator('[data-section="z2.home.moments"] .image-frame').first(),

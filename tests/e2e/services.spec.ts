@@ -10,7 +10,7 @@ test.describe("services page", () => {
     await expect(cards.nth(1).getByRole("link")).toHaveCount(1);
     await expect(cards.nth(0).getByRole("link")).toHaveAttribute(
       "href",
-      "/60th-wedding-thirukkadaiyur",
+      "/60th-wedding-thirukadaiyur",
     );
     await expect(cards.nth(1).getByRole("link")).toHaveAttribute("href", "/weddings");
   });

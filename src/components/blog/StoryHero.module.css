@@ -1,0 +1,162 @@
+.hero {
+  position: relative;
+  display: grid;
+  min-height: min(38rem, 80vh);
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--color-primary), var(--color-primary-dark));
+  color: var(--color-on-primary);
+}
+.mandala {
+  color: var(--color-gold-light);
+}
+.glow {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  width: 36rem;
+  height: 36rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-gold-light) 30%, transparent),
+    transparent 65%
+  );
+  translate: -50% 0;
+  animation: breathe 7s ease-in-out infinite;
+  pointer-events: none;
+}
+.skyline {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3.5rem;
+  color: var(--color-background);
+  opacity: 0.9;
+}
+.skyline > div,
+.skyline svg {
+  width: 100%;
+  height: 100%;
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-primary-dark) 55%, transparent) 0%,
+    color-mix(in srgb, var(--color-primary-dark) 78%, transparent) 55%,
+    var(--color-primary-dark) 100%
+  );
+}
+.inner {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  width: min(100% - 2rem, var(--container));
+  margin: 0 auto;
+  padding: var(--space-6) 0 var(--space-12);
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  justify-self: start;
+  min-height: var(--tap);
+  color: var(--color-gold-light);
+  font-weight: 600;
+  text-decoration: none;
+}
+.back:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.arrow {
+  display: inline-block;
+  font-size: 1.25em;
+  transition: transform var(--dur-base) ease;
+}
+.back:hover .arrow {
+  transform: translateX(-0.3rem);
+}
+.center {
+  display: grid;
+  align-content: end;
+  justify-items: center;
+  gap: var(--space-4);
+  max-width: 52rem;
+  margin: 0 auto;
+  padding-top: var(--space-12);
+  text-align: center;
+}
+.center > * {
+  animation: rise 1s ease both;
+}
+.center > :nth-child(2) {
+  animation-delay: 0.1s;
+}
+.center > :nth-child(3) {
+  animation-delay: 0.25s;
+}
+.center > :nth-child(4) {
+  animation-delay: 0.4s;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tags li {
+  padding: 0.25rem 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--color-gold-light) 60%, transparent);
+  border-radius: var(--radius-pill);
+  color: var(--color-gold-light);
+  font-size: var(--text-small);
+  letter-spacing: 0.04em;
+}
+.title {
+  margin: 0;
+  color: var(--color-on-primary);
+  font-family: var(--font-heading);
+  font-size: clamp(2.2rem, 1.4rem + 3.6vw, 4.2rem);
+  line-height: 1.1;
+  text-shadow: 0 2px 24px color-mix(in srgb, var(--color-primary-dark) 80%, transparent);
+}
+.lead {
+  margin: 0;
+  color: var(--color-gold-light);
+  font-family: var(--font-heading);
+  font-size: clamp(1.2rem, 1rem + 0.9vw, 1.7rem);
+  font-style: italic;
+}
+.meta {
+  margin: 0;
+  color: color-mix(in srgb, var(--color-on-primary) 80%, transparent);
+  font-size: var(--text-small);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes breathe {
+  50% {
+    opacity: 0.55;
+    transform: scale(1.08);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glow,
+  .center > * {
+    animation: none;
+  }
+}

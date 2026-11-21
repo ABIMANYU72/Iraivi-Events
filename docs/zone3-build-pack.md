@@ -31,7 +31,7 @@ Read docs/zone3-build-pack.md and docs/zone1-build-pack.md Section 2. Execute ON
 - **No photos yet.** Every image slot uses the ornamental fallback (an arch-shaped frame in sandal with a sprig motif). Real wedding photos can be added later through `src/content/media.ts` with no code change.
 - **No ritual sequences, muhurtham rules or customs** are described. Wedding timings and rituals come from the families and their priest; the copy says so.
 - **Service descriptions and the "Why" points are written as plausible commitments.** The owner must check each one is true to how the business works before launch (Section 9).
-- **SEO separation.** Zone 3 owns regular-wedding intent ("wedding planner Mayiladuthurai", "wedding coordination Thirukkadaiyur"). Zone 2 owns 60th/70th/80th. Zone 1 targets brand and general queries and links down. Do not copy content between zones. Cross-links go through the "Other services" blocks (Phase 7).
+- **SEO separation.** Zone 3 owns regular-wedding intent ("wedding planner Mayiladuthurai", "wedding coordination Thirukadaiyur"). Zone 2 owns 60th/70th/80th. Zone 1 targets brand and general queries and links down. Do not copy content between zones. Cross-links go through the "Other services" blocks (Phase 7).
 - **Theme:** rose gold and deep teal on the same ivory, sandal and maroon base. Components stay zone-agnostic and only use token names.
 
 ---
@@ -144,7 +144,7 @@ Create the route folder and `layout.tsx` (`data-zone="weddings"`), Zone 3 navbar
 
 Acceptance:
 
-- [ ] `/weddings` renders in rose gold and teal; `/` and `/60th-wedding-thirukkadaiyur` look exactly as before
+- [ ] `/weddings` renders in rose gold and teal; `/` and `/60th-wedding-thirukadaiyur` look exactly as before
 - [ ] Contrast test passes for both token sets
 - [ ] `--color-secondary` falls back to maroon in Zones 1 and 2
 - [ ] Zone 1 `/services` Weddings card now resolves to `/weddings`
@@ -201,8 +201,8 @@ Acceptance: [ ] all unit and e2e tests pass; [ ] Lighthouse mobile >= 90 on ever
 
 **SEO**
 
-- Title (absolute): `Wedding Planner in Mayiladuthurai & Thirukkadaiyur | Iraivi Events`
-- Description: `Iraivi Events plans weddings, engagements and receptions in Mayiladuthurai and Thirukkadaiyur, Tamil Nadu. Call or WhatsApp to start planning.`
+- Title (absolute): `Wedding Planner in Mayiladuthurai & Thirukadaiyur | Iraivi Events`
+- Description: `Iraivi Events plans weddings, engagements and receptions in Mayiladuthurai and Thirukadaiyur, Tamil Nadu. Call or WhatsApp to start planning.`
 
 **Hero** (`ArchFrame` image on the right on desktop, below text on mobile; `SprigDivider` under the eyebrow)
 
@@ -259,8 +259,8 @@ Acceptance: [ ] all unit and e2e tests pass; [ ] Lighthouse mobile >= 90 on ever
 **Other services block**
 
 - Heading: `Planning a 60th, 70th or 80th wedding ceremony?`
-- Text: `Our Milestone Weddings service is designed for these ceremonies at Thirukkadaiyur.`
-- Button: `Visit Milestone Weddings` -> `/60th-wedding-thirukkadaiyur`
+- Text: `Our Milestone Weddings service is designed for these ceremonies at Thirukadaiyur.`
+- Button: `Visit Milestone Weddings` -> `/60th-wedding-thirukadaiyur`
 
 **CTA band** (maroon, ivory text; id `enquiry`)
 
@@ -276,7 +276,7 @@ Acceptance: [ ] all unit and e2e tests pass; [ ] Lighthouse mobile >= 90 on ever
 **SEO**
 
 - Title: `Wedding Planning Services in Mayiladuthurai`
-- Description: `Engagement, wedding and reception planning in Mayiladuthurai and Thirukkadaiyur. Choose full planning, selected services or day-of coordination.`
+- Description: `Engagement, wedding and reception planning in Mayiladuthurai and Thirukadaiyur. Choose full planning, selected services or day-of coordination.`
 
 - H1: `Our Services`
 - Intro: `Whether you want us to plan everything or help with a few things, we adapt to what your families need.`
@@ -294,7 +294,7 @@ Acceptance: [ ] all unit and e2e tests pass; [ ] Lighthouse mobile >= 90 on ever
 **SEO**
 
 - Title: `Our Works`
-- Description: `A look at weddings, engagements and receptions planned by Iraivi Events in Mayiladuthurai and Thirukkadaiyur.`
+- Description: `A look at weddings, engagements and receptions planned by Iraivi Events in Mayiladuthurai and Thirukadaiyur.`
 
 - H1: `Our Works`
 - Intro: `A look at the kind of celebrations we plan, from engagements to weddings and receptions.`
@@ -308,7 +308,7 @@ Acceptance: [ ] all unit and e2e tests pass; [ ] Lighthouse mobile >= 90 on ever
 **SEO**
 
 - Title: `About Weddings by Iraivi Events`
-- Description: `Iraivi Events plans weddings in Mayiladuthurai and Thirukkadaiyur with warmth, respect for tradition and clear communication.`
+- Description: `Iraivi Events plans weddings in Mayiladuthurai and Thirukadaiyur with warmth, respect for tradition and clear communication.`
 
 - H1: `About Weddings by Iraivi Events`
 - Story heading: `Our approach`
@@ -321,7 +321,7 @@ Acceptance: [ ] all unit and e2e tests pass; [ ] Lighthouse mobile >= 90 on ever
   - `Clarity` / `Plain communication and clear quotes, with no surprises later.`
   - `Reliability` / `We confirm, follow up and coordinate, so you do not have to chase.`
 - Team section: hidden (empty)
-- Service area heading `Where we work`; text `We are based in Mayiladuthurai and serve families in and around Mayiladuthurai and Thirukkadaiyur. Planning from another city? Call or WhatsApp us and we will talk it through.`
+- Service area heading `Where we work`; text `We are based in Mayiladuthurai and serve families in and around Mayiladuthurai and Thirukadaiyur. Planning from another city? Call or WhatsApp us and we will talk it through.`
 - Other services block (as on home)
 - CtaBand (`source: "weddings-about"`): heading `Let us talk about your wedding`; text `Call, WhatsApp or send your details.`
 
@@ -357,7 +357,7 @@ Acceptance: [ ] all unit and e2e tests pass; [ ] Lighthouse mobile >= 90 on ever
 
 ### 6.8 Footer
 
-Tagline: `Weddings by Iraivi Events`. Text: `We plan weddings, engagements and receptions in Mayiladuthurai and Thirukkadaiyur, with warmth and attention to every detail.` Columns: Quick Links, Contact Us, Follow Us, Other services (config-driven). Legal link `Privacy Policy`. Copyright `© {year} Iraivi Events. All Rights Reserved.`
+Tagline: `Weddings by Iraivi Events`. Text: `We plan weddings, engagements and receptions in Mayiladuthurai and Thirukadaiyur, with warmth and attention to every detail.` Columns: Quick Links, Contact Us, Follow Us, Other services (config-driven). Legal link `Privacy Policy`. Copyright `© {year} Iraivi Events. All Rights Reserved.`
 
 ---
 
@@ -583,7 +583,7 @@ Fields: `id, category, question, answer, featured?`. The first four are `feature
 
 **Category: Families and customs** 11. `q-customs`: Q `Will you follow our families' customs?` A `Yes. Your customs and your priest's timings guide the ceremony. We arrange everything around them.` 12. `q-two-families`: Q `Can you coordinate with both families?` A `Yes. We can speak to both families and keep everyone informed, so that decisions are clear and nobody is left out.` 13. `q-other-city`: Q `Can I plan from another city?` A `Yes. You can share details and discuss the plan by phone and WhatsApp, and we coordinate the arrangements locally. Call us to talk it through.`
 
-**Category: General** 14. `q-where`: Q `Where are you based?` A `We are at 159-A, Pattamangala Street, Next to TRENDS, Mayiladuthurai, and we serve families in and around Mayiladuthurai and Thirukkadaiyur.` 15. `q-milestone`: Q `Do you also plan 60th, 70th and 80th wedding ceremonies?` A `Yes. Our Milestone Weddings service plans these ceremonies at Thirukkadaiyur. You can find it from the link on this site.` (link `/60th-wedding-thirukkadaiyur`)
+**Category: General** 14. `q-where`: Q `Where are you based?` A `We are at 159-A, Pattamangala Street, Next to TRENDS, Mayiladuthurai, and we serve families in and around Mayiladuthurai and Thirukadaiyur.` 15. `q-milestone`: Q `Do you also plan 60th, 70th and 80th wedding ceremonies?` A `Yes. Our Milestone Weddings service plans these ceremonies at Thirukadaiyur. You can find it from the link on this site.` (link `/60th-wedding-thirukadaiyur`)
 
 ---
 

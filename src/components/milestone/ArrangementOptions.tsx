@@ -6,6 +6,7 @@ import {
   inclusions,
   kaalamOptions,
   packageCopy,
+  packageDetails,
   serviceLevels,
 } from "@/content/milestone/packages";
 import { getPricingLine } from "@/lib/pricing";
@@ -35,6 +36,13 @@ export function ArrangementOptions({
   const copy = packageCopy;
   const resolvedInclusions = Object.fromEntries(
     Object.entries(inclusions).map(([key, list]) => [key, (list ?? []).map((item) => t(item))]),
+  );
+
+  const resolvedDetails = Object.fromEntries(
+    Object.entries(packageDetails).map(([key, list]) => [
+      key,
+      list.map((s) => ({ title: t(s.title), items: s.items.map((item) => t(item)) })),
+    ]),
   );
 
   return (
@@ -67,6 +75,7 @@ export function ArrangementOptions({
         resultBody={t(copy.resultBody)}
         buttonLabel={t(copy.button)}
         footnote={t(copy.footnote)}
+        details={resolvedDetails}
         inclusions={resolvedInclusions}
         inclusionsHeading={t(copy.inclusionsHeading)}
       />

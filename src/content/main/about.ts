@@ -6,7 +6,7 @@ export const about = {
   seo: {
     title: "About Us",
     description:
-      "Iraivi Events is an event management company in Mayiladuthurai and Thirukkadaiyur, Tamil Nadu, specialising in milestone wedding ceremonies and weddings.",
+      "Iraivi Events is an event management company in Mayiladuthurai and Thirukadaiyur, Tamil Nadu, specialising in milestone wedding ceremonies and weddings.",
   },
   title: en("About Iraivi Events"),
   subtitle: en("Event management rooted in family, faith and care."),
@@ -14,7 +14,7 @@ export const about = {
     heading: en("Our story"),
     paragraphs: [
       en(
-        "Iraivi Events is an event management company based in Mayiladuthurai and Thirukkadaiyur, Tamil Nadu. We began with a focus on milestone wedding ceremonies, the 60th and 80th celebrations that families hold to honour their elders.",
+        "Iraivi Events is an event management company based in Mayiladuthurai and Thirukadaiyur, Tamil Nadu. We began with a focus on milestone wedding ceremonies, the 60th and 80th celebrations that families hold to honour their elders.",
       ),
       en(
         "Today we also plan 70th celebrations and weddings. Whatever the occasion, we work the same way: listen to the family, respect their traditions, and take care of the details so everyone can be fully present.",
@@ -27,7 +27,7 @@ export const about = {
       {
         title: en("Milestone ceremonies first"),
         text: en(
-          "We began by arranging 60th and 80th wedding ceremonies for families at Thirukkadaiyur.",
+          "We began by arranging 60th and 80th wedding ceremonies for families at Thirukadaiyur.",
         ),
       },
       {
@@ -80,7 +80,7 @@ export const about = {
   area: {
     heading: en("Where we work"),
     text: en(
-      "We are based in Mayiladuthurai and Thirukkadaiyur and serve families in and around these places. Planning from another city? Call or WhatsApp us and we will talk it through.",
+      "We are based in Mayiladuthurai and Thirukadaiyur and serve families in and around these places. Planning from another city? Call or WhatsApp us and we will talk it through.",
     ),
   },
 } as const;

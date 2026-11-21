@@ -2,6 +2,8 @@ import { enquiryHref } from "@/config/navigation";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildWeddingsLocalBusinessJsonLd } from "@/lib/jsonld/milestoneBusiness";
+import { CelebrationArches, type ArchStory } from "@/components/weddings/CelebrationArches";
+import { ServiceRibbon } from "@/components/weddings/ServiceRibbon";
 import { ModesBand } from "@/components/weddings/ModesBand";
 import { PlanningNotes } from "@/components/weddings/PlanningNotes";
 import { StylePills } from "@/components/weddings/StylePills";
@@ -10,10 +12,8 @@ import { WeddingStageCards } from "@/components/weddings/WeddingStageCards";
 import { WeddingsHero } from "@/components/weddings/WeddingsHero";
 import { FaqTeaser } from "@/components/sections/FaqTeaser";
 import { OtherServicesBlock } from "@/components/sections/OtherServicesBlock";
-import { ServiceGrid } from "@/components/sections/ServiceGrid";
 import { WhyUs } from "@/components/sections/WhyUs";
 import { SprigMark } from "@/components/ui/ornaments/SprigMark";
-import { HomeWorks } from "@/components/zone1/HomeWorks";
 import { QuoteSlider } from "@/components/zone1/QuoteSlider";
 import { getCrossZone } from "@/config/crossZone";
 import { WEDDINGS_BASE } from "@/config/weddings";
@@ -27,9 +27,12 @@ import {
   weddingStages,
   weddingsHome as home,
 } from "@/content/weddings/home";
+import {
+  getWeddingCelebrationImages,
+  weddingCelebrations,
+  weddingCelebrationsPage as celebrationsPage,
+} from "@/content/weddings/celebrations";
 import { getConsentedWeddingsTestimonials } from "@/content/weddings/testimonials";
-import { getWeddingsCaseStudies } from "@/lib/caseStudies";
-import { toCaseStudyCard, withScenes } from "@/lib/caseStudyCards";
 import { buildMetadata } from "@/lib/seo";
 import { enquiryQueryHref } from "@/lib/enquiryQuery";
 import { t } from "@/lib/utils";
@@ -49,11 +52,22 @@ const stageMedia = {
 
 export default function WeddingsHomePage() {
   const otherServices = getCrossZone("weddings").aboutBlock;
-  const works = withScenes(
-    getWeddingsCaseStudies()
-      .slice(0, 3)
-      .map((study) => toCaseStudyCard(study, "weddings")),
-  );
+  // The home page lists the same celebrations as the Celebrations page
+  const works: ArchStory[] = weddingCelebrations.flatMap((celebration) => {
+    const images = getWeddingCelebrationImages(celebration.id);
+    if (!images) return [];
+    return [
+      {
+        href: `${zoneHref("weddings", "/ourworks")}#${celebration.id}`,
+        title: t(celebration.label),
+        eventType: t(celebration.eventType),
+        summary: t(celebration.summary),
+        image: images.couple,
+        alt: `${t(celebration.label)}: ${t(celebrationsPage.coupleAlt)}`,
+        readLabel: t(celebrationsPage.readLabel),
+      },
+    ];
+  });
   const testimonials = getConsentedWeddingsTestimonials().map((item) => ({
     quote: t(item.quote),
     author: t(item.author),
@@ -104,11 +118,8 @@ export default function WeddingsHomePage() {
         items={home.styles.items.map((item) => ({ title: t(item.title), text: t(item.text) }))}
         variant="ivory"
       />
-      <ServiceGrid
+      <ServiceRibbon
         section="z3.home.services"
-        layout="bento"
-        diagonal
-        divider="sprig"
         heading={t(home.services.heading)}
         subheading={t(home.services.subheading)}
         variant="sandal"
@@ -155,16 +166,13 @@ export default function WeddingsHomePage() {
           text: t(item.text),
         }))}
       />
-      <HomeWorks
+      <CelebrationArches
         section="z3.home.works"
-        frame="arch"
-        divider="sprig"
         heading={t(home.works.heading)}
         subheading={t(home.works.subheading)}
+        stories={works}
         linkLabel={t(home.works.linkLabel)}
         href={zoneHref("weddings", "/ourworks")}
-        items={works}
-        carouselLabels={carouselLabels}
         variant="sandal"
       />
       <QuoteSlider
@@ -176,7 +184,7 @@ export default function WeddingsHomePage() {
       />
       <FaqTeaser
         section="z3.home.faq"
-        layout="split"
+        layout="stacked"
         icon={<SprigMark size={48} />}
         divider="sprig"
         heading={t(home.faqTeaser.heading)}

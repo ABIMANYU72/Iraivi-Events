@@ -22,6 +22,7 @@ function mockSamples(show: boolean) {
   vi.doMock("@/config/features", () => ({
     features: {
       ENABLE_BLOG: true,
+      ENABLE_TESTIMONIALS: true,
       SHOW_SAMPLE_CONTENT: show,
       DIRECT_GA4: false,
       DIRECT_CLARITY: false,
@@ -29,42 +30,57 @@ function mockSamples(show: boolean) {
   }));
 }
 
-describe("Zone 3 Our Works page", () => {
-  it("with samples visible: three cards, each with a Sample badge and the sample note", async () => {
+describe("Zone 3 Celebrations page", () => {
+  it("shows one card per celebration with a testimonial link to the matching card", async () => {
     mockSamples(true);
+    vi.stubGlobal("matchMedia", (query: string) => ({
+      matches: false,
+      media: query,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }));
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+      },
+    );
     const { default: Page } = await import("@/app/weddings/ourworks/page");
     render(Page());
-    expect(screen.getAllByRole("article")).toHaveLength(3);
-    expect(screen.getAllByText("Sample")).toHaveLength(3);
-    expect(
-      screen.getByText(/These are sample entries that show how each celebration is presented/),
-    ).toBeInTheDocument();
+    expect(screen.getAllByRole("article")).toHaveLength(4);
+    expect(screen.getByRole("heading", { level: 1, name: "Celebrations" })).toBeInTheDocument();
     const hrefs = screen.getAllByRole("link").map((l) => l.getAttribute("href"));
-    expect(hrefs).toContain("/weddings/ourworks/sample-traditional-wedding");
-    expect(hrefs).toContain("/weddings/ourworks/sample-engagement-and-reception");
-    expect(hrefs).toContain("/weddings/ourworks/sample-family-wedding");
-    // No gallery photos yet, so no gallery block
-    expect(screen.queryByText("Photo gallery")).not.toBeInTheDocument();
+    for (let n = 1; n <= 4; n += 1) {
+      expect(hrefs).toContain(`/weddings/testimonials#wedding-function-${n}`);
+    }
   });
 
-  it("with samples hidden: shows the empty state and the page is noindex", async () => {
-    mockSamples(false);
-    vi.stubEnv("SITE_INDEXABLE", "true");
-    const mod = await import("@/app/weddings/ourworks/page");
-    render(mod.default());
-    expect(screen.queryByRole("article")).not.toBeInTheDocument();
-    expect(screen.queryByText("Sample")).not.toBeInTheDocument();
-    expect(
-      screen.getByText("Our recent work is being added. Call or WhatsApp us to see examples."),
-    ).toBeInTheDocument();
-    expect(mod.generateMetadata().robots).toEqual({ index: false, follow: false });
+  it("only uses .webp pictures that exist", async () => {
+    const { weddingCelebrations, getWeddingCelebrationImages } =
+      await import("@/content/weddings/celebrations");
+    const { existsSync } = await import("node:fs");
+    const path = await import("node:path");
+    for (const celebration of weddingCelebrations) {
+      const images = getWeddingCelebrationImages(celebration.id);
+      expect(images).toBeDefined();
+      const sources = [images!.couple.src, ...images!.slides.map((slide) => slide.src)];
+      expect(sources.length).toBeGreaterThan(5);
+      for (const src of sources) {
+        expect(src).toMatch(/\.webp$/);
+        expect(existsSync(path.join(process.cwd(), "public", src))).toBe(true);
+      }
+    }
   });
 
-  it("with samples visible and the site indexable: the page is indexable", async () => {
-    mockSamples(true);
-    vi.stubEnv("SITE_INDEXABLE", "true");
-    const mod = await import("@/app/weddings/ourworks/page");
-    expect(mod.generateMetadata().robots).toEqual({ index: true, follow: true });
+  it("has a matching weddings testimonial for every celebration", async () => {
+    const { weddingCelebrations } = await import("@/content/weddings/celebrations");
+    const { testimonialInputs } = await import("@/content/testimonials/items.generated");
+    for (const celebration of weddingCelebrations) {
+      const found = testimonialInputs.find((item) => item.id === celebration.id);
+      expect(found?.zone).toBe("weddings");
+    }
   });
 });
 

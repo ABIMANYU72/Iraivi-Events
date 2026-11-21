@@ -184,7 +184,7 @@ All notable changes to this project are recorded here. The format follows
     footer and About page, e2e coverage across all three zones, a Lighthouse run of every page,
     `docs/launch-checklist.md`, and a "Three zones" overview in the README.
 
-- Zone 2 (Milestone Weddings, `/60th-wedding-thirukkadaiyur`):
+- Zone 2 (Milestone Weddings, `/60th-wedding-thirukadaiyur`):
   - Phase 1: zone shell and navigation, `zoneHref`, flags in `src/config/milestone.ts`, real address and
     social links in the shared contact config, guest-count field in the enquiry form and API,
     `OrnamentHeading`, `StatsStrip`, social icons, asset fetch script and committed images with a

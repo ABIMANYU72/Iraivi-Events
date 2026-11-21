@@ -1,35 +1,73 @@
 import { expect, test } from "@playwright/test";
 
-const base = "/60th-wedding-thirukkadaiyur";
+const base = "/60th-wedding-thirukadaiyur";
 
 const posts = [
   {
-    slug: "plan-60th-wedding-ceremony-thirukkadaiyur",
-    title: "How to Plan a 60th Wedding Ceremony at Thirukkadaiyur: A Step-by-Step Guide",
+    slug: "60th-marriage-thirukadaiyur-shashtiabdapoorthi-guide",
+    title: "Complete Guide to 60th Marriage (Shashtiabdapoorthi) at Thirukadaiyur",
+    seoTitle: "60th Marriage at Thirukadaiyur: Procedure, Cost & Guide",
   },
   {
-    slug: "60th-70th-80th-wedding-ceremonies-explained",
-    title:
-      "60th, 70th and 80th Wedding Ceremonies: Shashtiapthapoorthi, Bheema Ratha Shanthi and Sadabishekam",
+    slug: "70th-marriage-thirukadaiyur-bheema-ratha-shanthi",
+    title: "70th Marriage at Thirukadaiyur: Complete Guide to Bheema Ratha Shanthi",
+    seoTitle: "70th Marriage (Bheema Ratha Shanthi) at Thirukadaiyur Guide",
   },
   {
-    slug: "questions-before-booking-ceremony-planner-thirukkadaiyur",
-    title: "Questions to Ask Before Booking a Ceremony Planner at Thirukkadaiyur",
+    slug: "80th-marriage-thirukadaiyur-sathabhishekam",
+    title: "80th Marriage at Thirukadaiyur: Complete Guide to Sathabhishekam",
+    seoTitle: "80th Marriage (Sathabhishekam) at Thirukadaiyur: Planning Guide",
   },
   {
-    slug: "planning-parents-ceremony-from-another-city",
-    title: "Planning Your Parents' Ceremony From Another City: A Guide for Children",
+    slug: "shashtiabdapoorthi-vs-bheema-ratha-shanthi-vs-sathabhishekam",
+    title: "60th vs 70th vs 80th Marriage: Differences, Ages and Which Ceremony to Choose",
+    seoTitle: "60th vs 70th vs 80th Marriage: Which Ceremony & Age?",
+  },
+  {
+    slug: "thirukadaiyur-ceremony-checklist",
+    title: "Thirukadaiyur Ceremony Checklist: What to Book, Carry and Confirm",
+    seoTitle: "Thirukadaiyur Marriage Ceremony Checklist: Book Before You Travel",
+  },
+  {
+    slug: "where-to-stay-thirukadaiyur-family-function",
+    title: "Where to Stay in Thirukadaiyur: Rooms, Cottages and Family Accommodation Tips",
+    seoTitle: "Where to Stay in Thirukadaiyur: Rooms, Cottages & Tips",
+  },
+  {
+    slug: "thirukadaiyur-function-catering-20-50-100-guests",
+    title: "Thirukadaiyur Catering: Food Plans for 20, 50 and 100 Guests",
+    seoTitle: "Thirukadaiyur Catering: Food for 20, 50 & 100 Guests",
+  },
+  {
+    slug: "thirukadaiyur-booking-timeline-how-early",
+    title: "How Early Should You Book a Thirukadaiyur Ceremony? A Complete Planning Timeline",
+    seoTitle: "How Early to Book Thirukadaiyur Ceremony: Planning Timeline",
+  },
+  {
+    slug: "60th-marriage-thirukadaiyur-nri-families",
+    title: "60th Marriage at Thirukadaiyur for NRI Families: How to Plan from Abroad",
+    seoTitle: "60th Marriage at Thirukadaiyur for NRI Families: Plan Abroad",
+  },
+  {
+    slug: "thirukadaiyur-homams-explained-ayush-mrityunjaya-navagraha",
+    title: "Understanding the Homams at Thirukadaiyur: A Simple Guide for Families",
+    seoTitle: "Homams at Thirukadaiyur Explained: Ayush, Mrityunjaya & More",
+  },
+  {
+    slug: "thirukadaiyur-temple-story-markandeya-yama",
+    title: "The Story of Thirukadaiyur: Markandeya, Yama and Why Families Come Here",
+    seoTitle: "Thirukadaiyur Temple Story: Markandeya, Yama & Longevity",
   },
 ];
 
 test.describe("zone 2 blog", () => {
-  test("index lists the four posts under the zone path", async ({ page }) => {
+  test("index lists the posts under the zone path", async ({ page }) => {
     await page.goto(`${base}/blog`);
     await expect(page.getByRole("heading", { level: 1, name: "Blog" })).toBeVisible();
     await expect(page).toHaveTitle(
       "Blog: Planning 60th, 70th & 80th Wedding Ceremonies | Iraivi Events",
     );
-    await expect(page.getByRole("article")).toHaveCount(4);
+    await expect(page.getByRole("article")).toHaveCount(11);
     await expect(page.getByRole("link", { name: posts[0]!.title })).toHaveAttribute(
       "href",
       `${base}/blog/${posts[0]!.slug}`,
@@ -40,7 +78,7 @@ test.describe("zone 2 blog", () => {
     test(`post renders with Article data and a CTA: ${post.slug}`, async ({ page }) => {
       await page.goto(`${base}/blog/${post.slug}`);
       await expect(page.getByRole("heading", { level: 1, name: post.title })).toBeVisible();
-      await expect(page).toHaveTitle(`${post.title} | Iraivi Events`);
+      await expect(page).toHaveTitle(`${post.seoTitle} | Iraivi Events`);
       const canonical = await page.locator("link[rel='canonical']").getAttribute("href");
       expect(canonical).toMatch(new RegExp(`${base}/blog/${post.slug}$`));
       const blocks = (
@@ -73,9 +111,9 @@ test.describe("zone 2 blog", () => {
     expect((await page.goto(`${base}/blog/not-a-post`))?.status()).toBe(404);
     expect((await page.goto(`${base}/blog/choosing-an-event-planner`))?.status()).toBe(404);
     await page.goto("/blog");
-    await expect(page.getByRole("article")).toHaveCount(4);
-    await expect(page.getByRole("heading", { level: 1, name: "Blog" })).toBeVisible();
-    expect((await page.goto("/blog/choosing-an-event-planner"))?.status()).toBe(200);
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Guides for every celebration" }),
+    ).toBeVisible();
   });
 });
 

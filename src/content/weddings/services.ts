@@ -4,7 +4,7 @@ export const weddingsServices = {
   seo: {
     title: "Wedding Planning Services in Mayiladuthurai",
     description:
-      "Engagement, wedding and reception planning in Mayiladuthurai and Thirukkadaiyur. Choose full planning, selected services or day-of coordination.",
+      "Engagement, wedding and reception planning in Mayiladuthurai and Thirukadaiyur. Choose full planning, selected services or day-of coordination.",
   },
   title: en("Our Services"),
   intro: en(

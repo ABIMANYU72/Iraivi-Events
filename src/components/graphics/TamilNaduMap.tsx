@@ -7,7 +7,7 @@ type TamilNaduMapProps = { className?: string };
 const OUTLINE =
   "M150 12L196 26L214 66L224 118L214 168L206 214L226 250L214 288L190 322L150 352L120 322L104 282L80 246L68 202L58 162L78 120L68 84L98 58L128 36Z";
 
-/** Where Mayiladuthurai and Thirukkadaiyur sit on the east coast (as drawn). */
+/** Where Mayiladuthurai and Thirukadaiyur sit on the east coast (as drawn). */
 export const MAP_PIN = { x: 213, y: 226 };
 
 /**

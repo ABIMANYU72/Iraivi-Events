@@ -5,7 +5,7 @@ export const galleryPage = {
   seo: {
     title: "Gallery",
     description:
-      "Photos and videos from the milestone wedding ceremonies and weddings planned by Iraivi Events in Mayiladuthurai and Thirukkadaiyur.",
+      "Photos and videos from the milestone wedding ceremonies and weddings planned by Iraivi Events in Mayiladuthurai and Thirukadaiyur.",
   },
   intro: en("Photos and videos from the celebrations we plan, organised by service."),
   sections: {
@@ -23,7 +23,7 @@ export const testimonialsPage = {
   seo: {
     title: "Testimonials",
     description:
-      "Words from the families who celebrated their milestone wedding ceremonies and weddings with Iraivi Events in Mayiladuthurai and Thirukkadaiyur.",
+      "Words from the families who celebrated their milestone wedding ceremonies and weddings with Iraivi Events in Mayiladuthurai and Thirukadaiyur.",
   },
   intro: en("Words from the families we have celebrated with."),
   sections: {

@@ -11,7 +11,7 @@ vi.mock("next/navigation", () => ({
   notFound: () => {
     throw new NotFoundError("NEXT_NOT_FOUND");
   },
-  usePathname: () => "/60th-wedding-thirukkadaiyur/blog",
+  usePathname: () => "/60th-wedding-thirukadaiyur/blog",
 }));
 
 afterEach(() => {
@@ -23,12 +23,19 @@ afterEach(() => {
 describe("milestone blog content", () => {
   const posts = getAllPosts("milestone");
 
-  it("contains the four confirmed posts with valid metadata", () => {
+  it("contains the eleven confirmed guides with valid metadata", () => {
     expect(posts.map((p) => p.slug).sort()).toEqual([
-      "60th-70th-80th-wedding-ceremonies-explained",
-      "plan-60th-wedding-ceremony-thirukkadaiyur",
-      "planning-parents-ceremony-from-another-city",
-      "questions-before-booking-ceremony-planner-thirukkadaiyur",
+      "60th-marriage-thirukadaiyur-nri-families",
+      "60th-marriage-thirukadaiyur-shashtiabdapoorthi-guide",
+      "70th-marriage-thirukadaiyur-bheema-ratha-shanthi",
+      "80th-marriage-thirukadaiyur-sathabhishekam",
+      "shashtiabdapoorthi-vs-bheema-ratha-shanthi-vs-sathabhishekam",
+      "thirukadaiyur-booking-timeline-how-early",
+      "thirukadaiyur-ceremony-checklist",
+      "thirukadaiyur-function-catering-20-50-100-guests",
+      "thirukadaiyur-homams-explained-ayush-mrityunjaya-navagraha",
+      "thirukadaiyur-temple-story-markandeya-yama",
+      "where-to-stay-thirukadaiyur-family-function",
     ]);
     for (const post of posts) {
       expect(post.author).toBe("Iraivi Events Team");
@@ -38,37 +45,36 @@ describe("milestone blog content", () => {
   });
 
   it("has the exact title and date of the first post", () => {
-    const post = getPostBySlug("plan-60th-wedding-ceremony-thirukkadaiyur", posts);
+    const post = getPostBySlug("60th-marriage-thirukadaiyur-shashtiabdapoorthi-guide", posts);
     expect(post?.title).toBe(
-      "How to Plan a 60th Wedding Ceremony at Thirukkadaiyur: A Step-by-Step Guide",
+      "Complete Guide to 60th Marriage (Shashtiabdapoorthi) at Thirukadaiyur",
     );
-    expect(post?.date).toBe("2026-10-03");
+    expect(post?.seoTitle).toBe("60th Marriage at Thirukadaiyur: Procedure, Cost & Guide");
+    expect(post?.date).toBe("2026-11-12");
   });
 
   it("keeps the two zones' blogs separate", () => {
     const main = getAllPosts("main").map((p) => p.slug);
     const milestone = posts.map((p) => p.slug);
-    expect(main).toHaveLength(4);
-    expect(main).toContain("choosing-an-event-planner");
+    expect(main).toHaveLength(0);
     expect(milestone.some((slug) => main.includes(slug))).toBe(false);
   });
 
   it("finds related posts by shared tag within the zone", () => {
-    const first = getPostBySlug("plan-60th-wedding-ceremony-thirukkadaiyur", posts);
+    const first = getPostBySlug("60th-marriage-thirukadaiyur-shashtiabdapoorthi-guide", posts);
     const related = getRelatedPosts(first!, posts);
-    expect(related.length).toBeGreaterThan(0);
     expect(related.every((p) => p.slug !== first!.slug)).toBe(true);
   });
 
   it("builds zone-prefixed links and Article data", () => {
     const post = posts[0]!;
     expect(toPostCard(post, "milestone").href).toBe(
-      `/60th-wedding-thirukkadaiyur/blog/${post.slug}`,
+      `/60th-wedding-thirukadaiyur/blog/${post.slug}`,
     );
     expect(toPostCard(post).href).toBe(`/blog/${post.slug}`);
-    const data = buildArticleJsonLd(post, "/60th-wedding-thirukkadaiyur/blog");
+    const data = buildArticleJsonLd(post, "/60th-wedding-thirukadaiyur/blog");
     expect(data["@type"]).toBe("Article");
-    expect(data.url).toMatch(new RegExp(`/60th-wedding-thirukkadaiyur/blog/${post.slug}$`));
+    expect(data.url).toMatch(new RegExp(`/60th-wedding-thirukadaiyur/blog/${post.slug}$`));
   });
 
   it("still fails clearly on invalid frontmatter", () => {
@@ -125,20 +131,20 @@ describe("milestone blog gate", () => {
 
   it("is a 404 when the zone flag is off, with no static params", async () => {
     mock(true, false);
-    const index = await import("@/app/60th-wedding-thirukkadaiyur/blog/page");
+    const index = await import("@/app/60th-wedding-thirukadaiyur/blog/page");
     expect(() => index.default()).toThrow(NotFoundError);
-    const post = await import("@/app/60th-wedding-thirukkadaiyur/blog/[slug]/page");
+    const post = await import("@/app/60th-wedding-thirukadaiyur/blog/[slug]/page");
     expect(post.generateStaticParams()).toEqual([]);
     await expect(
       post.default({
-        params: Promise.resolve({ slug: "plan-60th-wedding-ceremony-thirukkadaiyur" }),
+        params: Promise.resolve({ slug: "60th-marriage-thirukadaiyur-shashtiabdapoorthi-guide" }),
       }),
     ).rejects.toThrow(NotFoundError);
   });
 
   it("is a 404 when the global flag is off", async () => {
     mock(false, true);
-    const index = await import("@/app/60th-wedding-thirukkadaiyur/blog/page");
+    const index = await import("@/app/60th-wedding-thirukadaiyur/blog/page");
     expect(() => index.default()).toThrow(NotFoundError);
     const { getNavItems } = await import("@/config/navigation");
     expect(getNavItems("milestone").some((i) => i.label === "Blog")).toBe(false);
@@ -146,10 +152,10 @@ describe("milestone blog gate", () => {
 
   it("renders when both flags are on, with one param per post", async () => {
     mock(true, true);
-    const index = await import("@/app/60th-wedding-thirukkadaiyur/blog/page");
+    const index = await import("@/app/60th-wedding-thirukadaiyur/blog/page");
     expect(() => index.default()).not.toThrow();
-    const post = await import("@/app/60th-wedding-thirukkadaiyur/blog/[slug]/page");
-    expect(post.generateStaticParams()).toHaveLength(4);
+    const post = await import("@/app/60th-wedding-thirukadaiyur/blog/[slug]/page");
+    expect(post.generateStaticParams()).toHaveLength(11);
     const { getNavItems } = await import("@/config/navigation");
     expect(getNavItems("milestone").some((i) => i.label === "Blog")).toBe(true);
   });

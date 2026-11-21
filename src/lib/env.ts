@@ -12,7 +12,7 @@ const booleanString = z
 
 const baseSchema = z.object({
   NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
-  NEXT_PUBLIC_SITE_URL: z.string().url().default("http://localhost:3000"),
+  NEXT_PUBLIC_SITE_URL: z.string().url().default("https://iraivievents.in"),
   SITE_INDEXABLE: booleanString,
   NEXT_PUBLIC_GTM_ID: optionalString,
   NEXT_PUBLIC_GA4_ID: optionalString,

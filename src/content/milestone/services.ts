@@ -4,11 +4,11 @@ export const milestoneServices = {
   seo: {
     title: "60th, 70th & 80th Wedding Ceremony Services",
     description:
-      "Shashtiapthapoorthi, Bheema Ratha Shanthi and Sadabishekam ceremonies at Thirukkadaiyur, arranged by Iraivi Events. See the arrangement options.",
+      "Shashtiabdapoorthi, Bheema Ratha Shanthi and Sadabishekam ceremonies at Thirukadaiyur, arranged by Iraivi Events. See the arrangement options.",
   },
   title: en("Our Services"),
   intro: en(
-    "Flexible arrangements for Shashtiapthapoorthi, Bheema Ratha Shanthi and Sadabishekam ceremonies, based on guest count and preferences.",
+    "Flexible arrangements for Shashtiabdapoorthi, Bheema Ratha Shanthi and Sadabishekam ceremonies, based on guest count and preferences.",
   ),
   coversHeading: en("What your plan covers"),
   covers: [en("Venue options"), en("Rituals"), en("All arrangements")],
@@ -65,7 +65,7 @@ export const milestoneServices = {
           "Pooja arrangement, prasadam setup, altar decoration, function hall and seating, family procession, guest rooms and traditional South Indian meals, as shown in our gallery.",
         ),
         linkLabel: en("See Basic photos"),
-        path: "/ourworks?service=basic#gallery",
+        path: "/gallery?level=basic",
       },
       {
         id: "premium",
@@ -74,7 +74,7 @@ export const milestoneServices = {
           "Welcome decoration, lighted entrance path, grand mandapam setup, homam, abhishekam, traditional music program, family portraits and guest rooms, as shown in our gallery.",
         ),
         linkLabel: en("See Premium photos"),
-        path: "/ourworks?service=premium#gallery",
+        path: "/gallery?level=premium",
       },
     ],
   },

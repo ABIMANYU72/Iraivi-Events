@@ -27,8 +27,8 @@ export const zones: readonly ZoneEntry[] = [
   {
     id: "milestone",
     label: "Milestone Weddings",
-    tagline: "60th, 70th and 80th ceremonies at Thirukkadaiyur",
-    href: "/60th-wedding-thirukkadaiyur",
+    tagline: "60th, 70th and 80th ceremonies at Thirukadaiyur",
+    href: "/60th-wedding-thirukadaiyur",
     logo: { src: "/images/logos/Milestone_Wedding_Logo.webp", width: 88, height: 88 },
     accent: "var(--color-accent)",
   },

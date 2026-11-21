@@ -69,7 +69,7 @@ describe("sitemap: gallery and testimonials", () => {
   it("lists only the three Gallery routes, and the testimonials pages", () => {
     const list = paths({ flags, gallery: both, testimonials });
     expect(list.filter((path) => path.includes("/gallery")).sort()).toEqual([
-      "/60th-wedding-thirukkadaiyur/gallery",
+      "/60th-wedding-thirukadaiyur/gallery",
       "/gallery",
       "/weddings/gallery",
     ]);
@@ -77,7 +77,7 @@ describe("sitemap: gallery and testimonials", () => {
       expect.arrayContaining([
         "/testimonials",
         "/weddings/testimonials",
-        "/60th-wedding-thirukkadaiyur/testimonials",
+        "/60th-wedding-thirukadaiyur/testimonials",
       ]),
     );
   });
@@ -103,7 +103,7 @@ describe("sitemap: gallery and testimonials", () => {
     const list = paths({ flags, gallery: gallery(file({})), testimonials: [] });
     expect(list).toContain("/weddings/gallery");
     expect(list).toContain("/gallery");
-    expect(list).not.toContain("/60th-wedding-thirukkadaiyur/gallery");
+    expect(list).not.toContain("/60th-wedding-thirukadaiyur/gallery");
     const none = paths({ flags, gallery: gallery(), testimonials: [] });
     expect(none.some((path) => path.endsWith("/gallery"))).toBe(false);
     expect(none.some((path) => path.endsWith("/testimonials"))).toBe(false);

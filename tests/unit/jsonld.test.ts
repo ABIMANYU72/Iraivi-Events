@@ -22,10 +22,10 @@ describe("buildLocalBusinessJsonLd()", () => {
     expect(data.name).toBe("Iraivi Events");
     expect(data.telephone).toBe("+919962840408");
     expect(data.email).toBe("hello@iraivievents.in");
-    expect(data.areaServed).toEqual(["Mayiladuthurai", "Thirukkadaiyur", "Tamil Nadu"]);
+    expect(data.areaServed).toEqual(["Mayiladuthurai", "Thirukadaiyur", "Tamil Nadu"]);
     expect(data.address).toEqual({
       "@type": "PostalAddress",
-      addressLocality: "Thirukkadaiyur",
+      addressLocality: "Thirukadaiyur",
       addressRegion: "Tamil Nadu",
       addressCountry: "IN",
     });

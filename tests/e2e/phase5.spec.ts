@@ -5,9 +5,9 @@ const ZONES = [
   { name: "zone 1", base: "", contact: "/contactus", home: "/" },
   {
     name: "zone 2",
-    base: "/60th-wedding-thirukkadaiyur",
-    contact: "/60th-wedding-thirukkadaiyur/contactus",
-    home: "/60th-wedding-thirukkadaiyur",
+    base: "/60th-wedding-thirukadaiyur",
+    contact: "/60th-wedding-thirukadaiyur/contactus",
+    home: "/60th-wedding-thirukadaiyur",
   },
   {
     name: "zone 3",
@@ -160,7 +160,7 @@ test.describe("quality: reflow, zoom and print", () => {
       ZONES[0]!.home,
       ZONES[1]!.home,
       ZONES[2]!.home,
-      "/60th-wedding-thirukkadaiyur/ourworks",
+      "/60th-wedding-thirukadaiyur/ourworks",
     ]) {
       await page.goto(path);
       await page.emulateMedia({ media: "print" });

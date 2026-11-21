@@ -8,7 +8,6 @@ const pages = [
   "/aboutus",
   "/contactus",
   "/blog",
-  "/blog/choosing-an-event-planner",
   "/faqs",
 ];
 
@@ -39,12 +38,12 @@ test.describe("seo", () => {
 
   test("exact titles for the main pages", async ({ page }) => {
     const expected: Record<string, string> = {
-      "/": "Iraivi Events | Event Management in Mayiladuthurai & Thirukkadaiyur",
+      "/": "Iraivi Events | Event Management in Mayiladuthurai & Thirukadaiyur",
       "/services": "Our Services | Iraivi Events",
-      "/ourworks": "Our Works | Iraivi Events",
+      "/ourworks": "Celebrations | Iraivi Events",
       "/aboutus": "About Us | Iraivi Events",
       "/contactus": "Contact Us | Iraivi Events",
-      "/blog": "Blog | Iraivi Events",
+      "/blog": "Blog: Wedding and Milestone Ceremony Guides | Iraivi Events",
       "/faqs": "Frequently Asked Questions | Iraivi Events",
     };
     for (const [path, title] of Object.entries(expected)) {
@@ -79,7 +78,6 @@ test.describe("seo", () => {
         "/contactus",
         "/faqs",
         "/blog",
-        "/blog/choosing-an-event-planner",
         "/ourworks/sample-80th-wedding-ceremony",
       ]),
     );
@@ -97,7 +95,7 @@ test.describe("seo", () => {
         await page.locator("script[type='application/ld+json']").allTextContents()
       ).join("");
       expect(blocks, path).toContain('"@type":"LocalBusiness"');
-      expect(blocks, path).toContain('"addressLocality":"Thirukkadaiyur"');
+      expect(blocks, path).toContain('"addressLocality":"Thirukadaiyur"');
       expect(blocks, path).not.toContain('"Review"');
     }
     await page.goto("/services");

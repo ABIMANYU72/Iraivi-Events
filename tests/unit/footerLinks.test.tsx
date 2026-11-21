@@ -9,13 +9,13 @@ const on = { ENABLE_BLOG: true, ENABLE_GALLERY: true, ENABLE_TESTIMONIALS: true 
 
 const BASES: Record<Zone, string> = {
   main: "",
-  milestone: "/60th-wedding-thirukkadaiyur",
+  milestone: "/60th-wedding-thirukadaiyur",
   weddings: "/weddings",
 };
 
 describe("footer link lists", () => {
   it.each(["main", "milestone", "weddings"] as const)(
-    "%s: COMPANY is Home, About, Contact, Projects, Gallery, Testimonials with zone-aware hrefs",
+    "%s: COMPANY is Home, About, Contact, Celebrations, Gallery, Testimonials with zone-aware hrefs",
     (zone) => {
       const base = BASES[zone];
       const { company } = getFooterLinks(zone, on);
@@ -23,7 +23,7 @@ describe("footer link lists", () => {
         "Home",
         "About",
         "Contact",
-        "Projects",
+        "Celebrations",
         "Gallery",
         "Testimonials",
       ]);
@@ -61,7 +61,12 @@ describe("footer link lists", () => {
       ENABLE_GALLERY: false,
       ENABLE_TESTIMONIALS: false,
     });
-    expect(off.company.map((item) => item.label)).toEqual(["Home", "About", "Contact", "Projects"]);
+    expect(off.company.map((item) => item.label)).toEqual([
+      "Home",
+      "About",
+      "Contact",
+      "Celebrations",
+    ]);
     expect(off.resources.map((item) => item.label)).toEqual(["FAQs", "Free Enquiry"]);
     const galleryOnly = getFooterLinks("weddings", { ...on, ENABLE_TESTIMONIALS: false });
     expect(galleryOnly.company.map((item) => item.label)).toContain("Gallery");
@@ -98,7 +103,7 @@ describe("Footer renders the lists it is given", () => {
       "Home",
       "About",
       "Contact",
-      "Projects",
+      "Celebrations",
       "Gallery",
       "Testimonials",
     ]);

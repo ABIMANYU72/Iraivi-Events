@@ -52,9 +52,7 @@ export const crossZone: Record<CrossZoneKey, CrossZoneEntry> = {
     links: [MILESTONE_LINK],
     aboutBlock: {
       heading: en("Planning a 60th, 70th or 80th wedding ceremony?"),
-      text: en(
-        "Our Milestone Weddings service is designed for these ceremonies at Thirukkadaiyur.",
-      ),
+      text: en("Our Milestone Weddings service is designed for these ceremonies at Thirukadaiyur."),
       buttonLabel: en("Visit Milestone Weddings"),
       href: MILESTONE_BASE,
     },

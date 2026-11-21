@@ -3,13 +3,13 @@ import { getFooterLinks, getNavbarItems, type Zone } from "@/config/navigation";
 
 const ZONES: Array<[Zone, string]> = [
   ["main", ""],
-  ["milestone", "/60th-wedding-thirukkadaiyur"],
+  ["milestone", "/60th-wedding-thirukadaiyur"],
   ["weddings", "/weddings"],
 ];
 
 describe("navbar links with the Gallery", () => {
   it.each(ZONES)(
-    "%s: Home, About, Services, Projects, Gallery, Testimonials, Blog, FAQs",
+    "%s: Home, About, Services, Celebrations, Gallery, Testimonials, Blog, FAQs",
     (zone, base) => {
       const items = getNavbarItems(zone, {
         ENABLE_BLOG: true,
@@ -20,7 +20,7 @@ describe("navbar links with the Gallery", () => {
         "Home",
         "About",
         "Services",
-        "Projects",
+        "Celebrations",
         "Gallery",
         "Testimonials",
         "Blog",
@@ -34,11 +34,11 @@ describe("navbar links with the Gallery", () => {
   );
 
   it.each(ZONES)(
-    "%s: Gallery sits right after Projects, Testimonials between Gallery and Blog",
+    "%s: Gallery sits right after Celebrations, Testimonials between Gallery and Blog",
     (zone) => {
       const labels = getNavbarItems(zone).map((item) => item.label);
       const gallery = labels.indexOf("Gallery");
-      expect(labels[gallery - 1]).toBe("Projects");
+      expect(labels[gallery - 1]).toBe("Celebrations");
       expect(labels[gallery + 1]).toBe("Testimonials");
       expect(labels[gallery + 2]).toBe("Blog");
     },
@@ -52,7 +52,7 @@ describe("navbar links with the Gallery", () => {
       "Home",
       "About",
       "Services",
-      "Projects",
+      "Celebrations",
       "Testimonials",
       "Blog",
       "FAQs",
@@ -62,10 +62,10 @@ describe("navbar links with the Gallery", () => {
   it.each(ZONES)("%s: the Blog and Gallery flags work together", (zone) => {
     expect(
       getNavbarItems(zone, { ENABLE_BLOG: false, ENABLE_GALLERY: false }).map((i) => i.label),
-    ).toEqual(["Home", "About", "Services", "Projects", "Testimonials", "FAQs"]);
+    ).toEqual(["Home", "About", "Services", "Celebrations", "Testimonials", "FAQs"]);
     expect(
       getNavbarItems(zone, { ENABLE_BLOG: false, ENABLE_GALLERY: true }).map((i) => i.label),
-    ).toEqual(["Home", "About", "Services", "Projects", "Gallery", "Testimonials", "FAQs"]);
+    ).toEqual(["Home", "About", "Services", "Celebrations", "Gallery", "Testimonials", "FAQs"]);
   });
 
   it("leaves the Gallery on when only the blog flag is passed (the default is on)", () => {
@@ -75,14 +75,14 @@ describe("navbar links with the Gallery", () => {
 
 describe("footer links with the Gallery", () => {
   it.each(ZONES)(
-    "%s: COMPANY is Home, About, Contact, Projects, Gallery, Testimonials",
+    "%s: COMPANY is Home, About, Contact, Celebrations, Gallery, Testimonials",
     (zone, base) => {
       const { company } = getFooterLinks(zone, { ENABLE_GALLERY: true, ENABLE_TESTIMONIALS: true });
       expect(company.map((item) => item.label)).toEqual([
         "Home",
         "About",
         "Contact",
-        "Projects",
+        "Celebrations",
         "Gallery",
         "Testimonials",
       ]);

@@ -1,0 +1,213 @@
+.board {
+  display: grid;
+  gap: var(--space-6);
+}
+.toolbar {
+  position: sticky;
+  top: 4.5rem;
+  z-index: 5;
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-6);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-background) 94%, transparent);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(6px);
+}
+.progressText {
+  margin: 0 0 var(--space-2);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+.bar {
+  height: 0.7rem;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+}
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--color-gold), var(--color-success));
+  transition: width var(--dur-base) ease;
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.download,
+.reset {
+  display: inline-flex;
+  min-height: var(--tap);
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  text-decoration: none;
+}
+.download {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.download:hover {
+  background: var(--color-primary-dark);
+}
+.reset {
+  border: 2px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+.reset:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+.grid {
+  display: grid;
+  gap: var(--space-6);
+}
+.group {
+  overflow: hidden;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-background);
+  box-shadow: var(--shadow-card);
+}
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-6);
+  color: var(--color-on-primary);
+}
+.group[data-tone="maroon"] .header {
+  background: var(--color-primary);
+}
+.group[data-tone="gold"] .header {
+  background: var(--color-gold-deep);
+}
+.group[data-tone="green"] .header {
+  background: var(--color-success);
+}
+.number {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-on-primary);
+  color: var(--color-primary-dark);
+  font-weight: 700;
+}
+.groupTitle {
+  flex: 1;
+  margin: 0;
+  color: inherit;
+  font-family: var(--font-heading);
+  font-size: var(--text-h3);
+}
+.time {
+  padding: 0.2rem 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--color-on-primary) 70%, transparent);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-small);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.list {
+  display: grid;
+  margin: 0;
+  padding: var(--space-3) var(--space-6);
+  list-style: none;
+}
+.row {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-height: var(--tap);
+  padding: var(--space-2) 0;
+  cursor: pointer;
+}
+.input {
+  position: absolute;
+  opacity: 0;
+}
+.tick {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: 0.1rem;
+  border: 2px solid var(--color-primary);
+  border-radius: 0.4rem;
+  transition: background var(--dur-base) ease;
+}
+.group[data-tone="gold"] .tick {
+  border-color: var(--color-gold-deep);
+}
+.group[data-tone="green"] .tick {
+  border-color: var(--color-success);
+}
+.input:checked + .tick {
+  background-color: var(--color-primary);
+}
+.tick::after {
+  content: "";
+  display: block;
+  width: 0.4rem;
+  height: 0.75rem;
+  margin: 0.1rem auto 0;
+  border-right: 3px solid var(--color-on-primary);
+  border-bottom: 3px solid var(--color-on-primary);
+  opacity: 0;
+  transform: rotate(45deg);
+}
+.input:checked + .tick::after {
+  opacity: 1;
+}
+.group[data-tone="gold"] .input:checked + .tick {
+  background-color: var(--color-gold-deep);
+}
+.group[data-tone="green"] .input:checked + .tick {
+  background-color: var(--color-success);
+}
+.input:focus-visible + .tick {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.input:checked ~ .text {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+.text {
+  line-height: 1.45;
+}
+.note {
+  margin: 0;
+  padding: var(--space-3) var(--space-6) var(--space-4);
+  border-top: 1px dashed var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+.note a {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+@media (min-width: 48rem) {
+  .toolbar {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    align-items: start;
+  }
+}

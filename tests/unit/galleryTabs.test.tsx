@@ -14,7 +14,7 @@ const tabs = [
 ];
 
 beforeEach(() => {
-  window.history.replaceState(null, "", "/60th-wedding-thirukkadaiyur/ourworks");
+  window.history.replaceState(null, "", "/60th-wedding-thirukadaiyur/ourworks");
 });
 
 describe("GalleryTabs", () => {

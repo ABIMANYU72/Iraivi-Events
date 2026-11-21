@@ -3,10 +3,10 @@ import { expect, test, type Page } from "@playwright/test";
 const navTargets = [
   { label: "Home", path: "/", h1: /Celebrations planned with care/ },
   { label: "Services", path: "/services", h1: /Our Services/ },
-  { label: "Projects", path: "/ourworks", h1: /Our Works/ },
+  { label: "Celebrations", path: "/ourworks", h1: /Celebrations/ },
   { label: "Gallery", path: "/gallery", h1: /^Gallery$/ },
   { label: "About", path: "/aboutus", h1: /About Iraivi Events/ },
-  { label: "Blog", path: "/blog", h1: /^Blog$/ },
+  { label: "Blog", path: "/blog", h1: /^Guides for every celebration$/ },
   { label: "FAQs", path: "/faqs", h1: /Frequently Asked Questions/ },
 ];
 
@@ -35,7 +35,7 @@ test.describe("navigation", () => {
     const footer = page.getByRole("contentinfo");
     await expect(
       footer.getByRole("link", { name: "Milestone Weddings (60th, 70th, 80th)" }),
-    ).toHaveAttribute("href", "/60th-wedding-thirukkadaiyur");
+    ).toHaveAttribute("href", "/60th-wedding-thirukadaiyur");
     await expect(footer.getByRole("link", { name: "Weddings", exact: true })).toHaveAttribute(
       "href",
       "/weddings",
@@ -45,7 +45,7 @@ test.describe("navigation", () => {
 
   test("both zone routes resolve from Zone 1", async ({ page }) => {
     expect((await page.goto("/weddings"))?.status()).toBe(200);
-    expect((await page.goto("/60th-wedding-thirukkadaiyur"))?.status()).toBe(200);
+    expect((await page.goto("/60th-wedding-thirukadaiyur"))?.status()).toBe(200);
   });
 
   test("the mobile menu closes on Escape and traps focus", async ({ page, isMobile }) => {

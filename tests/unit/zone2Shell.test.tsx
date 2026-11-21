@@ -44,39 +44,39 @@ describe("milestone navigation", () => {
     expect(items.map((i) => i.label)).toEqual([
       "Home",
       "Services",
-      "Projects",
+      "Celebrations",
       "About Us",
       "Blog",
       "FAQs",
       "Contact",
     ]);
-    expect(items[0]?.href).toBe("/60th-wedding-thirukkadaiyur");
-    expect(items[6]?.href).toBe("/60th-wedding-thirukkadaiyur/contactus");
+    expect(items[0]?.href).toBe("/60th-wedding-thirukadaiyur");
+    expect(items[6]?.href).toBe("/60th-wedding-thirukadaiyur/contactus");
   });
 
-  it("orders the navbar Home, About, Services, Projects, Gallery, Testimonials, Blog, FAQs under the zone path", () => {
+  it("orders the navbar Home, About, Services, Celebrations, Gallery, Testimonials, Blog, FAQs under the zone path", () => {
     const items = getNavbarItems("milestone", { ENABLE_BLOG: true });
     expect(items.map((i) => i.label)).toEqual([
       "Home",
       "About",
       "Services",
-      "Projects",
+      "Celebrations",
       "Gallery",
       "Testimonials",
       "Blog",
       "FAQs",
     ]);
     expect(items.map((i) => i.href)).toEqual([
-      "/60th-wedding-thirukkadaiyur",
-      "/60th-wedding-thirukkadaiyur/aboutus",
-      "/60th-wedding-thirukkadaiyur/services",
-      "/60th-wedding-thirukkadaiyur/ourworks",
-      "/60th-wedding-thirukkadaiyur/gallery",
-      "/60th-wedding-thirukkadaiyur/testimonials",
-      "/60th-wedding-thirukkadaiyur/blog",
-      "/60th-wedding-thirukkadaiyur/faqs",
+      "/60th-wedding-thirukadaiyur",
+      "/60th-wedding-thirukadaiyur/aboutus",
+      "/60th-wedding-thirukadaiyur/services",
+      "/60th-wedding-thirukadaiyur/ourworks",
+      "/60th-wedding-thirukadaiyur/gallery",
+      "/60th-wedding-thirukadaiyur/testimonials",
+      "/60th-wedding-thirukadaiyur/blog",
+      "/60th-wedding-thirukadaiyur/faqs",
     ]);
-    expect(enquiryHref("milestone")).toBe("/60th-wedding-thirukkadaiyur/contactus#enquiry");
+    expect(enquiryHref("milestone")).toBe("/60th-wedding-thirukadaiyur/contactus#enquiry");
   });
 
   it("hides Blog when the global flag is off", () => {
@@ -100,7 +100,7 @@ describe("milestone navigation", () => {
 describe("Footer", () => {
   const base = {
     headings: { company: "Company", services: "Services", resources: "Resources" },
-    company: [{ label: "Home", href: "/60th-wedding-thirukkadaiyur" }],
+    company: [{ label: "Home", href: "/60th-wedding-thirukadaiyur" }],
     services: [],
     resources: [],
     backToTopLabel: "Back to top",
@@ -144,20 +144,20 @@ describe("Footer", () => {
         zoneLogo={{
           src: "/images/logos/Milestone_Wedding_Logo.webp",
           alt: "Iraivi Events milestone wedding logo",
-          href: "/60th-wedding-thirukkadaiyur",
+          href: "/60th-wedding-thirukadaiyur",
           label: "Iraivi Events 60th wedding home",
         }}
       />,
     );
     const brand = screen.getByRole("link", { name: "Iraivi Events 60th wedding home" });
-    expect(brand).toHaveAttribute("href", "/60th-wedding-thirukkadaiyur");
+    expect(brand).toHaveAttribute("href", "/60th-wedding-thirukadaiyur");
     expect(brand.querySelector("img")).toHaveAttribute(
       "alt",
       "Iraivi Events milestone wedding logo",
     );
     expect(brand).toHaveTextContent("Iraivi Events");
     expect(screen.queryByText(/start planning/i)).not.toBeInTheDocument();
-    expect(screen.queryByText("Thirukkadaiyur Wedding Planner")).not.toBeInTheDocument();
+    expect(screen.queryByText("Thirukadaiyur Wedding Planner")).not.toBeInTheDocument();
   });
 
   it("keeps the default copyright and hours when not overridden", () => {

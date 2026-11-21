@@ -9,7 +9,7 @@ const navigation: Record<Zone, NavItem[]> = {
   main: [
     { label: "Home", href: "/" },
     { label: "Services", href: "/services" },
-    { label: "Projects", href: "/ourworks" },
+    { label: "Celebrations", href: "/ourworks" },
     { label: "About Us", href: "/aboutus" },
     { label: "Blog", href: "/blog" },
     { label: "FAQs", href: "/faqs" },
@@ -18,7 +18,7 @@ const navigation: Record<Zone, NavItem[]> = {
   milestone: [
     { label: "Home", href: zoneHref("milestone", "/") },
     { label: "Services", href: zoneHref("milestone", "/services") },
-    { label: "Projects", href: zoneHref("milestone", "/ourworks") },
+    { label: "Celebrations", href: zoneHref("milestone", "/ourworks") },
     { label: "About Us", href: zoneHref("milestone", "/aboutus") },
     { label: "Blog", href: zoneHref("milestone", "/blog") },
     { label: "FAQs", href: zoneHref("milestone", "/faqs") },
@@ -27,7 +27,7 @@ const navigation: Record<Zone, NavItem[]> = {
   weddings: [
     { label: "Home", href: zoneHref("weddings", "/") },
     { label: "Services", href: zoneHref("weddings", "/services") },
-    { label: "Projects", href: zoneHref("weddings", "/ourworks") },
+    { label: "Celebrations", href: zoneHref("weddings", "/ourworks") },
     { label: "About Us", href: zoneHref("weddings", "/aboutus") },
     { label: "Blog", href: zoneHref("weddings", "/blog") },
     { label: "FAQs", href: zoneHref("weddings", "/faqs") },
@@ -36,7 +36,7 @@ const navigation: Record<Zone, NavItem[]> = {
 };
 
 /**
- * Navbar order for every zone: Home, About, Services, Projects, Gallery, Testimonials, Blog, FAQs
+ * Navbar order for every zone: Home, About, Services, Celebrations, Gallery, Testimonials, Blog, FAQs
  * (Contact lives in the footer). `flag` hides a link while that feature is off.
  */
 const NAVBAR_PATHS: Array<{
@@ -47,7 +47,7 @@ const NAVBAR_PATHS: Array<{
   { label: "Home", path: "/" },
   { label: "About", path: "/aboutus" },
   { label: "Services", path: "/services" },
-  { label: "Projects", path: "/ourworks" },
+  { label: "Celebrations", path: "/ourworks" },
   { label: "Gallery", path: "/gallery", flag: "ENABLE_GALLERY" },
   { label: "Testimonials", path: "/testimonials", flag: "ENABLE_TESTIMONIALS" },
   { label: "Blog", path: "/blog", flag: "ENABLE_BLOG" },
@@ -151,7 +151,7 @@ function footerLists(zone: Zone): { company: FooterEntry[]; resources: FooterEnt
       { label: "Home", path: "/" },
       { label: "About", path: "/aboutus" },
       { label: "Contact", path: "/contactus" },
-      { label: "Projects", path: "/ourworks" },
+      { label: "Celebrations", path: "/ourworks" },
       { label: "Gallery", path: "/gallery", flag: "ENABLE_GALLERY" },
       { label: "Testimonials", path: "/testimonials", flag: "ENABLE_TESTIMONIALS" },
     ],

@@ -50,7 +50,7 @@ describe("enquiryQueryHref()", () => {
         service: "premium",
       }),
     ).toBe(
-      "/60th-wedding-thirukkadaiyur/contactus?ceremony=60th&guests=g50&kaalam=oru&service=premium#enquiry",
+      "/60th-wedding-thirukadaiyur/contactus?ceremony=60th&guests=g50&kaalam=oru&service=premium#enquiry",
     );
   });
 });
@@ -62,7 +62,7 @@ describe("parseEnquiryQuery()", () => {
       zone2Options,
     );
     expect(result).toEqual({
-      eventType: "60th wedding (Shashtiapthapoorthi)",
+      eventType: "60th wedding (Shashtiabdapoorthi)",
       guestCount: "Up to 50",
       message: "I would like to ask about this arrangement: 50 Guests · Oru Kaalam · Premium",
     });

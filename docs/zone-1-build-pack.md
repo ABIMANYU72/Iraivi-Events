@@ -24,23 +24,23 @@ Phase 1 is a prerequisite for all others. Phases 2 to 9 depend on earlier phases
 
 ## 1. Project brief
 
-**Business:** Iraivi Events, event management company in Mayiladuthurai / Thirukkadaiyur, Tamil Nadu. Core business: 60th and 80th wedding ceremonies (Shashtiapthapoorthi, Sadabishekam). Expanding into 70th weddings and regular weddings.
+**Business:** Iraivi Events, event management company in Mayiladuthurai / Thirukadaiyur, Tamil Nadu. Core business: 60th and 80th wedding ceremonies (Shashtiabdapoorthi, Sadabishekam). Expanding into 70th weddings and regular weddings.
 
 **Domain:** iraivievents.in. **Stack:** Next.js (App Router, latest stable), TypeScript strict, one codebase, multipage, deployed later to Hostinger (Node.js) using `output: "standalone"`. Mobile first, fast, SEO friendly, accessible.
 
 **Three zones, one codebase (only Zone 1 is built now):**
 - Zone 1 Main site `/`: `/`, `/services`, `/ourworks`, `/aboutus`, `/contactus`, `/blog`, `/faqs`
-- Zone 2 Milestone Weddings `/60th-wedding-thirukkadaiyur/*` (later)
+- Zone 2 Milestone Weddings `/60th-wedding-thirukadaiyur/*` (later)
 - Zone 3 Weddings `/weddings/*` (later)
 
-Zone 1 `/services` shows exactly two cards: Milestone Weddings -> `/60th-wedding-thirukkadaiyur`, Weddings -> `/weddings`. Those target routes do not exist yet; they will 404 until Zones 2 and 3 are built. That is expected.
+Zone 1 `/services` shows exactly two cards: Milestone Weddings -> `/60th-wedding-thirukadaiyur`, Weddings -> `/weddings`. Those target routes do not exist yet; they will 404 until Zones 2 and 3 are built. That is expected.
 
 **Primary conversion actions:** Call (+91 9962840408) and WhatsApp, then the enquiry form. Floating WhatsApp button on all pages; sticky call bar on mobile.
 
 **Language:** English now. Build i18n-ready so Tamil can be added later (see Section 2). Do not write Tamil text now.
 
 **Design decisions already made for the codebase so Zones 2 and 3 plug in cleanly:**
-- Zone 1 route group `src/app/(main)/`. Future zones live at `src/app/60th-wedding-thirukkadaiyur/` and `src/app/weddings/`.
+- Zone 1 route group `src/app/(main)/`. Future zones live at `src/app/60th-wedding-thirukadaiyur/` and `src/app/weddings/`.
 - Each zone layout sets `data-zone="<zone>"` on its root element; CSS variables are overridden per zone. Components never know their zone; they receive nav items, contact info and options as props.
 
 ---
@@ -126,7 +126,7 @@ name: "Iraivi Events"
 tagline: "Celebrations planned with care and devotion"
 url: from env NEXT_PUBLIC_SITE_URL (default http://localhost:3000)
 locale: "en-IN"
-areaServed: ["Mayiladuthurai", "Thirukkadaiyur", "Tamil Nadu"]
+areaServed: ["Mayiladuthurai", "Thirukadaiyur", "Tamil Nadu"]
 ```
 
 **`src/config/contact.ts`**
@@ -137,9 +137,9 @@ whatsappNumber: "919962840408"
 whatsappLink: "https://wa.me/919962840408"
 whatsappDefaultMessage: "Hello Iraivi Events, I would like to know more about your services."
 email: "hello@iraivievents.in"
-addressLines: ["Thirukkadaiyur", "Mayiladuthurai", "Tamil Nadu, India"]
+addressLines: ["Thirukadaiyur", "Mayiladuthurai", "Tamil Nadu, India"]
 hours: "Monday to Sunday, 9:00 AM to 8:00 PM"
-mapEmbedUrl: "https://www.google.com/maps?q=Thirukkadaiyur,+Mayiladuthurai&output=embed"
+mapEmbedUrl: "https://www.google.com/maps?q=Thirukadaiyur,+Mayiladuthurai&output=embed"
 social: []   // empty array; footer hides social links when empty
 ```
 
@@ -167,8 +167,8 @@ main: [
 **`src/config/seo.ts`**
 ```
 titleTemplate: "%s | Iraivi Events"
-defaultTitle: "Iraivi Events | Event Management in Mayiladuthurai & Thirukkadaiyur"
-defaultDescription: "Iraivi Events plans milestone wedding ceremonies and weddings in Mayiladuthurai and Thirukkadaiyur, Tamil Nadu. Call or WhatsApp to begin."
+defaultTitle: "Iraivi Events | Event Management in Mayiladuthurai & Thirukadaiyur"
+defaultDescription: "Iraivi Events plans milestone wedding ceremonies and weddings in Mayiladuthurai and Thirukadaiyur, Tamil Nadu. Call or WhatsApp to begin."
 ogImage: "/og-default.png"   // generate a simple branded 1200x630 PNG (maroon background, ivory wordmark, gold border) at build time or commit it
 ```
 
@@ -251,8 +251,8 @@ Acceptance:
 `(main)/layout.tsx` sets `data-zone="main"`. Build Navbar (logo, nav from config, Call + WhatsApp buttons; Blog link hidden when `ENABLE_BLOG` false), accessible MobileMenu (focus trap, Esc closes, aria attributes), Footer (deep maroon, ivory text, `TempleBorder` on top; columns: brand + tagline, quick links, contact details, "Our services" with the two zone links; copyright `© {year} Iraivi Events`), FloatingWhatsApp (bottom-right, prefilled message from contact config), StickyCallBar (mobile only, Call + WhatsApp; add bottom padding to avoid covering content; floating button and call bar must not overlap each other), SkipLink, landmarks. `TrackingScripts`: GTM from `NEXT_PUBLIC_GTM_ID` via `next/script`; Google Search Console verification meta from env; GA4/Clarity direct loaders only if flags are on; nothing renders when IDs are missing; nothing loads in development.
 
 Footer copy (in `content/main/layout.ts`):
-- Tagline: "Event management in Mayiladuthurai and Thirukkadaiyur, Tamil Nadu."
-- Footer services links: "Milestone Weddings (60th, 70th, 80th)" -> `/60th-wedding-thirukkadaiyur`, "Weddings" -> `/weddings`
+- Tagline: "Event management in Mayiladuthurai and Thirukadaiyur, Tamil Nadu."
+- Footer services links: "Milestone Weddings (60th, 70th, 80th)" -> `/60th-wedding-thirukadaiyur`, "Weddings" -> `/weddings`
 - Footer note: "Call or WhatsApp us to start planning."
 
 Acceptance:
@@ -277,7 +277,7 @@ Build per Section 7.1 using content from `content/main/home.ts`. Section order: 
 
 Acceptance:
 - [ ] Sections follow the order above; empty ones hide
-- [ ] Zone cards link to `/60th-wedding-thirukkadaiyur` and `/weddings` and are keyboard operable
+- [ ] Zone cards link to `/60th-wedding-thirukadaiyur` and `/weddings` and are keyboard operable
 - [ ] Lighthouse mobile >= 90
 - [ ] No copy hardcoded in components
 
@@ -292,7 +292,7 @@ Case study type: `slug, title, zone ("milestone"|"weddings"), eventType, summary
 Acceptance: [ ] filter and consent logic unit-tested; [ ] Sample badge visible; [ ] flag hides samples and the page shows the empty state copy from Section 7.3.
 
 ### Phase 7: About `/aboutus` and Contact `/contactus`
-Build per Sections 7.4 and 7.5. Contact: Call and WhatsApp buttons first, then EnquiryForm (`source: "main-contact"`), then address/hours/email, then `MapEmbed` (loads Google Maps only after clicking "Load map"). LocalBusiness JSON-LD with: name, url, telephone, email, areaServed, address (`addressLocality: "Thirukkadaiyur"`, `addressRegion: "Tamil Nadu"`, `addressCountry: "IN"`), openingHours from config.
+Build per Sections 7.4 and 7.5. Contact: Call and WhatsApp buttons first, then EnquiryForm (`source: "main-contact"`), then address/hours/email, then `MapEmbed` (loads Google Maps only after clicking "Load map"). LocalBusiness JSON-LD with: name, url, telephone, email, areaServed, address (`addressLocality: "Thirukadaiyur"`, `addressRegion: "Tamil Nadu"`, `addressCountry: "IN"`), openingHours from config.
 
 Acceptance: [ ] no map request before click; [ ] form works end to end (mailer mocked); [ ] About hides Team section when no team data.
 
@@ -320,11 +320,11 @@ Acceptance: [ ] all unit and e2e tests pass; [ ] Lighthouse mobile >= 90 on ever
 ### 7.1 Home `/`
 
 **SEO**
-- Title: `Iraivi Events | Event Management in Mayiladuthurai & Thirukkadaiyur`
-- Description: `Iraivi Events plans milestone wedding ceremonies and weddings in Mayiladuthurai and Thirukkadaiyur, Tamil Nadu. Call or WhatsApp to begin.`
+- Title: `Iraivi Events | Event Management in Mayiladuthurai & Thirukadaiyur`
+- Description: `Iraivi Events plans milestone wedding ceremonies and weddings in Mayiladuthurai and Thirukadaiyur, Tamil Nadu. Call or WhatsApp to begin.`
 
 **Hero** (maroon-tinted ivory background with `KolamPattern`, `TempleBorder` at top)
-- Eyebrow: `Event management in Mayiladuthurai & Thirukkadaiyur`
+- Eyebrow: `Event management in Mayiladuthurai & Thirukadaiyur`
 - H1: `Celebrations planned with care, devotion and attention to every detail`
 - Subline: `From milestone wedding ceremonies to family weddings, Iraivi Events takes care of the planning so your family can be present in every moment.`
 - Buttons: `Call +91 99628 40408` (primary, tel:), `WhatsApp us` (WhatsApp), `Send an enquiry` (secondary, `#enquiry`)
@@ -333,7 +333,7 @@ Acceptance: [ ] all unit and e2e tests pass; [ ] Lighthouse mobile >= 90 on ever
 **ZoneCards** (sandal section)
 - Heading: `Two ways we celebrate with you`
 - Subheading: `Choose the occasion that fits your family.`
-- Card 1: title `Milestone Weddings`; tag `60th · 70th · 80th`; text `Honour your parents and grandparents with a ceremony arranged with dignity and comfort, planned around the traditions your family follows.`; button `Explore Milestone Weddings` -> `/60th-wedding-thirukkadaiyur`
+- Card 1: title `Milestone Weddings`; tag `60th · 70th · 80th`; text `Honour your parents and grandparents with a ceremony arranged with dignity and comfort, planned around the traditions your family follows.`; button `Explore Milestone Weddings` -> `/60th-wedding-thirukadaiyur`
 - Card 2: title `Weddings`; tag `Traditional and contemporary`; text `From the first conversation to the final farewell, we coordinate the details of your wedding so both families can enjoy the celebration.`; button `Explore Weddings` -> `/weddings`
 
 **ProcessSteps** (ivory section)
@@ -371,11 +371,11 @@ Acceptance: [ ] all unit and e2e tests pass; [ ] Lighthouse mobile >= 90 on ever
 
 **SEO**
 - Title: `Our Services`
-- Description: `Milestone wedding ceremonies (60th, 70th, 80th) and weddings, planned by Iraivi Events in Mayiladuthurai and Thirukkadaiyur.`
+- Description: `Milestone wedding ceremonies (60th, 70th, 80th) and weddings, planned by Iraivi Events in Mayiladuthurai and Thirukadaiyur.`
 
 - H1: `Our Services`
 - Intro: `Two ways we can help you celebrate. Choose the one that fits your occasion, and we will take it from there.`
-- Card 1: title `Milestone Weddings (60th, 70th, 80th)`; text `Ceremonies that honour a couple's long life together, arranged with dignity, comfort and respect for your family's traditions.`; list: `Venue and seating arrangements`, `Decoration and stage`, `Catering coordination`, `Photography and videography coordination`, `Guest hospitality and welcome`, `Coordination with your priest and family`; button `Explore Milestone Weddings` -> `/60th-wedding-thirukkadaiyur`
+- Card 1: title `Milestone Weddings (60th, 70th, 80th)`; text `Ceremonies that honour a couple's long life together, arranged with dignity, comfort and respect for your family's traditions.`; list: `Venue and seating arrangements`, `Decoration and stage`, `Catering coordination`, `Photography and videography coordination`, `Guest hospitality and welcome`, `Coordination with your priest and family`; button `Explore Milestone Weddings` -> `/60th-wedding-thirukadaiyur`
 - Card 2: title `Weddings`; text `Complete wedding coordination for traditional and contemporary celebrations, so the families can enjoy every moment.`; list: `Venue and hall arrangements`, `Decoration and stage`, `Catering coordination`, `Photography and videography coordination`, `Guest welcome and accommodation help`, `On-the-day coordination`; button `Explore Weddings` -> `/weddings`
 - ProcessSteps reused (same content as home).
 - CtaBand (`source: "main-services"`): heading `Not sure which one fits?`; text `Tell us about your occasion and we will guide you.`
@@ -384,7 +384,7 @@ Acceptance: [ ] all unit and e2e tests pass; [ ] Lighthouse mobile >= 90 on ever
 
 **SEO**
 - Title: `Our Works`
-- Description: `A look at the milestone wedding ceremonies and weddings planned by Iraivi Events in Mayiladuthurai and Thirukkadaiyur.`
+- Description: `A look at the milestone wedding ceremonies and weddings planned by Iraivi Events in Mayiladuthurai and Thirukadaiyur.`
 
 - H1: `Our Works`
 - Intro: `A look at the kind of celebrations we plan, from milestone wedding ceremonies to family weddings.`
@@ -398,12 +398,12 @@ Acceptance: [ ] all unit and e2e tests pass; [ ] Lighthouse mobile >= 90 on ever
 
 **SEO**
 - Title: `About Us`
-- Description: `Iraivi Events is an event management company in Mayiladuthurai and Thirukkadaiyur, Tamil Nadu, specialising in milestone wedding ceremonies and weddings.`
+- Description: `Iraivi Events is an event management company in Mayiladuthurai and Thirukadaiyur, Tamil Nadu, specialising in milestone wedding ceremonies and weddings.`
 
 - H1: `About Iraivi Events`
 - Story heading: `Our story`
 - Story (two paragraphs):
-  1. `Iraivi Events is an event management company based in Mayiladuthurai and Thirukkadaiyur, Tamil Nadu. We began with a focus on milestone wedding ceremonies, the 60th and 80th celebrations that families hold to honour their elders.`
+  1. `Iraivi Events is an event management company based in Mayiladuthurai and Thirukadaiyur, Tamil Nadu. We began with a focus on milestone wedding ceremonies, the 60th and 80th celebrations that families hold to honour their elders.`
   2. `Today we also plan 70th celebrations and weddings. Whatever the occasion, we work the same way: listen to the family, respect their traditions, and take care of the details so everyone can be fully present.`
 - Values heading: `What we stand for`
   - `Devotion and respect` / `We treat every ceremony with the seriousness and warmth it deserves.`
@@ -411,14 +411,14 @@ Acceptance: [ ] all unit and e2e tests pass; [ ] Lighthouse mobile >= 90 on ever
   - `Clarity` / `Plain communication and clear quotes, with no surprises later.`
   - `Reliability` / `We confirm, follow up and coordinate, so you do not have to chase.`
 - Team section: data array empty; section hidden.
-- Service area heading: `Where we work`; text: `We are based in Mayiladuthurai and Thirukkadaiyur and serve families in and around these places. Planning from another city? Call or WhatsApp us and we will talk it through.`
+- Service area heading: `Where we work`; text: `We are based in Mayiladuthurai and Thirukadaiyur and serve families in and around these places. Planning from another city? Call or WhatsApp us and we will talk it through.`
 - CtaBand (`source: "main-about"`): heading `Let us talk about your celebration`; text `Call, WhatsApp or send an enquiry.`
 
 ### 7.5 Contact `/contactus`
 
 **SEO**
 - Title: `Contact Us`
-- Description: `Call, WhatsApp or send an enquiry to Iraivi Events in Mayiladuthurai and Thirukkadaiyur, Tamil Nadu.`
+- Description: `Call, WhatsApp or send an enquiry to Iraivi Events in Mayiladuthurai and Thirukadaiyur, Tamil Nadu.`
 
 - H1: `Contact Iraivi Events`
 - Intro: `The quickest way to reach us is by phone or WhatsApp. You can also send an enquiry and we will get back to you.`
@@ -620,7 +620,7 @@ Choose someone who is available on the days around the event to answer questions
 
 Guests often leave right after the celebration. Share check-out timings and help with return transport, so that the last memory of the visit is a smooth one.
 
-If you are planning a celebration in Mayiladuthurai or Thirukkadaiyur and want help with guest arrangements, call or WhatsApp us.
+If you are planning a celebration in Mayiladuthurai or Thirukadaiyur and want help with guest arrangements, call or WhatsApp us.
 
 ---
 
@@ -641,7 +641,7 @@ Fields: `id, category, question, answer, featured?`. All answers are written for
 8. `q-priest`: Q `Do you arrange the priest and the ritual items?` A `Your family usually knows the priest and the traditions they wish to follow. We coordinate with your priest and help with arrangements as you ask. Tell us what you need and we will confirm it in your plan.`
 
 **Category: General**
-9. `q-area`: Q `Which areas do you serve?` A `We are based in Mayiladuthurai and Thirukkadaiyur and serve families in and around these places. If you are planning from another city, call or WhatsApp us and we will talk it through.`
+9. `q-area`: Q `Which areas do you serve?` A `We are based in Mayiladuthurai and Thirukadaiyur and serve families in and around these places. If you are planning from another city, call or WhatsApp us and we will talk it through.`
 10. `q-elders`: Q `Can you plan with elders' comfort in mind?` A `Yes. Seating, access, rest and timing are planned with senior guests in mind. Tell us about any specific needs and we will build them into the plan.`
 11. `q-contact`: Q `What is the fastest way to reach you?` A `Call or WhatsApp +91 99628 40408. We also respond to enquiries sent through the website form.`
 12. `q-see-work`: Q `Can I see examples of your work?` A `You can see the kind of celebrations we plan on our Our Works page. Call or WhatsApp us if you would like to discuss your own plans.`

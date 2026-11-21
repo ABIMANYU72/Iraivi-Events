@@ -1,11 +1,11 @@
 import { expect, test, type Page } from "@playwright/test";
 
-const base = "/60th-wedding-thirukkadaiyur";
+const base = "/60th-wedding-thirukadaiyur";
 
 const targets = [
-  { label: "Home", path: base, h1: /60th, 70th & 80th wedding ceremonies at Thirukkadaiyur/ },
+  { label: "Home", path: base, h1: /60th, 70th & 80th wedding ceremonies at Thirukadaiyur/ },
   { label: "Services", path: `${base}/services`, h1: /^Our Services$/ },
-  { label: "Projects", path: `${base}/ourworks`, h1: /^Our Gallery$/ },
+  { label: "Celebrations", path: `${base}/ourworks`, h1: /^Celebrations$/ },
   { label: "Gallery", path: `${base}/gallery`, h1: /^Gallery$/ },
   { label: "About", path: `${base}/aboutus`, h1: /^About Iraivi Events$/ },
   { label: "Blog", path: `${base}/blog`, h1: /^Blog$/ },
@@ -102,7 +102,7 @@ test.describe("zone 2 seo", () => {
     `${base}/aboutus`,
     `${base}/contactus`,
     `${base}/blog`,
-    `${base}/blog/plan-60th-wedding-ceremony-thirukkadaiyur`,
+    `${base}/blog/60th-marriage-thirukadaiyur-shashtiabdapoorthi-guide`,
     `${base}/faqs`,
     "/privacy-policy",
   ];
@@ -166,7 +166,7 @@ test.describe("zone 2 seo", () => {
       `${base}/contactus`,
       `${base}/faqs`,
       `${base}/blog`,
-      `${base}/blog/planning-parents-ceremony-from-another-city`,
+      `${base}/blog/60th-marriage-thirukadaiyur-shashtiabdapoorthi-guide`,
       "/privacy-policy",
     ]) {
       expect(urls, route).toContain(route);

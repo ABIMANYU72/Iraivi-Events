@@ -10,7 +10,7 @@ export const weddingsAbout = {
   seo: {
     title: "About Weddings by Iraivi Events",
     description:
-      "Iraivi Events plans weddings in Mayiladuthurai and Thirukkadaiyur with warmth, respect for tradition and clear communication.",
+      "Iraivi Events plans weddings in Mayiladuthurai and Thirukadaiyur with warmth, respect for tradition and clear communication.",
   },
   title: en("About Weddings by Iraivi Events"),
   story: {
@@ -59,7 +59,7 @@ export const weddingsAbout = {
   area: {
     heading: en("Where we work"),
     text: en(
-      "We are based in Mayiladuthurai and serve families in and around Mayiladuthurai and Thirukkadaiyur. Planning from another city? Call or WhatsApp us and we will talk it through.",
+      "We are based in Mayiladuthurai and serve families in and around Mayiladuthurai and Thirukadaiyur. Planning from another city? Call or WhatsApp us and we will talk it through.",
     ),
   },
 } as const;

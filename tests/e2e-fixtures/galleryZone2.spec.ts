@@ -28,7 +28,7 @@ async function freeze(page: Page, id: string): Promise<number> {
   return onASlide(page, id);
 }
 
-test("the navbar reads Home, About, Services, Projects, Gallery, Testimonials, Blog, FAQs", async ({
+test("the navbar reads Home, About, Services, Celebrations, Gallery, Testimonials, Blog, FAQs", async ({
   page,
   isMobile,
 }) => {
@@ -37,7 +37,7 @@ test("the navbar reads Home, About, Services, Projects, Gallery, Testimonials, B
     "Home",
     "About",
     "Services",
-    "Projects",
+    "Celebrations",
     "Gallery",
     "Testimonials",
     "Blog",

@@ -39,7 +39,7 @@ export const milestoneAbout = {
     {
       title: en("Our Approach"),
       text: en(
-        "We meticulously plan and execute Shashtiapthapoorthi and Sadabishekam ceremonies, ensuring that every ritual is authentic and respectful.",
+        "We meticulously plan and execute Shashtiabdapoorthi and Sadabishekam ceremonies, ensuring that every ritual is authentic and respectful.",
       ),
     },
     {
@@ -88,11 +88,11 @@ export const milestoneCeremonies = [
     id: "shashtiapthapoorthi",
     /** Short id used in ?ceremony= on the Contact page */
     queryId: "60th",
-    title: en("Shashtiapthapoorthi"),
+    title: en("Shashtiabdapoorthi"),
     tag: en("60th wedding ceremony"),
     text: ceremonyText,
     /** Option value in the enquiry form's Ceremony select */
-    eventType: en("60th wedding (Shashtiapthapoorthi)"),
+    eventType: en("60th wedding (Shashtiabdapoorthi)"),
   },
   {
     id: "bheema-ratha-shanthi",
@@ -135,7 +135,7 @@ export const milestoneMoments = {
     "Traditional Lunch",
     "Guest Room",
   ],
-  linkLabel: en("See the full gallery"),
+  linkLabel: en("Visit Our Celebrations!"),
 } as const;
 
 /** Basic and Premium side by side, using only captions that appear in the gallery. */
@@ -156,7 +156,7 @@ export const milestoneCompare = {
       en("South Indian Meals"),
     ],
     buttonLabel: en("See Basic photos"),
-    path: "/ourworks?service=basic#gallery",
+    path: "/gallery?level=basic",
   },
   premium: {
     id: "premium",
@@ -173,7 +173,7 @@ export const milestoneCompare = {
       en("Guest Dining"),
     ],
     buttonLabel: en("See Premium photos"),
-    path: "/ourworks?service=premium#gallery",
+    path: "/gallery?level=premium",
   },
   footnote: en(
     "Exact inclusions depend on the arrangement you choose and are confirmed in your plan.",
@@ -183,7 +183,7 @@ export const milestoneCompare = {
 export const milestoneDistance = {
   heading: en("Planning from another city?"),
   text: en(
-    "Many families plan their parents' ceremony from far away. You can share details and talk through the plan by phone and WhatsApp, and we coordinate the arrangements here at Thirukkadaiyur.",
+    "Many families plan their parents' ceremony from far away. You can share details and talk through the plan by phone and WhatsApp, and we coordinate the arrangements here at Thirukadaiyur.",
   ),
   steps: [en("Call or WhatsApp us"), en("Receive your plan"), en("Travel in and take part")],
   buttonLabel: en("Talk to us on WhatsApp"),
@@ -191,15 +191,15 @@ export const milestoneDistance = {
 
 export const milestoneHome = {
   seo: {
-    title: "Thirukkadaiyur 60th & 80th Wedding Planner | Iraivi Events",
+    title: "Thirukadaiyur 60th & 80th Wedding Planner | Iraivi Events",
     description:
-      "Iraivi Events arranges 60th, 70th and 80th wedding ceremonies at Thirukkadaiyur with care, tradition and respect for elders. Call +91 99628 40408.",
+      "Iraivi Events arranges 60th, 70th and 80th wedding ceremonies at Thirukadaiyur with care, tradition and respect for elders. Call +91 99628 40408.",
   },
   hero: {
-    eyebrow: en("Thirukkadaiyur Wedding Planner"),
-    title: en("60th, 70th & 80th wedding ceremonies at Thirukkadaiyur"),
+    eyebrow: en("Thirukadaiyur Wedding Planner"),
+    title: en("60th, 70th & 80th wedding ceremonies at Thirukadaiyur"),
     subline: en(
-      "Shashtiapthapoorthi and Sadabishekam ceremonies arranged with care, tradition and respect for elders and family customs.",
+      "Shashtiabdapoorthi and Sadabishekam ceremonies arranged with care, tradition and respect for elders and family customs.",
     ),
     /** The one hero button: goes to the Contact page at the form */
     cta: en("Send an Enquiry"),
@@ -208,12 +208,12 @@ export const milestoneHome = {
       en("Stay and meals for your guests"),
       en("Plan from anywhere by call or WhatsApp"),
     ],
-    image: { file: "cover.webp", alt: en("60th & 80th wedding ceremony at Thirukkadaiyur") },
+    image: { file: "cover.webp", alt: en("60th & 80th wedding ceremony at Thirukadaiyur") },
   },
   trust: {
     heading: en("Trusted for 60th & 80th Ceremonies"),
     text: en(
-      "We focus on arranging Shashtiapthapoorthi and Sadabishekam ceremonies, handling every detail with care, tradition, and respect for elders and family customs.",
+      "We focus on arranging Shashtiabdapoorthi and Sadabishekam ceremonies, handling every detail with care, tradition, and respect for elders and family customs.",
     ),
     image: { file: "trust.webp", alt: en("Trusted for 60th and 80th ceremonies") },
   },
@@ -226,9 +226,9 @@ export const milestoneHome = {
   },
   gallery: {
     heading: en("Our Photo Gallery"),
-    subheading: en("Selected moments from Shashtiapthapoorthi and Sadabishekam ceremonies."),
+    subheading: en("Selected moments from Shashtiabdapoorthi and Sadabishekam ceremonies."),
     buttonLabel: en("View More Photos"),
-    imageAlt: en("Moment from a Shashtiapthapoorthi or Sadabishekam ceremony"),
+    imageAlt: en("Moment from a Shashtiabdapoorthi or Sadabishekam ceremony"),
   },
   faqTeaser: {
     heading: en("Common questions"),

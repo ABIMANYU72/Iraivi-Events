@@ -3,10 +3,9 @@ import { SectionHeader } from "@/components/sections/SectionHeader";
 import { Button } from "@/components/ui/Button";
 import { ManifestPicture } from "@/components/ui/ManifestPicture";
 import { Section, type SectionVariant } from "@/components/ui/Section";
-import { hasManifestImage } from "@/lib/milestoneImages";
 import styles from "./MomentsStrip.module.css";
 
-export type Moment = { file: string; caption: string; alt: string };
+export type Moment = { src: string; width: number; height: number; alt: string };
 
 type MomentsStripProps = {
   heading: string;
@@ -20,16 +19,19 @@ type MomentsStripProps = {
 function Slide({ moment }: { moment: Moment }) {
   return (
     <figure className={`image-frame ${styles.figure}`}>
-      <ManifestPicture name={moment.file} alt={moment.alt} sizes="240px" className={styles.photo} />
-      <figcaption className={styles.caption}>{moment.caption}</figcaption>
+      <ManifestPicture
+        image={{ src: moment.src, width: moment.width, height: moment.height }}
+        alt={moment.alt}
+        sizes="240px"
+        className={styles.photo}
+      />
     </figure>
   );
 }
 
 /**
- * Real gallery photos with their captions on a gradient, in two slow ribbons that run in opposite
+ * Photos from the Celebrations page with their function names on a gradient, in two slow ribbons that run in opposite
  * directions. They pause on hover and focus; with reduced motion they become a still, wrapping list.
- * Photos missing from the manifest are skipped.
  */
 export function MomentsStrip({
   heading,
@@ -39,7 +41,7 @@ export function MomentsStrip({
   moments,
   variant = "sandal",
 }: MomentsStripProps) {
-  const available = moments.filter((moment) => hasManifestImage(moment.file));
+  const available = moments;
   if (available.length === 0) return null;
   const half = Math.ceil(available.length / 2);
   const rows = [available.slice(0, half), available.slice(half)].filter((row) => row.length > 0);
@@ -55,7 +57,7 @@ export function MomentsStrip({
             direction={index === 0 ? "left" : "right"}
           >
             {row.map((moment) => (
-              <Slide key={moment.caption} moment={moment} />
+              <Slide key={moment.src} moment={moment} />
             ))}
           </Marquee>
         ))}

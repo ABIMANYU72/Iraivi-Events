@@ -28,7 +28,8 @@
     "assets:fetch-milestone": "tsx scripts/fetch-milestone-assets.ts",
     "media:build": "tsx scripts/build-media-manifest.ts",
     "media:covers": "tsx scripts/fetch-video-covers.ts",
-    "content:check": "tsx scripts/content-check.ts"
+    "content:check": "tsx scripts/content-check.ts",
+    "pdf:planning": "tsx scripts/generate-planning-checklist-pdf.ts"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",
@@ -42,6 +43,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "reading-time": "^1.5.0",
+    "remark-gfm": "^4.0.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -55,6 +57,7 @@
     "@types/mailparser": "^3.9.0",
     "@types/node": "^26.6.5",
     "@types/nodemailer": "^8.0.2",
+    "@types/pdfkit": "^0.17.7",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@types/smtp-server": "^3.5.13",
@@ -68,6 +71,7 @@
     "lighthouse": "^12.8.2",
     "lint-staged": "^16.4.0",
     "mailparser": "^3.10.0",
+    "pdfkit": "^0.21.0",
     "pino-pretty": "^13.2.0",
     "prettier": "^3.9.10",
     "sharp": "^0.35.5",

@@ -1,0 +1,123 @@
+.row {
+  display: flex;
+  gap: var(--space-4);
+  margin: var(--space-8) calc(-1 * var(--space-4)) 0;
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+}
+@media (min-width: 64rem) {
+  .row {
+    margin-inline: 0;
+    overflow: visible;
+    justify-content: center;
+  }
+}
+.slot {
+  flex: 0 0 72%;
+  scroll-snap-align: center;
+}
+@media (min-width: 40rem) {
+  .slot {
+    flex-basis: 42%;
+  }
+}
+@media (min-width: 64rem) {
+  .slot {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  /* Alternate arches sit a little lower, so the row reads like a garland */
+  .slot:nth-child(even) {
+    margin-top: var(--space-8);
+  }
+}
+.arch {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4.4;
+  overflow: hidden;
+  border: 3px solid var(--color-accent);
+  border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
+  box-shadow:
+    0 0 0 6px var(--color-background),
+    0 0 0 7px var(--color-accent),
+    var(--shadow-card);
+  background: var(--color-surface);
+  color: var(--color-on-primary);
+  text-decoration: none;
+}
+.photo {
+  object-fit: cover;
+  object-position: center 25%;
+  transition: transform 600ms var(--ease-out);
+}
+.caption {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  gap: var(--space-1);
+  justify-items: center;
+  padding: var(--space-12, 3rem) var(--space-4) var(--space-4);
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--color-secondary) 94%, black) 8%,
+    transparent
+  );
+  text-align: center;
+  transform: translateY(var(--hide, 0));
+  transition: transform 450ms var(--ease-out);
+}
+.type {
+  padding: 0.15rem 0.7rem;
+  color: var(--color-secondary);
+  background: color-mix(in srgb, var(--color-accent) 40%, white);
+  border-radius: 999px;
+  font-size: var(--text-small);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.title {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+.summary,
+.read {
+  font-size: var(--text-small);
+}
+.read {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* Wide screens: the summary and link slide up on hover or focus */
+@media (hover: hover) and (min-width: 64rem) {
+  .caption {
+    --hide: 5.5rem;
+  }
+  .arch:hover .caption,
+  .arch:focus-visible .caption {
+    --hide: 0;
+  }
+  .arch:hover .photo,
+  .arch:focus-visible .photo {
+    transform: scale(1.06);
+  }
+}
+.arch:focus-visible {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 6px;
+}
+.more {
+  margin-top: var(--space-8);
+  text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo,
+  .caption {
+    transition: none;
+  }
+}

@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { PostList } from "@/components/sections/PostList";
-import { PageHero } from "@/components/sections/PageHero";
 import { Section } from "@/components/ui/Section";
+import { JournalHero } from "@/components/weddings-blog/JournalHero";
+import { JournalIndex } from "@/components/weddings-blog/JournalIndex";
+import { JournalSoon } from "@/components/weddings-blog/JournalSoon";
+import { enquiryHref, isBlogEnabled } from "@/config/navigation";
 import { WEDDINGS_BASE } from "@/config/weddings";
-import { isBlogEnabled } from "@/config/navigation";
+import { blogContent } from "@/content/main/blog";
 import { weddingsBlog } from "@/content/weddings/blog";
-import { getAllPosts } from "@/lib/blog";
+import { formatPostDate, getAllPosts } from "@/lib/blog";
 import { buildWeddingsBreadcrumb } from "@/lib/jsonld/weddingsBreadcrumb";
-import { toPostCard } from "@/lib/postCards";
 import { buildMetadata } from "@/lib/seo";
 import { t } from "@/lib/utils";
-import styles from "./blog.module.css";
+import { zoneHref } from "@/lib/zoneHref";
 
 export const metadata: Metadata = buildMetadata({
   title: weddingsBlog.seo.title,
@@ -22,7 +23,18 @@ export const metadata: Metadata = buildMetadata({
 
 export default function WeddingsBlogIndexPage() {
   if (!isBlogEnabled("weddings")) notFound();
-  const posts = getAllPosts("weddings");
+  const cards = getAllPosts("weddings")
+    .slice()
+    .sort((a, b) => (a.order ?? 999) - (b.order ?? 999))
+    .map((post) => ({
+      href: zoneHref("weddings", `/blog/${post.slug}`),
+      title: post.title,
+      description: post.description,
+      dateLabel: formatPostDate(post.date),
+      isoDate: post.date,
+      readingLabel: `${post.readingMinutes} ${t(blogContent.readingTime)}`,
+      category: post.category ?? "Guides",
+    }));
 
   return (
     <>
@@ -31,24 +43,12 @@ export default function WeddingsBlogIndexPage() {
           { name: weddingsBlog.seo.title, path: `${WEDDINGS_BASE}/blog` },
         ])}
       />
-      <PageHero
-        section="z3.blog.hero"
-        id="blog-title"
-        title={t(weddingsBlog.title)}
-        intro={t(weddingsBlog.intro)}
-        decor="garland"
-      />
+      <JournalHero intro={t(weddingsBlog.intro)} />
       <Section variant="sandal">
-        {posts.length > 0 ? (
-          <PostList
-            featuredFirst
-            rich
-            mark="sprig"
-            sections={{ featured: "z3.blog.featured", list: "z3.blog.list" }}
-            posts={posts.map((post) => toPostCard(post, "weddings"))}
-          />
+        {cards.length > 0 ? (
+          <JournalIndex cards={cards} />
         ) : (
-          <p className={styles.empty}>{t(weddingsBlog.emptyState)}</p>
+          <JournalSoon message={t(weddingsBlog.emptyState)} enquiryHref={enquiryHref("weddings")} />
         )}
       </Section>
     </>

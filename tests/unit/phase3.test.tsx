@@ -20,7 +20,7 @@ import { Gallery } from "@/components/ui/Gallery";
 import { StatsStrip } from "@/components/ui/StatsStrip";
 import { unguardedAnimations } from "./cssMotion";
 
-vi.mock("next/navigation", () => ({ usePathname: () => "/60th-wedding-thirukkadaiyur" }));
+vi.mock("next/navigation", () => ({ usePathname: () => "/60th-wedding-thirukadaiyur" }));
 
 class FakeObserver {
   observe() {}
@@ -360,14 +360,14 @@ describe("Zone 2 about and FAQ parts", () => {
             numeral: "80",
             title: "Sadabishekam",
             tag: "80th wedding ceremony",
-            href: "/60th-wedding-thirukkadaiyur/services#sadabishekam",
+            href: "/60th-wedding-thirukadaiyur/services#sadabishekam",
           },
         ]}
       />,
     );
     expect(
       screen.getByRole("link", { name: "Sadabishekam (80th wedding ceremony)" }),
-    ).toHaveAttribute("href", "/60th-wedding-thirukkadaiyur/services#sadabishekam");
+    ).toHaveAttribute("href", "/60th-wedding-thirukadaiyur/services#sadabishekam");
   });
 
   it("ValueRow shows four values and StatsBand hides when the flag is off", () => {
@@ -431,7 +431,7 @@ describe("Phase 3 acceptance: section IDs and reduced motion", () => {
     const ids = [...new Set(content.match(/\bz2\.[a-z]+\.[a-z-]+\b/g) ?? [])];
     expect(ids.length).toBeGreaterThan(35);
     const source = [
-      ...files(path.join(root, "src", "app", "60th-wedding-thirukkadaiyur"), /\.tsx$/),
+      ...files(path.join(root, "src", "app", "60th-wedding-thirukadaiyur"), /\.tsx$/),
       ...files(path.join(root, "src", "components"), /\.tsx$/),
       ...files(path.join(root, "src", "content", "milestone"), /\.ts$/),
     ]
@@ -444,7 +444,7 @@ describe("Phase 3 acceptance: section IDs and reduced motion", () => {
   it("no Zone 2 stylesheet starts an animation outside prefers-reduced-motion: no-preference", () => {
     const sheets = [
       ...files(path.join(root, "src", "components", "milestone"), /\.css$/),
-      ...files(path.join(root, "src", "app", "60th-wedding-thirukkadaiyur"), /\.css$/),
+      ...files(path.join(root, "src", "app", "60th-wedding-thirukadaiyur"), /\.css$/),
       ...["CurtainWipe", "Reveal", "Marquee"].map((name) =>
         path.join(root, "src", "components", "motion", `${name}.module.css`),
       ),

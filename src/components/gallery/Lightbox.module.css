@@ -7,7 +7,11 @@
   align-items: center;
   gap: var(--space-2);
   padding: var(--space-4);
-  background: color-mix(in srgb, var(--color-primary-dark) 94%, transparent);
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    color-mix(in srgb, var(--color-primary) 88%, transparent),
+    color-mix(in srgb, var(--color-primary-dark) 97%, black) 75%
+  );
   color: var(--color-on-primary);
   touch-action: pan-y;
 }
@@ -54,10 +58,65 @@
 }
 .picture {
   position: relative;
+  display: grid;
+  place-items: center;
   min-height: 0;
+  container-type: size;
+}
+/* The photo sits in a gold frame with an ivory mat, as it would on a wall */
+.frame {
+  position: relative;
+  box-sizing: border-box;
+  /* Fits the area while keeping the photo's own proportions (the padding is the frame's width) */
+  width: min(92cqw, calc(90cqh * var(--ar, 1.5)));
+  aspect-ratio: var(--ar, 1.5);
+  padding: 0.7rem;
+  background: linear-gradient(
+    135deg,
+    var(--color-gold-light),
+    var(--color-gold) 45%,
+    var(--color-gold-deep)
+  );
+  border-radius: 0.5rem;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-gold-deep) 70%, black),
+    0 24px 60px rgb(0 0 0 / 0.5),
+    inset 0 0 0 2px color-mix(in srgb, var(--color-gold-light) 70%, transparent);
+}
+.inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-background);
+  border: 0.45rem solid var(--color-background);
+  border-radius: 2px;
+  box-shadow:
+    0 0 0 1px var(--color-gold-deep),
+    inset 0 0 0 1px color-mix(in srgb, var(--color-primary) 35%, transparent);
+}
+/* Small gold diamonds on two corners, a nod to the temple ornaments */
+.frame::before,
+.frame::after {
+  content: "";
+  position: absolute;
+  width: 1.1rem;
+  height: 1.1rem;
+  background: var(--color-gold-light);
+  border: 2px solid var(--color-gold-deep);
+  transform: rotate(45deg);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.35);
+}
+.frame::before {
+  top: -0.55rem;
+  left: -0.55rem;
+}
+.frame::after {
+  right: -0.55rem;
+  bottom: -0.55rem;
 }
 .full {
-  object-fit: contain;
+  object-fit: cover;
 }
 /* A video: its cover and play button, as large as the viewer allows */
 .videoBox {
@@ -83,8 +142,21 @@
   min-height: 1.5rem;
   font-size: 0.9375rem;
 }
+/* The caption on a small gold plaque, the counter as a pill */
+.plaque {
+  padding: 0.3rem 1.1rem;
+  color: var(--color-primary-dark);
+  background: linear-gradient(135deg, var(--color-gold-light), var(--color-gold));
+  border-radius: 999px;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+}
 .counter {
   margin-left: auto;
+  padding: 0.2rem 0.8rem;
+  border: 1px solid var(--color-accent);
+  border-radius: 999px;
   font-variant-numeric: tabular-nums;
   font-weight: 600;
 }

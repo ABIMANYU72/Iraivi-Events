@@ -4,7 +4,7 @@ export const weddingsWorks = {
   seo: {
     title: "Our Works",
     description:
-      "A look at weddings, engagements and receptions planned by Iraivi Events in Mayiladuthurai and Thirukkadaiyur.",
+      "A look at weddings, engagements and receptions planned by Iraivi Events in Mayiladuthurai and Thirukadaiyur.",
   },
   title: en("Our Works"),
   intro: en(

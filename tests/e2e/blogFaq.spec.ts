@@ -1,49 +1,43 @@
 import { expect, test } from "@playwright/test";
 
-const posts = [
-  {
-    slug: "milestone-wedding-planning-timeline",
-    title: "A Practical Timeline for Planning a Milestone Wedding Celebration",
-  },
-  {
-    slug: "choosing-an-event-planner",
-    title: "8 Questions to Ask Before You Book an Event Planner",
-  },
-  {
-    slug: "celebrations-with-elders-comfort-checklist",
-    title: "Planning Celebrations With Elders in Mind: A Comfort Checklist",
-  },
-  {
-    slug: "guests-travelling-from-other-cities",
-    title: "Hosting Guests Who Travel From Other Cities: A Simple Guide",
-  },
-];
-
-test.describe("blog", () => {
-  test("index lists all four posts", async ({ page }) => {
+test.describe("blog hub", () => {
+  test("lists every Milestone and Weddings guide under one heading", async ({ page }) => {
     await page.goto("/blog");
-    await expect(page.getByRole("heading", { level: 1, name: "Blog" })).toBeVisible();
-    await expect(page.getByRole("article")).toHaveCount(4);
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Guides for every celebration" }),
+    ).toBeVisible();
+    await expect(page.locator('[data-section="z1.blog.list"] [data-card="milestone"]')).toHaveCount(
+      11,
+    );
+    await expect(page.locator('[data-section="z1.blog.list"] [data-card="weddings"]')).toHaveCount(
+      6,
+    );
   });
 
-  for (const post of posts) {
-    test(`post renders with metadata: ${post.slug}`, async ({ page }) => {
-      await page.goto(`/blog/${post.slug}`);
-      await expect(page.getByRole("heading", { level: 1, name: post.title })).toBeVisible();
-      await expect(page).toHaveTitle(`${post.title} | Iraivi Events`);
-      const canonical = await page.locator("link[rel='canonical']").getAttribute("href");
-      expect(canonical).toMatch(new RegExp(`/blog/${post.slug}$`));
-      const ogType = await page.locator("meta[property='og:type']").getAttribute("content");
-      expect(ogType).toBe("article");
-      const blocks = await page.locator("script[type='application/ld+json']").allTextContents();
-      expect(blocks.join("")).toContain('"@type":"Article"');
-      await expect(page.getByText("By Iraivi Events Team")).toBeVisible();
-    });
-  }
+  test("the zone switch and search narrow the list", async ({ page }) => {
+    await page.goto("/blog");
+    const list = page.locator('[data-section="z1.blog.list"]');
+    await page.waitForLoadState("networkidle");
+    await list.getByRole("button", { name: /^Weddings/ }).click();
+    await expect(list.locator("[data-card]")).toHaveCount(6);
+    await list.getByRole("button", { name: /^All guides/ }).click();
+    await list.getByRole("searchbox").fill("homam");
+    await expect(list.locator("[data-card]")).not.toHaveCount(0);
+    await list.getByRole("searchbox").fill("zzzz");
+    await expect(list.getByText("No guides match that search")).toBeVisible();
+  });
 
-  test("unknown post is a 404", async ({ page }) => {
+  test("a card opens its guide in the right zone", async ({ page }) => {
+    await page.goto("/blog");
+    await page.locator('[data-card="weddings"] a').first().click();
+    await expect(page).toHaveURL(/\/weddings\/blog\//);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  });
+
+  test("the main blog has no posts of its own", async ({ page }) => {
     const response = await page.goto("/blog/not-a-post");
     expect(response?.status()).toBe(404);
+    expect((await page.goto("/blog/choosing-an-event-planner"))?.status()).toBe(404);
   });
 });
 

@@ -13,9 +13,9 @@ const ZONES = [
   },
   {
     name: "zone 2",
-    base: "/60th-wedding-thirukkadaiyur",
-    home: "/60th-wedding-thirukkadaiyur",
-    contact: "/60th-wedding-thirukkadaiyur/contactus",
+    base: "/60th-wedding-thirukadaiyur",
+    home: "/60th-wedding-thirukadaiyur",
+    contact: "/60th-wedding-thirukadaiyur/contactus",
     sharedId: "z2.shared.cta",
     heading: "Planning your parents' ceremony? Ask us anything.",
     hasBack: true,
@@ -33,7 +33,7 @@ const ZONES = [
 
 const INNER = ["/services", "/ourworks", "/aboutus", "/blog", "/faqs"];
 const EXTRA: Record<string, string[]> = {
-  "zone 1": ["/ourworks/sample-60th-wedding-ceremony", "/blog/choosing-an-event-planner"],
+  "zone 1": ["/ourworks/sample-60th-wedding-ceremony"],
   "zone 2": [],
   "zone 3": ["/ourworks/sample-family-wedding"],
 };
@@ -153,7 +153,7 @@ test.describe("the shared CTA above the footer", () => {
 
 test.describe("navbar", () => {
   for (const zone of ZONES) {
-    test(`${zone.name}: Home, About, Services, Projects, Gallery, Testimonials, Blog, FAQs, then the buttons`, async ({
+    test(`${zone.name}: Home, About, Services, Celebrations, Gallery, Testimonials, Blog, FAQs, then the buttons`, async ({
       page,
       isMobile,
     }) => {
@@ -166,7 +166,7 @@ test.describe("navbar", () => {
         "Home",
         "About",
         "Services",
-        "Projects",
+        "Celebrations",
         "Gallery",
         "Testimonials",
         "Blog",
@@ -258,7 +258,7 @@ test.describe("navbar", () => {
         "Home",
         "About",
         "Services",
-        "Projects",
+        "Celebrations",
         "Gallery",
         "Testimonials",
         "Blog",
@@ -302,10 +302,10 @@ test.describe("Contact form prefill from the address", () => {
     page,
   }) => {
     await page.goto(
-      "/60th-wedding-thirukkadaiyur/contactus?ceremony=60th&guests=g50&kaalam=oru&service=premium#enquiry",
+      "/60th-wedding-thirukadaiyur/contactus?ceremony=60th&guests=g50&kaalam=oru&service=premium#enquiry",
     );
     await expect(page.getByLabel("Ceremony", { exact: true })).toHaveValue(
-      "60th wedding (Shashtiapthapoorthi)",
+      "60th wedding (Shashtiabdapoorthi)",
     );
     await expect(page.getByLabel("Number of guests")).toHaveValue("Up to 50");
     await expect(page.getByLabel("Your Message")).toHaveValue(
@@ -313,7 +313,7 @@ test.describe("Contact form prefill from the address", () => {
     );
 
     await page.goto(
-      "/60th-wedding-thirukkadaiyur/contactus?ceremony=<img>&guests=g999&kaalam=x&service=y#enquiry",
+      "/60th-wedding-thirukadaiyur/contactus?ceremony=<img>&guests=g999&kaalam=x&service=y#enquiry",
     );
     await expect(page.getByLabel("Ceremony", { exact: true })).toHaveValue("");
     await expect(page.getByLabel("Number of guests")).toHaveValue("");
@@ -330,7 +330,7 @@ test.describe("Contact form prefill from the address", () => {
   test("the form still sends with the same source after a prefill", async ({ page }) => {
     await useFreshIp(page);
     const marker = `Prefill${Date.now()}${Math.floor(Math.random() * 1000)}`;
-    await page.goto("/60th-wedding-thirukkadaiyur/contactus?ceremony=80th&guests=g100#enquiry");
+    await page.goto("/60th-wedding-thirukadaiyur/contactus?ceremony=80th&guests=g100#enquiry");
     await expect(page.getByLabel("Ceremony", { exact: true })).toHaveValue(
       "80th wedding (Sadabishekam)",
     );

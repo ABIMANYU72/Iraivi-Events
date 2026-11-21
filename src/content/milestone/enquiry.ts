@@ -5,7 +5,7 @@ import { en } from "@/lib/utils";
 /** Zone 2 wording for the shared enquiry form. */
 export const milestoneEnquiry = {
   eventTypeOptions: [
-    en("60th wedding (Shashtiapthapoorthi)"),
+    en("60th wedding (Shashtiabdapoorthi)"),
     en("70th wedding (Bheema Ratha Shanthi)"),
     en("80th wedding (Sadabishekam)"),
     en("Not sure yet"),

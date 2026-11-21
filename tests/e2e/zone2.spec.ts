@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const base = "/60th-wedding-thirukkadaiyur";
+const base = "/60th-wedding-thirukadaiyur";
 
 test.describe("zone 2 shell", () => {
   test("Zone 1 services cards reach Zone 2", async ({ page }) => {
@@ -8,7 +8,7 @@ test.describe("zone 2 shell", () => {
     await page.getByRole("link", { name: "Explore Milestone Weddings" }).click();
     await expect(page).toHaveURL(new RegExp(`${base}$`));
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
-      "60th, 70th & 80th wedding ceremonies at Thirukkadaiyur",
+      "60th, 70th & 80th wedding ceremonies at Thirukadaiyur",
     );
   });
 
@@ -69,7 +69,7 @@ test.describe("zone 2 shell", () => {
       .getByRole("link", { name: "Chat with us on WhatsApp" })
       .getAttribute("href");
     expect(decodeURIComponent(href ?? "")).toContain(
-      "plan a 60th, 70th or 80th wedding ceremony at Thirukkadaiyur",
+      "plan a 60th, 70th or 80th wedding ceremony at Thirukadaiyur",
     );
   });
 });

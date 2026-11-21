@@ -82,7 +82,7 @@ describe("buildSitemap(): Zone 1", () => {
     for (const SHOW_SAMPLE_CONTENT of [true, false]) {
       const list = paths({ ENABLE_BLOG: true, SHOW_SAMPLE_CONTENT });
       expect(list).not.toContain("/ourworks/private");
-      expect(list).not.toContain("/60th-wedding-thirukkadaiyur/ourworks/private");
+      expect(list).not.toContain("/60th-wedding-thirukadaiyur/ourworks/private");
     }
   });
 
@@ -100,7 +100,7 @@ describe("buildSitemap(): Zone 1", () => {
 });
 
 describe("buildSitemap(): Zone 2", () => {
-  const z = "/60th-wedding-thirukkadaiyur";
+  const z = "/60th-wedding-thirukadaiyur";
 
   it("lists the Zone 2 pages, real case studies and posts", () => {
     const list = paths(on);
@@ -139,8 +139,7 @@ describe("buildSitemap(): Zone 2", () => {
 
   it("uses the real posts on disk by default", () => {
     const list = buildSitemap({ base }).map((e) => e.url.replace(base, ""));
-    expect(list).toContain(`${z}/blog/plan-60th-wedding-ceremony-thirukkadaiyur`);
-    expect(list).toContain("/blog/choosing-an-event-planner");
+    expect(list).toContain(`${z}/blog/60th-marriage-thirukadaiyur-shashtiabdapoorthi-guide`);
   });
 });
 
@@ -194,7 +193,7 @@ describe("buildSitemap(): Zone 3", () => {
 
   it("uses the real posts on disk by default", () => {
     const list = buildSitemap({ base }).map((e) => e.url.replace(base, ""));
-    expect(list).toContain(`${w}/blog/wedding-planning-timeline`);
+    expect(list).toContain(`${w}/blog/wedding-planner-mayiladuthurai-cost-how-to-choose`);
     expect(list).toContain(`${w}/ourworks/sample-traditional-wedding`);
   });
 });

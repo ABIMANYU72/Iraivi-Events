@@ -19,7 +19,7 @@ describe("buildMetadata()", () => {
   it("uses the default title and description on the home page", () => {
     const meta = buildMetadata({ path: "/", indexable: true });
     expect(meta.title).toEqual({
-      absolute: "Iraivi Events | Event Management in Mayiladuthurai & Thirukkadaiyur",
+      absolute: "Iraivi Events | Event Management in Mayiladuthurai & Thirukadaiyur",
     });
     expect(meta.description).toContain("milestone wedding ceremonies");
   });

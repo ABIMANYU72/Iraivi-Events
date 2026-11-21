@@ -26,7 +26,7 @@ decision or an account the developer does not have.
 
 ## 3. Enquiries
 
-- [ ] Send a test enquiry from each zone (`/contactus`, `/60th-wedding-thirukkadaiyur/contactus`,
+- [ ] Send a test enquiry from each zone (`/contactus`, `/60th-wedding-thirukadaiyur/contactus`,
       `/weddings/contactus`) and confirm each reaches `ENQUIRY_TO_EMAIL`, with the extra fields
       (guest count; venue and services for weddings)
 - [ ] Check the email is not landing in spam; set up SPF/DKIM for the sending domain if it is
@@ -86,7 +86,7 @@ decision or an account the developer does not have.
 - [ ] Submit `https://iraivievents.in/sitemap.xml`
 - [ ] **Redirects from old URLs**: list the URLs of the old site that had traffic (for example the old
       single-page milestone site) and 301-redirect each to its closest new page (for example the old home to
-      `/60th-wedding-thirukkadaiyur`). Hostinger's redirect settings or a server rule can do this. Test each
+      `/60th-wedding-thirukadaiyur`). Hostinger's redirect settings or a server rule can do this. Test each
       redirect after launch
 - [ ] Add the Google Business Profile link to the new site if one exists, and keep the name, address and
       phone identical to the site (`src/config/contact.ts`)

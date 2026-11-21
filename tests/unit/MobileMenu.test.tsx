@@ -72,7 +72,7 @@ describe("MobileMenu", () => {
       "Home",
       "Services",
       "Iraivi EventsYou are hereAll our services",
-      "Milestone Weddings60th, 70th and 80th ceremonies at Thirukkadaiyur",
+      "Milestone Weddings60th, 70th and 80th ceremonies at Thirukadaiyur",
       "WeddingsEngagements, weddings and receptions",
       "Call us",
     ]);

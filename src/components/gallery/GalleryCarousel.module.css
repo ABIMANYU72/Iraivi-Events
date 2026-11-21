@@ -26,6 +26,12 @@
   overflow: hidden;
   touch-action: pan-y;
 }
+.carousel[data-captionless="true"] {
+  margin-top: 0;
+}
+.carousel[data-captionless="true"] .viewport {
+  height: calc(var(--w) * 0.75 + 3rem);
+}
 .track {
   position: absolute;
   inset: 0;

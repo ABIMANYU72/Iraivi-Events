@@ -36,7 +36,7 @@ export function buildLocalBusinessJsonLd() {
     areaServed: [...site.areaServed],
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Thirukkadaiyur",
+      addressLocality: "Thirukadaiyur",
       addressRegion: "Tamil Nadu",
       addressCountry: "IN",
     },

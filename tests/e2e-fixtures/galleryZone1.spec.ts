@@ -47,7 +47,7 @@ async function sectionsIn(page: Page, scope: string) {
   );
 }
 
-test("the navbar reads Home, About, Services, Projects, Gallery, Testimonials, Blog, FAQs", async ({
+test("the navbar reads Home, About, Services, Celebrations, Gallery, Testimonials, Blog, FAQs", async ({
   page,
   isMobile,
 }) => {
@@ -56,7 +56,7 @@ test("the navbar reads Home, About, Services, Projects, Gallery, Testimonials, B
     "Home",
     "About",
     "Services",
-    "Projects",
+    "Celebrations",
     "Gallery",
     "Testimonials",
     "Blog",

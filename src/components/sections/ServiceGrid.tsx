@@ -17,7 +17,7 @@ import styles from "./ServiceGrid.module.css";
 
 export type ServiceIcon = "venue" | "decoration" | "catering" | "photography" | "stay" | "day";
 
-const ICONS: Record<ServiceIcon, LucideIcon> = {
+export const ICONS: Record<ServiceIcon, LucideIcon> = {
   venue: Building2,
   decoration: Sparkles,
   catering: UtensilsCrossed,

@@ -4,7 +4,7 @@ export const contactPage = {
   seo: {
     title: "Contact Us",
     description:
-      "Call, WhatsApp or send an enquiry to Iraivi Events in Mayiladuthurai and Thirukkadaiyur, Tamil Nadu.",
+      "Call, WhatsApp or send an enquiry to Iraivi Events in Mayiladuthurai and Thirukadaiyur, Tamil Nadu.",
   },
   title: en("Contact Iraivi Events"),
   intro: en(

@@ -1,0 +1,120 @@
+.list {
+  display: grid;
+  gap: var(--space-4);
+}
+.item {
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-background);
+  box-shadow: var(--shadow-card);
+  transition:
+    border-color var(--dur-base) ease,
+    box-shadow var(--dur-base) ease;
+}
+.item[open] {
+  border-color: var(--color-accent);
+  border-left-width: 5px;
+}
+.summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 4rem;
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  list-style: none;
+}
+.summary::-webkit-details-marker {
+  display: none;
+}
+.summary:hover .question {
+  color: var(--color-primary);
+}
+.summary:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.badge {
+  display: grid;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-gold-light);
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+.item[open] .badge {
+  background: var(--color-accent);
+  color: var(--color-primary-dark);
+}
+.question {
+  flex: 1;
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: var(--text-h3);
+  line-height: 1.3;
+}
+.item[open] .question {
+  color: var(--color-primary);
+}
+.chevron {
+  flex: none;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-right: 2px solid var(--color-primary);
+  border-bottom: 2px solid var(--color-primary);
+  transform: rotate(45deg);
+  transition: transform var(--dur-base) ease;
+}
+.item[open] .chevron {
+  transform: rotate(-135deg);
+}
+.answer {
+  padding: 0 var(--space-6) var(--space-6) calc(var(--space-6) + 2.25rem + var(--space-4));
+  animation: reveal 0.35s ease both;
+}
+.answer :is(h3) {
+  margin: var(--space-6) 0 var(--space-2);
+  color: var(--color-primary);
+  font-size: 1.15rem;
+}
+.answer ul {
+  margin: 0 0 var(--space-4);
+  padding-left: 1.25rem;
+}
+.answer li {
+  margin-bottom: var(--space-2);
+}
+.plain {
+  margin-top: var(--space-8);
+}
+.plain h2 {
+  font-size: var(--text-h3);
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 40rem) {
+  .summary {
+    padding-inline: var(--space-4);
+  }
+  .answer {
+    padding: 0 var(--space-4) var(--space-4);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .answer {
+    animation: none;
+  }
+}

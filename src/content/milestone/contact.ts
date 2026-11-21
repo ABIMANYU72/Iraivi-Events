@@ -2,13 +2,13 @@ import { en } from "@/lib/utils";
 
 export const milestoneContactPage = {
   seo: {
-    title: "Contact Iraivi Events, Thirukkadaiyur",
+    title: "Contact Iraivi Events, Thirukadaiyur",
     description:
-      "Call, WhatsApp or send your details to plan a 60th, 70th or 80th wedding ceremony at Thirukkadaiyur with Iraivi Events.",
+      "Call, WhatsApp or send your details to plan a 60th, 70th or 80th wedding ceremony at Thirukadaiyur with Iraivi Events.",
   },
   title: en("Contact Us"),
   intro: en(
-    "Reach out to us to start planning your special Shashtiapthapoorthi or Sadabishekam today. Let's bring your vision to life with beauty and tradition.",
+    "Reach out to us to start planning your special Shashtiabdapoorthi or Sadabishekam today. Let's bring your vision to life with beauty and tradition.",
   ),
   cards: {
     call: en("Call us"),

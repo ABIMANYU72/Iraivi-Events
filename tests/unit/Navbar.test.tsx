@@ -22,7 +22,7 @@ function renderNavbar(zone: "main" | "milestone" | "weddings", enableBlog = true
 }
 
 describe("Navbar", () => {
-  it("orders the links Home, About, Services, Projects, Gallery, Testimonials, Blog, FAQs", () => {
+  it("orders the links Home, About, Services, Celebrations, Gallery, Testimonials, Blog, FAQs", () => {
     renderNavbar("main");
     const nav = screen.getByRole("navigation", { name: "Main navigation" });
     const links = within(nav).getAllByRole("link");
@@ -30,7 +30,7 @@ describe("Navbar", () => {
       "Home",
       "About",
       "Services",
-      "Projects",
+      "Celebrations",
       "Gallery",
       "Testimonials",
       "Blog",
@@ -80,7 +80,7 @@ describe("Navbar", () => {
   });
 
   it.each([
-    ["milestone", "/60th-wedding-thirukkadaiyur"],
+    ["milestone", "/60th-wedding-thirukadaiyur"],
     ["weddings", "/weddings"],
   ] as const)("%s uses zone-aware links", (zone, base) => {
     renderNavbar(zone);

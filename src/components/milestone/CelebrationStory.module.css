@@ -1,0 +1,252 @@
+.card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  --card-bg: var(--color-background);
+  --card-ring: var(--color-background);
+  display: grid;
+  gap: var(--space-8);
+  padding: var(--space-6);
+  background: var(--card-bg);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  scroll-margin-top: 6rem;
+}
+@media (min-width: 64rem) {
+  .card {
+    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+    gap: var(--space-12, 3rem);
+    padding: var(--space-8);
+  }
+}
+.card + .card {
+  margin-top: var(--space-10, 2.5rem);
+}
+
+/* Left: the couple's own photo in an arch, a big numeral behind it and the names on a plate */
+.couple {
+  position: relative;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: var(--space-4);
+  isolation: isolate;
+}
+.numeral {
+  position: absolute;
+  top: -1.5rem;
+  left: -0.5rem;
+  z-index: -1;
+  color: transparent;
+  font-family: var(--font-heading);
+  font-size: clamp(6rem, 14vw, 9rem);
+  font-weight: 700;
+  line-height: 1;
+  -webkit-text-stroke: 2px color-mix(in srgb, var(--color-accent) 55%, transparent);
+}
+.arch {
+  position: relative;
+  width: min(100%, 20rem);
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 4px solid var(--color-accent);
+  border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
+  box-shadow:
+    0 0 0 6px var(--card-ring),
+    0 0 0 7px var(--color-accent),
+    var(--shadow-card);
+}
+.portrait {
+  object-fit: cover;
+  object-position: center 25%;
+}
+.plate {
+  margin: 0;
+  padding: 0.45rem 1.4rem;
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  border: 2px solid var(--color-accent);
+  border-radius: 999px;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Right: title, the slideshow, the four beats in two columns, the testimonial link */
+.body {
+  display: grid;
+  gap: var(--space-5, 1.25rem);
+  align-content: start;
+  min-width: 0;
+}
+.head {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+}
+.eyebrow {
+  margin: 0;
+  padding: 0.25rem 0.9rem;
+  color: var(--color-accent-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-accent);
+  border-radius: 999px;
+  font-size: var(--text-small);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.summary {
+  margin: 0;
+  color: var(--color-accent-text);
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-style: italic;
+}
+.beats {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 40rem) {
+  .beats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.beat {
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border-left: 3px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+}
+.beatTitle {
+  margin: 0 0 var(--space-1);
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.beatText {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+.cta {
+  display: flex;
+}
+
+/* A large faint lotus tucked into the corner of every card */
+.watermark {
+  position: absolute;
+  right: -3rem;
+  bottom: -2rem;
+  z-index: -1;
+  width: 26rem;
+  max-width: 70%;
+  color: color-mix(in srgb, var(--color-accent) 22%, transparent);
+  pointer-events: none;
+}
+
+/* Every second card is deep maroon with gold lettering */
+.card[data-tone="maroon"] {
+  --card-bg: linear-gradient(150deg, var(--color-primary), var(--color-primary-dark));
+  --card-ring: var(--color-primary);
+  color: var(--color-on-primary);
+  border-color: var(--color-gold);
+}
+.card[data-tone="maroon"] .watermark {
+  color: color-mix(in srgb, var(--color-gold-light) 16%, transparent);
+}
+.card[data-tone="maroon"] h2,
+.card[data-tone="maroon"] .summary,
+.card[data-tone="maroon"] .beatTitle {
+  color: var(--color-gold-light);
+}
+.card[data-tone="maroon"] .eyebrow {
+  color: var(--color-primary-dark);
+  background: var(--color-gold-light);
+  border-color: var(--color-gold);
+}
+.card[data-tone="maroon"] .plate {
+  color: var(--color-primary-dark);
+  background: linear-gradient(135deg, var(--color-gold-light), var(--color-gold));
+  border-color: var(--color-gold-deep);
+}
+.card[data-tone="maroon"] .beat {
+  background: color-mix(in srgb, var(--color-on-primary) 8%, transparent);
+  border-left-color: var(--color-gold);
+}
+.card[data-tone="maroon"] .beatText {
+  color: color-mix(in srgb, var(--color-on-primary) 85%, transparent);
+}
+.card[data-tone="maroon"] .numeral {
+  -webkit-text-stroke-color: color-mix(in srgb, var(--color-gold-light) 55%, transparent);
+}
+
+/* Weddings palette: deep teal and rose gold in place of maroon and gold */
+.card[data-palette="weddings"] {
+  --rose-light: color-mix(in srgb, var(--color-accent) 40%, white);
+}
+.card[data-palette="weddings"] .beatTitle,
+.card[data-palette="weddings"] .summary {
+  color: var(--color-secondary);
+}
+.card[data-palette="weddings"] .plate {
+  background: var(--color-secondary);
+}
+.card[data-palette="weddings"][data-tone="maroon"] {
+  --card-bg: linear-gradient(
+    150deg,
+    var(--color-secondary),
+    color-mix(in srgb, var(--color-secondary) 62%, black)
+  );
+  --card-ring: var(--color-secondary);
+  border-color: var(--color-accent);
+}
+.card[data-palette="weddings"][data-tone="maroon"] .watermark {
+  color: color-mix(in srgb, var(--rose-light) 16%, transparent);
+}
+.card[data-palette="weddings"][data-tone="maroon"] h2,
+.card[data-palette="weddings"][data-tone="maroon"] .summary,
+.card[data-palette="weddings"][data-tone="maroon"] .beatTitle {
+  color: var(--rose-light);
+}
+.card[data-palette="weddings"][data-tone="maroon"] .eyebrow {
+  color: var(--color-secondary);
+  background: var(--rose-light);
+  border-color: var(--color-accent);
+}
+.card[data-palette="weddings"][data-tone="maroon"] .plate {
+  color: var(--color-secondary);
+  background: linear-gradient(135deg, var(--rose-light), var(--color-accent));
+  border-color: var(--color-accent-text);
+}
+.card[data-palette="weddings"][data-tone="maroon"] .beat {
+  border-left-color: var(--color-accent);
+}
+.card[data-palette="weddings"][data-tone="maroon"] .numeral {
+  -webkit-text-stroke-color: color-mix(in srgb, var(--rose-light) 55%, transparent);
+}
+
+/* The photo carousel (three at a time, like the Gallery) sits under the couple and the story, kept small */
+.show {
+  width: 100%;
+  min-width: 0;
+}
+.show > div {
+  --w: clamp(130px, 38vw, 200px);
+  --gap: 12px;
+}
+@media (min-width: 64rem) {
+  .show {
+    grid-column: 1 / -1;
+  }
+  .show > div {
+    --w: 210px;
+  }
+}

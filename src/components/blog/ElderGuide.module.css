@@ -1,0 +1,80 @@
+.elder {
+  font-size: 1.25rem;
+  line-height: 1.85;
+}
+.band {
+  padding: var(--space-12) var(--space-4);
+}
+.band[data-tone="ritual"] {
+  background: var(--color-background);
+}
+.band[data-tone="care"] {
+  background: color-mix(in srgb, var(--color-success) 11%, var(--color-background));
+  border-block: 1px solid color-mix(in srgb, var(--color-success) 22%, transparent);
+}
+.inner {
+  width: min(100%, 50rem);
+  margin: 0 auto;
+}
+.inner > * + * {
+  margin-top: var(--space-6);
+}
+.lead {
+  margin: 0;
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  line-height: 1.4;
+}
+.chip {
+  display: inline-block;
+  margin: 0;
+  padding: 0.2rem 0.9rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.band[data-tone="ritual"] .chip {
+  background: var(--color-surface);
+  color: var(--color-accent-text);
+}
+.band[data-tone="care"] .chip {
+  background: var(--color-success);
+  color: var(--color-on-primary);
+}
+.band h2 {
+  margin: var(--space-4) 0 0;
+  font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.4rem);
+  line-height: 1.25;
+}
+.band[data-tone="care"] h2 {
+  color: var(--color-success);
+}
+.band h3 {
+  margin: var(--space-8) 0 var(--space-2);
+  color: var(--color-primary);
+  font-size: 1.5rem;
+}
+.band[data-tone="care"] h3 {
+  color: var(--color-success);
+}
+.band p,
+.band li {
+  max-width: 44rem;
+}
+.band ul,
+.band ol {
+  padding-left: 1.5rem;
+}
+.band li {
+  margin-bottom: var(--space-3);
+}
+.band table {
+  font-size: 1.1rem;
+}
+.band td,
+.band th {
+  padding-block: var(--space-4);
+}

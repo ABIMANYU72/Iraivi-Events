@@ -51,7 +51,7 @@ const PAGES: Array<{ path: string; sections: string[] }> = [
     path: "/contactus",
     sections: ["z1.contact.hero", "z1.contact.quick", "z1.contact.form", "z1.contact.map"],
   },
-  { path: "/blog", sections: ["z1.blog.hero", "z1.blog.featured", "z1.blog.list"] },
+  { path: "/blog", sections: ["z1.blog.hero", "z1.blog.list"] },
   { path: "/faqs", sections: ["z1.faqs.hero", "z1.faqs.groups", "z1.shared.cta"] },
 ];
 
@@ -155,7 +155,7 @@ test.describe("Our Works page", () => {
       "aria-current",
       "page",
     );
-    await expect(page.locator('[data-section="z1.works.grid"] article')).toHaveCount(3);
+    await expect(page.locator('[data-section="z1.works.grid"] article')).toHaveCount(4);
   });
 
   test("the case study page has a summary sidebar and numbered sections", async ({
@@ -209,15 +209,14 @@ test.describe("Contact page", () => {
 });
 
 test.describe("Blog and FAQs", () => {
-  test("the newest post is shown large and the rest as cards", async ({ page }) => {
+  test("the blog gathers the guides from both zones as cards", async ({ page }) => {
     await page.goto("/blog");
-    await expect(page.locator('[data-section="z1.blog.featured"] article')).toHaveCount(1);
-    await expect(page.locator('[data-section="z1.blog.list"] article')).not.toHaveCount(0);
+    await expect(page.locator('[data-section="z1.blog.list"] [data-card]')).not.toHaveCount(0);
   });
 
-  test("a post has the pull quote, a contents list and related posts", async ({ page }) => {
+  test("a guide has the pull quote, a contents list and related posts", async ({ page }) => {
     await page.goto("/blog");
-    await page.locator('[data-section="z1.blog.featured"]').getByRole("link").first().click();
+    await page.locator('[data-card="milestone"] a').first().click();
     await expect(page.locator('[data-section="post-lead"]')).toBeVisible();
     await expect(page.locator('[data-section="post-end"]')).toBeVisible();
     await expect(page.getByRole("heading", { name: "Keep reading" })).toBeVisible();

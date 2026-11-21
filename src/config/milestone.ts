@@ -1,10 +1,10 @@
 /** Zone 2 (Milestone Weddings) settings. Owner-editable flags live here. */
-export const MILESTONE_BASE = "/60th-wedding-thirukkadaiyur";
+export const MILESTONE_BASE = "/60th-wedding-thirukadaiyur";
 
 export const milestone = {
   zone: "milestone",
   base: MILESTONE_BASE,
-  brandLine: "Thirukkadaiyur Wedding Planner",
+  brandLine: "Thirukadaiyur Wedding Planner",
   showHours: false,
   /** Existing public claims from the live site; switch off to hide them. */
   SHOW_TRUST_STATS: true,
@@ -28,7 +28,7 @@ export const milestone = {
     { value: "100%", label: "Satisfaction" },
   ],
   whatsappMessage:
-    "Hello Iraivi Events, I would like to plan a 60th, 70th or 80th wedding ceremony at Thirukkadaiyur.",
+    "Hello Iraivi Events, I would like to plan a 60th, 70th or 80th wedding ceremony at Thirukadaiyur.",
 };
 
 export type MilestoneSettings = typeof milestone;

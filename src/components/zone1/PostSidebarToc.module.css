@@ -45,3 +45,45 @@
   border-left-color: var(--color-secondary);
   color: var(--color-secondary);
 }
+
+/* Small screens: the list collapses behind the heading. Wide screens: always open, sticky. */
+.toggle {
+  display: flex;
+  width: 100%;
+  min-height: var(--tap);
+  align-items: center;
+  justify-content: space-between;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+.chevron {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-right: 2px solid currentcolor;
+  border-bottom: 2px solid currentcolor;
+  transform: rotate(45deg);
+  transition: transform var(--dur-base) ease;
+}
+.toggle[aria-expanded="true"] .chevron {
+  transform: rotate(-135deg);
+}
+.list[data-open="false"] {
+  display: none;
+}
+@media (min-width: 64rem) {
+  .toggle {
+    cursor: default;
+    pointer-events: none;
+  }
+  .chevron {
+    display: none;
+  }
+  .list[data-open="false"] {
+    display: grid;
+  }
+}

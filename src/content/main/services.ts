@@ -4,7 +4,7 @@ export const services = {
   seo: {
     title: "Our Services",
     description:
-      "Milestone wedding ceremonies (60th, 70th, 80th) and weddings, planned by Iraivi Events in Mayiladuthurai and Thirukkadaiyur.",
+      "Milestone wedding ceremonies (60th, 70th, 80th) and weddings, planned by Iraivi Events in Mayiladuthurai and Thirukadaiyur.",
   },
   title: en("Our Services"),
   intro: en(
@@ -26,7 +26,7 @@ export const services = {
       ],
       bestFor: en("Best for: families honouring parents or grandparents."),
       buttonLabel: en("Explore Milestone Weddings"),
-      href: "/60th-wedding-thirukkadaiyur",
+      href: "/60th-wedding-thirukadaiyur",
     },
     {
       title: en("Weddings"),
@@ -49,7 +49,7 @@ export const services = {
   compare: {
     heading: en("Which one is right for you?"),
     left: en(
-      "Choose Milestone Weddings if you are planning a 60th, 70th or 80th ceremony, usually at Thirukkadaiyur.",
+      "Choose Milestone Weddings if you are planning a 60th, 70th or 80th ceremony, usually at Thirukadaiyur.",
     ),
     right: en("Choose Weddings if you are planning an engagement, wedding or reception."),
     footer: en("Not sure? Call or WhatsApp us and we will guide you."),

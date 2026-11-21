@@ -94,11 +94,11 @@ export const milestoneWorks = {
   seo: {
     title: "Our Works: Ceremony Photo Gallery",
     description:
-      "Photos from Shashtiapthapoorthi and Sadabishekam ceremonies arranged by Iraivi Events at Thirukkadaiyur, with Basic and Premium services.",
+      "Photos from Shashtiabdapoorthi and Sadabishekam ceremonies arranged by Iraivi Events at Thirukadaiyur, with Basic and Premium services.",
   },
   title: en("Our Gallery"),
   intro: en(
-    "A collection of beautiful moments from Shashtiapthapoorthi and Sadabishekam ceremonies we've arranged",
+    "A collection of beautiful moments from Shashtiabdapoorthi and Sadabishekam ceremonies we've arranged",
   ),
   tabsLabel: en("Ceremony photo galleries"),
   tabs: {

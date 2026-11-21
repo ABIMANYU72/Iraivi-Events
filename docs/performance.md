@@ -33,7 +33,7 @@ Every page is at or above 90 on mobile performance, so no performance exceptions
 - **SEO score is 66 with the default `SITE_INDEXABLE=false`.** That is the intended behaviour: the
   pages are `noindex` (Lighthouse "Page is blocked from indexing"). Set `SITE_INDEXABLE=true` at
   deployment and the score is 100, as above.
-- **`/services` best practices 96.** The two zone cards link to `/60th-wedding-thirukkadaiyur` and
+- **`/services` best practices 96.** The two zone cards link to `/60th-wedding-thirukadaiyur` and
   `/weddings`. Next.js prefetches them and those routes do not exist until Zones 2 and 3 are built, so
   the browser logs a 404 in the console. This disappears when those zones are added.
 - **`/ourworks` accessibility.** An earlier run scored 98 because case study cards used `h3` directly
@@ -70,18 +70,18 @@ buttons use charcoal text.
 Same method, `SITE_INDEXABLE=true`, production build. Scores vary by a few points between runs on
 this machine, so each Zone 2 page was run more than once.
 
-| Page                                                                          | Performance              | Accessibility       | Best practices | SEO |
-| ----------------------------------------------------------------------------- | ------------------------ | ------------------- | -------------- | --- |
-| `/60th-wedding-thirukkadaiyur`                                                | 90 to 96                 | 100                 | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/services`                                       | 98                       | 100                 | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/ourworks`                                       | 86 to 95 (see exception) | 100                 | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/ourworks?service=premium`                       | 86 to 92 (see exception) | 100                 | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/aboutus`                                        | 94                       | 100 (was 99, fixed) | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/contactus`                                      | 95                       | 100                 | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/blog`                                           | 99                       | 100                 | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/blog/plan-60th-wedding-ceremony-thirukkadaiyur` | 96                       | 100                 | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/faqs`                                           | 94                       | 100                 | 100            | 100 |
-| `/privacy-policy`                                                             | 97                       | 100                 | 100            | 100 |
+| Page                                                                        | Performance              | Accessibility       | Best practices | SEO |
+| --------------------------------------------------------------------------- | ------------------------ | ------------------- | -------------- | --- |
+| `/60th-wedding-thirukadaiyur`                                               | 90 to 96                 | 100                 | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/services`                                      | 98                       | 100                 | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/ourworks`                                      | 86 to 95 (see exception) | 100                 | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/ourworks?service=premium`                      | 86 to 92 (see exception) | 100                 | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/aboutus`                                       | 94                       | 100 (was 99, fixed) | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/contactus`                                     | 95                       | 100                 | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/blog`                                          | 99                       | 100                 | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/blog/plan-60th-wedding-ceremony-thirukadaiyur` | 96                       | 100                 | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/faqs`                                          | 94                       | 100                 | 100            | 100 |
+| `/privacy-policy`                                                           | 97                       | 100                 | 100            | 100 |
 
 Zone 1 pages re-checked after the shared changes (footer, social icons, address) stayed at 94 to 96.
 
@@ -113,35 +113,35 @@ thumbnails per tab with a "show more" button.
 Production build with `SITE_INDEXABLE=true`, every page of every zone, mobile. Scores move by a few
 points between runs on this machine.
 
-| Page                                                                          | Performance                | Accessibility | Best practices | SEO |
-| ----------------------------------------------------------------------------- | -------------------------- | ------------- | -------------- | --- |
-| `/`                                                                           | 94                         | 100           | 100            | 100 |
-| `/services`                                                                   | 95                         | 100           | 100            | 100 |
-| `/ourworks`                                                                   | 96                         | 100           | 100            | 100 |
-| `/ourworks/sample-60th-wedding-ceremony`                                      | 95                         | 100           | 100            | 100 |
-| `/aboutus`                                                                    | 96                         | 100           | 100            | 100 |
-| `/contactus`                                                                  | 94                         | 100           | 100            | 100 |
-| `/blog`                                                                       | 99                         | 100           | 100            | 100 |
-| `/blog/choosing-an-event-planner`                                             | 99                         | 100           | 100            | 100 |
-| `/faqs`                                                                       | 95                         | 100           | 100            | 100 |
-| `/privacy-policy`                                                             | 99                         | 100           | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur`                                                | 89 to 96                   | 100           | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/services`                                       | 95                         | 100           | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/ourworks`                                       | 86 to 95 (exception above) | 100           | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/aboutus`                                        | 93                         | 100           | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/contactus`                                      | 95                         | 100           | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/blog`                                           | 96                         | 100           | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/blog/plan-60th-wedding-ceremony-thirukkadaiyur` | 96                         | 100           | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/faqs`                                           | 95                         | 100           | 100            | 100 |
-| `/weddings`                                                                   | 94 to 97                   | 100           | 100            | 100 |
-| `/weddings/services`                                                          | 95                         | 100           | 100            | 100 |
-| `/weddings/ourworks`                                                          | 95                         | 100           | 100            | 100 |
-| `/weddings/ourworks/sample-traditional-wedding`                               | 95                         | 100           | 100            | 100 |
-| `/weddings/aboutus`                                                           | 95                         | 100           | 100            | 100 |
-| `/weddings/contactus`                                                         | 95                         | 100           | 100            | 100 |
-| `/weddings/blog`                                                              | 99                         | 100           | 100            | 100 |
-| `/weddings/blog/wedding-planning-timeline`                                    | 96                         | 100           | 100            | 100 |
-| `/weddings/faqs`                                                              | 95                         | 100           | 100            | 100 |
+| Page                                                                        | Performance                | Accessibility | Best practices | SEO |
+| --------------------------------------------------------------------------- | -------------------------- | ------------- | -------------- | --- |
+| `/`                                                                         | 94                         | 100           | 100            | 100 |
+| `/services`                                                                 | 95                         | 100           | 100            | 100 |
+| `/ourworks`                                                                 | 96                         | 100           | 100            | 100 |
+| `/ourworks/sample-60th-wedding-ceremony`                                    | 95                         | 100           | 100            | 100 |
+| `/aboutus`                                                                  | 96                         | 100           | 100            | 100 |
+| `/contactus`                                                                | 94                         | 100           | 100            | 100 |
+| `/blog`                                                                     | 99                         | 100           | 100            | 100 |
+| `/blog/choosing-an-event-planner`                                           | 99                         | 100           | 100            | 100 |
+| `/faqs`                                                                     | 95                         | 100           | 100            | 100 |
+| `/privacy-policy`                                                           | 99                         | 100           | 100            | 100 |
+| `/60th-wedding-thirukadaiyur`                                               | 89 to 96                   | 100           | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/services`                                      | 95                         | 100           | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/ourworks`                                      | 86 to 95 (exception above) | 100           | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/aboutus`                                       | 93                         | 100           | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/contactus`                                     | 95                         | 100           | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/blog`                                          | 96                         | 100           | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/blog/plan-60th-wedding-ceremony-thirukadaiyur` | 96                         | 100           | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/faqs`                                          | 95                         | 100           | 100            | 100 |
+| `/weddings`                                                                 | 94 to 97                   | 100           | 100            | 100 |
+| `/weddings/services`                                                        | 95                         | 100           | 100            | 100 |
+| `/weddings/ourworks`                                                        | 95                         | 100           | 100            | 100 |
+| `/weddings/ourworks/sample-traditional-wedding`                             | 95                         | 100           | 100            | 100 |
+| `/weddings/aboutus`                                                         | 95                         | 100           | 100            | 100 |
+| `/weddings/contactus`                                                       | 95                         | 100           | 100            | 100 |
+| `/weddings/blog`                                                            | 99                         | 100           | 100            | 100 |
+| `/weddings/blog/wedding-planning-timeline`                                  | 96                         | 100           | 100            | 100 |
+| `/weddings/faqs`                                                            | 95                         | 100           | 100            | 100 |
 
 - Every Zone 1 and Zone 3 page is at 94 or above. Zone 2 is at or above 90 except the gallery exception
   described above (Our Works: 86 to 95) and the Zone 2 home, which ranged from 89 to 96 across runs.
@@ -185,13 +185,13 @@ the command at the top of this file and these pages.
 | `/blog`                                  | 96                         | 100           | 100            | 100 |
 | `/blog/choosing-an-event-planner`        | 99                         | 100           | 100            | 100 |
 | `/faqs`                                  | 95                         | 100           | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur`           | 100                        | 100           | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/services`  | 97                         | 100           | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/ourworks`  | 89 to 94 (exception above) | 100           | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/aboutus`   | 94                         | 100           | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/contactus` | 95                         | 100           | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/blog`      | 96                         | 100           | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/faqs`      | 95                         | 100           | 100            | 100 |
+| `/60th-wedding-thirukadaiyur`            | 100                        | 100           | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/services`   | 97                         | 100           | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/ourworks`   | 89 to 94 (exception above) | 100           | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/aboutus`    | 94                         | 100           | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/contactus`  | 95                         | 100           | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/blog`       | 96                         | 100           | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/faqs`       | 95                         | 100           | 100            | 100 |
 | `/weddings`                              | 94                         | 100           | 100            | 100 |
 | `/weddings/services`                     | 95                         | 100           | 100            | 100 |
 | `/weddings/ourworks`                     | 95                         | 100           | 100            | 100 |
@@ -211,7 +211,7 @@ page once).
 
 | What                                                                 | Result                                                                                                                                                                                             |
 | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Existing pages (`/`, `/weddings`, `/60th-wedding-thirukkadaiyur`)    | **No extra JavaScript.** Nothing on a page imports a primitive or graphic yet. Total JS is 205 to 212 KB gzipped, as before                                                                        |
+| Existing pages (`/`, `/weddings`, `/60th-wedding-thirukadaiyur`)     | **No extra JavaScript.** Nothing on a page imports a primitive or graphic yet. Total JS is 205 to 212 KB gzipped, as before                                                                        |
 | Extra CSS on every page                                              | Under 1 KB gzipped (the new radius, shadow and motion tokens in `tokens.css` and `motion.css`, before minification)                                                                                |
 | `/design-lab` only (every primitive, every graphic and the lab page) | **40 KB gzipped more than `/`**, in four files                                                                                                                                                     |
 | of which the `motion` library                                        | 24.5 KB gzipped, in its own chunk. It is imported dynamically, only by `Counter` (when a count starts) and `Parallax` (desktop with a mouse), so it never loads on first paint or on touch devices |
@@ -238,13 +238,13 @@ form, image treatment and page fade were restyled in all three zones. Same metho
 | `/blog`                                  | 96                           | 100           | 100            | 100 |
 | `/blog/choosing-an-event-planner`        | 96                           | 100           | 100            | 100 |
 | `/faqs`                                  | 95                           | 100           | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur`           | 89 to 96 (see below)         | 100           | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/services`  | 94                           | 100           | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/ourworks`  | 89 to 92 (gallery exception) | 100           | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/aboutus`   | 94                           | 100           | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/contactus` | 95                           | 100           | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/blog`      | 96                           | 100           | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/faqs`      | 94                           | 100           | 100            | 100 |
+| `/60th-wedding-thirukadaiyur`            | 89 to 96 (see below)         | 100           | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/services`   | 94                           | 100           | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/ourworks`   | 89 to 92 (gallery exception) | 100           | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/aboutus`    | 94                           | 100           | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/contactus`  | 95                           | 100           | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/blog`       | 96                           | 100           | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/faqs`       | 94                           | 100           | 100            | 100 |
 | `/weddings`                              | 94                           | 100           | 100            | 100 |
 | `/weddings/services`                     | 95                           | 100           | 100            | 100 |
 | `/weddings/ourworks`                     | 95                           | 100           | 100            | 100 |
@@ -260,11 +260,11 @@ stays under 0.05).
 Zone 2 home and the Zone 2 gallery sit on the 90 line, as they did before this phase (home 89 to 96 and gallery
 86 to 95 in the earlier reports). Measured on the same machine on the same day with the same method:
 
-| Page                                    | Before Phase 1 | After Phase 1  |
-| --------------------------------------- | -------------- | -------------- |
-| `/`                                     | 94, 94         | 94, 94         |
-| `/60th-wedding-thirukkadaiyur`          | 96, 91         | 96, 89, 88, 89 |
-| `/60th-wedding-thirukkadaiyur/ourworks` | 94, 91         | 92, 89, 89     |
+| Page                                   | Before Phase 1 | After Phase 1  |
+| -------------------------------------- | -------------- | -------------- |
+| `/`                                    | 94, 94         | 94, 94         |
+| `/60th-wedding-thirukadaiyur`          | 96, 91         | 96, 89, 88, 89 |
+| `/60th-wedding-thirukadaiyur/ourworks` | 94, 91         | 92, 89, 89     |
 
 The phase added about 10 KB of gzipped JavaScript (205 KB against 195 KB on `/`; 214 KB against 203 KB on Zone 2
 pages): the client parts of the header, mobile menu, announcement bar, floating buttons, headings and form.
@@ -296,13 +296,13 @@ passes over all 23 pages; the table shows both runs as "first, second".
 | `/blog`                                  | 96, 96             | 100           | 100            | 100 |
 | `/blog/choosing-an-event-planner`        | 96, 96             | 100           | 100            | 100 |
 | `/faqs`                                  | 93, 93             | 100           | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur`           | 93, 89 (see below) | 100           | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/services`  | 90, 93             | 100           | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/ourworks`  | 98, 88 (gallery)   | 100           | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/aboutus`   | 88, 94             | 100           | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/contactus` | 87, 95             | 100           | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/blog`      | 95, 96             | 100           | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/faqs`      | 85, 93             | 100           | 100            | 100 |
+| `/60th-wedding-thirukadaiyur`            | 93, 89 (see below) | 100           | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/services`   | 90, 93             | 100           | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/ourworks`   | 98, 88 (gallery)   | 100           | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/aboutus`    | 88, 94             | 100           | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/contactus`  | 87, 95             | 100           | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/blog`       | 95, 96             | 100           | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/faqs`       | 85, 93             | 100           | 100            | 100 |
 | `/weddings`                              | 86, 93             | 100           | 100            | 100 |
 | `/weddings/services`                     | 92, 94             | 100           | 100            | 100 |
 | `/weddings/ourworks`                     | 86, 94             | 100           | 100            | 100 |
@@ -352,13 +352,13 @@ emulation, Lighthouse). Two full passes over all 23 pages on the final build; th
 | `/blog`                                  | 96, 96      | 100           | 100            | 100 |
 | `/blog/choosing-an-event-planner`        | 96, 96      | 100           | 100            | 100 |
 | `/faqs`                                  | 92, 93      | 100           | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur`           | 87, 89      | 100           | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/services`  | 95, 92      | 100           | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/ourworks`  | 90, 91      | 100           | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/aboutus`   | 90, 89      | 100           | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/contactus` | 95, 95      | 100           | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/blog`      | 96, 96      | 100           | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/faqs`      | 93, 93      | 100           | 100            | 100 |
+| `/60th-wedding-thirukadaiyur`            | 87, 89      | 100           | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/services`   | 95, 92      | 100           | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/ourworks`   | 90, 91      | 100           | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/aboutus`    | 90, 89      | 100           | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/contactus`  | 95, 95      | 100           | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/blog`       | 96, 96      | 100           | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/faqs`       | 93, 93      | 100           | 100            | 100 |
 | `/weddings`                              | 92, 93      | 100           | 100            | 100 |
 | `/weddings/services`                     | 94, 94      | 100           | 100            | 100 |
 | `/weddings/ourworks`                     | 94, 94      | 100           | 100            | 100 |
@@ -416,13 +416,13 @@ Run after the Zone 3 (Weddings) pages were redesigned. Same method as above (pro
 | `/blog`                                  | 96, 96      | 100, 100      | 100            | 100 |
 | `/blog/choosing-an-event-planner`        | 93, 95      | 100, 100      | 100            | 100 |
 | `/faqs`                                  | 93, 93      | 100, 100      | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur`           | 87, 89      | 100, 100      | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/services`  | 88, 95      | 100, 100      | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/ourworks`  | 88, 93      | 100, 100      | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/aboutus`   | 89, 93      | 100, 100      | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/contactus` | 94, 95      | 100, 100      | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/blog`      | 96, 96      | 100, 100      | 100            | 100 |
-| `/60th-wedding-thirukkadaiyur/faqs`      | 93, 93      | 100, 100      | 100            | 100 |
+| `/60th-wedding-thirukadaiyur`            | 87, 89      | 100, 100      | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/services`   | 88, 95      | 100, 100      | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/ourworks`   | 88, 93      | 100, 100      | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/aboutus`    | 89, 93      | 100, 100      | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/contactus`  | 94, 95      | 100, 100      | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/blog`       | 96, 96      | 100, 100      | 100            | 100 |
+| `/60th-wedding-thirukadaiyur/faqs`       | 93, 93      | 100, 100      | 100            | 100 |
 | `/weddings`                              | 92, 91      | 96, 96        | 100            | 100 |
 | `/weddings/services`                     | 92, 86      | 100, 100      | 100            | 100 |
 | `/weddings/ourworks`                     | 92, 93      | 100, 100      | 100            | 100 |
@@ -456,13 +456,13 @@ even though the build had it.
 | `/blog`                                  | 96, 96      | 100, 100      | 100, 100       | 100, 100 |
 | `/blog/choosing-an-event-planner`        | 95, 95      | 100, 100      | 100, 100       | 100, 100 |
 | `/faqs`                                  | 93, 93      | 100, 100      | 100, 100       | 100, 100 |
-| `/60th-wedding-thirukkadaiyur`           | 82, 84      | 100, 100      | 100, 100       | 100, 100 |
-| `/60th-wedding-thirukkadaiyur/services`  | 91, 91      | 100, 100      | 100, 100       | 100, 100 |
-| `/60th-wedding-thirukkadaiyur/ourworks`  | 88, 88      | 100, 100      | 100, 100       | 100, 100 |
-| `/60th-wedding-thirukkadaiyur/aboutus`   | 89, 89      | 100, 100      | 100, 100       | 100, 100 |
-| `/60th-wedding-thirukkadaiyur/contactus` | 94, 94      | 100, 100      | 100, 100       | 100, 100 |
-| `/60th-wedding-thirukkadaiyur/blog`      | 96, 96      | 100, 100      | 100, 100       | 100, 100 |
-| `/60th-wedding-thirukkadaiyur/faqs`      | 93, 93      | 100, 100      | 100, 100       | 100, 100 |
+| `/60th-wedding-thirukadaiyur`            | 82, 84      | 100, 100      | 100, 100       | 100, 100 |
+| `/60th-wedding-thirukadaiyur/services`   | 91, 91      | 100, 100      | 100, 100       | 100, 100 |
+| `/60th-wedding-thirukadaiyur/ourworks`   | 88, 88      | 100, 100      | 100, 100       | 100, 100 |
+| `/60th-wedding-thirukadaiyur/aboutus`    | 89, 89      | 100, 100      | 100, 100       | 100, 100 |
+| `/60th-wedding-thirukadaiyur/contactus`  | 94, 94      | 100, 100      | 100, 100       | 100, 100 |
+| `/60th-wedding-thirukadaiyur/blog`       | 96, 96      | 100, 100      | 100, 100       | 100, 100 |
+| `/60th-wedding-thirukadaiyur/faqs`       | 93, 93      | 100, 100      | 100, 100       | 100, 100 |
 | `/weddings`                              | 85, 92      | 100, 100      | 100, 100       | 100, 100 |
 | `/weddings/services`                     | 93, 90      | 100, 100      | 100, 100       | 100, 100 |
 | `/weddings/ourworks`                     | 86, 93      | 100, 100      | 100, 100       | 100, 100 |
@@ -500,19 +500,19 @@ albums and the four Zone 2 testimonials); Zone 3 has no content yet, so its page
 best practices and SEO were 100 on every page in every run. CLS was 0 on every page, so the album pages meet the
 CLS < 0.05 target.
 
-| Page                                                              | Performance (median of 3) | CLS |
-| ----------------------------------------------------------------- | ------------------------- | --- |
-| `/gallery`                                                        | 90                        | 0   |
-| `/testimonials`                                                   | 88                        | 0   |
-| `/60th-wedding-thirukkadaiyur/gallery`                            | 89                        | 0   |
-| `/60th-wedding-thirukkadaiyur/gallery/basic-service-ceremonies`   | 88                        | 0   |
-| `/60th-wedding-thirukkadaiyur/gallery/premium-service-ceremonies` | 89                        | 0   |
-| `/60th-wedding-thirukkadaiyur/testimonials`                       | 89                        | 0   |
-| `/weddings/gallery` (empty state)                                 | 94                        | 0   |
-| `/weddings/testimonials` (empty state)                            | 94                        | 0   |
-| `/contactus`                                                      | 92                        | 0   |
-| `/60th-wedding-thirukkadaiyur/contactus`                          | 91                        | 0   |
-| `/weddings/contactus`                                             | 92                        | 0   |
+| Page                                                             | Performance (median of 3) | CLS |
+| ---------------------------------------------------------------- | ------------------------- | --- |
+| `/gallery`                                                       | 90                        | 0   |
+| `/testimonials`                                                  | 88                        | 0   |
+| `/60th-wedding-thirukadaiyur/gallery`                            | 89                        | 0   |
+| `/60th-wedding-thirukadaiyur/gallery/basic-service-ceremonies`   | 88                        | 0   |
+| `/60th-wedding-thirukadaiyur/gallery/premium-service-ceremonies` | 89                        | 0   |
+| `/60th-wedding-thirukadaiyur/testimonials`                       | 89                        | 0   |
+| `/weddings/gallery` (empty state)                                | 94                        | 0   |
+| `/weddings/testimonials` (empty state)                           | 94                        | 0   |
+| `/contactus`                                                     | 92                        | 0   |
+| `/60th-wedding-thirukadaiyur/contactus`                          | 91                        | 0   |
+| `/weddings/contactus`                                            | 92                        | 0   |
 
 **Open item: five pages are 1 to 2 points under 90** (`/testimonials` 88, Zone 2 gallery 89, both Zone 2 albums 88 and
 89, Zone 2 testimonials 89). The threshold was not lowered. What is behind it: the largest element on each is the first

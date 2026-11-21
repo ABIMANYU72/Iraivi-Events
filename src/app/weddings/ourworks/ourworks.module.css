@@ -33,3 +33,9 @@
   width: auto;
   transform: translateX(-50%);
 }
+
+/* The celebration cards, one under the other */
+.stories {
+  display: grid;
+  gap: var(--space-10, 2.5rem);
+}

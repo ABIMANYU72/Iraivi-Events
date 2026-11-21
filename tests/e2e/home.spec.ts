@@ -26,7 +26,7 @@ test.describe("home page", () => {
     await page.goto("/");
     const milestone = page.getByRole("link", { name: "Explore Milestone Weddings" });
     const weddings = page.getByRole("link", { name: "Explore Weddings" });
-    await expect(milestone).toHaveAttribute("href", "/60th-wedding-thirukkadaiyur");
+    await expect(milestone).toHaveAttribute("href", "/60th-wedding-thirukadaiyur");
     await expect(weddings).toHaveAttribute("href", "/weddings");
     await milestone.focus();
     await expect(milestone).toBeFocused();

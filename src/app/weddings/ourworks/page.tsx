@@ -1,63 +1,53 @@
 import type { Metadata } from "next";
 import { SceneCelebrationTable } from "@/components/graphics/SceneCelebrationTable";
-import { JsonLd } from "@/components/seo/JsonLd";
-import { CaseStudyGrid } from "@/components/sections/CaseStudyGrid";
+import { carouselLabels as getCarouselLabels } from "@/components/gallery/GalleryServiceSection";
+import { CelebrationStory } from "@/components/milestone/CelebrationStory";
 import { PageHero } from "@/components/sections/PageHero";
-import { Gallery } from "@/components/ui/Gallery";
-import { Heading } from "@/components/ui/Heading";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Section } from "@/components/ui/Section";
 import { ArchFrame } from "@/components/ui/ornaments/ArchFrame";
-import { ExpectBand } from "@/components/weddings/ExpectBand";
-import { WorksEmpty } from "@/components/zone1/WorksEmpty";
-import { telHref, whatsappHref } from "@/config/contact";
-import { features } from "@/config/features";
-import { WEDDINGS_BASE, weddings } from "@/config/weddings";
-import { ourWorks } from "@/content/main/ourworks";
-import { weddingsGallery } from "@/content/weddings/gallery";
-import { weddingsWorks as works } from "@/content/weddings/ourworks";
-import { getWeddingsCaseStudies } from "@/lib/caseStudies";
-import { sceneForSlug, toCaseStudyCard } from "@/lib/caseStudyCards";
+import { isTestimonialsEnabled } from "@/config/navigation";
+import { WEDDINGS_BASE } from "@/config/weddings";
+import type { Celebration } from "@/content/milestone/celebrations";
+import {
+  getWeddingCelebrationImages,
+  weddingCelebrations,
+  weddingCelebrationsPage as page,
+} from "@/content/weddings/celebrations";
 import { buildWeddingsBreadcrumb } from "@/lib/jsonld/weddingsBreadcrumb";
-import { buildMetadata, isIndexable } from "@/lib/seo";
+import { buildMetadata } from "@/lib/seo";
 import { t } from "@/lib/utils";
+import { zoneHref } from "@/lib/zoneHref";
 import styles from "./ourworks.module.css";
 
-/** True when the page has something to show (a case study or a gallery photo). */
-function hasContent(): boolean {
-  return getWeddingsCaseStudies().length > 0 || weddingsGallery.length > 0;
+export const metadata: Metadata = buildMetadata({
+  title: page.seo.title,
+  description: page.seo.description,
+  path: `${WEDDINGS_BASE}/ourworks`,
+});
+
+const BEAT_KEYS = ["contact", "ceremony", "unique", "ending"] as const;
+
+function toBeats(story: Celebration["story"]) {
+  return BEAT_KEYS.map((key) => ({ title: t(page.beats[key]), text: t(story[key]) }));
 }
 
-// An empty page (for example SHOW_SAMPLE_CONTENT=false with no real case studies) is noindex.
-export function generateMetadata(): Metadata {
-  return buildMetadata({
-    title: works.seo.title,
-    description: works.seo.description,
-    path: `${WEDDINGS_BASE}/ourworks`,
-    indexable: isIndexable() && hasContent(),
-  });
-}
-
-export default function WeddingsOurWorksPage() {
-  const studies = getWeddingsCaseStudies();
-  const showSampleNote = features.SHOW_SAMPLE_CONTENT && studies.some((study) => study.isSample);
-  const galleryImages = weddingsGallery.map((item) => ({
-    src: item.src,
-    alt: t(item.alt),
-    caption: item.caption ? t(item.caption) : undefined,
-  }));
+export default function WeddingsCelebrationsPage() {
+  const testimonialsOn = isTestimonialsEnabled();
+  const carouselLabels = getCarouselLabels();
 
   return (
     <>
       <JsonLd
         data={buildWeddingsBreadcrumb([
-          { name: works.seo.title, path: `${WEDDINGS_BASE}/ourworks` },
+          { name: page.seo.title, path: `${WEDDINGS_BASE}/ourworks` },
         ])}
       />
       <PageHero
         section="z3.works.hero"
         id="ourworks-heading"
-        title={t(works.title)}
-        intro={t(works.intro)}
+        title={t(page.title)}
+        intro={t(page.intro)}
         align="start"
         decor="garland"
         aside={
@@ -71,60 +61,43 @@ export default function WeddingsOurWorksPage() {
         }
         wave
       />
-      <Section variant="sandal" dataSection="z3.works.grid">
-        {showSampleNote ? <p className={styles.note}>{t(works.sampleNote)}</p> : null}
-        {studies.length > 0 ? (
-          <CaseStudyGrid
-            layout="arch"
-            items={studies.map((study) => ({
-              ...toCaseStudyCard(study, "weddings"),
-              scene: sceneForSlug(study.slug),
-            }))}
-            headingLevel={2}
-          />
-        ) : (
-          <WorksEmpty
-            section="z3.works.empty"
-            ornament="sprig"
-            text={t(works.emptyState)}
-            actions={[
-              { label: t(works.emptyCallLabel), href: telHref, variant: "primary" },
-              {
-                label: t(works.emptyWhatsappLabel),
-                href: whatsappHref(weddings.whatsappMessage),
-                variant: "whatsapp",
-              },
-            ]}
-          />
-        )}
+      <Section variant="sandal" dataSection="z3.works.stories" id="celebrations">
+        <div className={styles.stories}>
+          {weddingCelebrations.map((celebration, index) => {
+            const images = getWeddingCelebrationImages(celebration.id);
+            if (!images) return null;
+            const label = t(celebration.label);
+            return (
+              <CelebrationStory
+                key={celebration.id}
+                index={index}
+                id={celebration.id}
+                palette="weddings"
+                label={label}
+                couple={t(celebration.couple)}
+                coupleAlt={t(page.coupleAlt)}
+                coupleImage={images.couple}
+                summary={t(celebration.summary)}
+                beats={toBeats(celebration.story)}
+                slides={images.slides.map((slide, n) => ({
+                  ...slide,
+                  alt: `${label}: ${t(page.momentAlt)} ${n + 1}`,
+                }))}
+                carouselLabels={carouselLabels}
+                carouselTitle={`${label}: ${t(page.slideshowLabel)}`}
+                testimonial={
+                  testimonialsOn
+                    ? {
+                        label: t(page.testimonialButton),
+                        href: zoneHref("weddings", `/testimonials#${celebration.id}`),
+                      }
+                    : undefined
+                }
+              />
+            );
+          })}
+        </div>
       </Section>
-
-      {galleryImages.length > 0 ? (
-        <Section variant="ivory" labelledBy="photo-gallery-heading" dataSection="z3.works.gallery">
-          <Heading level={2} id="photo-gallery-heading">
-            {t(works.galleryHeading)}
-          </Heading>
-          <Gallery
-            images={galleryImages}
-            eagerCount={4}
-            labels={{
-              open: t(ourWorks.detail.gallery.open),
-              close: t(ourWorks.detail.gallery.close),
-              previous: t(ourWorks.detail.gallery.previous),
-              next: t(ourWorks.detail.gallery.next),
-            }}
-          />
-        </Section>
-      ) : null}
-
-      {studies.every((study) => study.isSample) ? (
-        <ExpectBand
-          section="z3.works.expect"
-          id="expect-heading"
-          heading={t(works.expect.heading)}
-          items={works.expect.items.map((item) => t(item))}
-        />
-      ) : null}
     </>
   );
 }

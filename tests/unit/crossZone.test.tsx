@@ -18,9 +18,9 @@ describe("crossZone config", () => {
 
   it("never links a zone to itself", () => {
     expect(crossZone.milestone.links.map((l) => l.href)).toEqual(["/weddings"]);
-    expect(crossZone.weddings.links.map((l) => l.href)).toEqual(["/60th-wedding-thirukkadaiyur"]);
+    expect(crossZone.weddings.links.map((l) => l.href)).toEqual(["/60th-wedding-thirukadaiyur"]);
     expect(crossZone.main.links.map((l) => l.href)).toEqual([
-      "/60th-wedding-thirukkadaiyur",
+      "/60th-wedding-thirukadaiyur",
       "/weddings",
     ]);
   });
@@ -34,10 +34,10 @@ describe("crossZone config", () => {
     const weddings = crossZone.weddings.aboutBlock!;
     expect(t(weddings.heading)).toBe("Planning a 60th, 70th or 80th wedding ceremony?");
     expect(t(weddings.text!)).toBe(
-      "Our Milestone Weddings service is designed for these ceremonies at Thirukkadaiyur.",
+      "Our Milestone Weddings service is designed for these ceremonies at Thirukadaiyur.",
     );
     expect(t(weddings.buttonLabel)).toBe("Visit Milestone Weddings");
-    expect(weddings.href).toBe("/60th-wedding-thirukkadaiyur");
+    expect(weddings.href).toBe("/60th-wedding-thirukadaiyur");
   });
 });
 

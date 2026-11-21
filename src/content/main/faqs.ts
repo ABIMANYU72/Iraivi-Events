@@ -100,7 +100,7 @@ export const faqs: Faq[] = [
     category: "general",
     question: en("Which areas do you serve?"),
     answer: en(
-      "We are based in Mayiladuthurai and Thirukkadaiyur and serve families in and around these places. If you are planning from another city, call or WhatsApp us and we will talk it through.",
+      "We are based in Mayiladuthurai and Thirukadaiyur and serve families in and around these places. If you are planning from another city, call or WhatsApp us and we will talk it through.",
     ),
   },
   {

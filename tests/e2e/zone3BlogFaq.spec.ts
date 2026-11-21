@@ -50,7 +50,7 @@ test.describe("zone 3 blog", () => {
   test("Zone 1 and Zone 2 blogs are unaffected", async ({ page }) => {
     await page.goto("/blog");
     await expect(page.getByRole("article")).toHaveCount(4);
-    await page.goto("/60th-wedding-thirukkadaiyur/blog");
+    await page.goto("/60th-wedding-thirukadaiyur/blog");
     await expect(page.getByRole("article")).toHaveCount(4);
     expect((await page.goto("/weddings/blog/choosing-an-event-planner"))?.status()).toBe(404);
     expect((await page.goto("/blog/wedding-planning-timeline"))?.status()).toBe(404);
@@ -97,7 +97,7 @@ test.describe("zone 3 faqs", () => {
     });
     await expect(panel.getByRole("link", { name: "Visit Milestone Weddings" })).toHaveAttribute(
       "href",
-      "/60th-wedding-thirukkadaiyur",
+      "/60th-wedding-thirukadaiyur",
     );
   });
 

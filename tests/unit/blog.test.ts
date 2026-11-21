@@ -99,19 +99,8 @@ describe("getRelatedPosts()", () => {
 });
 
 describe("content/blog/main", () => {
-  it("contains the four confirmed posts with valid metadata", () => {
-    const posts = getAllPosts();
-    expect(posts.map((p) => p.slug).sort()).toEqual([
-      "celebrations-with-elders-comfort-checklist",
-      "choosing-an-event-planner",
-      "guests-travelling-from-other-cities",
-      "milestone-wedding-planning-timeline",
-    ]);
-    for (const p of posts) {
-      expect(p.author).toBe("Iraivi Events Team");
-      expect(p.status).toBe("confirmed");
-      expect(p.description.length).toBeGreaterThan(20);
-    }
+  it("has no posts of its own: the main blog gathers the Milestone and Weddings guides", () => {
+    expect(getAllPosts()).toEqual([]);
   });
 });
 

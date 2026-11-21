@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { fillEnquiry, readMails, useFreshIp, ZONE2_LABELS } from "./helpers";
 
-const milestone = "/60th-wedding-thirukkadaiyur";
+const milestone = "/60th-wedding-thirukadaiyur";
 const weddings = "/weddings";
 
 test.describe("cross-zone links", () => {

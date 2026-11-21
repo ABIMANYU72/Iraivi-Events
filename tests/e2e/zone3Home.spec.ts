@@ -96,12 +96,12 @@ test.describe("zone 3 home", () => {
     const band = page.locator("section[aria-labelledby='other-services-heading']");
     await expect(
       band.getByText(
-        "Our Milestone Weddings service is designed for these ceremonies at Thirukkadaiyur.",
+        "Our Milestone Weddings service is designed for these ceremonies at Thirukadaiyur.",
       ),
     ).toBeVisible();
     await expect(band.getByRole("link", { name: "Visit Milestone Weddings" })).toHaveAttribute(
       "href",
-      "/60th-wedding-thirukkadaiyur",
+      "/60th-wedding-thirukadaiyur",
     );
     // The page's one teal contrast band is the "Work with us your way" band, not this banner
     const modes = page.locator("section[aria-labelledby='modes-heading']");

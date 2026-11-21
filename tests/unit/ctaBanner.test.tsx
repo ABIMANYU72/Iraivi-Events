@@ -62,7 +62,7 @@ describe("CtaBanner", () => {
 
   it("links to each zone's own Contact page", () => {
     expect(enquiryHref("main")).toBe("/contactus#enquiry");
-    expect(enquiryHref("milestone")).toBe("/60th-wedding-thirukkadaiyur/contactus#enquiry");
+    expect(enquiryHref("milestone")).toBe("/60th-wedding-thirukadaiyur/contactus#enquiry");
     expect(enquiryHref("weddings")).toBe("/weddings/contactus#enquiry");
   });
 

@@ -1,0 +1,25 @@
+.wrap {
+  padding: var(--space-2);
+}
+.frame {
+  width: min(100%, 34rem);
+  margin: 0 auto;
+  padding: 0.6rem;
+  background: var(--color-background);
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    0 0 0 6px var(--color-background),
+    0 0 0 7px var(--color-accent),
+    var(--shadow-card);
+}
+.photo {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  border-radius: var(--radius-md, 0.75rem);
+}
+.img {
+  object-fit: cover;
+  object-position: center 30%;
+}

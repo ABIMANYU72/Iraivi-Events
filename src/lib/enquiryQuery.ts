@@ -64,7 +64,7 @@ export function parseEnquiryQuery(
 
 /**
  * The link to a zone's Contact page at the form, with the choices as query parameters, for
- * example /60th-wedding-thirukkadaiyur/contactus?ceremony=60th&guests=g50#enquiry
+ * example /60th-wedding-thirukadaiyur/contactus?ceremony=60th&guests=g50#enquiry
  */
 export function enquiryQueryHref(
   zone: HrefZone,

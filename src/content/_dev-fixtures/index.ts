@@ -197,7 +197,7 @@ export const fixtureTestimonials: ResolvedTestimonial[] = [
     "milestone",
     "dev-fixture-m-text",
     "DEV FIXTURE family C",
-    "60th wedding (Shashtiapthapoorthi)",
+    "60th wedding (Shashtiabdapoorthi)",
     "2026-02",
     {
       story: STORY,
@@ -207,7 +207,7 @@ export const fixtureTestimonials: ResolvedTestimonial[] = [
     "milestone",
     "dev-fixture-m-portrait",
     "DEV FIXTURE family D",
-    "60th wedding (Shashtiapthapoorthi)",
+    "60th wedding (Shashtiabdapoorthi)",
     "2026-01",
     {
       video: video("fx-t-2", "DEVFIXTUR12", "DEV FIXTURE portrait testimonial", { portrait: true }),

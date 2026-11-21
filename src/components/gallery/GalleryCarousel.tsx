@@ -73,6 +73,8 @@ export type GalleryCarouselProps = {
   /** The first carousel of the page: its centre slide loads eagerly, everything else lazily */
   priority?: boolean;
   labels: CarouselLabels;
+  /** No caption under the slides (the Celebrations cards), so the carousel is shorter */
+  captionless?: boolean;
 };
 
 const REDUCED = "(prefers-reduced-motion: reduce)";
@@ -93,8 +95,8 @@ function format(template: string, values: Record<string, string | number>): stri
 
 /**
  * Three slides at once: the centre one largest, its neighbours smaller and dimmer. The slides
- * travel right to left on their own (one second in the centre, then an eased move), follow the
- * cursor while it is over the carousel, and swipe on touch screens. The movement lives in
+ * travel right to left on their own (one second in the centre, then an eased move), follow a
+ * two-finger trackpad swipe (not a plain hover), and swipe on touch screens. The movement lives in
  * src/lib/carousel/engine.ts; this component draws it by writing CSS variables on the slides, so
  * React renders again only when a different slide becomes the centre. A click opens the Lightbox.
  */
@@ -105,13 +107,15 @@ export function GalleryCarousel({
   fallback,
   priority = false,
   labels,
+  captionless = false,
 }: GalleryCarouselProps) {
   const count = slides.length;
   const rootRef = useRef<HTMLDivElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLUListElement>(null);
   const engineRef = useRef<CarouselEngine | null>(null);
   const positionRef = useRef(0);
-  const lastX = useRef(0);
+  const scrubbing = useRef(false);
   const touchStartX = useRef<number | null>(null);
   const dragged = useRef(false);
   const returnFocus = useRef<HTMLElement | null>(null);
@@ -208,6 +212,30 @@ export function GalleryCarousel({
     engineRef.current?.setReducedMotion(reduced);
   }, [reduced]);
 
+  // Two fingers on a trackpad: a mostly horizontal wheel gesture moves the slides with the fingers.
+  // A vertical one is left alone so the page still scrolls.
+  useEffect(() => {
+    const node = viewportRef.current;
+    if (!node) return;
+    const onWheel = (event: WheelEvent) => {
+      const engine = engineRef.current;
+      if (!engine || count < 2) return;
+      if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+      event.preventDefault();
+      if (!scrubbing.current) {
+        scrubbing.current = true;
+        engine.pointerEnter();
+      }
+      const root = rootRef.current;
+      const first = trackRef.current?.firstElementChild as HTMLElement | null | undefined;
+      const gap = root ? parseFloat(getComputedStyle(root).getPropertyValue("--gap")) || 16 : 16;
+      const unit = first ? first.offsetWidth * STEP_RATIO + gap : 300;
+      engine.pointerMove(-event.deltaX, unit);
+    };
+    node.addEventListener("wheel", onWheel, { passive: false });
+    return () => node.removeEventListener("wheel", onWheel);
+  }, [count]);
+
   /** Pixels between two slide centres (CSS gap read from the stylesheet) */
   function stepPx(): number {
     const root = rootRef.current;
@@ -217,29 +245,21 @@ export function GalleryCarousel({
     return first.offsetWidth * STEP_RATIO + gap;
   }
 
-  function onPointerEnter(event: React.PointerEvent) {
-    if (event.pointerType === "touch") return;
-    engineRef.current?.pointerEnter();
-  }
+  // A plain mouse hover does nothing: the slides keep playing. Only a two-finger trackpad swipe
+  // (horizontal wheel events) makes them follow the fingers, and the carousel stays "held" until
+  // the pointer leaves it.
   function onPointerLeave(event: React.PointerEvent) {
-    if (event.pointerType === "touch") return;
+    if (event.pointerType === "touch" || !scrubbing.current) return;
+    scrubbing.current = false;
     engineRef.current?.pointerLeave();
   }
-  function onViewportEnter(event: React.PointerEvent) {
-    lastX.current = event.clientX;
-  }
   function onViewportMove(event: React.PointerEvent) {
-    if (event.pointerType === "touch") {
-      const start = touchStartX.current;
-      if (start === null) return;
-      const dx = event.clientX - start;
-      if (Math.abs(dx) > 8) dragged.current = true;
-      engineRef.current?.touchMove(dx, stepPx());
-      return;
-    }
-    const dx = event.clientX - lastX.current;
-    lastX.current = event.clientX;
-    engineRef.current?.pointerMove(dx, stepPx());
+    if (event.pointerType !== "touch") return;
+    const start = touchStartX.current;
+    if (start === null) return;
+    const dx = event.clientX - start;
+    if (Math.abs(dx) > 8) dragged.current = true;
+    engineRef.current?.touchMove(dx, stepPx());
   }
   function onViewportDown(event: React.PointerEvent) {
     if (event.pointerType !== "touch" || count < 2) return;
@@ -326,20 +346,20 @@ export function GalleryCarousel({
       className={styles.carousel}
       data-frame={frame}
       data-count={count}
+      data-captionless={captionless}
       data-reduced={reduced}
       data-moving="false"
       role="region"
       aria-roledescription="carousel"
       aria-label={title}
       onKeyDown={onKeyDown}
-      onPointerEnter={onPointerEnter}
       onPointerLeave={onPointerLeave}
       onFocus={onFocus}
       onBlur={onBlur}
     >
       <div
+        ref={viewportRef}
         className={styles.viewport}
-        onPointerEnter={onViewportEnter}
         onPointerMove={onViewportMove}
         onPointerDown={onViewportDown}
         onPointerUp={endTouch}
@@ -452,7 +472,7 @@ export function GalleryCarousel({
                       </span>
                     </span>
                     <span className={styles.srOnly}>{hiddenName}</span>{" "}
-                    <span className={styles.caption}>{slide.caption}</span>
+                    {captionless ? null : <span className={styles.caption}>{slide.caption}</span>}
                   </button>
                 </div>
               </li>

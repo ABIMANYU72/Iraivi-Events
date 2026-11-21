@@ -33,7 +33,7 @@ async function freeze(page: Page, id: string): Promise<number> {
 }
 
 test.describe("navbar", () => {
-  test("reads Home, About, Services, Projects, Gallery, Testimonials, Blog, FAQs with Gallery between Projects and Blog", async ({
+  test("reads Home, About, Services, Celebrations, Gallery, Testimonials, Blog, FAQs with Gallery between Celebrations and Blog", async ({
     page,
     isMobile,
   }) => {
@@ -45,7 +45,7 @@ test.describe("navbar", () => {
         "Home",
         "About",
         "Services",
-        "Projects",
+        "Celebrations",
         "Gallery",
         "Testimonials",
         "Blog",
@@ -58,7 +58,7 @@ test.describe("navbar", () => {
         "Home",
         "About",
         "Services",
-        "Projects",
+        "Celebrations",
         "Gallery",
         "Testimonials",
         "Blog",

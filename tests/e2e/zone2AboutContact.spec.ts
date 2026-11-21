@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { fillEnquiry, readMails, useFreshIp, ZONE2_LABELS } from "./helpers";
 
-const base = "/60th-wedding-thirukkadaiyur";
+const base = "/60th-wedding-thirukadaiyur";
 
 test.describe("zone 2 about", () => {
   test("renders the copy, ceremony links, stats and back link", async ({ page }) => {
@@ -38,14 +38,14 @@ test.describe("zone 2 contact", () => {
   }) => {
     await page.goto(`${base}/contactus`);
     await expect(page.getByRole("heading", { level: 1, name: "Contact Us" })).toBeVisible();
-    await expect(page).toHaveTitle("Contact Iraivi Events, Thirukkadaiyur | Iraivi Events");
+    await expect(page).toHaveTitle("Contact Iraivi Events, Thirukadaiyur | Iraivi Events");
     const main = page.locator("main");
     // the number is both the large hero link and the Call card button; the hero one comes first
     const call = main.getByRole("link", { name: "+91 99628 40408" }).first();
     await expect(call).toHaveAttribute("href", "tel:+919962840408");
     const wa = main.getByRole("link", { name: "Chat on WhatsApp" });
     expect(decodeURIComponent((await wa.getAttribute("href")) ?? "")).toContain(
-      "60th, 70th or 80th wedding ceremony at Thirukkadaiyur",
+      "60th, 70th or 80th wedding ceremony at Thirukadaiyur",
     );
     const callBox = await call.boundingBox();
     const formBox = await page.getByRole("heading", { name: "Share your details" }).boundingBox();
@@ -106,7 +106,7 @@ test.describe("zone 2 contact", () => {
     expect(blocks).toContain('"@type":"LocalBusiness"');
     expect(blocks).toContain("159-A, Pattamangala Street, Next to TRENDS");
     expect(blocks).toContain('"addressLocality":"Mayiladuthurai"');
-    expect(blocks).toContain('"areaServed":["Thirukkadaiyur","Mayiladuthurai"]');
+    expect(blocks).toContain('"areaServed":["Thirukadaiyur","Mayiladuthurai"]');
     expect(blocks).toContain("sameAs");
     expect(blocks).not.toContain("openingHours");
     expect(blocks).not.toContain("aggregateRating");

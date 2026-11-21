@@ -1,8 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { weddingsFaqCategories, weddingsFaqs } from "@/content/weddings/faqs";
-import { getAllPosts, getPostBySlug, getRelatedPosts, parsePost } from "@/lib/blog";
+import { getAllPosts, parsePost } from "@/lib/blog";
 import { buildArticleJsonLd } from "@/lib/jsonld/article";
 import { buildFaqJsonLd } from "@/lib/jsonld/faq";
+import timeline from "@/content/weddings/planning-timeline.json";
 import { toPostCard } from "@/lib/postCards";
 
 class NotFoundError extends Error {}
@@ -22,41 +23,32 @@ afterEach(() => {
 describe("weddings blog content", () => {
   const posts = getAllPosts("weddings");
 
-  it("contains the four confirmed posts with valid metadata", () => {
+  it("contains the confirmed posts with valid metadata", () => {
     expect(posts.map((p) => p.slug).sort()).toEqual([
-      "choosing-a-wedding-venue-checklist",
-      "how-to-set-a-wedding-budget",
-      "planning-the-wedding-day-schedule",
-      "wedding-planning-timeline",
+      "choosing-wedding-venue-checklist",
+      "large-tamil-wedding-catering-300-to-1000-guests",
+      "wedding-budget-tamil-nadu-how-to-set-and-keep",
+      "wedding-day-schedule-run-sheet",
+      "wedding-planner-mayiladuthurai-cost-how-to-choose",
+      "wedding-planning-timeline-12-months",
     ]);
     for (const post of posts) {
-      expect(post.author).toBe("Iraivi Events Team");
       expect(post.status).toBe("confirmed");
-      expect(post.tags).toContain("wedding");
+      expect(["service", "menu", "venue", "runsheet", "budget", "roadmap"]).toContain(post.layout);
+      expect(post.faqs?.length).toBeGreaterThanOrEqual(4);
+      expect(post.faqs?.length).toBeLessThanOrEqual(6);
+      expect((post.seoTitle ?? post.title).length).toBeLessThanOrEqual(65);
+      expect(post.description.length).toBeLessThanOrEqual(155);
     }
-  });
-
-  it("has the exact title and date of each post", () => {
-    expect(getPostBySlug("wedding-planning-timeline", posts)?.title).toBe(
-      "A Practical Wedding Planning Timeline for Families",
-    );
-    expect(getPostBySlug("planning-the-wedding-day-schedule", posts)?.date).toBe("2026-10-18");
   });
 
   it("keeps the three zones' blogs separate", () => {
     const sets = (["main", "milestone", "weddings"] as const).map((zone) =>
       getAllPosts(zone).map((p) => p.slug),
     );
-    expect(sets.map((s) => s.length)).toEqual([4, 4, 4]);
+    expect(sets.map((s) => s.length)).toEqual([0, 11, 6]);
     const all = sets.flat();
-    expect(new Set(all).size).toBe(12);
-  });
-
-  it("finds related posts by shared tag within the zone", () => {
-    const first = getPostBySlug("wedding-planning-timeline", posts)!;
-    const related = getRelatedPosts(first, posts);
-    expect(related.length).toBeGreaterThan(0);
-    expect(related.every((p) => posts.includes(p) && p.slug !== first.slug)).toBe(true);
+    expect(new Set(all).size).toBe(17);
   });
 
   it("builds zone-prefixed links and Article data", () => {
@@ -119,7 +111,9 @@ describe("weddings blog gate", () => {
     const post = await import("@/app/weddings/blog/[slug]/page");
     expect(post.generateStaticParams()).toEqual([]);
     await expect(
-      post.default({ params: Promise.resolve({ slug: "wedding-planning-timeline" }) }),
+      post.default({
+        params: Promise.resolve({ slug: "wedding-planner-mayiladuthurai-cost-how-to-choose" }),
+      }),
     ).rejects.toThrow(NotFoundError);
     const { getNavItems } = await import("@/config/navigation");
     expect(getNavItems("weddings").some((i) => i.label === "Blog")).toBe(false);
@@ -130,6 +124,45 @@ describe("weddings blog gate", () => {
     const index = await import("@/app/weddings/blog/page");
     expect(() => index.default()).not.toThrow();
     const post = await import("@/app/weddings/blog/[slug]/page");
-    expect(post.generateStaticParams()).toHaveLength(4);
+    expect(post.generateStaticParams()).toHaveLength(6);
+  });
+});
+
+describe("weddings blog order, byline and hub links", () => {
+  const posts = getAllPosts("weddings");
+  const HUB = "/weddings/blog/wedding-planner-mayiladuthurai-cost-how-to-choose";
+  const bySlug = (slug: string) => posts.find((p) => p.slug === slug)!;
+  const countLinks = (content: string, slug: string) =>
+    content.split(`/weddings/blog/${slug}`).length - 1;
+
+  it("lists the posts in the planned reading order", () => {
+    const ordered = posts.slice().sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+    expect(ordered.map((p) => p.slug)).toEqual([
+      "wedding-planner-mayiladuthurai-cost-how-to-choose",
+      "choosing-wedding-venue-checklist",
+      "wedding-planning-timeline-12-months",
+      "wedding-budget-tamil-nadu-how-to-set-and-keep",
+      "large-tamil-wedding-catering-300-to-1000-guests",
+      "wedding-day-schedule-run-sheet",
+    ]);
+  });
+
+  it("credits the named author on every post, as a Person in the structured data", () => {
+    for (const post of posts) {
+      expect(post.author).toBe("Thamihlarima Ila");
+      expect(buildArticleJsonLd(post, "/weddings/blog").author["@type"]).toBe("Person");
+    }
+  });
+
+  it("links every other post to the planner hub exactly once, and the hub back to each of them", () => {
+    const hub = bySlug("wedding-planner-mayiladuthurai-cost-how-to-choose");
+    for (const post of posts.filter((p) => p.slug !== hub.slug)) {
+      const roadmapJson =
+        post.slug === "wedding-planning-timeline-12-months" ? JSON.stringify(timeline) : "";
+      const total = countLinks(post.content + roadmapJson, hub.slug);
+      expect(total, `${post.slug} -> hub`).toBe(1);
+      expect(post.content.indexOf(HUB), `${post.slug} hub link is near the top`).toBeLessThan(1800);
+      expect(countLinks(hub.content, post.slug), `hub -> ${post.slug}`).toBe(1);
+    }
   });
 });

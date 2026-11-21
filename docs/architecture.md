@@ -4,11 +4,11 @@
 
 One Next.js (App Router) codebase serves three zones.
 
-| Zone                  | Path                             | Status |
-| --------------------- | -------------------------------- | ------ |
-| 1. Main site          | `/`                              | Built  |
-| 2. Milestone Weddings | `/60th-wedding-thirukkadaiyur/*` | Built  |
-| 3. Weddings           | `/weddings/*`                    | Built  |
+| Zone                  | Path                            | Status |
+| --------------------- | ------------------------------- | ------ |
+| 1. Main site          | `/`                             | Built  |
+| 2. Milestone Weddings | `/60th-wedding-thirukadaiyur/*` | Built  |
+| 3. Weddings           | `/weddings/*`                   | Built  |
 
 Zone 1 lives in the route group `src/app/(main)/`. Future zones are sibling folders under `src/app/`.
 Each zone layout sets `data-zone="<zone>"` on its root element, and `src/styles/tokens.css` overrides
@@ -66,7 +66,7 @@ CSS variables per zone. Components never know their zone: nav items, contact inf
 
 ## Zone 2: Milestone Weddings
 
-Zone 2 lives in `src/app/60th-wedding-thirukkadaiyur/` with its own layout (`data-zone="milestone"`,
+Zone 2 lives in `src/app/60th-wedding-thirukadaiyur/` with its own layout (`data-zone="milestone"`,
 same palette as Zone 1, so no token overrides). It reuses `SiteShell`, the enquiry API and the shared
 UI; everything zone specific arrives through props.
 

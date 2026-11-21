@@ -29,7 +29,7 @@ test.describe("zone 3 about", () => {
     ).toBeVisible();
     await expect(page.getByRole("link", { name: "Visit Milestone Weddings" })).toHaveAttribute(
       "href",
-      "/60th-wedding-thirukkadaiyur",
+      "/60th-wedding-thirukadaiyur",
     );
     await expect(
       page.getByRole("heading", { name: "Dreaming of your wedding day? Ask us anything." }),
@@ -116,7 +116,7 @@ test.describe("zone 3 contact", () => {
     ).join("");
     expect(blocks).toContain('"@type":"LocalBusiness"');
     expect(blocks).toContain("159-A, Pattamangala Street, Next to TRENDS");
-    expect(blocks).toContain('"areaServed":["Mayiladuthurai","Thirukkadaiyur"]');
+    expect(blocks).toContain('"areaServed":["Mayiladuthurai","Thirukadaiyur"]');
     expect(blocks).toContain("sameAs");
     expect(blocks).toContain('"url":"http://localhost:3100/weddings"');
     expect(blocks).not.toContain("openingHours");

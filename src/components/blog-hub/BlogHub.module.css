@@ -1,0 +1,442 @@
+/* ---------- Hero: heading, then one arched "door" per zone ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-16) 0 var(--space-12);
+  background:
+    radial-gradient(
+      circle at 50% -10%,
+      color-mix(in srgb, var(--color-gold-light) 45%, transparent),
+      transparent 55%
+    ),
+    var(--color-background);
+  text-align: center;
+}
+.heroInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  justify-items: center;
+  width: min(100% - 2rem, 70rem);
+  margin: 0 auto;
+}
+.eyebrow {
+  margin: 0;
+  color: var(--color-accent-text);
+  font-size: var(--text-small);
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+.title {
+  margin: 0;
+  max-width: 44rem;
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  line-height: 1.08;
+}
+.intro {
+  max-width: 40rem;
+  margin: 0;
+  font-size: 1.15rem;
+}
+.total {
+  margin: 0;
+  padding: 0.3rem 1.2rem;
+  border: 2px solid var(--color-gold);
+  border-radius: var(--radius-pill);
+  color: var(--color-primary);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.total strong {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+}
+.doors {
+  display: grid;
+  gap: var(--space-6);
+  width: 100%;
+  margin-top: var(--space-8);
+}
+.door {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--space-2);
+  padding: var(--space-12) var(--space-6) var(--space-8);
+  border: 3px double var(--color-gold-light);
+  border-radius: 12rem 12rem var(--radius-xl) var(--radius-xl);
+  color: var(--color-on-primary);
+  box-shadow: 0 24px 50px color-mix(in srgb, var(--color-primary-dark) 22%, transparent);
+  transition: transform var(--dur-base) ease;
+}
+.door:hover {
+  transform: translateY(-0.4rem);
+}
+.door[data-door="milestone"] {
+  background: linear-gradient(170deg, var(--color-primary), var(--color-primary-dark));
+}
+.door[data-door="weddings"] {
+  background: linear-gradient(170deg, var(--color-secondary), var(--color-primary-dark));
+}
+.keystone {
+  position: absolute;
+  top: 1.2rem;
+  left: 50%;
+  width: 1.1rem;
+  height: 1.1rem;
+  background: var(--color-gold-light);
+  rotate: 45deg;
+  translate: -50% 0;
+}
+.doorKicker {
+  margin: 0;
+  color: var(--color-gold-light);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.doorTitle {
+  margin: 0;
+  color: var(--color-on-primary);
+  font-family: var(--font-heading);
+  font-size: var(--text-h2);
+}
+.doorLine {
+  max-width: 24rem;
+  margin: 0;
+  opacity: 0.92;
+}
+.doorCount {
+  margin: var(--space-2) 0;
+  color: var(--color-gold-light);
+}
+.doorCount strong {
+  font-family: var(--font-heading);
+  font-size: 2.6rem;
+  line-height: 1;
+}
+.doorStart {
+  display: grid;
+  gap: 0.15rem;
+  max-width: 24rem;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--color-on-primary) 12%, transparent);
+  color: var(--color-on-primary);
+  font-weight: 600;
+  text-decoration: none;
+  text-align: left;
+}
+.doorStart span {
+  color: var(--color-gold-light);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.doorStart svg {
+  justify-self: end;
+}
+.doorStart:hover {
+  background: color-mix(in srgb, var(--color-on-primary) 22%, transparent);
+}
+.doorBrowse {
+  margin-top: var(--space-2);
+  color: var(--color-gold-light);
+  font-weight: 700;
+  text-underline-offset: 0.25em;
+}
+.doorStart:focus-visible,
+.doorBrowse:focus-visible {
+  outline: 3px solid var(--color-on-primary);
+  outline-offset: 3px;
+}
+@media (min-width: 56rem) {
+  .doors {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-8);
+  }
+}
+
+/* ---------- Controls ---------- */
+.hub {
+  display: grid;
+  gap: var(--space-8);
+  scroll-margin-top: 5rem;
+}
+.controls {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-xl);
+  background: var(--color-background);
+  box-shadow: var(--shadow-card);
+}
+.search label {
+  display: block;
+  margin-bottom: var(--space-1);
+  color: var(--color-primary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.searchField {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0 var(--space-4);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  background: var(--color-background);
+}
+.searchField:focus-within {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.searchField input {
+  flex: 1;
+  min-height: 3.2rem;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 1.05rem;
+  outline: none;
+}
+.searchField button {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-primary) 12%, transparent);
+  color: var(--color-primary);
+  cursor: pointer;
+}
+.zones,
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.zones button,
+.topics button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-4);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-primary);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  transition:
+    background var(--dur-base) ease,
+    color var(--dur-base) ease;
+}
+.topics button {
+  min-height: 2.4rem;
+  border-width: 1.5px;
+  border-color: var(--color-accent);
+  color: var(--color-accent-text);
+  font-size: 0.9rem;
+}
+.zones button span,
+.topics button span {
+  display: grid;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, currentcolor 14%, transparent);
+  font-size: 0.78rem;
+}
+.zones button[aria-pressed="true"] {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.topics button[aria-pressed="true"] {
+  border-color: var(--color-gold);
+  background: var(--color-gold-light);
+  color: var(--color-primary-dark);
+}
+.zones button:focus-visible,
+.topics button:focus-visible,
+.searchField button:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.status {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- Ticket cards ---------- */
+.grid {
+  display: grid;
+  gap: var(--space-5, 1.25rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.grid li {
+  margin: 0;
+  animation: rise 0.5s ease both;
+}
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.6rem 1fr;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-background);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--dur-base) ease,
+    box-shadow var(--dur-base) ease;
+}
+.card:hover {
+  transform: translateY(-0.3rem);
+  box-shadow: 0 18px 36px color-mix(in srgb, var(--color-primary-dark) 20%, transparent);
+}
+.card:focus-within {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+/* The coloured spine carries the zone name, written upwards, like a ticket stub. */
+.spine {
+  display: grid;
+  place-items: center;
+  padding: var(--space-3) 0;
+  background: var(--color-secondary);
+  color: var(--color-on-primary);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+}
+.card[data-card="milestone"] .spine {
+  background: var(--color-primary);
+}
+.cardBody {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding: var(--space-5, 1.25rem) var(--space-6);
+  border-left: 3px dotted var(--color-gold);
+}
+.cardKicker {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--color-accent-text);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.zoneDot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--color-secondary);
+}
+.card[data-card="milestone"] .zoneDot {
+  background: var(--color-primary);
+}
+.cardBody h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+.cardBody h3 a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+/* The whole card is the link */
+.cardBody h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.cardDesc {
+  margin: 0;
+  font-size: 0.97rem;
+}
+.cardMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+.arrow {
+  margin-left: auto;
+  color: var(--color-primary);
+  transition: transform var(--dur-base) ease;
+}
+.card:hover .arrow {
+  transform: translate(0.2rem, -0.2rem);
+}
+.empty {
+  margin: 0;
+  padding: var(--space-8);
+  border: 2px dashed var(--color-accent);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (min-width: 56rem) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.8rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .grid li {
+    animation: none;
+  }
+  .door,
+  .card,
+  .arrow,
+  .zones button,
+  .topics button {
+    transition: none;
+  }
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, type CSSProperties } from "react";
 import { MediaImage } from "./MediaImage";
 import { VideoPlayer, type VideoPlayerLabels } from "./VideoPlayer";
 import type { MediaImage as MediaImageData } from "@/lib/media/manifest";
@@ -191,18 +191,25 @@ export function Lightbox({
               />
             </div>
           ) : !isVideo(current) ? (
-            <MediaImage
-              image={current}
-              alt={current.alt}
-              fill
-              sizes="100vw"
-              priority
-              className={styles.full}
-            />
+            <div
+              className={styles.frame}
+              style={{ "--ar": `${current.width} / ${current.height}` } as CSSProperties}
+            >
+              <div className={styles.inner}>
+                <MediaImage
+                  image={current}
+                  alt={current.alt}
+                  fill
+                  sizes="100vw"
+                  priority
+                  className={styles.full}
+                />
+              </div>
+            </div>
           ) : null}
         </div>
         <figcaption className={styles.caption}>
-          {current.caption ? <span>{current.caption}</span> : null}
+          {current.caption ? <span className={styles.plaque}>{current.caption}</span> : null}
           <span className={styles.counter} data-testid="lightbox-counter">
             {index + 1} / {count}
           </span>

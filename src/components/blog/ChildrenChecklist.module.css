@@ -1,0 +1,92 @@
+.box {
+  padding: var(--space-6);
+  border-top: 5px solid var(--color-accent);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, var(--color-primary-dark), var(--color-primary));
+  box-shadow: var(--shadow-card);
+  color: var(--color-on-primary);
+}
+.kicker {
+  margin: 0;
+  color: var(--color-gold-light);
+  font-size: var(--text-small);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.title {
+  margin: var(--space-1) 0 var(--space-2);
+  color: var(--color-on-primary);
+  font-family: var(--font-heading);
+  font-size: var(--text-h3);
+}
+.progress {
+  margin: 0 0 var(--space-4);
+  color: color-mix(in srgb, var(--color-on-primary) 75%, transparent);
+  font-size: var(--text-small);
+}
+.list {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.row {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-height: var(--tap);
+  padding: var(--space-2) 0;
+  cursor: pointer;
+}
+.input {
+  position: absolute;
+  opacity: 0;
+}
+.tick {
+  flex: none;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-top: 0.1rem;
+  border: 2px solid var(--color-gold-light);
+  border-radius: 0.4rem;
+  transition: background var(--dur-base) ease;
+}
+.input:checked + .tick {
+  background: var(--color-gold-light)
+    linear-gradient(135deg, transparent 45%, var(--color-primary-dark) 45% 55%, transparent 55%);
+}
+.input:focus-visible + .tick {
+  outline: 3px solid var(--color-on-primary);
+  outline-offset: 2px;
+}
+.input:checked ~ .text {
+  opacity: 0.65;
+  text-decoration: line-through;
+}
+.text {
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+.actions {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+.actions a {
+  display: flex;
+  min-height: var(--tap);
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-gold-light);
+  border-radius: var(--radius-pill);
+  color: var(--color-gold-light);
+  font-weight: 600;
+  text-decoration: none;
+}
+.actions a:first-child {
+  background: var(--color-gold-light);
+  color: var(--color-primary-dark);
+}

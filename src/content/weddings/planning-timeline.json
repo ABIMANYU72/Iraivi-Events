@@ -1,0 +1,463 @@
+{
+  "stages": [
+    {
+      "id": "m12-9",
+      "label": "12–9",
+      "unit": "months to go",
+      "kicker": "The foundation stage",
+      "title": "12–9 months before the wedding",
+      "intro": "This is when families make the decisions that influence almost every other arrangement.",
+      "risk": "Popular wedding dates and suitable halls may become unavailable, especially during busy wedding periods. You may have fewer choices in venue size, location and facilities.",
+      "tip": "Do not book a hall simply because it looks attractive. Check dining capacity, guest rooms, parking, kitchen arrangements, power backup and additional charges.",
+      "tasks": [
+        {
+          "id": "fix-date",
+          "text": "Fix the wedding date and muhurtham with priest/astrologer",
+          "tag": "FAMILY"
+        },
+        {
+          "id": "budget",
+          "text": "Set total budget and contribution plan",
+          "tag": "FAMILY"
+        },
+        {
+          "id": "guest-estimate",
+          "text": "Prepare initial guest estimate",
+          "tag": "FAMILY"
+        },
+        {
+          "id": "shortlist-halls",
+          "text": "Shortlist halls",
+          "tag": "FAMILY + PLANNER"
+        },
+        {
+          "id": "visit-halls",
+          "text": "Visit halls and review terms",
+          "tag": "FAMILY + PLANNER"
+        },
+        {
+          "id": "confirm-venue",
+          "text": "Confirm venue and booking advance",
+          "tag": "FAMILY"
+        },
+        {
+          "id": "functions",
+          "text": "Decide functions (engagement, reception, main wedding)",
+          "tag": "FAMILY"
+        }
+      ],
+      "links": [
+        {
+          "label": "Choosing a wedding venue: a practical checklist",
+          "href": "/weddings/blog/choosing-wedding-venue-checklist"
+        },
+        {
+          "label": "How to set a wedding budget and keep to it",
+          "href": "/weddings/blog/wedding-budget-tamil-nadu-how-to-set-and-keep"
+        }
+      ]
+    },
+    {
+      "id": "m9-6",
+      "label": "9–6",
+      "unit": "months to go",
+      "kicker": "The vendor booking stage",
+      "title": "9–6 months before the wedding",
+      "intro": "Once the date and venue are confirmed, begin booking the essential service providers.",
+      "risk": "Vendor availability may become limited. Preferred photographers, caterers and decorators may already have other bookings. Guest-room choices may also reduce.",
+      "tip": "Collect written quotations and confirm exactly what each package includes. Avoid comparing vendors only by their headline prices.",
+      "tasks": [
+        {
+          "id": "priest",
+          "text": "Confirm priest and ceremony requirements",
+          "tag": "FAMILY"
+        },
+        {
+          "id": "caterer",
+          "text": "Book caterer",
+          "tag": "FAMILY + PLANNER"
+        },
+        {
+          "id": "photographer",
+          "text": "Book photographer/videographer",
+          "tag": "FAMILY + PLANNER"
+        },
+        {
+          "id": "decorator",
+          "text": "Book decorator",
+          "tag": "FAMILY + PLANNER"
+        },
+        {
+          "id": "room-estimate",
+          "text": "Estimate guest rooms",
+          "tag": "FAMILY"
+        },
+        {
+          "id": "accommodation",
+          "text": "Reserve accommodation",
+          "tag": "FAMILY + PLANNER"
+        },
+        {
+          "id": "clothes",
+          "text": "Begin clothes and jewellery planning",
+          "tag": "FAMILY"
+        },
+        {
+          "id": "quotations",
+          "text": "Track vendor quotations and advances",
+          "tag": "PLANNER / FAMILY"
+        }
+      ],
+      "links": [
+        {
+          "label": "Catering for a large Tamil wedding",
+          "href": "/weddings/blog/large-tamil-wedding-catering-300-to-1000-guests"
+        }
+      ]
+    },
+    {
+      "id": "m6-4",
+      "label": "6–4",
+      "unit": "months to go",
+      "kicker": "The details stage",
+      "title": "6–4 months before the wedding",
+      "intro": "Now move from broad decisions to the details that vendors and guests need.",
+      "risk": "Invitation printing and delivery may become rushed. Guest travel and accommodation arrangements may also become harder to coordinate.",
+      "tip": "Check the spelling of names, date, venue address and muhurtham before approving the final invitation artwork.",
+      "tasks": [
+        {
+          "id": "menu-tasting",
+          "text": "Discuss menu and arrange tasting",
+          "tag": "FAMILY"
+        },
+        {
+          "id": "meals",
+          "text": "Confirm meals and serving arrangements",
+          "tag": "FAMILY + PLANNER"
+        },
+        {
+          "id": "invite-list",
+          "text": "Finalise invitation list",
+          "tag": "FAMILY"
+        },
+        {
+          "id": "invite-design",
+          "text": "Prepare invitation design and wording",
+          "tag": "FAMILY"
+        },
+        {
+          "id": "print-invites",
+          "text": "Print invitations",
+          "tag": "FAMILY + PLANNER"
+        },
+        {
+          "id": "transport",
+          "text": "Plan outstation transport",
+          "tag": "FAMILY + PLANNER"
+        },
+        {
+          "id": "review-rooms",
+          "text": "Review accommodation",
+          "tag": "FAMILY"
+        },
+        {
+          "id": "decor-layout",
+          "text": "Discuss decoration layout",
+          "tag": "FAMILY + PLANNER"
+        }
+      ]
+    },
+    {
+      "id": "m4-2",
+      "label": "4–2",
+      "unit": "months to go",
+      "kicker": "The confirmation stage",
+      "title": "4–2 months before the wedding",
+      "intro": "At this stage, the arrangements should become more definite. Avoid leaving important vendor agreements or guest communications until the final month.",
+      "risk": "Vendors may charge rush fees, custom items may not arrive on time, and last-minute changes may be difficult to accommodate.",
+      "tip": "Keep a single document containing vendor names, agreed services, amounts paid, outstanding balances and contact numbers.",
+      "tasks": [
+        {
+          "id": "send-invites",
+          "text": "Send invitations",
+          "tag": "FAMILY"
+        },
+        {
+          "id": "responses",
+          "text": "Track responses",
+          "tag": "FAMILY"
+        },
+        {
+          "id": "vendor-scope",
+          "text": "Confirm vendor scope and payment terms",
+          "tag": "FAMILY + PLANNER"
+        },
+        {
+          "id": "ritual-sequence",
+          "text": "Review ritual sequence with priest",
+          "tag": "FAMILY"
+        },
+        {
+          "id": "ritual-items",
+          "text": "Prepare ritual item list",
+          "tag": "FAMILY"
+        },
+        {
+          "id": "return-gifts",
+          "text": "Order return gifts",
+          "tag": "FAMILY + PLANNER"
+        },
+        {
+          "id": "guest-transport",
+          "text": "Review guest accommodation and transport",
+          "tag": "FAMILY + PLANNER"
+        },
+        {
+          "id": "venue-docs",
+          "text": "Check venue permissions and documentation",
+          "tag": "FAMILY + PLANNER"
+        }
+      ]
+    },
+    {
+      "id": "m2-1",
+      "label": "2–1",
+      "unit": "month to go",
+      "kicker": "The final planning stage",
+      "title": "2–1 month before the wedding",
+      "intro": "The final month is for checking, refining and assigning responsibilities, not for making every major decision from scratch.",
+      "risk": "Guests may receive unclear accommodation information, vendors may have conflicting instructions, and nobody may know who is responsible for important wedding-day tasks.",
+      "tip": "Use a written wedding-day schedule rather than relying on verbal instructions.",
+      "tasks": [
+        {
+          "id": "guest-count",
+          "text": "Update guest count",
+          "tag": "FAMILY"
+        },
+        {
+          "id": "catering-qty",
+          "text": "Confirm catering quantities",
+          "tag": "FAMILY + PLANNER"
+        },
+        {
+          "id": "seating",
+          "text": "Finalise seating and dining arrangements",
+          "tag": "FAMILY + PLANNER"
+        },
+        {
+          "id": "room-allocation",
+          "text": "Confirm guest room allocation",
+          "tag": "FAMILY + PLANNER"
+        },
+        {
+          "id": "trials",
+          "text": "Schedule makeup/clothing trials",
+          "tag": "FAMILY"
+        },
+        {
+          "id": "payment-dates",
+          "text": "Confirm vendor payment dates",
+          "tag": "FAMILY / PLANNER"
+        },
+        {
+          "id": "ceremony-review",
+          "text": "Review ceremony sequence",
+          "tag": "FAMILY"
+        },
+        {
+          "id": "run-sheet",
+          "text": "Create wedding-day run sheet",
+          "tag": "FAMILY + PLANNER"
+        },
+        {
+          "id": "day-owners",
+          "text": "Assign day-of task owners",
+          "tag": "FAMILY + PLANNER"
+        }
+      ],
+      "links": [
+        {
+          "label": "Wedding day schedule: hour-by-hour plan",
+          "href": "/weddings/blog/wedding-day-schedule-run-sheet"
+        }
+      ]
+    },
+    {
+      "id": "final-week",
+      "label": "7",
+      "unit": "days to go",
+      "kicker": "The final check stage",
+      "title": "The final week",
+      "intro": "The final week should focus on confirmation and readiness.",
+      "risk": "Even simple issues, such as missing ritual items, incorrect room allocations or unanswered vendor calls, can become difficult to resolve at short notice.",
+      "tip": "Keep one folder containing the final schedule, vendor contacts, payment records, guest-room list and priest-confirmed requirements.",
+      "tasks": [
+        {
+          "id": "fw-vendors",
+          "text": "Reconfirm vendors",
+          "tag": "FAMILY + PLANNER"
+        },
+        {
+          "id": "fw-priest",
+          "text": "Verify priest and ceremony requirements",
+          "tag": "FAMILY"
+        },
+        {
+          "id": "fw-ritual-items",
+          "text": "Pack ritual items",
+          "tag": "FAMILY"
+        },
+        {
+          "id": "fw-hall",
+          "text": "Check hall setup and power",
+          "tag": "PLANNER / HALL TEAM"
+        },
+        {
+          "id": "fw-catering",
+          "text": "Confirm catering and guest count",
+          "tag": "FAMILY + PLANNER"
+        },
+        {
+          "id": "fw-schedule",
+          "text": "Share final schedule",
+          "tag": "FAMILY + PLANNER"
+        },
+        {
+          "id": "fw-backup",
+          "text": "Assign backup people",
+          "tag": "FAMILY"
+        },
+        {
+          "id": "fw-cash",
+          "text": "Prepare cash and receipts",
+          "tag": "FAMILY"
+        },
+        {
+          "id": "fw-pickups",
+          "text": "Confirm guest pickups",
+          "tag": "FAMILY + PLANNER"
+        },
+        {
+          "id": "fw-elders",
+          "text": "Arrange elderly guest assistance",
+          "tag": "FAMILY + PLANNER"
+        }
+      ]
+    },
+    {
+      "id": "wedding-week",
+      "label": "Day 0",
+      "unit": "wedding week and day",
+      "kicker": "The execution stage",
+      "title": "Wedding week and wedding day",
+      "intro": "The wedding week is about carrying out the agreed plan. Avoid unnecessary last-minute changes unless they are genuinely needed.",
+      "risk": "Conflicting instructions, late arrivals and unclear responsibilities can disrupt the day's schedule.",
+      "tip": "For a detailed hour-by-hour timetable, use the wedding day run sheet.",
+      "tasks": [
+        {
+          "id": "ww-schedule",
+          "text": "Share final schedule",
+          "tag": "FAMILY + PLANNER"
+        },
+        {
+          "id": "ww-setup",
+          "text": "Check venue setup",
+          "tag": "PLANNER / HALL TEAM"
+        },
+        {
+          "id": "ww-lead",
+          "text": "Keep one family lead as decision-maker",
+          "tag": "FAMILY"
+        },
+        {
+          "id": "ww-sequence",
+          "text": "Follow priest-confirmed ceremony sequence",
+          "tag": "FAMILY"
+        },
+        {
+          "id": "ww-couple",
+          "text": "Ensure couple readiness",
+          "tag": "FAMILY"
+        },
+        {
+          "id": "ww-area",
+          "text": "Check ceremony area and items",
+          "tag": "FAMILY + PLANNER"
+        },
+        {
+          "id": "ww-meals",
+          "text": "Coordinate meals",
+          "tag": "PLANNER / CATERING TEAM"
+        },
+        {
+          "id": "ww-elders",
+          "text": "Assist elderly guests",
+          "tag": "FAMILY + PLANNER"
+        },
+        {
+          "id": "ww-departures",
+          "text": "Coordinate departures",
+          "tag": "FAMILY + PLANNER"
+        }
+      ],
+      "links": [
+        {
+          "label": "Wedding day schedule: hour-by-hour plan",
+          "href": "/weddings/blog/wedding-day-schedule-run-sheet"
+        }
+      ]
+    }
+  ],
+  "compressed": [
+    {
+      "id": "week-1",
+      "title": "First week: book the essentials",
+      "tasks": [
+        "Confirm date and muhurtham",
+        "Set budget and guest count",
+        "Book hall",
+        "Confirm caterer",
+        "Confirm priest",
+        "Book photographer and decorator",
+        "Identify accommodation requirements"
+      ],
+      "note": "The date, venue, priest and major vendors determine what is possible during the remaining weeks."
+    },
+    {
+      "id": "weeks-2-4",
+      "title": "Weeks 2–4: organise the main arrangements",
+      "tasks": [
+        "Finalise menu",
+        "Send invitations",
+        "Arrange clothes and jewellery",
+        "Confirm accommodation and transport",
+        "Confirm ceremony arrangements",
+        "Finalise vendor terms"
+      ]
+    },
+    {
+      "id": "month-2",
+      "title": "Month 2: coordinate the details",
+      "tasks": [
+        "Update guest count",
+        "Confirm decoration and photography",
+        "Arrange return gifts",
+        "Prepare room and transport lists",
+        "Create wedding-day run sheet",
+        "Assign responsibilities"
+      ]
+    },
+    {
+      "id": "final-month",
+      "title": "Final month: confirm and execute",
+      "tasks": [
+        "Reconfirm vendors",
+        "Complete payment planning",
+        "Pack ritual items",
+        "Share schedule",
+        "Confirm guest pickups",
+        "Prepare backup contacts"
+      ]
+    }
+  ]
+}

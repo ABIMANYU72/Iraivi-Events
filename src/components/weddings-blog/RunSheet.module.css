@@ -1,0 +1,372 @@
+/* ---------- Hero: teal-to-maroon band with a backwards clock ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-12) 0;
+  background: linear-gradient(120deg, var(--color-secondary), var(--color-primary-dark));
+  color: var(--color-on-primary);
+}
+.heroInner {
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
+  width: min(100% - 2rem, 72rem);
+  margin: 0 auto;
+}
+.heroText {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+.heroBack {
+  color: var(--color-gold-light);
+  font-weight: 700;
+  text-decoration: none;
+}
+.heroEyebrow {
+  margin: 0;
+  color: var(--color-gold-light);
+  font-size: var(--text-small);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.heroTitle {
+  margin: 0;
+  color: var(--color-on-primary);
+  font-family: var(--font-heading);
+  font-size: clamp(2.1rem, 4.6vw, 3.4rem);
+  line-height: 1.12;
+}
+.heroPromise {
+  margin: 0;
+  max-width: 34rem;
+  color: var(--color-gold-light);
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-style: italic;
+}
+.heroMeta {
+  margin: 0;
+  font-size: var(--text-small);
+  opacity: 0.85;
+}
+.heroClock {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  color: var(--color-gold-light);
+}
+.heroClock p {
+  margin: 0;
+  font-size: var(--text-small);
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.clockSvg {
+  filter: drop-shadow(0 12px 24px color-mix(in srgb, var(--color-text) 35%, transparent));
+}
+@media (min-width: 56rem) {
+  .heroInner {
+    grid-template-columns: 1.4fr 1fr;
+  }
+}
+
+/* ---------- Backwards-from-the-muhurtham diagram ---------- */
+.back {
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--space-6) 0;
+  padding: var(--space-6);
+  border: 2px solid var(--color-secondary);
+  border-radius: var(--radius-lg);
+  background: var(--color-background);
+  box-shadow: var(--shadow-card);
+}
+.backInput {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3) var(--space-4);
+}
+.backInput label {
+  display: grid;
+  gap: var(--space-1);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.backInput input {
+  min-height: 3rem;
+  padding: 0 var(--space-3);
+  border: 2px solid var(--color-secondary);
+  border-radius: var(--radius);
+  background: var(--color-background);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 1.2rem;
+}
+.backInput input:focus-visible,
+.backInput button:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.backInput button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 3rem;
+  padding: 0 var(--space-4);
+  border: 2px solid var(--color-secondary);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-secondary);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+.backInput p {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+.backList {
+  position: relative;
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.backList::before {
+  content: "";
+  position: absolute;
+  top: 1rem;
+  bottom: 1rem;
+  left: 6.5rem;
+  border-left: 3px dotted var(--color-accent);
+}
+.backList li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 5.6rem 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-2);
+  border-radius: var(--radius);
+}
+.backList li::before {
+  content: "";
+  position: absolute;
+  left: 5.85rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 3px solid var(--color-secondary);
+  border-radius: 50%;
+  background: var(--color-background);
+}
+.backList li[data-fixed="true"] {
+  background: var(--color-secondary);
+  color: var(--color-on-primary);
+}
+.backList li[data-fixed="true"]::before {
+  border-color: var(--color-gold-light);
+  background: var(--color-gold-light);
+}
+.backTime {
+  white-space: nowrap;
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.backList li[data-fixed="true"] .backTime {
+  color: var(--color-gold-light);
+}
+.backBody {
+  display: grid;
+  gap: 0;
+  padding-left: var(--space-4);
+}
+.backBody span {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+.backGap {
+  padding: 0.15rem 0.7rem;
+  border: 1.5px solid var(--color-accent);
+  border-radius: var(--radius-pill);
+  color: var(--color-accent-text);
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.backList li[data-fixed="true"] .backGap {
+  border-color: var(--color-gold-light);
+  color: var(--color-gold-light);
+}
+@media (max-width: 36rem) {
+  .backList li {
+    grid-template-columns: 5.6rem 1fr;
+  }
+  .backGap {
+    display: none;
+  }
+}
+
+/* ---------- Run sheet table ---------- */
+.sheet {
+  margin: var(--space-6) 0;
+  overflow-x: auto;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+.sheet table {
+  width: 100%;
+  min-width: 44rem;
+  border-collapse: collapse;
+}
+.sheet th,
+.sheet td {
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  vertical-align: top;
+  font-size: 0.93rem;
+}
+.sheet thead th {
+  background: color-mix(in srgb, var(--color-secondary) 70%, var(--color-text));
+  color: var(--color-on-primary);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.groupRow th {
+  background: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  color: var(--color-accent-text);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.sheet tbody tr + tr > * {
+  border-top: 1px solid var(--card-border);
+}
+.sheet tbody th[scope="row"] {
+  min-width: 8rem;
+  color: var(--color-primary);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.sheet tr[data-kind="fixed"] > * {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 700;
+}
+.sheet tr[data-kind="fixed"] th {
+  color: var(--color-gold-light);
+}
+.tag {
+  display: inline-block;
+  margin-left: var(--space-2);
+  padding: 0.05rem 0.6rem;
+  border: 1.5px dashed var(--color-accent);
+  border-radius: var(--radius-pill);
+  color: var(--color-accent-text);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ---------- Role cards ---------- */
+.roles {
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--space-6) 0;
+}
+.role {
+  padding: var(--space-4) var(--space-6) var(--space-6);
+  border: 1px solid var(--card-border);
+  border-top: 5px solid var(--color-secondary);
+  border-radius: var(--radius-lg);
+  background: var(--color-background);
+  box-shadow: var(--shadow-card);
+}
+.role h3 {
+  margin: 0 0 var(--space-3);
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+}
+.role ul {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.role li {
+  display: grid;
+  gap: 0;
+  font-size: 0.95rem;
+}
+.role li span {
+  color: var(--color-secondary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+@media (min-width: 40rem) {
+  .roles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 56rem) {
+  .roles {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ---------- Overlap box ---------- */
+.overlap {
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--space-6) 0;
+}
+.overlap > div {
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+}
+.overlap [data-tone="yes"] {
+  background: var(--color-secondary);
+  color: var(--color-on-primary);
+}
+.overlap [data-tone="no"] {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.overlapTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  color: var(--color-gold-light);
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+.overlap ul {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: 1.2rem;
+}
+@media (min-width: 48rem) {
+  .overlap {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

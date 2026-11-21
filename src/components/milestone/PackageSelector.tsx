@@ -23,6 +23,8 @@ type PackageSelectorProps = {
   footnote: string;
   /** Optional inclusion lists keyed by service option id; rendered only when present */
   inclusions?: Record<string, string[]>;
+  /** Full arrangement details keyed "guestId|kaalamId|serviceId"; replaces the result body when found */
+  details?: Record<string, Array<{ title: string; items: string[] }>>;
   inclusionsHeading?: string;
   /** The Services page gives the selector more room */
   wide?: boolean;
@@ -96,6 +98,7 @@ export function PackageSelector(props: PackageSelectorProps) {
     service: service?.label ?? "",
   });
   const inclusionList = props.inclusions?.[serviceId] ?? [];
+  const detailSections = props.details?.[`${guestId}|${kaalamId}|${serviceId}`] ?? [];
 
   // The Contact page reads these ids, checks them against its own lists and fills the form
   const askHref = enquiryQueryHref("milestone", {
@@ -147,7 +150,26 @@ export function PackageSelector(props: PackageSelectorProps) {
               {summary}
             </span>
           </p>
-          {props.resultBody ? <p className={styles.resultBody}>{props.resultBody}</p> : null}
+          {detailSections.length > 0 ? (
+            <div
+              key={summary}
+              className={`${styles.details} ${styles.fade}`}
+              data-testid="package-details"
+            >
+              {detailSections.map((section) => (
+                <div key={section.title} className={styles.detailBox}>
+                  <p className={styles.detailTitle}>{section.title}</p>
+                  <ul className={styles.detailList}>
+                    {section.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          ) : props.resultBody ? (
+            <p className={styles.resultBody}>{props.resultBody}</p>
+          ) : null}
           {props.pricingLine ? (
             <p className={styles.price} data-testid="package-price">
               {props.pricingLine}

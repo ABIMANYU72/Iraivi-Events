@@ -1,0 +1,67 @@
+.page {
+  display: grid;
+  gap: var(--space-8);
+}
+.block h2 {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-h2);
+}
+.block h3 {
+  color: var(--color-primary);
+}
+.block ul,
+.block ol {
+  padding-left: 1.25rem;
+}
+.block li {
+  margin-bottom: var(--space-2);
+}
+.menus {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+.leaf {
+  padding: var(--space-6);
+  border: 3px solid var(--color-success);
+  border-radius: 2.5rem 0.6rem 2.5rem 0.6rem;
+  background:
+    repeating-linear-gradient(
+      100deg,
+      transparent 0 16px,
+      color-mix(in srgb, var(--color-success) 9%, transparent) 16px 17px
+    ),
+    color-mix(in srgb, var(--color-success) 9%, var(--color-background));
+  box-shadow: var(--shadow-card);
+}
+.leaf h3 {
+  margin: 0 0 var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: 2px dashed var(--color-success);
+  color: var(--color-success);
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+}
+.leaf p {
+  margin: 0 0 var(--space-3);
+}
+.leaf strong {
+  display: block;
+  color: var(--color-primary);
+  font-size: var(--text-small);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.leaf span {
+  display: inline-block;
+}
+.leaf span:not(:last-child)::after {
+  content: "•";
+  margin: 0 0.45rem;
+  color: var(--color-accent);
+}
+@media (min-width: 64rem) {
+  .menus {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

@@ -281,30 +281,41 @@ describe("autoplay, pause and the pointer", () => {
     expect(centreLabel()).toBe("2 of 5");
   });
 
-  it("stops while the pointer is inside and resumes after it leaves", () => {
+  it("keeps playing while a mouse merely hovers over it", () => {
     setup(five);
     scrollIntoView();
     fireEvent.pointerEnter(region(), { pointerType: "mouse" });
-    act(() => vi.advanceTimersByTime(4000));
-    expect(pos()).toBe(0);
-    fireEvent.pointerLeave(region(), { pointerType: "mouse" });
-    act(() => vi.advanceTimersByTime(800 + 700 + 50));
+    fireEvent.pointerMove(track().parentElement!, { pointerType: "mouse", clientX: 100 });
+    act(() => vi.advanceTimersByTime(1000 + 700 + 50));
     expect(pos()).toBe(1);
   });
 
-  it("follows the cursor: a move left shows the next slides, a move right the previous", () => {
+  it("holds still during a two-finger swipe and resumes after the pointer leaves", () => {
+    setup(five);
+    scrollIntoView();
+    const viewport = track().parentElement!;
+    fireEvent.wheel(viewport, { deltaX: 1, deltaY: 0 });
+    act(() => vi.advanceTimersByTime(4000));
+    expect(Number.isInteger(pos())).toBe(true);
+    const held = pos();
+    fireEvent.pointerLeave(region(), { pointerType: "mouse" });
+    act(() => vi.advanceTimersByTime(800 + 700 + 800));
+    expect(pos()).toBeGreaterThan(held);
+  });
+
+  it("follows a two-finger swipe: left shows the next slides, right the previous; vertical scroll is ignored", () => {
     setup(five);
     scrollIntoView();
     const viewport = track().parentElement!;
     Object.defineProperty(HTMLElement.prototype, "offsetWidth", { configurable: true, value: 400 });
-    fireEvent.pointerEnter(region(), { pointerType: "mouse" });
-    fireEvent.pointerEnter(viewport, { pointerType: "mouse", clientX: 600 });
-    fireEvent.pointerMove(viewport, { pointerType: "mouse", clientX: 480 });
+    fireEvent.wheel(viewport, { deltaX: 0, deltaY: 120 });
+    expect(pos()).toBe(0);
+    fireEvent.wheel(viewport, { deltaX: 120, deltaY: 0 });
     expect(pos()).toBeGreaterThan(0);
     const after = pos();
-    fireEvent.pointerMove(viewport, { pointerType: "mouse", clientX: 760 });
+    fireEvent.wheel(viewport, { deltaX: -300, deltaY: 0 });
     expect(pos()).toBeLessThan(after);
-    // The track settles on a slide once the cursor stops
+    // The track settles on a slide once the swipe stops
     act(() => vi.advanceTimersByTime(350 + 400 + 50));
     expect(Number.isInteger(pos())).toBe(true);
     delete (HTMLElement.prototype as { offsetWidth?: number }).offsetWidth;

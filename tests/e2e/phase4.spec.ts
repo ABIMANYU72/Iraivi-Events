@@ -36,7 +36,7 @@ const PAGES: Array<{ path: string; sections: string[] }> = [
   },
   {
     path: `${base}/ourworks`,
-    sections: ["z3.works.hero", "z3.works.grid", "z3.works.expect", "z3.shared.cta"],
+    sections: ["z3.works.hero", "z3.works.stories", "z3.shared.cta"],
   },
   {
     path: `${base}/aboutus`,
@@ -168,11 +168,9 @@ test.describe("Zone 3 home", () => {
     await expect(page.locator('[data-section="z3.home.planning-notes"] li')).toHaveCount(7);
   });
 
-  test("the service bento draws its icons and has six cards", async ({ page }) => {
+  test("the services are six numbered rows, not a bento of cards", async ({ page }) => {
     await page.goto(base);
-    await expect(page.locator('[data-section="z3.home.services"] [data-draw="true"]')).toHaveCount(
-      6,
-    );
+    await expect(page.locator('[data-section="z3.home.services"] ol > li')).toHaveCount(6);
   });
 
   test("the style pills highlight follows keyboard focus", async ({ page }) => {
@@ -215,14 +213,12 @@ test.describe("Zone 3 services, works, about, contact and blog", () => {
     await expect(page.locator('[data-section="z3.services.stages"]')).toHaveCount(3);
   });
 
-  test("the works page shows the sample cards as arches and the numbered promises", async ({
-    page,
-  }) => {
+  test("the celebrations page shows four cards, each with a testimonial link", async ({ page }) => {
     await page.goto(`${base}/ourworks`);
-    await expect(page.locator('[data-section="z3.works.grid"] [data-frame="arch"]')).toHaveCount(3);
-    const expectBand = page.locator('[data-section="z3.works.expect"]');
-    await expect(expectBand.locator("li")).toHaveCount(4);
-    await expect(expectBand).toContainText("Calm on the day");
+    await expect(page.locator('[data-section="z3.works.stories"] article')).toHaveCount(4);
+    await page.getByRole("link", { name: "View their testimonial" }).nth(1).click();
+    await expect(page).toHaveURL(/\/weddings\/testimonials#wedding-function-2$/);
+    await expect(page.locator("#wedding-function-2")).toBeVisible();
   });
 
   test("About has four value pills and the family band is teal", async ({ page }) => {

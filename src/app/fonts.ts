@@ -17,7 +17,7 @@ export const inter = Inter({
 // Loaded now, used later through :lang(ta) rules. preload is off so Zone 1 pages do not pay for them.
 export const notoSerifTamil = Noto_Serif_Tamil({
   subsets: ["tamil"],
-  weight: ["600", "700"],
+  weight: "variable",
   display: "swap",
   preload: false,
   variable: "--font-noto-serif-tamil",
@@ -25,7 +25,7 @@ export const notoSerifTamil = Noto_Serif_Tamil({
 
 export const notoSansTamil = Noto_Sans_Tamil({
   subsets: ["tamil"],
-  weight: ["400", "500", "600"],
+  weight: "variable",
   display: "swap",
   preload: false,
   variable: "--font-noto-sans-tamil",

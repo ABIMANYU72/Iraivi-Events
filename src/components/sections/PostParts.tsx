@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { MDXRemote } from "next-mdx-remote/rsc";
+import remarkGfm from "remark-gfm";
 import type { ReactNode } from "react";
 import { Heading } from "@/components/ui/Heading";
 import { contact, telHref } from "@/config/contact";
@@ -52,13 +53,29 @@ export function PostToc({ source }: { source: string }) {
 }
 
 /** Renders the post, giving each ## heading the id the table of contents links to. */
-export function PostMdx({ source }: { source: string }) {
+export function PostMdx({
+  source,
+  extraComponents,
+}: {
+  source: string;
+  /** Extra MDX components, such as the pillar guide's tables and graphics */
+  extraComponents?: Record<string, React.ComponentType<never>>;
+}) {
   const headings = extractHeadings(source);
   let next = 0;
   const components = {
+    ...extraComponents,
     h2: ({ children }: { children?: ReactNode }) => <h2 id={headings[next++]?.id}>{children}</h2>,
   };
-  return <MDXRemote source={source} components={components} />;
+  return (
+    <MDXRemote
+      source={source}
+      components={components}
+      // Posts live in the repository, so JSX props such as questions={[...]} are allowed.
+      // Dangerous globals (eval, process, ...) stay blocked.
+      options={{ blockJS: false, mdxOptions: { remarkPlugins: [remarkGfm] } }}
+    />
+  );
 }
 
 /** "Ready to plan? Call ... or send an enquiry." at the end of every post. */

@@ -41,12 +41,12 @@ describe("ENABLE_BLOG gate", () => {
     ).rejects.toThrow(NotFoundError);
   });
 
-  it("renders when enabled and generates a param per post", async () => {
+  it("renders when enabled; the main zone has no posts, so no post params", async () => {
     mockFlag(true);
     const index = await import("@/app/(main)/blog/page");
     expect(() => index.default()).not.toThrow();
     const page = await import("@/app/(main)/blog/[slug]/page");
-    expect(page.generateStaticParams()).toHaveLength(4);
+    expect(page.generateStaticParams()).toHaveLength(0);
   });
 
   it("hides the Blog nav link when disabled", async () => {

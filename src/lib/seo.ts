@@ -18,7 +18,11 @@ type BuildMetadataInput = {
 };
 
 export function isIndexable(): boolean {
-  return process.env.SITE_INDEXABLE === "true";
+  // Indexable by default in production; set SITE_INDEXABLE=false to block crawlers (e.g. a staging copy).
+  const flag = process.env.SITE_INDEXABLE;
+  if (flag === "true") return true;
+  if (flag === "false") return false;
+  return process.env.NODE_ENV === "production";
 }
 
 export function absoluteUrl(path: string, base: string = site.url): string {

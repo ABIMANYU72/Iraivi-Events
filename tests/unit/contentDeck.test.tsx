@@ -27,7 +27,7 @@ describe("docs/Content.md copy", () => {
       "Planning a celebration? Call or WhatsApp +91 99628 40408.",
     );
     expect(t(milestoneLayout.announcement)).toBe(
-      "Planning a 60th, 70th or 80th ceremony at Thirukkadaiyur? Call +91 99628 40408.",
+      "Planning a 60th, 70th or 80th ceremony at Thirukadaiyur? Call +91 99628 40408.",
     );
     expect(t(weddingsLayout.announcement)).toBe(
       "Planning a wedding? Call or WhatsApp us and we will help you begin.",
@@ -89,7 +89,9 @@ describe("docs/Content.md copy", () => {
   it("gives every blog post a one-sentence lead line", () => {
     for (const zone of ["main", "milestone", "weddings"] as BlogZone[]) {
       const posts = getAllPosts(zone);
-      expect(posts).toHaveLength(4);
+      expect(posts).toHaveLength(
+        zone === "milestone" ? 11 : zone === "weddings" ? 6 : zone === "main" ? 0 : 4,
+      );
       for (const post of posts) expect(post.lead, `${zone}/${post.slug}`).toBeTruthy();
     }
   });

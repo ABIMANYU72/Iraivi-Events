@@ -214,13 +214,13 @@ describe("Zone 3 home parts", () => {
         heading="Planning a 60th, 70th or 80th wedding ceremony?"
         text="Our Milestone Weddings service."
         buttonLabel="Visit Milestone Weddings"
-        href="/60th-wedding-thirukkadaiyur"
+        href="/60th-wedding-thirukadaiyur"
       />,
     );
     expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("Planning a 60th");
     expect(screen.getByRole("link", { name: /Visit Milestone Weddings/ })).toHaveAttribute(
       "href",
-      "/60th-wedding-thirukkadaiyur",
+      "/60th-wedding-thirukadaiyur",
     );
   });
 });

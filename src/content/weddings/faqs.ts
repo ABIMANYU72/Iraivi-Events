@@ -146,7 +146,7 @@ export const weddingsFaqs: WeddingsFaq[] = [
     category: "general",
     question: en("Where are you based?"),
     answer: en(
-      "We are at 159-A, Pattamangala Street, Next to TRENDS, Mayiladuthurai, and we serve families in and around Mayiladuthurai and Thirukkadaiyur.",
+      "We are at 159-A, Pattamangala Street, Next to TRENDS, Mayiladuthurai, and we serve families in and around Mayiladuthurai and Thirukadaiyur.",
     ),
   },
   {
@@ -154,7 +154,7 @@ export const weddingsFaqs: WeddingsFaq[] = [
     category: "general",
     question: en("Do you also plan 60th, 70th and 80th wedding ceremonies?"),
     answer: en(
-      "Yes. Our Milestone Weddings service plans these ceremonies at Thirukkadaiyur. You can find it from the link on this site.",
+      "Yes. Our Milestone Weddings service plans these ceremonies at Thirukadaiyur. You can find it from the link on this site.",
     ),
     link: { label: en("Visit Milestone Weddings"), zone: "milestone" },
   },

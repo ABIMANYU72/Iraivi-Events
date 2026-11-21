@@ -1,0 +1,66 @@
+.meta {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+.prose {
+  font-size: 1.0625rem;
+}
+.prose h2 {
+  margin-top: var(--space-8);
+  font-size: var(--text-h3);
+}
+.prose ul {
+  margin: 0 0 var(--space-4);
+  padding-left: 1.25rem;
+}
+.prose li {
+  margin-bottom: var(--space-2);
+}
+.layout {
+  display: grid;
+  gap: var(--space-8);
+}
+/* Keep the reading column under 720px */
+.column {
+  max-width: 52rem;
+}
+.stayColumn {
+  display: grid;
+  gap: var(--space-6);
+  max-width: 60rem;
+}
+.checklistColumn {
+  display: grid;
+  gap: var(--space-8);
+}
+.accordionColumn {
+  max-width: 52rem;
+}
+.accordionColumn > * + * {
+  margin-top: var(--space-6);
+}
+.sidebar {
+  order: -1;
+}
+.prose :is(h2, h3) {
+  scroll-margin-top: 6rem;
+}
+@media (min-width: 64rem) {
+  .layout[data-has-toc="true"] {
+    grid-template-columns: minmax(0, 52rem) 16rem;
+    justify-content: space-between;
+    gap: var(--space-12);
+    align-items: start;
+  }
+  .column {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .sidebar {
+    order: 0;
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: 6rem;
+  }
+}

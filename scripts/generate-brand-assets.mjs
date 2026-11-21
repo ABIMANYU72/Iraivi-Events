@@ -29,7 +29,7 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" vi
   <rect x="40" y="40" width="1120" height="550" fill="none" stroke="${accent}" stroke-width="1.5" opacity="0.6"/>
   ${lotus(accent, 4, 504, 130)}
   <text x="600" y="400" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="96" fill="${onPrimary}">Iraivi Events</text>
-  <text x="600" y="465" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="${onPrimary}" opacity="0.9">Mayiladuthurai and Thirukkadaiyur, Tamil Nadu</text>
+  <text x="600" y="465" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="${onPrimary}" opacity="0.9">Mayiladuthurai and Thirukadaiyur, Tamil Nadu</text>
 </svg>`;
 
 await sharp(Buffer.from(og))

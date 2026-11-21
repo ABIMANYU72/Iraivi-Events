@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const base = "/60th-wedding-thirukkadaiyur";
+const base = "/60th-wedding-thirukadaiyur";
 
 test.describe("zone 2 services", () => {
   test("renders the H1, intro, three ceremony sections and the selector", async ({ page }) => {

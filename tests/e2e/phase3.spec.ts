@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-const base = "/60th-wedding-thirukkadaiyur";
+const base = "/60th-wedding-thirukadaiyur";
 
 /** Every Zone 2 page with the section IDs that must be on it (docs/Content.md) */
 const PAGES: Array<{ path: string; sections: string[] }> = [
@@ -14,9 +14,7 @@ const PAGES: Array<{ path: string; sections: string[] }> = [
       "z2.home.process",
       "z2.home.arrangements",
       "z2.home.compare",
-      "z2.home.gallery",
       "z2.home.testimonials",
-      "z2.home.about",
       "z2.home.why",
       "z2.home.distance",
       "z2.home.faq",
@@ -39,7 +37,7 @@ const PAGES: Array<{ path: string; sections: string[] }> = [
   },
   {
     path: `${base}/ourworks`,
-    sections: ["z2.works.hero", "z2.works.tabs", "z2.works.families", "z2.shared.cta"],
+    sections: ["z2.works.hero", "z2.works.stories", "z2.shared.cta"],
   },
   {
     path: `${base}/aboutus`,
@@ -163,12 +161,9 @@ test.describe("Zone 2 home", () => {
     );
   });
 
-  test("the testimonial slider shows a family photo and moves with its arrows", async ({
-    page,
-  }) => {
+  test("the testimonial slider moves with its arrows", async ({ page }) => {
     await page.goto(base);
     const slider = page.locator('[data-section="z2.home.testimonials"]');
-    await expect(slider.locator("figure[data-active='true'] img")).toHaveCount(1);
     const before = await slider.locator("figure[data-active='true'] blockquote").textContent();
     await slider.getByRole("button", { name: "Next" }).click();
     const after = await slider.locator("figure[data-active='true'] blockquote").textContent();
@@ -177,7 +172,7 @@ test.describe("Zone 2 home", () => {
 
   test("About Us is a set of tabs", async ({ page }) => {
     await page.goto(base);
-    const about = page.locator('[data-section="z2.home.about"]');
+    const about = page.locator('[data-section="z2.home.trust"]');
     await expect(about.getByRole("tab")).toHaveCount(3);
     await about.getByRole("tab", { name: "Our Commitment" }).click();
     await expect(about.getByRole("tabpanel")).toContainText("attention to detail");
@@ -224,31 +219,10 @@ test.describe("Zone 2 services", () => {
   });
 });
 
-test.describe("Zone 2 our works", () => {
-  test("the tab bar is sticky and the thumbnails are numbered", async ({ page }) => {
-    await page.goto(`${base}/ourworks`);
-    await expect(page.locator('[data-sticky="true"]')).toBeAttached();
-    const basic = page.getByRole("tabpanel", { name: "Basic Service Ceremonies" });
-    await expect(basic.getByText("1", { exact: true }).first()).toBeAttached();
-  });
-
-  test("the lightbox shows a counter and moves on with the arrow key", async ({ page }) => {
-    await page.goto(`${base}/ourworks`);
-    await page
-      .getByRole("tabpanel", { name: "Basic Service Ceremonies" })
-      .getByRole("button", { name: /Pooja Arrangement/ })
-      .click();
-    const dialog = page.getByRole("dialog");
-    await expect(dialog.getByText(/^1 \/ \d+$/)).toBeVisible();
-    await page.keyboard.press("ArrowRight");
-    await expect(dialog.getByText(/^2 \/ \d+$/)).toBeVisible();
-  });
-});
-
 test.describe("Zone 2 about, contact, blog and FAQs", () => {
-  test("About has three stacked cards and three ceremony medallions", async ({ page }) => {
+  test("About has six story chapters and three ceremony medallions", async ({ page }) => {
     await page.goto(`${base}/aboutus`);
-    await expect(page.locator('[data-section="z2.about.story"] article')).toHaveCount(3);
+    await expect(page.locator('[data-section="z2.about.story"] article')).toHaveCount(6);
     await expect(
       page.locator('[data-section="z2.about.ceremonies"]').getByRole("link"),
     ).toHaveCount(3);

@@ -30,8 +30,7 @@
   }
 }
 
-/* A soft golden band that crosses the box from left to right: on a 2-second loop while the banner is
-   on screen, and continuously and faster on hover or focus */
+/* A soft golden band that crosses the box from left to right (animated further down) */
 .sweep {
   position: absolute;
   inset: 0;
@@ -46,62 +45,6 @@
   pointer-events: none;
   transform: translateX(-100%);
 }
-@keyframes cta-sweep {
-  0% {
-    opacity: 1;
-    transform: translateX(-100%);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(100%);
-  }
-}
-
-/* The loop: a 0.9s sweep, then a rest, on a 2-second cycle (transform and opacity only) */
-@keyframes cta-sweep-loop {
-  0% {
-    opacity: 1;
-    transform: translateX(-100%);
-  }
-  45% {
-    opacity: 1;
-    transform: translateX(100%);
-  }
-  46%,
-  100% {
-    opacity: 0;
-    transform: translateX(100%);
-  }
-}
-/* The gold fill of the button crosses it left to right on the same cycle, holds, then leaves right */
-@keyframes cta-fill-loop {
-  0% {
-    transform: translateX(-100%);
-  }
-  35%,
-  55% {
-    transform: translateX(0);
-  }
-  90%,
-  100% {
-    transform: translateX(100%);
-  }
-}
-/* The arrow nudges 4px while the fill holds */
-@keyframes cta-arrow-loop {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-  35%,
-  55% {
-    transform: translateX(4px);
-  }
-  90% {
-    transform: translateX(0);
-  }
-}
-
 .watermark {
   position: absolute;
   right: -4rem;
@@ -191,28 +134,26 @@
   outline-offset: 3px;
 }
 
-/* The loop, only while the banner is on screen (CtaBannerGate sets data-cta-live) */
+/* The golden band crosses the box slowly, once every 3 seconds, only while the banner is on screen
+   (CtaBannerGate sets data-cta-live). The button's own gold fill is separate: hover or focus only. */
+@keyframes cta-sweep-slow {
+  0% {
+    opacity: 1;
+    transform: translateX(-100%);
+  }
+  55% {
+    opacity: 1;
+    transform: translateX(100%);
+  }
+  56%,
+  100% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   :global([data-cta-live="true"]) .sweep {
-    animation: cta-sweep-loop 2s var(--ease-in-out) infinite;
-  }
-  :global([data-cta-live="true"]) .button::before {
-    animation: cta-fill-loop 2s var(--ease-in-out) infinite;
-  }
-  :global([data-cta-live="true"]) .arrow {
-    animation: cta-arrow-loop 2s var(--ease-in-out) infinite;
-  }
-}
-
-/* Hover and keyboard focus anywhere in the box: the sweep runs without a rest, and faster */
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .box:hover .sweep {
-    animation: cta-sweep 700ms linear infinite;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .box:focus-within .sweep {
-    animation: cta-sweep 700ms linear infinite;
+    animation: cta-sweep-slow 3s var(--ease-in-out) infinite;
   }
 }
 .box:hover,

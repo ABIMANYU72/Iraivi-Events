@@ -28,10 +28,10 @@ function buildZoneLocalBusinessJsonLd(base: string, areaServed: string[]) {
 }
 
 export function buildMilestoneLocalBusinessJsonLd() {
-  return buildZoneLocalBusinessJsonLd(MILESTONE_BASE, ["Thirukkadaiyur", "Mayiladuthurai"]);
+  return buildZoneLocalBusinessJsonLd(MILESTONE_BASE, ["Thirukadaiyur", "Mayiladuthurai"]);
 }
 
 /** Zone 3: same real address, phone and social links; no hours, no rating. */
 export function buildWeddingsLocalBusinessJsonLd() {
-  return buildZoneLocalBusinessJsonLd(WEDDINGS_BASE, ["Mayiladuthurai", "Thirukkadaiyur"]);
+  return buildZoneLocalBusinessJsonLd(WEDDINGS_BASE, ["Mayiladuthurai", "Thirukadaiyur"]);
 }

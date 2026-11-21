@@ -1,0 +1,136 @@
+.wrap {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-background);
+  box-shadow: var(--shadow-card);
+}
+.stage {
+  aspect-ratio: 800 / 420;
+  background: var(--color-surface);
+}
+.art,
+.frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.land {
+  fill: var(--color-surface);
+}
+.sea {
+  fill: color-mix(in srgb, var(--color-accent) 14%, var(--color-background));
+}
+.wave {
+  fill: none;
+  stroke: color-mix(in srgb, var(--color-accent) 45%, transparent);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.seaLabel {
+  fill: var(--color-text-muted);
+  font-size: 13px;
+  font-style: italic;
+  text-anchor: middle;
+}
+.road {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 3;
+  stroke-dasharray: 9 8;
+  stroke-linecap: round;
+}
+.chip rect {
+  fill: var(--color-background);
+  stroke: var(--color-accent);
+  stroke-width: 2;
+}
+.chip text {
+  fill: var(--color-primary);
+  font-size: 15px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+.town {
+  fill: var(--color-primary);
+  stroke: var(--color-background);
+  stroke-width: 3;
+}
+.temple {
+  fill: var(--color-accent);
+  stroke: var(--color-primary);
+  stroke-width: 4;
+}
+.glow {
+  fill: color-mix(in srgb, var(--color-accent) 30%, transparent);
+  animation: pulse 2.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.label,
+.labelBig,
+.sub {
+  fill: var(--color-text);
+  text-anchor: middle;
+}
+.label {
+  font-size: 17px;
+  font-weight: 700;
+}
+.labelBig {
+  fill: var(--color-primary);
+  font-size: 21px;
+  font-weight: 700;
+}
+.sub {
+  fill: var(--color-text-muted);
+  font-size: 13px;
+}
+.caption {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-6);
+}
+.caption p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+}
+.actions button,
+.actions a {
+  display: inline-flex;
+  min-height: var(--tap);
+  align-items: center;
+  padding: 0 var(--space-4);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--text-small);
+  font-weight: 700;
+  text-decoration: none;
+}
+.actions button {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+@keyframes pulse {
+  50% {
+    transform: scale(1.35);
+    opacity: 0.5;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glow {
+    animation: none;
+  }
+}

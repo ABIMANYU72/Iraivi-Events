@@ -1,16 +1,26 @@
 import type { Metadata } from "next";
-import { JsonLd } from "@/components/seo/JsonLd";
+import { carouselLabels as getCarouselLabels } from "@/components/gallery/GalleryServiceSection";
+import { CelebrationStory } from "@/components/milestone/CelebrationStory";
 import { CaseStudyFilter } from "@/components/sections/CaseStudyFilter";
-import { CaseStudyGrid } from "@/components/sections/CaseStudyGrid";
 import { PageHero } from "@/components/sections/PageHero";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
 import { NoteBand } from "@/components/zone1/NoteBand";
-import { WorksEmpty } from "@/components/zone1/WorksEmpty";
-import { telHref, whatsappHref } from "@/config/contact";
-import { features } from "@/config/features";
+import { isTestimonialsEnabled } from "@/config/navigation";
+import {
+  celebrations,
+  celebrationsPage as milestonePage,
+  getCelebrationImages,
+  type Celebration,
+} from "@/content/milestone/celebrations";
 import { ourWorks } from "@/content/main/ourworks";
-import { getVisibleCaseStudies, parseZoneFilter } from "@/lib/caseStudies";
-import { sceneForSlug, toCaseStudyCard } from "@/lib/caseStudyCards";
+import {
+  getWeddingCelebrationImages,
+  weddingCelebrations,
+  weddingCelebrationsPage as weddingsPage,
+} from "@/content/weddings/celebrations";
+import { parseZoneFilter } from "@/lib/caseStudies";
 import { buildBreadcrumbJsonLd } from "@/lib/jsonld/breadcrumb";
 import { buildMetadata } from "@/lib/seo";
 import { t } from "@/lib/utils";
@@ -25,11 +35,38 @@ export const metadata: Metadata = buildMetadata({
 
 type PageProps = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
+const BEAT_KEYS = ["contact", "ceremony", "unique", "ending"] as const;
+
+type Group = {
+  zone: "milestone" | "weddings";
+  heading: string;
+  page: typeof milestonePage | typeof weddingsPage;
+  items: Celebration[];
+  images: (id: string) => ReturnType<typeof getCelebrationImages>;
+};
+
 export default async function OurWorksPage({ searchParams }: PageProps) {
   const zone = parseZoneFilter((await searchParams).zone);
-  const all = getVisibleCaseStudies();
-  const shown = getVisibleCaseStudies({ zone });
-  const showSampleNote = features.SHOW_SAMPLE_CONTENT && all.some((study) => study.isSample);
+  const testimonialsOn = isTestimonialsEnabled();
+  const carouselLabels = getCarouselLabels();
+
+  const groups: Group[] = [
+    {
+      zone: "milestone",
+      heading: t(ourWorks.filters.milestone),
+      page: milestonePage,
+      items: celebrations,
+      images: getCelebrationImages,
+    },
+    {
+      zone: "weddings",
+      heading: t(ourWorks.filters.weddings),
+      page: weddingsPage,
+      items: weddingCelebrations,
+      images: getWeddingCelebrationImages,
+    },
+  ];
+  const shown = groups.filter((group) => zone === "all" || zone === group.zone);
 
   const options = [
     { value: "all", label: t(ourWorks.filters.all), href: "/ourworks" },
@@ -52,38 +89,69 @@ export default async function OurWorksPage({ searchParams }: PageProps) {
         align="start"
         wave
       >
-        {all.length > 0 ? (
-          <CaseStudyFilter
-            section="z1.works.filter"
-            label={t(ourWorks.filterLabel)}
-            options={options}
-            active={zone}
-            align="start"
-          />
-        ) : null}
+        <CaseStudyFilter
+          section="z1.works.filter"
+          label={t(ourWorks.filterLabel)}
+          options={options}
+          active={zone}
+          align="start"
+        />
       </PageHero>
       <Section variant="sandal" dataSection="z1.works.grid">
-        {showSampleNote ? <p className={styles.note}>{t(ourWorks.sampleNote)}</p> : null}
-        {shown.length > 0 ? (
-          <CaseStudyGrid
-            key={zone}
-            layout="masonry"
-            items={shown.map((study) => ({
-              ...toCaseStudyCard(study),
-              scene: sceneForSlug(study.slug),
-            }))}
-            headingLevel={2}
-          />
-        ) : (
-          <WorksEmpty
-            section="z1.works.empty"
-            text={t(ourWorks.emptyState)}
-            actions={[
-              { label: t(ourWorks.emptyCallLabel), href: telHref, variant: "primary" },
-              { label: t(ourWorks.emptyWhatsappLabel), href: whatsappHref(), variant: "whatsapp" },
-            ]}
-          />
-        )}
+        <div className={styles.groups}>
+          {shown.map((group) => (
+            // The Weddings cards use the rose gold and teal tokens of that site
+            <div
+              key={group.zone}
+              className={styles.group}
+              data-zone={group.zone === "weddings" ? "weddings" : undefined}
+            >
+              {zone === "all" ? (
+                <Heading level={2} size={2} className={styles.groupHeading}>
+                  {group.heading}
+                </Heading>
+              ) : null}
+              <div className={styles.stories}>
+                {group.items.map((celebration, index) => {
+                  const images = group.images(celebration.id);
+                  if (!images) return null;
+                  const label = t(celebration.label);
+                  return (
+                    <CelebrationStory
+                      key={celebration.id}
+                      index={index}
+                      id={celebration.id}
+                      palette={group.zone}
+                      label={label}
+                      couple={t(celebration.couple)}
+                      coupleAlt={t(group.page.coupleAlt)}
+                      coupleImage={images.couple}
+                      summary={t(celebration.summary)}
+                      beats={BEAT_KEYS.map((key) => ({
+                        title: t(group.page.beats[key]),
+                        text: t(celebration.story[key]),
+                      }))}
+                      slides={images.slides.map((slide, n) => ({
+                        ...slide,
+                        alt: `${group.heading}, ${label}: ${t(group.page.momentAlt)} ${n + 1}`,
+                      }))}
+                      carouselLabels={carouselLabels}
+                      carouselTitle={`${group.heading}, ${label}: ${t(group.page.slideshowLabel)}`}
+                      testimonial={
+                        testimonialsOn
+                          ? {
+                              label: t(group.page.testimonialButton),
+                              href: `/testimonials#${celebration.id}`,
+                            }
+                          : undefined
+                      }
+                    />
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
       </Section>
       <NoteBand section="z1.works.process-note" text={t(ourWorks.processNote)} variant="ivory" />
     </>

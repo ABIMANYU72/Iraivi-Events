@@ -24,11 +24,11 @@ This file is the single source of truth for **all page and section copy**. It ex
 
 ### 1.1 Navigation labels
 
-Navbar and mobile menu, in this order in every zone: `Home` · `About` · `Services` · `Projects` · `Gallery` · `Testimonials` · `Blog` · `FAQs`, then one button on the right: `Call us` (tel: link, the current look). `Send an Enquiry` is no longer in the navbar; it is the one button of each home page hero (see the hero sections). `Projects` is only the label of the existing `/ourworks` route. `Gallery` is the zone's `/gallery` page and is hidden when `ENABLE_GALLERY` is false; `Testimonials` is the zone's `/testimonials` page and is hidden when `ENABLE_TESTIMONIALS` is false. `Blog` is hidden when `ENABLE_BLOG` is false. There is no `Contact` link and no WhatsApp button in the navbar (the floating WhatsApp button and the mobile call bar stay).
+Navbar and mobile menu, in this order in every zone: `Home` · `About` · `Services` · `Celebrations` · `Gallery` · `Testimonials` · `Blog` · `FAQs`, then one button on the right: `Call us` (tel: link, the current look). `Send an Enquiry` is no longer in the navbar; it is the one button of each home page hero (see the hero sections). `Celebrations` is only the label of the existing `/ourworks` route. `Gallery` is the zone's `/gallery` page and is hidden when `ENABLE_GALLERY` is false; `Testimonials` is the zone's `/testimonials` page and is hidden when `ENABLE_TESTIMONIALS` is false. `Blog` is hidden when `ENABLE_BLOG` is false. There is no `Contact` link and no WhatsApp button in the navbar (the floating WhatsApp button and the mobile call bar stay).
 
 The navbar is the same in every zone: the logo and wordmark (one link to the zone's home) with the zone switcher beside them (a small golden chevron button, see 1.2), then the links, then `Call us`. The golden `Back to Iraivi Events` button is gone from the navbar and the mobile menu (the footer link stays in Zones 2 and 3). In the mobile menu the order is the links, a `Switch site` section with the three sites as cards, then `Call us` (primary). The bar turns into the hamburger below 1100px in every zone.
 
-The footer Quick links keep `Contact` and use the same labels, with `Projects` instead of `Our Works`.
+The footer Quick links keep `Contact` and use the same labels, with `Celebrations` instead of `Our Works`.
 
 ### 1.2 Buttons and microcopy
 
@@ -56,18 +56,18 @@ The footer Quick links keep `Contact` and use the same labels, with `Projects` i
 
 **Contact page layout and map buttons:** every Contact page has the form in one large card on the left (58%) and the detail cards, `Follow us` and `What happens next` stacked on the right (a single column, form first, below 1024px), with the same copy as before; the `Find us` map card adds two plain links, `Get directions` and `Open in Google Maps` (both open Google Maps in a new tab and load nothing before they are clicked).
 
-**Zone switcher** (`src/config/zones.ts`), three rows in this order: `Iraivi Events`, tagline `All our services`, to `/`; `Milestone Weddings`, tagline `60th, 70th and 80th ceremonies at Thirukkadaiyur`, to `/60th-wedding-thirukkadaiyur`; `Weddings`, tagline `Engagements, weddings and receptions`, to `/weddings`.
+**Zone switcher** (`src/config/zones.ts`), three rows in this order: `Iraivi Events`, tagline `All our services`, to `/`; `Milestone Weddings`, tagline `60th, 70th and 80th ceremonies at Thirukadaiyur`, to `/60th-wedding-thirukadaiyur`; `Weddings`, tagline `Engagements, weddings and receptions`, to `/weddings`.
 
 ### 1.3 Announcement bar (top of every zone, can be switched off)
 
 - Z1: `Planning a celebration? Call or WhatsApp +91 99628 40408.`
-- Z2: `Planning a 60th, 70th or 80th ceremony at Thirukkadaiyur? Call +91 99628 40408.`
+- Z2: `Planning a 60th, 70th or 80th ceremony at Thirukadaiyur? Call +91 99628 40408.`
 - Z3: `Planning a wedding? Call or WhatsApp us and we will help you begin.`
 
 ### 1.4 Floating WhatsApp prefilled messages
 
 - Z1: `Hello Iraivi Events, I would like to know more about your services.`
-- Z2: `Hello Iraivi Events, I would like to plan a 60th, 70th or 80th wedding ceremony at Thirukkadaiyur.`
+- Z2: `Hello Iraivi Events, I would like to plan a 60th, 70th or 80th wedding ceremony at Thirukadaiyur.`
 - Z3: `Hello Iraivi Events, I would like to know about wedding planning.`
 
 ### 1.5 Thank-you state (shown after enquiry success, in place of the form, all zones)
@@ -91,13 +91,13 @@ The footer Quick links keep `Contact` and use the same labels, with `Projects` i
 
 ### 1.8 Footer (shared structure)
 
-Left: the zone logo and the `Iraivi Events` wordmark, then email, phone and the address on one line (hours in Zone 1 only), with gold line icons. Right: three columns with capitalised headings. `COMPANY`: Home, About, Contact, Projects, Gallery, Testimonials (Projects is the `/ourworks` route; Gallery and Testimonials hide while `ENABLE_GALLERY` or `ENABLE_TESTIMONIALS` is false). `SERVICES`: Z1 Milestone Weddings (60th, 70th, 80th) and Weddings; Z2 the three ceremonies and Weddings; Z3 Engagement, Wedding, Reception and Milestone Weddings. `RESOURCES`: Blog (when on), FAQs, `Free Enquiry` (the zone's `/contactus#enquiry`) and, in Z2 and Z3, `Back to Iraivi Events`, with the social icons under it. A gold hairline, then `© {year} Iraivi Events. All Rights Reserved.`, `Privacy Policy` and a `Back to top` button, and a large faint `IRAIVI EVENTS` wordmark along the bottom edge.
+Left: the zone logo and the `Iraivi Events` wordmark, then email, phone and the address on one line (hours in Zone 1 only), with gold line icons. Right: three columns with capitalised headings. `COMPANY`: Home, About, Contact, Celebrations, Gallery, Testimonials (Celebrations is the `/ourworks` route; Gallery and Testimonials hide while `ENABLE_GALLERY` or `ENABLE_TESTIMONIALS` is false). `SERVICES`: Z1 Milestone Weddings (60th, 70th, 80th) and Weddings; Z2 the three ceremonies and Weddings; Z3 Engagement, Wedding, Reception and Milestone Weddings. `RESOURCES`: Blog (when on), FAQs, `Free Enquiry` (the zone's `/contactus#enquiry`) and, in Z2 and Z3, `Back to Iraivi Events`, with the social icons under it. A gold hairline, then `© {year} Iraivi Events. All Rights Reserved.`, `Privacy Policy` and a `Back to top` button, and a large faint `IRAIVI EVENTS` wordmark along the bottom edge.
 
 ### 1.9 Enquiry form (shared labels)
 
 Labels `Your name`, `Phone number`, `Type of celebration`, `Preferred date (optional)`, `Number of guests`, `Venue`, `Services you are interested in`, `Message (optional)`. Consent `I agree to be contacted about my enquiry.` Button `Send enquiry`. Helper under phone: `We will only use this to reply to you.` Helper under message: `Tell us anything that matters to your family, such as customs, elders' needs or travel.` Validation and error strings as in Zone 1 pack §7.9.
 
-The enquiry form appears only on the three Contact pages (`/contactus`, `/60th-wedding-thirukkadaiyur/contactus`, `/weddings/contactus`), in a section with the id `enquiry`. The "Plan this" and "Ask about this arrangement" buttons link there with query parameters (`ceremony`, `event`, `guests`, `kaalam`, `service`); the form checks each value against its allowed list before filling the field. The form's `source` values do not change.
+The enquiry form appears only on the three Contact pages (`/contactus`, `/60th-wedding-thirukadaiyur/contactus`, `/weddings/contactus`), in a section with the id `enquiry`. The "Plan this" and "Ask about this arrangement" buttons link there with query parameters (`ceremony`, `event`, `guests`, `kaalam`, `service`); the form checks each value against its allowed list before filling the field. The form's `source` values do not change.
 
 ### 1.10 Shared call to action (every page except Contact)
 
@@ -113,11 +113,11 @@ One banner above the footer on every page of a zone, except that zone's Contact 
 
 ### 2.1 Home `/`
 
-**SEO** (KEEP) Title `Iraivi Events | Event Management in Mayiladuthurai & Thirukkadaiyur`.
+**SEO** (KEEP) Title `Iraivi Events | Event Management in Mayiladuthurai & Thirukadaiyur`.
 
 **`z1.home.hero`**
 
-- Eyebrow: `Event management in Mayiladuthurai & Thirukkadaiyur` (KEEP)
+- Eyebrow: `Event management in Mayiladuthurai & Thirukadaiyur` (KEEP)
 - H1: `Celebrations planned with care, devotion and attention to every detail` (KEEP)
 - Sub: `From milestone wedding ceremonies to family weddings, Iraivi Events takes care of the planning so your family can be present in every moment.` (KEEP)
 - Hero button (the only one): `Send an Enquiry` (`data-cta="send-enquiry"`), to the zone's `/contactus#enquiry`; directly under the subline, above the chips. Maroon primary button, small arrow that slides 4px on hover, at least 48px tall, full width below 480px
@@ -130,7 +130,7 @@ One banner above the footer on every page of a zone, except that zone's Contact 
 
 - Heading: `Two ways we celebrate with you`
 - Sub: `Choose the occasion that fits your family.`
-- Card 1: `Milestone Weddings` · tag `60th · 70th · 80th` · text KEEP · NEW bullets: `Ceremonies at Thirukkadaiyur`, `Stay and meals for your guests`, `Planned around your priest and family` · button `Explore Milestone Weddings`
+- Card 1: `Milestone Weddings` · tag `60th · 70th · 80th` · text KEEP · NEW bullets: `Ceremonies at Thirukadaiyur`, `Stay and meals for your guests`, `Planned around your priest and family` · button `Explore Milestone Weddings`
 - Card 2: `Weddings` · tag `Traditional and contemporary` · text KEEP · NEW bullets: `Engagement, wedding and reception`, `Full planning or selected services`, `One coordinator from start to finish` · button `Explore Weddings`
 
 **`z1.home.approach`** (NEW, short editorial block, two columns)
@@ -169,7 +169,7 @@ The home page has no enquiry form. Its closing call to action is the shared bann
 **`z1.services.compare`** (NEW, small side-by-side "Which one is for me?")
 
 - Heading: `Which one is right for you?`
-- Left: `Choose Milestone Weddings if you are planning a 60th, 70th or 80th ceremony, usually at Thirukkadaiyur.`
+- Left: `Choose Milestone Weddings if you are planning a 60th, 70th or 80th ceremony, usually at Thirukadaiyur.`
 - Right: `Choose Weddings if you are planning an engagement, wedding or reception.`
 - Footer line: `Not sure? Call or WhatsApp us and we will guide you.`
 
@@ -177,7 +177,7 @@ The home page has no enquiry form. Its closing call to action is the shared bann
 
 ### 2.3 Our Works `/ourworks`
 
-**`z1.works.hero`** H1 `Our Works` · intro (KEEP). **`z1.works.filter`** `All` · `Milestone Weddings` · `Weddings`. **`z1.works.grid`** case study cards (3 samples, Sample badge, sample note KEEP). **`z1.works.empty`** KEEP.
+**`z1.works.hero`** H1 `Celebrations` · intro (KEEP). **`z1.works.filter`** `All` · `Milestone Weddings` · `Weddings`. **`z1.works.grid`** every celebration of the Milestone weddings and Weddings sites as cards (couple photo, story beats, photo carousel, testimonial button), grouped by site.
 **Case study card fields:** title, tag (event type), summary, `Read the story` link.
 **Case study detail** section headings (KEEP structure, NEW labels): `The occasion` · `What the family needed` · `What we arranged` · `How it went` · `Gallery` (hidden if no images) · CTA `Planning something similar?`.
 **`z1.works.process-note`** (NEW, small band above CTA): `Every celebration we show here began with a simple conversation. Yours can too.`
@@ -189,7 +189,7 @@ The home page has no enquiry form. Its closing call to action is the shared bann
 **`z1.about.journey`** (NEW, simple three-step timeline with no dates)
 
 - Heading: `How we grew`
-- `Milestone ceremonies first` / `We began by arranging 60th and 80th wedding ceremonies for families at Thirukkadaiyur.`
+- `Milestone ceremonies first` / `We began by arranging 60th and 80th wedding ceremonies for families at Thirukadaiyur.`
 - `Then 70th ceremonies` / `Families asked us to plan the 70th as well, and we added it.`
 - `Now weddings too` / `Families who trusted us for their parents' ceremonies asked us to plan their own weddings, and we do.`
   `[CONFIRM]` that this order of growth is accurate.
@@ -208,7 +208,7 @@ The home page has no enquiry form. Its closing call to action is the shared bann
 
 ### 2.6 Blog `/blog`
 
-**`z1.blog.hero`** H1 `Blog` · intro (KEEP). **`z1.blog.featured`** (NEW, newest post shown large). **`z1.blog.list`** cards: tag, title, description, date, reading time. **`z1.blog.empty`** KEEP.
+**`z1.blog.hero`** H1 + intro, with one "door" per zone (Milestone ceremonies, Weddings) showing its guide count and a first read. The main blog has no posts of its own; it gathers the Milestone and Weddings guides. **`z1.blog.list`** search, zone switch, topic chips and ticket-style cards: zone, category, title, description, date, reading time. **`z1.blog.empty`** KEEP.
 **Post page extras (NEW):** `In this article` table of contents (auto), end-of-post band: `Ready to plan? Call +91 99628 40408 or send an enquiry.`, `Keep reading` (2 related posts).
 **Posts:** use the four posts in Zone 1 pack §8 unchanged. NEW pull-quote line to add near the top of each post (one sentence, styled as a lead paragraph): 1) `A calm celebration begins with a simple timeline.` 2) `Trust is built with clear answers.` 3) `When elders are comfortable, the whole family is at ease.` 4) `A smooth journey makes a warmer welcome.`
 
@@ -227,35 +227,35 @@ Use pack text (Zone 2 pack §6.9). Add a plain-language summary line at the top:
 
 ---
 
-## 3. ZONE 2: Milestone Weddings (`/60th-wedding-thirukkadaiyur`)
+## 3. ZONE 2: Milestone Weddings (`/60th-wedding-thirukadaiyur`)
 
 Copy rule: the live-site wording is kept wherever it exists. New sections reuse only facts from the live site (gallery captions, arrangement options, testimonials, FAQs).
 
 ### 3.1 Home
 
-**SEO** (KEEP) Title `Thirukkadaiyur 60th & 80th Wedding Planner | Iraivi Events`.
+**SEO** (KEEP) Title `Thirukadaiyur 60th & 80th Wedding Planner | Iraivi Events`.
 
 **`z2.home.hero`**
 
-- Eyebrow `Thirukkadaiyur Wedding Planner` (KEEP)
-- H1 `60th, 70th & 80th wedding ceremonies at Thirukkadaiyur` (KEEP)
-- Sub (KEEP) `Shashtiapthapoorthi and Sadabishekam ceremonies arranged with care, tradition and respect for elders and family customs.`
+- Eyebrow `Thirukadaiyur Wedding Planner` (KEEP)
+- H1 `60th, 70th & 80th wedding ceremonies at Thirukadaiyur` (KEEP)
+- Sub (KEEP) `Shashtiabdapoorthi and Sadabishekam ceremonies arranged with care, tradition and respect for elders and family customs.`
 - Hero button (the only one): `Send an Enquiry` (`data-cta="send-enquiry"`), to the zone's `/contactus#enquiry`; directly under the subline, above the chips. Maroon primary button, small arrow that slides 4px on hover, at least 48px tall, full width below 480px (the diya glow and the rating badge stay)
 - Badge (flag) `Google 4.8 ★`
 - NEW three-line reassurance under buttons: `Arranged around your family's customs` · `Stay and meals for your guests` · `Plan from anywhere by call or WhatsApp`
 
-**`z2.home.trust`** (KEEP) Heading `Trusted for 60th & 80th Ceremonies`, text, stats `15+ Years` · `250+ Ceremonies` · `100% Satisfaction` (flag).
+**`z2.home.trust`** (KEEP) Merged with About Us: heading `About Us`, tagline, Approach / Commitment / Experience tabs, stats `15+ Years` · `250+ Ceremonies` · `100% Satisfaction` (flag), and the call link. The separate About Us section was removed.
 
 **`z2.home.ceremonies`** (KEEP + NEW) Heading `Ceremonies we arrange`, sub `Every family follows its own customs. Tell us yours and we will arrange accordingly.`
 
-- Cards: `Shashtiapthapoorthi` (60th) · `Bheema Ratha Shanthi` (70th) `[CONFIRM name with priest]` · `Sadabishekam` (80th). Text KEEP. NEW card footer on each: `Customs differ by family. Your priest guides the ceremony and we arrange around it.`
+- Cards: `Shashtiabdapoorthi` (60th) · `Bheema Ratha Shanthi` (70th) `[CONFIRM name with priest]` · `Sadabishekam` (80th). Text KEEP. NEW card footer on each: `Customs differ by family. Your priest guides the ceremony and we arrange around it.`
 
 **`z2.home.moments`** (NEW, moving strip made from real gallery captions, each paired with its photo)
 
 - Heading: `Moments from our ceremonies`
 - Sub: `From the first pooja to the family meal, a look at what we arrange.`
 - Chips/cards (captions KEEP from the live gallery): `Pooja Arrangement` · `Altar Decoration` · `Temple Procession` · `Elephant Blessing` · `Homam Ceremony` · `Abhishekam Ceremony` · `Traditional Music Program` · `Family Group Photo` · `Traditional Lunch` · `Guest Room`
-- Link: `See the full gallery`
+- Link: `Visit Our Celebrations!`
 
 **`z2.home.process`** (KEEP) `How it works` with the three steps and sub `Arrange your 60th, 70th & 80th wedding ceremonies in 3 easy steps`.
 
@@ -269,18 +269,14 @@ Copy rule: the live-site wording is kept wherever it exists. New sections reuse 
 - Footnote: `Exact inclusions depend on the arrangement you choose and are confirmed in your plan.`
 - Buttons: `See Basic photos` · `See Premium photos`
 
-**`z2.home.gallery`** (KEEP) `Our Photo Gallery`, sub, `View More Photos`.
-
 **`z2.home.testimonials`** (KEEP) Heading `Client Testimonials`, sub `Trusted experiences shared by families we've served`, four real testimonials.
-
-**`z2.home.about`** (KEEP) `About Us` block with Approach, Commitment, Experience and the call link.
 
 **`z2.home.why`** (KEEP) `Why Families Trust Us` with the three items.
 
 **`z2.home.distance`** (NEW, for families planning from another city; based on the real FAQ answer)
 
 - Heading: `Planning from another city?`
-- Text: `Many families plan their parents' ceremony from far away. You can share details and talk through the plan by phone and WhatsApp, and we coordinate the arrangements here at Thirukkadaiyur.`
+- Text: `Many families plan their parents' ceremony from far away. You can share details and talk through the plan by phone and WhatsApp, and we coordinate the arrangements here at Thirukadaiyur.`
 - Three small steps: `Call or WhatsApp us` · `Receive your plan` · `Travel in and take part`
 - Button: `Talk to us on WhatsApp`
 
@@ -288,7 +284,7 @@ Copy rule: the live-site wording is kept wherever it exists. New sections reuse 
 
 The home page has no enquiry form. Its closing call to action is the shared banner (§1.10).
 
-### 3.2 Services `/60th-wedding-thirukkadaiyur/services`
+### 3.2 Services `/60th-wedding-thirukadaiyur/services`
 
 **`z2.services.hero`** H1 `Our Services` · intro (KEEP).
 
@@ -317,20 +313,16 @@ The home page has no enquiry form. Its closing call to action is the shared bann
 **`z2.services.gallery-cards`** (KEEP) `What our arrangements look like` with Basic and Premium cards.
 **`z2.services.process`** (KEEP). **`z2.services.faq`** (KEEP teaser).
 
-### 3.3 Our Works
+### 3.3 Celebrations (the `/ourworks` route)
 
-**`z2.works.hero`** H1 `Our Gallery` · intro (KEEP).
-**`z2.works.tabs`** `Basic Service Ceremonies` (19 photos) · `Premium Service Ceremonies` (25 photos) with the real captions. NEW tab intros:
-
-- Basic: `Seen in our Basic service ceremonies: pooja, procession, hall, rooms and meals.`
-- Premium: `Seen in our Premium service ceremonies: decoration, mandapam, homam, abhishekam, music and portraits.`
-  **`z2.works.families`** (KEEP) `Families' experiences` with the four testimonials.
-  **`z2.works.stories`** (KEEP, hidden until real case studies exist) `Ceremony stories` `[OWNER]`.
+**`z2.works.hero`** H1 `Celebrations` · intro.
+**`z2.works.stories`** One story per ceremony (Function 1 to Function 5 until the real couples are added): couple names, four short beats (How it began, The ceremony, What made it special, How it ended), three photos (placeholders until supplied) and a `View their testimonial` button that links to the matching card on the Testimonials page (`#function-N`). The Basic and Premium gallery photos now live only in the home page `Moments from our ceremonies` strip.
 
 ### 3.4 About
 
 **`z2.about.hero`** H1 `About Iraivi Events` · tagline (KEEP).
-**`z2.about.story`** Approach, Commitment, Experience (KEEP) with `about.webp`.
+**`z2.about.story`** The long "Our story" chapters (Thirukadaiyur, why we began) and four promises; the welcome photo sits in the hero.
+**`z2.about.cta`** Closing band with call and enquiry buttons.
 **`z2.about.ceremonies`** (KEEP) `Our ceremonies` with links.
 **`z2.about.values`** (NEW, four small cards for this zone)
 `Respect` / `For the couple being honoured and for your family's customs.` · `Comfort` / `For elders and guests, from seating to meals.` · `Clarity` / `You know the plan and the cost before you decide.` · `Presence` / `We are with you through the ceremony.`
@@ -411,11 +403,7 @@ The home page has no enquiry form. Its closing call to action is the shared bann
 
 ### 4.3 Our Works
 
-**`z3.works.hero`** H1 `Our Works` · intro (KEEP). **`z3.works.grid`** sample case studies (badge, note KEEP). **`z3.works.gallery`** hidden until photos exist `[OWNER]`. **`z3.works.empty`** KEEP.
-**`z3.works.expect`** (NEW, shown when there are no real works yet, as honest reassurance)
-
-- Heading: `What you can expect from us`
-- Items: `A clear plan` · `A single coordinator` · `Regular updates` · `Calm on the day`
+**`z3.works.hero`** H1 `Celebrations` · intro (KEEP). **`z3.works.stories`** one card per celebration (couple photo, four story beats, a three-at-a-time photo carousel and a `View their testimonial` button), photos from `public/wedding_celebrations`.
 
 ### 4.4 About
 
@@ -462,13 +450,13 @@ Both pages exist in every zone. The **Gallery is tied to services**: each zone h
 
 ### 4b.2 Zone 1 (`/gallery`, `/testimonials`)
 
-**`z1.gallery.hero`** H1 `Gallery` · intro `Photos and videos from the celebrations we plan, organised by service.` Title `Gallery`. Description `Photos and videos from the milestone wedding ceremonies and weddings planned by Iraivi Events in Mayiladuthurai and Thirukkadaiyur.` **`z1.gallery.nav`** sticky navigation with two anchors, `Milestone Weddings` and `Weddings`, and under them the service pills of the group being read (scroll-spy). **`z1.gallery.group-milestone`** group heading `Milestone Weddings (60th, 70th, 80th)` with the link `Open in Milestone Weddings` (Zone 2's Gallery), then Zone 2's services exactly as that zone's own page shows them (same component, same data; the group has `data-zone="milestone"`). **`z1.gallery.group-weddings`** group heading `Weddings` with the link `Open in Weddings`, then Zone 3's services the same way (`data-zone="weddings"`, rose gold). Anchors: `#milestone-weddings`, `#weddings`, `#<service-id>-<zone>`. A group with nothing to show says `Our Milestone Weddings gallery is being added. Call or WhatsApp us to see photos and videos.` (**`z1.gallery.empty-milestone`**) or `Our Weddings gallery is being added. Call or WhatsApp us to see photos and videos.` (**`z1.gallery.empty-weddings`**).
+**`z1.gallery.hero`** H1 `Gallery` · intro `Photos and videos from the celebrations we plan, organised by service.` Title `Gallery`. Description `Photos and videos from the milestone wedding ceremonies and weddings planned by Iraivi Events in Mayiladuthurai and Thirukadaiyur.` **`z1.gallery.nav`** sticky navigation with two anchors, `Milestone Weddings` and `Weddings`, and under them the service pills of the group being read (scroll-spy). **`z1.gallery.group-milestone`** group heading `Milestone Weddings (60th, 70th, 80th)` with the link `Open in Milestone Weddings` (Zone 2's Gallery), then Zone 2's services exactly as that zone's own page shows them (same component, same data; the group has `data-zone="milestone"`). **`z1.gallery.group-weddings`** group heading `Weddings` with the link `Open in Weddings`, then Zone 3's services the same way (`data-zone="weddings"`, rose gold). Anchors: `#milestone-weddings`, `#weddings`, `#<service-id>-<zone>`. A group with nothing to show says `Our Milestone Weddings gallery is being added. Call or WhatsApp us to see photos and videos.` (**`z1.gallery.empty-milestone`**) or `Our Weddings gallery is being added. Call or WhatsApp us to see photos and videos.` (**`z1.gallery.empty-weddings`**).
 
 **`z1.testimonials.hero`** H1 `Testimonials` · intro `Words from the families we have celebrated with.` Title `Testimonials`. **`z1.testimonials.filter`** event type and service. **`z1.testimonials.list`** one split card each. **`z1.testimonials.empty`** the empty state.
 
-### 4b.3 Zone 2 (`/60th-wedding-thirukkadaiyur/gallery`, `.../testimonials`)
+### 4b.3 Zone 2 (`/60th-wedding-thirukadaiyur/gallery`, `.../testimonials`)
 
-**`z2.gallery.hero`** H1 `Gallery` · intro `Photos and videos from the 60th, 70th and 80th wedding ceremonies we have arranged.` Title `Ceremony Photos and Videos, Thirukkadaiyur`. Description `Photos and videos from the 60th, 70th and 80th wedding ceremonies arranged by Iraivi Events at Thirukkadaiyur.` **`z2.gallery.nav`** sticky pills, one per visible service, with a scroll-spy highlight and a sliding underline (scrolls sideways on phones); links to `#<service-id>`. **`z2.gallery.service`** one section per visible service in the owner's order: the service title (H2, with a small ornament), the optional summary, and the carousel; the backgrounds alternate ivory and sandal. **`z2.gallery.empty`** the empty state.
+**`z2.gallery.hero`** H1 `Gallery` · intro `Photos and videos from the 60th, 70th and 80th wedding ceremonies we have arranged.` Title `Ceremony Photos and Videos, Thirukadaiyur`. Description `Photos and videos from the 60th, 70th and 80th wedding ceremonies arranged by Iraivi Events at Thirukadaiyur.` Two large buttons at the top, `Basic` and `Premium` (no sticky bar), switch between the two sets; each shows only its own photos, grouped by category (Hall and Decoration, Pooja and Rituals, Procession and Temple, Stay and Rooms, Music and Family Portraits) as carousels. **`z2.gallery.service`** one section per category. The home page `See the difference in our gallery` buttons open `?level=basic` and `?level=premium`.
 
 Services (`src/content/gallery/services.ts`): `Hall and Decoration` · `Pooja and Rituals` · `Procession and Temple` · `Stay and Rooms` · `Dining` · `Music and Family Portraits`. The 35 Basic and Premium photos that exist in the project are listed in these services with their live-site captions and a `Basic` or `Premium` chip (they stay at their existing image paths; the Our Works tabs are unchanged). `Dining` has no picture files yet, so it stays hidden until some are added.
 
@@ -476,7 +464,7 @@ Services (`src/content/gallery/services.ts`): `Hall and Decoration` · `Pooja an
 
 ### 4b.4 Zone 3 (`/weddings/gallery`, `.../testimonials`)
 
-**`z3.gallery.hero`** H1 `Gallery` · intro `Photos and videos from the weddings, engagements and receptions we have planned.` Title `Wedding Photos and Videos`. Description `Photos and videos from the weddings, engagements and receptions planned by Iraivi Events in Mayiladuthurai and Thirukkadaiyur.` **`z3.gallery.nav`** · **`z3.gallery.service`** (carousels framed as arches in rose gold) · **`z3.gallery.empty`**, like Zone 2.
+**`z3.gallery.hero`** H1 `Gallery` · intro `Photos and videos from the weddings, engagements and receptions we have planned.` Title `Wedding Photos and Videos`. Description `Photos and videos from the weddings, engagements and receptions planned by Iraivi Events in Mayiladuthurai and Thirukadaiyur.` **`z3.gallery.nav`** · **`z3.gallery.service`** (carousels framed as arches in rose gold) · **`z3.gallery.empty`**, like Zone 2.
 
 Services: `Venue and Hall` · `Decoration and Stage` · `Catering` · `Photography and Videography` · `Guest Welcome and Stay` · `On-the-day Coordination`. There are no photos or videos yet `[OWNER]`, so the page shows the empty state until some are added.
 

@@ -2,13 +2,13 @@ import { en } from "@/lib/utils";
 
 export const ourWorks = {
   seo: {
-    title: "Our Works",
+    title: "Celebrations",
     description:
-      "A look at the milestone wedding ceremonies and weddings planned by Iraivi Events in Mayiladuthurai and Thirukkadaiyur.",
+      "The stories behind the milestone wedding ceremonies and weddings planned by Iraivi Events in Mayiladuthurai and Thirukadaiyur.",
   },
-  title: en("Our Works"),
+  title: en("Celebrations"),
   intro: en(
-    "A look at the kind of celebrations we plan, from milestone wedding ceremonies to family weddings.",
+    "Every celebration has its own story. Here are the families we have planned for, from milestone wedding ceremonies to weddings, and how their day came together.",
   ),
   filterLabel: en("Filter by celebration type"),
   filters: {

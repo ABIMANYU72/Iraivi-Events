@@ -1,6 +1,6 @@
 # Iraivi Events: Zone 2 (Milestone Weddings) Build Pack
 
-**Route:** `/60th-wedding-thirukkadaiyur` and its sub-pages. **Zone key:** `milestone`.
+**Route:** `/60th-wedding-thirukadaiyur` and its sub-pages. **Zone key:** `milestone`.
 **Prerequisite:** Zone 1 is built and passing (`docs/zone1-build-pack.md`). This pack reuses its components, config, tokens, logger, env validation and standards. Save this file as `docs/zone2-build-pack.md`.
 
 All wording, facts, testimonials, image paths and gallery captions below come from the live site `iraivievents.in` (fetched 20 Oct 2026) plus the owner's own stated facts. Where I added something new (70th ceremony, blogs, FAQs, privacy page) it is general and contains no invented prices, statistics, rituals, temple facts or client names.
@@ -41,11 +41,11 @@ Read docs/zone2-build-pack.md and docs/zone1-build-pack.md Section 2. Execute ON
 - Gallery caption typo "Seating Arear" corrected to "Seating Area".
 - Footer "© 2024" becomes a dynamic year. The "Designed by Webond Studios" credit is dropped.
 
-**Contact data.** The real address and social links are taken from the live site and replace the generic values in the shared Zone 1 `contact.ts` (Phase 1). The public Gmail on the live site (`atozthirukkadaiyur@gmail.com`) is NOT displayed; the shared config shows `hello@iraivievents.in`. Make sure that mailbox exists, or change `email` in `src/config/contact.ts`. Enquiries are delivered to `ENQUIRY_TO_EMAIL` in `.env`, which can be any private address.
+**Contact data.** The real address and social links are taken from the live site and replace the generic values in the shared Zone 1 `contact.ts` (Phase 1). The public Gmail on the live site (`atozthirukadaiyur@gmail.com`) is NOT displayed; the shared config shows `hello@iraivievents.in`. Make sure that mailbox exists, or change `email` in `src/config/contact.ts`. Enquiries are delivered to `ENQUIRY_TO_EMAIL` in `.env`, which can be any private address.
 
 **Hours** are not on the live site, so Zone 2 hides them (`showHours: false`).
 
-**SEO separation from Zone 1.** Zone 1 targets brand and general queries. Zone 2 owns all milestone-wedding intent (60th, 70th, 80th, Thirukkadaiyur). Zone 1 links here; do not duplicate this content in Zone 1.
+**SEO separation from Zone 1.** Zone 1 targets brand and general queries. Zone 2 owns all milestone-wedding intent (60th, 70th, 80th, Thirukadaiyur). Zone 1 links here; do not duplicate this content in Zone 1.
 
 ---
 
@@ -57,11 +57,11 @@ Follow `docs/zone1-build-pack.md` Section 2 in full (TypeScript strict, content 
 
 ## 3. Zone shell
 
-### 3.1 Routes (all new, under `src/app/60th-wedding-thirukkadaiyur/`)
+### 3.1 Routes (all new, under `src/app/60th-wedding-thirukadaiyur/`)
 
 ```
 layout.tsx            sets data-zone="milestone"; Zone 2 navbar/footer
-page.tsx              /60th-wedding-thirukkadaiyur
+page.tsx              /60th-wedding-thirukadaiyur
 services/page.tsx
 ourworks/page.tsx
 ourworks/[slug]/page.tsx   (reads milestone case studies; none exist yet, so no pages generate)
@@ -73,7 +73,7 @@ faqs/page.tsx
 
 Also add to Zone 1's `(main)` group: `privacy-policy/page.tsx` (`/privacy-policy`), linked from both zone footers.
 
-Base path constant: `MILESTONE_BASE = "/60th-wedding-thirukkadaiyur"` in `src/config/milestone.ts`. A helper `zoneHref(zone, path)` builds all internal links; components never hardcode the base.
+Base path constant: `MILESTONE_BASE = "/60th-wedding-thirukadaiyur"` in `src/config/milestone.ts`. A helper `zoneHref(zone, path)` builds all internal links; components never hardcode the base.
 
 ### 3.2 Theme
 
@@ -82,13 +82,13 @@ Full core palette (same tokens as Zone 1; no overrides). Feel: traditional and d
 ### 3.3 Navigation (`src/config/navigation.ts`, key `milestone`)
 
 ```
-Home        /60th-wedding-thirukkadaiyur
-Services    /60th-wedding-thirukkadaiyur/services
-Our Works   /60th-wedding-thirukkadaiyur/ourworks
-About Us    /60th-wedding-thirukkadaiyur/aboutus
-Blog        /60th-wedding-thirukkadaiyur/blog
-FAQs        /60th-wedding-thirukkadaiyur/faqs
-Contact     /60th-wedding-thirukkadaiyur/contactus
+Home        /60th-wedding-thirukadaiyur
+Services    /60th-wedding-thirukadaiyur/services
+Our Works   /60th-wedding-thirukadaiyur/ourworks
+About Us    /60th-wedding-thirukadaiyur/aboutus
+Blog        /60th-wedding-thirukadaiyur/blog
+FAQs        /60th-wedding-thirukadaiyur/faqs
+Contact     /60th-wedding-thirukadaiyur/contactus
 ```
 
 Plus a "Back to Iraivi Events" link (`/`) in the navbar and footer. Call and WhatsApp buttons in the navbar as in Zone 1.
@@ -96,7 +96,7 @@ Plus a "Back to Iraivi Events" link (`/`) in the navbar and footer. Call and Wha
 ### 3.4 Changes to shared components (keep zone-agnostic; props only)
 
 - `Navbar` and `Footer`: accept optional `backLink: { label; href }` and `legalLinks`.
-- `FloatingWhatsApp` and `StickyCallBar`: accept `whatsappMessage`. Zone 2 message: `Hello Iraivi Events, I would like to plan a 60th, 70th or 80th wedding ceremony at Thirukkadaiyur.`
+- `FloatingWhatsApp` and `StickyCallBar`: accept `whatsappMessage`. Zone 2 message: `Hello Iraivi Events, I would like to plan a 60th, 70th or 80th wedding ceremony at Thirukadaiyur.`
 - `EnquiryForm`: add optional props `showGuestCount` (select: `Up to 50`, `50 to 100`, `More than 100`, `Not sure yet`) and `prefill` (event type, guest count, message). Update the shared zod schema and API route to accept the optional `guestCount`, validated and sanitised; still never log it with personal data.
 - New shared `OrnamentHeading`, `StatsStrip`, `PackageSelector` (see Phase 2), `TestimonialCard` upgrade (optional photo).
 
@@ -106,8 +106,8 @@ Plus a "Back to Iraivi Events" link (`/`) in the navbar and footer. Call and Wha
 
 ```
 zone: "milestone"
-base: "/60th-wedding-thirukkadaiyur"
-brandLine: "Thirukkadaiyur Wedding Planner"
+base: "/60th-wedding-thirukadaiyur"
+brandLine: "Thirukadaiyur Wedding Planner"
 showHours: false
 SHOW_TRUST_STATS: true
 SHOW_GOOGLE_RATING: true
@@ -150,10 +150,10 @@ Create `scripts/fetch-milestone-assets.ts` and `npm run assets:fetch-milestone`.
 
 | Remote path (under /assets)                            | Local name                  | Alt text                                                                                 |
 | ------------------------------------------------------ | --------------------------- | ---------------------------------------------------------------------------------------- |
-| images/cover/cp1.webp                                  | cover.webp                  | 60th & 80th wedding ceremony at Thirukkadaiyur                                           |
+| images/cover/cp1.webp                                  | cover.webp                  | 60th & 80th wedding ceremony at Thirukadaiyur                                           |
 | images/trusted/trust.webp                              | trust.webp                  | Trusted for 60th and 80th ceremonies                                                     |
 | images/how-it-works/step1.webp, step2.webp, step3.webp | step1..3.webp               | Step 1: Share your details / Step 2: Receive a tailored plan / Step 3: Confirm and relax |
-| images/gallery/gal1.webp to gal5.webp                  | gal1..5.webp                | Moment from a Shashtiapthapoorthi or Sadabishekam ceremony                               |
+| images/gallery/gal1.webp to gal5.webp                  | gal1..5.webp                | Moment from a Shashtiabdapoorthi or Sadabishekam ceremony                               |
 | images/testimonial/test1.webp to test4.webp            | test1..4.webp               | Photo of the family named in the testimonial                                             |
 | images/about/about.webp                                | about.webp                  | Traditional ceremony                                                                     |
 | images/contact/contact.webp                            | contact.webp                | Traditional ceremony                                                                     |
@@ -191,7 +191,7 @@ Acceptance:
 
 - [ ] `assets:fetch-milestone` downloads the images and writes the manifest; a missing file does not crash the build
 - [ ] Zone 2 layout shows Zone 2 nav and "Back to Iraivi Events"; Zone 1 unchanged except real address and social links
-- [ ] Zone 1 `/services` links to `/60th-wedding-thirukkadaiyur` now resolve
+- [ ] Zone 1 `/services` links to `/60th-wedding-thirukadaiyur` now resolve
 - [ ] `EnquiryForm` guest count validated on client and server; no personal data in logs
 - [ ] No hardcoded base path or hex colours in components (grep)
 - [ ] `typecheck`, `lint`, `test`, `build` pass
@@ -222,7 +222,7 @@ Acceptance: [ ] 19 basic and 25 premium images render with the captions; [ ] fir
 
 ### Phase 5: About and Contact
 
-Build per Sections 6.4 and 6.5. Contact: Call and WhatsApp first, then form (guest count on), details, social links, map loaded only after clicking "Load map". LocalBusiness JSON-LD with real address (`streetAddress: "159-A, Pattamangala Street, Next to TRENDS"`, `addressLocality: "Mayiladuthurai"`, `addressRegion: "Tamil Nadu"`, `addressCountry: "IN"`), `telephone`, `areaServed: ["Thirukkadaiyur", "Mayiladuthurai"]`, `sameAs` from social links, no hours, no aggregate rating.
+Build per Sections 6.4 and 6.5. Contact: Call and WhatsApp first, then form (guest count on), details, social links, map loaded only after clicking "Load map". LocalBusiness JSON-LD with real address (`streetAddress: "159-A, Pattamangala Street, Next to TRENDS"`, `addressLocality: "Mayiladuthurai"`, `addressRegion: "Tamil Nadu"`, `addressCountry: "IN"`), `telephone`, `areaServed: ["Thirukadaiyur", "Mayiladuthurai"]`, `sameAs` from social links, no hours, no aggregate rating.
 
 Acceptance: [ ] no map request before click; [ ] form submits end to end (mailer mocked); [ ] hours hidden.
 
@@ -247,32 +247,32 @@ Acceptance: [ ] all unit and e2e tests pass; [ ] Lighthouse mobile >= 90 per pag
 
 ## 6. Page content (store in `src/content/milestone/*.ts`; use exactly)
 
-### 6.1 Home `/60th-wedding-thirukkadaiyur`
+### 6.1 Home `/60th-wedding-thirukadaiyur`
 
 **SEO**
 
-- Title (absolute, bypass template): `Thirukkadaiyur 60th & 80th Wedding Planner | Iraivi Events`
-- Description: `Iraivi Events arranges 60th, 70th and 80th wedding ceremonies at Thirukkadaiyur with care, tradition and respect for elders. Call +91 99628 40408.`
+- Title (absolute, bypass template): `Thirukadaiyur 60th & 80th Wedding Planner | Iraivi Events`
+- Description: `Iraivi Events arranges 60th, 70th and 80th wedding ceremonies at Thirukadaiyur with care, tradition and respect for elders. Call +91 99628 40408.`
 
 **Hero** (`TempleBorder` on top, `cover.webp`)
 
-- Eyebrow: `Thirukkadaiyur Wedding Planner`
-- H1: `60th, 70th & 80th wedding ceremonies at Thirukkadaiyur`
-- Subline: `Shashtiapthapoorthi and Sadabishekam ceremonies arranged with care, tradition and respect for elders and family customs.`
+- Eyebrow: `Thirukadaiyur Wedding Planner`
+- H1: `60th, 70th & 80th wedding ceremonies at Thirukadaiyur`
+- Subline: `Shashtiabdapoorthi and Sadabishekam ceremonies arranged with care, tradition and respect for elders and family customs.`
 - Buttons: `Call Now` (primary, tel), `WhatsApp us` (WhatsApp), `Share your details` (secondary, `#enquiry`)
 - Rating badge (if flag): `Google 4.8 ★`
 
 **Trust section** (`trust.webp`, `OrnamentHeading` not needed)
 
 - Heading: `Trusted for 60th & 80th Ceremonies`
-- Text: `We focus on arranging Shashtiapthapoorthi and Sadabishekam ceremonies, handling every detail with care, tradition, and respect for elders and family customs.`
+- Text: `We focus on arranging Shashtiabdapoorthi and Sadabishekam ceremonies, handling every detail with care, tradition, and respect for elders and family customs.`
 - Stats (if flag): `15+ Years`, `250+ Ceremonies`, `100% Satisfaction`
 
 **Ceremonies** (sandal section, new)
 
 - Heading: `Ceremonies we arrange`
 - Sub: `Every family follows its own customs. Tell us yours and we will arrange accordingly.`
-- Card 1: `Shashtiapthapoorthi`, tag `60th wedding ceremony`, text `Arranged with care, tradition and respect for elders and your family's customs.`, link `Learn more` -> `/services#shashtiapthapoorthi`
+- Card 1: `Shashtiabdapoorthi`, tag `60th wedding ceremony`, text `Arranged with care, tradition and respect for elders and your family's customs.`, link `Learn more` -> `/services#shashtiapthapoorthi`
 - Card 2: `Bheema Ratha Shanthi`, tag `70th wedding ceremony`, same text, link -> `/services#bheema-ratha-shanthi`
 - Card 3: `Sadabishekam`, tag `80th wedding ceremony`, same text, link -> `/services#sadabishekam`
 
@@ -287,7 +287,7 @@ Acceptance: [ ] all unit and e2e tests pass; [ ] Lighthouse mobile >= 90 per pag
 **Arrangement options** (`PackageSelector`)
 
 - Heading: `Ceremony Arrangement Options`
-- Sub: `Flexible arrangements for Shashtiapthapoorthi and Sadabishekam ceremonies, based on guest count and preferences.`
+- Sub: `Flexible arrangements for Shashtiabdapoorthi and Sadabishekam ceremonies, based on guest count and preferences.`
 - Group labels: `Guests`, `Kaalam`, `Service`
 - Summary template: `{guests} · {kaalam} · {service}`
 - Button: `Ask about this arrangement`
@@ -296,7 +296,7 @@ Acceptance: [ ] all unit and e2e tests pass; [ ] Lighthouse mobile >= 90 per pag
 **Gallery preview** (`OrnamentHeading`, gal1 to gal5)
 
 - Heading: `Our Photo Gallery`
-- Sub: `Selected moments from Shashtiapthapoorthi and Sadabishekam ceremonies.`
+- Sub: `Selected moments from Shashtiabdapoorthi and Sadabishekam ceremonies.`
 - Button: `View More Photos` -> `/ourworks#gallery`
 
 **Testimonials** (`OrnamentHeading`)
@@ -309,7 +309,7 @@ Acceptance: [ ] all unit and e2e tests pass; [ ] Lighthouse mobile >= 90 per pag
 
 - Heading: `About Us`
 - Tagline: `Dedicated to honoring your precious milestones by blending tradition with care.`
-- `Our Approach`: `We meticulously plan and execute Shashtiapthapoorthi and Sadabishekam ceremonies, ensuring that every ritual is authentic and respectful.`
+- `Our Approach`: `We meticulously plan and execute Shashtiabdapoorthi and Sadabishekam ceremonies, ensuring that every ritual is authentic and respectful.`
 - `Our Commitment`: `We focus on attention to detail and respect for tradition. We aim to create a memorable and stress-free celebration for you and your loved ones.`
 - `Our Experience`: `With years of experience in arranging and conducting traditional South Indian ceremonies, we have built a trusted reputation for excellence.`
 - Link: `Call us to start planning your special ceremony` (tel)
@@ -329,9 +329,9 @@ Acceptance: [ ] all unit and e2e tests pass; [ ] Lighthouse mobile >= 90 per pag
 **Contact / enquiry** (id `enquiry`, maroon band, `contact.webp`)
 
 - Heading: `Contact Us`
-- Text: `Reach out to us to start planning your special Shashtiapthapoorthi or Sadabishekam today. Let's bring your vision to life with beauty and tradition.`
+- Text: `Reach out to us to start planning your special Shashtiabdapoorthi or Sadabishekam today. Let's bring your vision to life with beauty and tradition.`
 - Form (`source: "milestone-home"`, `showGuestCount`): labels `Your Name`, `Your Phone Number`, `Ceremony`, `Preferred date (optional)`, `Number of guests`, `Your Message`; button `Send Message`
-- Ceremony options: `60th wedding (Shashtiapthapoorthi)`, `70th wedding (Bheema Ratha Shanthi)`, `80th wedding (Sadabishekam)`, `Not sure yet`
+- Ceremony options: `60th wedding (Shashtiabdapoorthi)`, `70th wedding (Bheema Ratha Shanthi)`, `80th wedding (Sadabishekam)`, `Not sure yet`
 - Contact info block: phone `+91 99628 40408`, address lines from config
 
 **Success message:** `Thank you. We have received your details and will get back to you soon. You can also call or WhatsApp us.`
@@ -341,10 +341,10 @@ Acceptance: [ ] all unit and e2e tests pass; [ ] Lighthouse mobile >= 90 per pag
 **SEO**
 
 - Title: `60th, 70th & 80th Wedding Ceremony Services`
-- Description: `Shashtiapthapoorthi, Bheema Ratha Shanthi and Sadabishekam ceremonies at Thirukkadaiyur, arranged by Iraivi Events. See the arrangement options.`
+- Description: `Shashtiabdapoorthi, Bheema Ratha Shanthi and Sadabishekam ceremonies at Thirukadaiyur, arranged by Iraivi Events. See the arrangement options.`
 
 - H1: `Our Services`
-- Intro: `Flexible arrangements for Shashtiapthapoorthi, Bheema Ratha Shanthi and Sadabishekam ceremonies, based on guest count and preferences.`
+- Intro: `Flexible arrangements for Shashtiabdapoorthi, Bheema Ratha Shanthi and Sadabishekam ceremonies, based on guest count and preferences.`
 - Three ceremony sections (ids above), each with: name, tag (`60th wedding ceremony` / `70th` / `80th`), text `Arranged with care, tradition and respect for elders and your family's customs.`, sub-heading `What your plan covers`, bullets `Venue options`, `Rituals`, `All arrangements` (from the live site's step 2), and a `Plan this ceremony` button prefilling the form.
 - Sub-heading under the three: `Arrangement options` plus the PackageSelector (same copy as home).
 - **Seen in our gallery** block, heading `What our arrangements look like`, text `Our gallery shows the Basic and Premium services. Exact inclusions depend on the arrangement you choose and are confirmed in your plan.`
@@ -357,10 +357,10 @@ Acceptance: [ ] all unit and e2e tests pass; [ ] Lighthouse mobile >= 90 per pag
 **SEO**
 
 - Title: `Our Works: Ceremony Photo Gallery`
-- Description: `Photos from Shashtiapthapoorthi and Sadabishekam ceremonies arranged by Iraivi Events at Thirukkadaiyur, with Basic and Premium services.`
+- Description: `Photos from Shashtiabdapoorthi and Sadabishekam ceremonies arranged by Iraivi Events at Thirukadaiyur, with Basic and Premium services.`
 
 - H1: `Our Gallery`
-- Intro: `A collection of beautiful moments from Shashtiapthapoorthi and Sadabishekam ceremonies we've arranged`
+- Intro: `A collection of beautiful moments from Shashtiabdapoorthi and Sadabishekam ceremonies we've arranged`
 - Tabs: `Basic Service Ceremonies`, `Premium Service Ceremonies` (id `gallery`)
 - Grid: images with captions from Section 4
 - Testimonials heading: `Families' experiences`; the four testimonials
@@ -372,11 +372,11 @@ Acceptance: [ ] all unit and e2e tests pass; [ ] Lighthouse mobile >= 90 per pag
 **SEO**
 
 - Title: `About Iraivi Events`
-- Description: `Iraivi Events arranges Shashtiapthapoorthi, Bheema Ratha Shanthi and Sadabishekam ceremonies at Thirukkadaiyur, blending tradition with care.`
+- Description: `Iraivi Events arranges Shashtiabdapoorthi, Bheema Ratha Shanthi and Sadabishekam ceremonies at Thirukadaiyur, blending tradition with care.`
 
 - H1: `About Iraivi Events`
 - Tagline, Approach, Commitment, Experience: same text as the home About block, with `about.webp`
-- Section `Our ceremonies`: `We arrange the 60th (Shashtiapthapoorthi), 70th (Bheema Ratha Shanthi) and 80th (Sadabishekam) wedding ceremonies, planned around your family's traditions.` with links to the three service anchors
+- Section `Our ceremonies`: `We arrange the 60th (Shashtiabdapoorthi), 70th (Bheema Ratha Shanthi) and 80th (Sadabishekam) wedding ceremonies, planned around your family's traditions.` with links to the three service anchors
 - `Why Families Trust Us`: same three items as home
 - Stats strip (flag)
 - Back-link block: `Looking for general event planning or weddings?` -> `Visit Iraivi Events` (`/`)
@@ -386,11 +386,11 @@ Acceptance: [ ] all unit and e2e tests pass; [ ] Lighthouse mobile >= 90 per pag
 
 **SEO**
 
-- Title: `Contact Iraivi Events, Thirukkadaiyur`
-- Description: `Call, WhatsApp or send your details to plan a 60th, 70th or 80th wedding ceremony at Thirukkadaiyur with Iraivi Events.`
+- Title: `Contact Iraivi Events, Thirukadaiyur`
+- Description: `Call, WhatsApp or send your details to plan a 60th, 70th or 80th wedding ceremony at Thirukadaiyur with Iraivi Events.`
 
 - H1: `Contact Us`
-- Intro: `Reach out to us to start planning your special Shashtiapthapoorthi or Sadabishekam today. Let's bring your vision to life with beauty and tradition.`
+- Intro: `Reach out to us to start planning your special Shashtiabdapoorthi or Sadabishekam today. Let's bring your vision to life with beauty and tradition.`
 - Cards: `Call us` (+91 99628 40408), `WhatsApp` (button `Chat on WhatsApp`), `Visit` (159-A, Pattamangala Street, Next to TRENDS, Mayiladuthurai), `Follow us` (social links)
 - Form heading `Share your details` (`source: "milestone-contact"`, `showGuestCount`)
 - Map: heading `Find us`, button `Load map`, note `The map loads from Google when you click.`
@@ -400,7 +400,7 @@ Acceptance: [ ] all unit and e2e tests pass; [ ] Lighthouse mobile >= 90 per pag
 **SEO**
 
 - Title: `Blog: Planning 60th, 70th & 80th Wedding Ceremonies`
-- Description: `Practical guides for families planning Shashtiapthapoorthi, Bheema Ratha Shanthi and Sadabishekam ceremonies at Thirukkadaiyur.`
+- Description: `Practical guides for families planning Shashtiabdapoorthi, Bheema Ratha Shanthi and Sadabishekam ceremonies at Thirukadaiyur.`
 - H1: `Blog`; intro `Practical guides for families planning a milestone wedding ceremony.`
 
 ### 6.7 FAQs page
@@ -408,13 +408,13 @@ Acceptance: [ ] all unit and e2e tests pass; [ ] Lighthouse mobile >= 90 per pag
 **SEO**
 
 - Title: `Frequently Asked Questions`
-- Description: `Answers about planning Shashtiapthapoorthi, Bheema Ratha Shanthi and Sadabishekam ceremonies at Thirukkadaiyur with Iraivi Events.`
+- Description: `Answers about planning Shashtiabdapoorthi, Bheema Ratha Shanthi and Sadabishekam ceremonies at Thirukadaiyur with Iraivi Events.`
 - H1: `Frequently Asked Questions`; intro `Quick answers to common questions. Cannot find yours? Call or WhatsApp us.`
 - Bottom CtaBand: `Still have a question?` / `Call or message us and we will help.` (`source: "milestone-faqs"`)
 
 ### 6.8 Shared strings
 
-Skip link, menu labels and button labels reuse Zone 1 strings. Footer: tagline `Thirukkadaiyur Wedding Planner`; text `We specialize in planning and organizing Shashtiapthapoorthi and Sadabishekam ceremonies, ensuring a memorable and stress-free experience filled with tradition and beauty.`; columns Quick Links, Contact Us, Follow Us; legal link `Privacy Policy`; copyright `© {year} Iraivi Events. All Rights Reserved.`
+Skip link, menu labels and button labels reuse Zone 1 strings. Footer: tagline `Thirukadaiyur Wedding Planner`; text `We specialize in planning and organizing Shashtiabdapoorthi and Sadabishekam ceremonies, ensuring a memorable and stress-free experience filled with tradition and beauty.`; columns Quick Links, Contact Us, Follow Us; legal link `Privacy Policy`; copyright `© {year} Iraivi Events. All Rights Reserved.`
 
 ### 6.9 Privacy Policy `/privacy-policy` (in the Zone 1 `(main)` group)
 
@@ -428,22 +428,22 @@ Skip link, menu labels and button labels reuse Zone 1 strings. Footer: tagline `
 
 General planning advice only. No ritual sequences, no temple facts, no prices, no statistics. `author: "Iraivi Events Team"`, `status: "confirmed"`. Each ends with: `Ready to plan? Call +91 99628 40408 or share your details and we will send a personalised plan.` linking to the zone enquiry form.
 
-### 7.1 `plan-60th-wedding-ceremony-thirukkadaiyur.mdx`
+### 7.1 `plan-60th-wedding-ceremony-thirukadaiyur.mdx`
 
 ```
 ---
-title: "How to Plan a 60th Wedding Ceremony at Thirukkadaiyur: A Step-by-Step Guide"
-description: "A simple guide for families planning a Shashtiapthapoorthi (60th wedding) ceremony at Thirukkadaiyur, from fixing the date to confirming arrangements."
+title: "How to Plan a 60th Wedding Ceremony at Thirukadaiyur: A Step-by-Step Guide"
+description: "A simple guide for families planning a Shashtiabdapoorthi (60th wedding) ceremony at Thirukadaiyur, from fixing the date to confirming arrangements."
 date: "2026-10-03"
 author: "Iraivi Events Team"
-tags: ["60th wedding", "Shashtiapthapoorthi", "planning"]
+tags: ["60th wedding", "Shashtiabdapoorthi", "planning"]
 status: "confirmed"
 ---
 ```
 
 Body:
 
-A 60th wedding ceremony, known as Shashtiapthapoorthi, is a once-in-a-lifetime family occasion. Planning it in an orderly way keeps the day peaceful for the couple being honoured. Here are the steps most families follow.
+A 60th wedding ceremony, known as Shashtiabdapoorthi, is a once-in-a-lifetime family occasion. Planning it in an orderly way keeps the day peaceful for the couple being honoured. Here are the steps most families follow.
 
 ## 1. Talk as a family first
 
@@ -477,7 +477,7 @@ Review the plan with your family, confirm it, and then share the schedule with r
 
 ```
 ---
-title: "60th, 70th and 80th Wedding Ceremonies: Shashtiapthapoorthi, Bheema Ratha Shanthi and Sadabishekam"
+title: "60th, 70th and 80th Wedding Ceremonies: Shashtiabdapoorthi, Bheema Ratha Shanthi and Sadabishekam"
 description: "A short guide to the three milestone wedding ceremonies, how families usually think about them, and how to plan with your priest."
 date: "2026-10-07"
 author: "Iraivi Events Team"
@@ -492,7 +492,7 @@ Many Tamil families mark long married life with special ceremonies. Three of the
 
 ## The three milestones
 
-- The 60th is known as **Shashtiapthapoorthi**.
+- The 60th is known as **Shashtiabdapoorthi**.
 - The 70th is known as **Bheema Ratha Shanthi**.
 - The 80th is known as **Sadabishekam**.
 
@@ -510,11 +510,11 @@ Dates that suit the family, the priest and the venue need to line up, and guests
 
 If you would like to talk through your ceremony, call or message us and we will help.
 
-### 7.3 `questions-before-booking-ceremony-planner-thirukkadaiyur.mdx`
+### 7.3 `questions-before-booking-ceremony-planner-thirukadaiyur.mdx`
 
 ```
 ---
-title: "Questions to Ask Before Booking a Ceremony Planner at Thirukkadaiyur"
+title: "Questions to Ask Before Booking a Ceremony Planner at Thirukadaiyur"
 description: "What to ask, and what to compare, when choosing between a ceremony planner and arranging a 60th or 80th wedding ceremony yourself."
 date: "2026-10-11"
 author: "Iraivi Events Team"
@@ -618,11 +618,11 @@ Fields: `id, category, question, answer, featured?`. The first four are `feature
 4. (featured) `q-other-city`: Q `Can I plan from another city?` A `Yes. Many families plan from other places. You can share details and discuss the plan by phone and WhatsApp, and we coordinate the arrangements here.`
 5. `q-how-early`: Q `How early should I contact you?` A `As early as you can. Dates need to suit your family and your priest, and guests often travel from other cities. If your date is close, call us anyway and we will tell you what is possible.`
 
-**Category: Ceremonies** 6. `q-which-ceremonies`: Q `Which ceremonies do you arrange?` A `We arrange Shashtiapthapoorthi (60th), Bheema Ratha Shanthi (70th) and Sadabishekam (80th) wedding ceremonies.` 7. `q-traditions`: Q `Will you follow our family's traditions?` A `Yes. Tell us the traditions your family follows when you share your details, and we plan the ceremony around them and around your priest's guidance.` 8. `q-which-one`: Q `How do we know which ceremony applies to us?` A `Your family priest can tell you which ceremony and which year suits your family's way of counting. Once you know, we can plan it.` 9. `q-priest`: Q `Do I still need to speak to our priest?` A `Yes. Dates, timings and the order of rituals come from your family's tradition and priest. We arrange the setup and logistics around that.`
+**Category: Ceremonies** 6. `q-which-ceremonies`: Q `Which ceremonies do you arrange?` A `We arrange Shashtiabdapoorthi (60th), Bheema Ratha Shanthi (70th) and Sadabishekam (80th) wedding ceremonies.` 7. `q-traditions`: Q `Will you follow our family's traditions?` A `Yes. Tell us the traditions your family follows when you share your details, and we plan the ceremony around them and around your priest's guidance.` 8. `q-which-one`: Q `How do we know which ceremony applies to us?` A `Your family priest can tell you which ceremony and which year suits your family's way of counting. Once you know, we can plan it.` 9. `q-priest`: Q `Do I still need to speak to our priest?` A `Yes. Dates, timings and the order of rituals come from your family's tradition and priest. We arrange the setup and logistics around that.`
 
 **Category: Arrangements** 10. `q-options`: Q `What are the arrangement options?` A `Arrangements are based on guest count (50 or 100 guests), the number of sessions (Oru Kaalam or Irandu Kaalam) and the service level (Basic or Premium). The right combination depends on your guests and preferences, and we explain it when we talk.` 11. `q-basic-premium`: Q `What is the difference between Basic and Premium?` A `Our gallery shows both services so you can see the difference. Exact inclusions depend on the arrangement you choose, and we confirm them in your plan.` 12. `q-elders`: Q `Will elders be comfortable?` A `Comfort and respect for elders are central to how we plan. Tell us about any needs, and we build them into the arrangements.` 13. `q-stay-meals`: Q `Do you help with stay and meals for guests?` A `Our gallery shows guest rooms, dining and traditional South Indian meals as part of our arrangements. Whether they suit your plan depends on the arrangement you choose, and we confirm this in your plan.`
 
-**Category: General** 14. `q-where`: Q `Where are you based?` A `We are at 159-A, Pattamangala Street, Next to TRENDS, Mayiladuthurai, and we arrange ceremonies at Thirukkadaiyur.` 15. `q-contact`: Q `What is the fastest way to reach you?` A `Call or WhatsApp +91 99628 40408.`
+**Category: General** 14. `q-where`: Q `Where are you based?` A `We are at 159-A, Pattamangala Street, Next to TRENDS, Mayiladuthurai, and we arrange ceremonies at Thirukadaiyur.` 15. `q-contact`: Q `What is the fastest way to reach you?` A `Call or WhatsApp +91 99628 40408.`
 
 ---
 
