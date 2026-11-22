@@ -8,7 +8,7 @@ export const milestoneContactPage = {
   },
   title: en("Contact Us"),
   intro: en(
-    "Reach out to us to start planning your special Shashtiabdapoorthi or Sadabishekam today. Let's bring your vision to life with beauty and tradition.",
+    "Reach out to us to start planning your special Shashtiabdapoorthi or Sathabhishekam today. Let's bring your vision to life with beauty and tradition.",
   ),
   cards: {
     call: en("Call us"),

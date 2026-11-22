@@ -73,7 +73,6 @@ export function CelebrationStory({
         </div>
         <div className={styles.body}>
           <header className={styles.head}>
-            <p className={styles.eyebrow}>{label}</p>
             <Heading level={2} id={`${id}-title`}>
               {couple}
             </Heading>

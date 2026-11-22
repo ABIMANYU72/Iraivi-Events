@@ -332,7 +332,7 @@ test.describe("Contact form prefill from the address", () => {
     const marker = `Prefill${Date.now()}${Math.floor(Math.random() * 1000)}`;
     await page.goto("/60th-wedding-thirukadaiyur/contactus?ceremony=80th&guests=g100#enquiry");
     await expect(page.getByLabel("Ceremony", { exact: true })).toHaveValue(
-      "80th wedding (Sadabishekam)",
+      "80th wedding (Sathabhishekam)",
     );
     await page.getByLabel("Your Name").fill(marker);
     await page.getByLabel("Your Phone Number").fill("9962840408");

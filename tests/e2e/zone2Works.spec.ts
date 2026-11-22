@@ -10,15 +10,17 @@ test.describe("zone 2 celebrations", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Celebrations" })).toBeVisible();
     const stories = page.locator('[data-section="z2.works.stories"] article');
     await expect(stories).toHaveCount(5);
-    await expect(stories.first()).toContainText("Function 1");
+    await expect(stories.first()).toContainText("S.Ravi & R.Geetha");
     await expect(stories.first().getByRole("heading", { level: 3 })).toHaveText([
       "How it began",
       "The ceremony",
       "What made it special",
       "How it ended",
     ]);
-    await expect(stories.first().getByAltText("Function 1: the couple")).toBeAttached();
-    await expect(stories.first().getByRole("region", { name: "Function 1: photos" })).toBeVisible();
+    await expect(stories.first().getByAltText("S.Ravi & R.Geetha: the couple")).toBeAttached();
+    await expect(
+      stories.first().getByRole("region", { name: "S.Ravi & R.Geetha: photos" }),
+    ).toBeVisible();
   });
 
   test("the photos show three at a time, move on by themselves and can be paused", async ({
@@ -27,7 +29,7 @@ test.describe("zone 2 celebrations", () => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto(`${base}/ourworks`);
     const card = page.locator("#function-1");
-    const carousel = card.getByRole("region", { name: "Function 1: photos" });
+    const carousel = card.getByRole("region", { name: "S.Ravi & R.Geetha: photos" });
     await carousel.scrollIntoViewIfNeeded();
     const track = carousel.getByTestId("carousel-track");
     await expect(carousel.locator('li[data-role="centre"]')).toHaveCount(1);
@@ -65,7 +67,7 @@ test.describe("zone 2 celebrations", () => {
     await expect(page.getByRole("tab")).toHaveCount(0);
     await page.goto(base);
     await expect(
-      page.locator('[data-section="z2.home.moments"] img[alt^="Function 1"]').first(),
+      page.locator('[data-section="z2.home.moments"] img[alt^="S.Ravi & R.Geetha"]').first(),
     ).toBeAttached();
   });
 

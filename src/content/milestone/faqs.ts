@@ -14,7 +14,7 @@ export const milestoneFaqPage = {
   seo: {
     title: "Frequently Asked Questions",
     description:
-      "Answers about planning Shashtiabdapoorthi, Bheema Ratha Shanthi and Sadabishekam ceremonies at Thirukadaiyur with Iraivi Events.",
+      "Answers about planning Shashtiabdapoorthi, Bheema Ratha Shanthi and Sathabhishekam ceremonies at Thirukadaiyur with Iraivi Events.",
   },
   title: en("Frequently Asked Questions"),
   intro: en("Quick answers to common questions. Cannot find yours? Call or WhatsApp us."),
@@ -78,7 +78,7 @@ export const milestoneFaqs: MilestoneFaq[] = [
     category: "ceremonies",
     question: en("Which ceremonies do you arrange?"),
     answer: en(
-      "We arrange Shashtiabdapoorthi (60th), Bheema Ratha Shanthi (70th) and Sadabishekam (80th) wedding ceremonies.",
+      "We arrange Shashtiabdapoorthi (60th), Bheema Ratha Shanthi (70th) and Sathabhishekam (80th) wedding ceremonies.",
     ),
   },
   {

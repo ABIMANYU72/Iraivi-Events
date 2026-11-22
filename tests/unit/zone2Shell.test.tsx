@@ -23,8 +23,8 @@ describe("zoneHref()", () => {
     expect(zoneHref("milestone", "")).toBe(MILESTONE_BASE);
     expect(zoneHref("milestone", "/services")).toBe(`${MILESTONE_BASE}/services`);
     expect(zoneHref("milestone", "services")).toBe(`${MILESTONE_BASE}/services`);
-    expect(zoneHref("milestone", "/services#sadabishekam")).toBe(
-      `${MILESTONE_BASE}/services#sadabishekam`,
+    expect(zoneHref("milestone", "/services#sathabhishekam")).toBe(
+      `${MILESTONE_BASE}/services#sathabhishekam`,
     );
     expect(zoneHref("milestone", "#gallery")).toBe(`${MILESTONE_BASE}#gallery`);
     expect(zoneHref("milestone", "/ourworks?service=premium#gallery")).toBe(

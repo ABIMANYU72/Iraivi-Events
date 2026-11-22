@@ -7,7 +7,7 @@ test.describe("zone 2 services", () => {
     await page.goto(`${base}/services`);
     await expect(page.getByRole("heading", { level: 1, name: "Our Services" })).toBeVisible();
     await expect(page).toHaveTitle("60th, 70th & 80th Wedding Ceremony Services | Iraivi Events");
-    for (const id of ["shashtiapthapoorthi", "bheema-ratha-shanthi", "sadabishekam"]) {
+    for (const id of ["shashtiabdapoorthi", "bheema-ratha-shanthi", "sathabhishekam"]) {
       const section = page.locator(`section#${id}`);
       await expect(section).toHaveCount(1);
       await expect(section.getByText("What your plan covers")).toBeVisible();
@@ -23,8 +23,8 @@ test.describe("zone 2 services", () => {
     await page.goto(base);
     const cards = page.locator("section[aria-labelledby='ceremonies-heading'] li");
     await cards.nth(2).getByRole("link").click();
-    await expect(page).toHaveURL(new RegExp(`${base}/services#sadabishekam$`));
-    await expect(page.locator("section#sadabishekam")).toBeInViewport();
+    await expect(page).toHaveURL(new RegExp(`${base}/services#sathabhishekam$`));
+    await expect(page.locator("section#sathabhishekam")).toBeInViewport();
   });
 
   test("Plan this ceremony opens the Contact form with the ceremony chosen", async ({ page }) => {

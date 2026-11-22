@@ -52,7 +52,7 @@ describe("event types", () => {
       { slug: "engagement", label: "Engagement" },
       { slug: "60th-70th-and-80th-wedding-ceremony", label: "60th, 70th & 80th wedding ceremony" },
     ]);
-    expect(slugifyEventType("80th wedding (Sadabishekam)")).toBe("80th-wedding-sadabishekam");
+    expect(slugifyEventType("80th wedding (Sathabhishekam)")).toBe("80th-wedding-sathabhishekam");
   });
 });
 

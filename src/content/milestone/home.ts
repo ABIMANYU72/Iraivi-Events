@@ -39,7 +39,7 @@ export const milestoneAbout = {
     {
       title: en("Our Approach"),
       text: en(
-        "We meticulously plan and execute Shashtiabdapoorthi and Sadabishekam ceremonies, ensuring that every ritual is authentic and respectful.",
+        "We meticulously plan and execute Shashtiabdapoorthi and Sathabhishekam ceremonies, ensuring that every ritual is authentic and respectful.",
       ),
     },
     {
@@ -85,7 +85,7 @@ export const milestoneWhyUs = {
 
 export const milestoneCeremonies = [
   {
-    id: "shashtiapthapoorthi",
+    id: "shashtiabdapoorthi",
     /** Short id used in ?ceremony= on the Contact page */
     queryId: "60th",
     title: en("Shashtiabdapoorthi"),
@@ -104,13 +104,13 @@ export const milestoneCeremonies = [
     eventType: en("70th wedding (Bheema Ratha Shanthi)"),
   },
   {
-    id: "sadabishekam",
+    id: "sathabhishekam",
     /** Short id used in ?ceremony= on the Contact page */
     queryId: "80th",
-    title: en("Sadabishekam"),
+    title: en("Sathabhishekam"),
     tag: en("80th wedding ceremony"),
     text: ceremonyText,
-    eventType: en("80th wedding (Sadabishekam)"),
+    eventType: en("80th wedding (Sathabhishekam)"),
   },
 ] as const;
 
@@ -199,7 +199,7 @@ export const milestoneHome = {
     eyebrow: en("Thirukadaiyur Wedding Planner"),
     title: en("60th, 70th & 80th wedding ceremonies at Thirukadaiyur"),
     subline: en(
-      "Shashtiabdapoorthi and Sadabishekam ceremonies arranged with care, tradition and respect for elders and family customs.",
+      "Shashtiabdapoorthi and Sathabhishekam ceremonies arranged with care, tradition and respect for elders and family customs.",
     ),
     /** The one hero button: goes to the Contact page at the form */
     cta: en("Send an Enquiry"),
@@ -213,7 +213,7 @@ export const milestoneHome = {
   trust: {
     heading: en("Trusted for 60th & 80th Ceremonies"),
     text: en(
-      "We focus on arranging Shashtiabdapoorthi and Sadabishekam ceremonies, handling every detail with care, tradition, and respect for elders and family customs.",
+      "We focus on arranging Shashtiabdapoorthi and Sathabhishekam ceremonies, handling every detail with care, tradition, and respect for elders and family customs.",
     ),
     image: { file: "trust.webp", alt: en("Trusted for 60th and 80th ceremonies") },
   },
@@ -226,9 +226,9 @@ export const milestoneHome = {
   },
   gallery: {
     heading: en("Our Photo Gallery"),
-    subheading: en("Selected moments from Shashtiabdapoorthi and Sadabishekam ceremonies."),
+    subheading: en("Selected moments from Shashtiabdapoorthi and Sathabhishekam ceremonies."),
     buttonLabel: en("View More Photos"),
-    imageAlt: en("Moment from a Shashtiabdapoorthi or Sadabishekam ceremony"),
+    imageAlt: en("Moment from a Shashtiabdapoorthi or Sathabhishekam ceremony"),
   },
   faqTeaser: {
     heading: en("Common questions"),

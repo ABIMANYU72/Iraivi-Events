@@ -7,10 +7,9 @@ import { en, type LocalizedString } from "@/lib/utils";
  *
  * The couple's photo and the slideshow photos come from public/wedding_celebrations (run
  * `node scripts/build-celebration-images.mjs` after changing them). The wording is a first draft to
- * edit, and `couple` is a placeholder until the names arrive. The id doubles as the id of the
+ * edit. The id doubles as the id of the
  * matching testimonial in src/content/testimonials (wedding-function-N).
  */
-const COUPLE_PLACEHOLDER = en("Couple names to come");
 
 /** A celebration plus the kind of event it was, shown on the home page card */
 export type WeddingCelebration = Celebration & { eventType: LocalizedString };
@@ -19,8 +18,8 @@ export const weddingCelebrations: WeddingCelebration[] = [
   {
     id: "wedding-function-1",
     eventType: en("Wedding"),
-    label: en("Function 1"),
-    couple: COUPLE_PLACEHOLDER,
+    label: en("T.Sriram & S.Srinithi"),
+    couple: en("T.Sriram & S.Srinithi"),
     summary: en("A wedding day in yellow silk, a purple-and-peach stage and a lot of laughter."),
     story: {
       contact: en(
@@ -40,8 +39,8 @@ export const weddingCelebrations: WeddingCelebration[] = [
   {
     id: "wedding-function-2",
     eventType: en("Engagement"),
-    label: en("Function 2"),
-    couple: COUPLE_PLACEHOLDER,
+    label: en("K.Suthi & K.Yazhini"),
+    couple: en("K.Suthi & K.Yazhini"),
     summary: en("A peach-and-white engagement with candlelit portraits in the hall."),
     story: {
       contact: en(
@@ -61,8 +60,8 @@ export const weddingCelebrations: WeddingCelebration[] = [
   {
     id: "wedding-function-3",
     eventType: en("Baby shower"),
-    label: en("Function 3"),
-    couple: COUPLE_PLACEHOLDER,
+    label: en("R.Akilan & J.Madhumathi"),
+    couple: en("R.Akilan & J.Madhumathi"),
     summary: en("A baby shower with the whole family gathered around a golden backdrop."),
     story: {
       contact: en(
@@ -82,8 +81,8 @@ export const weddingCelebrations: WeddingCelebration[] = [
   {
     id: "wedding-function-4",
     eventType: en("Church wedding"),
-    label: en("Function 4"),
-    couple: COUPLE_PLACEHOLDER,
+    label: en("A.Gnanavel"),
+    couple: en("A.Gnanavel"),
     summary: en("A church wedding in purple silk, from the veil to the blue-hour portraits."),
     story: {
       contact: en(

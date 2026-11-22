@@ -16,7 +16,7 @@ export const enquiryContent = {
   eventTypeOptions: [
     en("60th wedding"),
     en("70th wedding"),
-    en("80th wedding (Sadabishekam)"),
+    en("80th wedding (Sathabhishekam)"),
     en("Wedding"),
     en("Other"),
   ],

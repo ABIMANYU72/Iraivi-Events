@@ -163,3 +163,23 @@
     animation: garland-drop 1.1s var(--ease-out) both;
   }
 }
+
+/* A cut-out portrait stands on the bottom edge of the hero */
+.inner[data-bleed="true"] {
+  padding-bottom: 0;
+}
+.inner[data-bleed="true"] .copy {
+  padding-bottom: var(--space-8);
+}
+.inner[data-bleed="true"] .aside {
+  align-self: end;
+}
+@media (min-width: 64rem) {
+  .inner[data-bleed="true"] {
+    align-items: stretch;
+  }
+  .inner[data-bleed="true"] .copy {
+    align-self: center;
+    padding-bottom: var(--space-16);
+  }
+}

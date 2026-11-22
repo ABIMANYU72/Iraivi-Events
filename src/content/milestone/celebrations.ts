@@ -6,7 +6,7 @@ import { en, type LocalizedString } from "@/lib/utils";
  *
  * The couple's photo and the slideshow photos come from public/Milestone_wedding_celebrations
  * (run `node scripts/build-celebration-images.mjs` after changing them). The wording below is a
- * first draft to be edited, and `couple` is a placeholder until the names arrive.
+ * first draft to be edited.
  */
 export type Celebration = {
   /** Also the id of the matching testimonial, so the button lands on the right card */
@@ -24,13 +24,11 @@ export type Celebration = {
   };
 };
 
-const COUPLE_PLACEHOLDER = en("Couple names to come");
-
 export const celebrations: Celebration[] = [
   {
     id: "function-1",
-    label: en("Function 1"),
-    couple: COUPLE_PLACEHOLDER,
+    label: en("S.Ravi & R.Geetha"),
+    couple: en("S.Ravi & R.Geetha"),
     summary: en(
       "A morning of temple rituals, a blessing from the temple cow and folded hands all round.",
     ),
@@ -51,8 +49,8 @@ export const celebrations: Celebration[] = [
   },
   {
     id: "function-2",
-    label: en("Function 2"),
-    couple: COUPLE_PLACEHOLDER,
+    label: en("G.Chengalvarayan & V.G.Gnanamani"),
+    couple: en("G.Chengalvarayan & V.G.Gnanamani"),
     summary: en("A joyful family reunion where the grandchildren stole the show."),
     story: {
       contact: en(
@@ -71,8 +69,8 @@ export const celebrations: Celebration[] = [
   },
   {
     id: "function-3",
-    label: en("Function 3"),
-    couple: COUPLE_PLACEHOLDER,
+    label: en("S.Selvakumar & S.Kavitha"),
+    couple: en("S.Selvakumar & S.Kavitha"),
     summary: en("A temple-side celebration with three generations under the great gopuram."),
     story: {
       contact: en(
@@ -91,8 +89,8 @@ export const celebrations: Celebration[] = [
   },
   {
     id: "function-4",
-    label: en("Function 4"),
-    couple: COUPLE_PLACEHOLDER,
+    label: en("P.Dhamodharan & D.Latha"),
+    couple: en("P.Dhamodharan & D.Latha"),
     summary: en("An evening of deepa, homam and a stage full of colour."),
     story: {
       contact: en(
@@ -111,8 +109,8 @@ export const celebrations: Celebration[] = [
   },
   {
     id: "function-5",
-    label: en("Function 5"),
-    couple: COUPLE_PLACEHOLDER,
+    label: en("P.Baskar & B.Indira"),
+    couple: en("P.Baskar & B.Indira"),
     summary: en("A quiet temple visit followed by bright family portraits."),
     story: {
       contact: en(

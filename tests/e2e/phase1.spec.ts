@@ -224,7 +224,7 @@ test.describe("enquiry form", () => {
           : { name: "Your name", phone: "Phone number", type: "Type of celebration" };
       await page.getByLabel(labels.name, { exact: true }).fill("Asha Kumar");
       await page.getByLabel(labels.phone, { exact: true }).fill("9962840408");
-      const option = zone.name === "zone 2" ? "80th wedding (Sadabishekam)" : "Wedding";
+      const option = zone.name === "zone 2" ? "80th wedding (Sathabhishekam)" : "Wedding";
       await page.getByLabel(labels.type, { exact: true }).selectOption(option);
       await page.getByLabel("I agree to be contacted about my enquiry.").check();
       await page.getByRole("button", { name: zone.send }).click();

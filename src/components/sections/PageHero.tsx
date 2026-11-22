@@ -22,6 +22,8 @@ type PageHeroProps = {
   chips?: HeroChip[];
   /** Beside the text (wide screens) or below it (narrow) */
   aside?: ReactNode;
+  /** The aside stands on the bottom edge of the hero (a cut-out portrait) instead of floating in the padding */
+  asideBleed?: boolean;
   /** Extra content under the intro, such as a large phone number */
   children?: ReactNode;
   /** A full-width strip under the text, such as an illustration */
@@ -46,6 +48,7 @@ export function PageHero({
   align = "center",
   chips = [],
   aside,
+  asideBleed = false,
   children,
   strip,
   wave = false,
@@ -70,7 +73,12 @@ export function PageHero({
       ) : (
         <LotusLine className={styles.lotus} />
       )}
-      <div className={styles.inner} data-align={align} data-aside={aside ? "true" : "false"}>
+      <div
+        className={styles.inner}
+        data-align={align}
+        data-aside={aside ? "true" : "false"}
+        data-bleed={aside && asideBleed ? "true" : undefined}
+      >
         <div className={styles.copy}>
           {eyebrow ? <p className={styles.eyebrow}>{eyebrow}</p> : null}
           <SplitHeading level={1} id={id} align={align} animateOnLoad>

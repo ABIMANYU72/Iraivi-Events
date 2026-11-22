@@ -4,14 +4,16 @@ export const milestoneAboutPage = {
   seo: {
     title: "About Iraivi Events",
     description:
-      "Iraivi Events arranges Shashtiabdapoorthi, Bheema Ratha Shanthi and Sadabishekam ceremonies at Thirukadaiyur, blending tradition with care.",
+      "Iraivi Events arranges Shashtiabdapoorthi, Bheema Ratha Shanthi and Sathabhishekam ceremonies at Thirukadaiyur, blending tradition with care.",
   },
   title: en("About Iraivi Events"),
   portrait: {
-    file: "/images/milestone/about-welcome.webp",
-    width: 1402,
-    height: 1122,
-    alt: en("Welcome to Thirukadaiyur, from the Iraivi Events family"),
+    file: "/images/milestone/about-portrait.webp",
+    width: 900,
+    height: 1350,
+    alt: en(
+      "A smiling member of the Iraivi Events team in a maroon shirt, arms folded, welcoming you",
+    ),
   },
   story: {
     eyebrow: en("Our story"),
@@ -27,7 +29,7 @@ export const milestoneAboutPage = {
             "Thirukadaiyur is not just another temple town. For centuries it has been known as the place where the Lord granted the young Markandeya a life beyond his years. That is why couples have walked through its gates for their 60th, 70th and 80th birthdays and wedding anniversaries, to be blessed again with health, harmony and many more years together.",
           ),
           en(
-            "The Shashtiabdapoorthi, Bheema Ratha Shanthi and Sadabishekam rituals carried out here are not performed for show. They are a family's way of saying that a long marriage is the greatest celebration there is.",
+            "The Shashtiabdapoorthi, Bheema Ratha Shanthi and Sathabhishekam rituals carried out here are not performed for show. They are a family's way of saying that a long marriage is the greatest celebration there is.",
           ),
         ],
       },
@@ -120,7 +122,7 @@ export const milestoneAboutPage = {
   ceremonies: {
     heading: en("Our ceremonies"),
     text: en(
-      "We arrange the 60th (Shashtiabdapoorthi), 70th (Bheema Ratha Shanthi) and 80th (Sadabishekam) wedding ceremonies, planned around your family's traditions.",
+      "We arrange the 60th (Shashtiabdapoorthi), 70th (Bheema Ratha Shanthi) and 80th (Sathabhishekam) wedding ceremonies, planned around your family's traditions.",
     ),
   },
   values: {

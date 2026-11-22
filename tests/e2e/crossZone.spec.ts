@@ -99,7 +99,7 @@ test.describe("enquiry forms in every zone: success and failure", () => {
         {
           name: marker,
           phone: "9962840408",
-          eventType: zone.name === "zone 2" ? "80th wedding (Sadabishekam)" : "Wedding",
+          eventType: zone.name === "zone 2" ? "80th wedding (Sathabhishekam)" : "Wedding",
         },
         zone.labels,
       );
@@ -127,7 +127,7 @@ test.describe("enquiry forms in every zone: success and failure", () => {
         {
           name: "Failing Tester",
           phone: "9962840408",
-          eventType: zone.name === "zone 2" ? "80th wedding (Sadabishekam)" : "Wedding",
+          eventType: zone.name === "zone 2" ? "80th wedding (Sathabhishekam)" : "Wedding",
         },
         zone.labels,
       );

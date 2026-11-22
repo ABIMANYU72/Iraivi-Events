@@ -15,7 +15,7 @@ export const testimonialTemplate = defineTestimonial({
   name: en("Mr. & Mrs. Example"),
   /** Optional town or city */
   place: en("Mayiladuthurai"),
-  eventType: en("80th wedding (Sadabishekam)"),
+  eventType: en("80th wedding (Sathabhishekam)"),
   /** Short, shown on the card */
   quote: en("One or two sentences, in the words of the family."),
   /** Optional longer text behind "Read more" */

@@ -4,11 +4,11 @@ export const milestoneServices = {
   seo: {
     title: "60th, 70th & 80th Wedding Ceremony Services",
     description:
-      "Shashtiabdapoorthi, Bheema Ratha Shanthi and Sadabishekam ceremonies at Thirukadaiyur, arranged by Iraivi Events. See the arrangement options.",
+      "Shashtiabdapoorthi, Bheema Ratha Shanthi and Sathabhishekam ceremonies at Thirukadaiyur, arranged by Iraivi Events. See the arrangement options.",
   },
   title: en("Our Services"),
   intro: en(
-    "Flexible arrangements for Shashtiabdapoorthi, Bheema Ratha Shanthi and Sadabishekam ceremonies, based on guest count and preferences.",
+    "Flexible arrangements for Shashtiabdapoorthi, Bheema Ratha Shanthi and Sathabhishekam ceremonies, based on guest count and preferences.",
   ),
   coversHeading: en("What your plan covers"),
   covers: [en("Venue options"), en("Rituals"), en("All arrangements")],

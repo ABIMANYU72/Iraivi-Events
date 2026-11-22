@@ -17,7 +17,7 @@ describe("buildReviewJsonLd()", () => {
     expect(data).toHaveLength(milestoneTestimonials.length);
     expect(data?.[0]).toMatchObject({
       "@type": "Review",
-      author: { name: "Function 1 couple" },
+      author: { name: "S.Ravi & R.Geetha" },
     });
     expect(JSON.stringify(data)).not.toContain("AggregateRating");
     expect(JSON.stringify(data)).not.toContain("aggregateRating");

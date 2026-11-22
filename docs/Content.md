@@ -239,7 +239,7 @@ Copy rule: the live-site wording is kept wherever it exists. New sections reuse 
 
 - Eyebrow `Thirukadaiyur Wedding Planner` (KEEP)
 - H1 `60th, 70th & 80th wedding ceremonies at Thirukadaiyur` (KEEP)
-- Sub (KEEP) `Shashtiabdapoorthi and Sadabishekam ceremonies arranged with care, tradition and respect for elders and family customs.`
+- Sub (KEEP) `Shashtiabdapoorthi and Sathabhishekam ceremonies arranged with care, tradition and respect for elders and family customs.`
 - Hero button (the only one): `Send an Enquiry` (`data-cta="send-enquiry"`), to the zone's `/contactus#enquiry`; directly under the subline, above the chips. Maroon primary button, small arrow that slides 4px on hover, at least 48px tall, full width below 480px (the diya glow and the rating badge stay)
 - Badge (flag) `Google 4.8 ★`
 - NEW three-line reassurance under buttons: `Arranged around your family's customs` · `Stay and meals for your guests` · `Plan from anywhere by call or WhatsApp`
@@ -248,7 +248,7 @@ Copy rule: the live-site wording is kept wherever it exists. New sections reuse 
 
 **`z2.home.ceremonies`** (KEEP + NEW) Heading `Ceremonies we arrange`, sub `Every family follows its own customs. Tell us yours and we will arrange accordingly.`
 
-- Cards: `Shashtiabdapoorthi` (60th) · `Bheema Ratha Shanthi` (70th) `[CONFIRM name with priest]` · `Sadabishekam` (80th). Text KEEP. NEW card footer on each: `Customs differ by family. Your priest guides the ceremony and we arrange around it.`
+- Cards: `Shashtiabdapoorthi` (60th) · `Bheema Ratha Shanthi` (70th) `[CONFIRM name with priest]` · `Sathabhishekam` (80th). Text KEEP. NEW card footer on each: `Customs differ by family. Your priest guides the ceremony and we arrange around it.`
 
 **`z2.home.moments`** (NEW, moving strip made from real gallery captions, each paired with its photo)
 
@@ -288,7 +288,7 @@ The home page has no enquiry form. Its closing call to action is the shared bann
 
 **`z2.services.hero`** H1 `Our Services` · intro (KEEP).
 
-**`z2.services.ceremonies`** Three alternating blocks (ids `shashtiapthapoorthi`, `bheema-ratha-shanthi`, `sadabishekam`). Each block:
+**`z2.services.ceremonies`** Three alternating blocks (ids `shashtiabdapoorthi`, `bheema-ratha-shanthi`, `sathabhishekam`). Each block:
 
 - Name, tag (`60th wedding ceremony` etc.), text KEEP.
 - `What your plan covers`: `Venue options` · `Rituals` · `All arrangements` (KEEP).

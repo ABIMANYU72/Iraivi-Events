@@ -10,7 +10,7 @@ import { Section, type SectionVariant } from "@/components/ui/Section";
 import styles from "./CeremonyBlock.module.css";
 
 type CeremonyBlockProps = {
-  /** Anchor id of the ceremony, for example "sadabishekam" (the home cards link to it) */
+  /** Anchor id of the ceremony, for example "sathabhishekam" (the home cards link to it) */
   id: string;
   tag: string;
   title: string;

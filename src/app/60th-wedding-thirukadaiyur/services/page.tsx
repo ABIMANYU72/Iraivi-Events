@@ -39,9 +39,9 @@ export const metadata: Metadata = buildMetadata({
 
 /** The gallery photo shown in the arch for each ceremony (chosen for the look, not for the caption). */
 const CEREMONY_PHOTOS: Record<string, string> = {
-  shashtiapthapoorthi: "gallery/premium/03.webp",
+  shashtiabdapoorthi: "gallery/premium/03.webp",
   "bheema-ratha-shanthi": "gallery/premium/08.webp",
-  sadabishekam: "gallery/basic/12.webp",
+  sathabhishekam: "gallery/basic/12.webp",
 };
 
 function altFor(entry: GalleryEntry): string {

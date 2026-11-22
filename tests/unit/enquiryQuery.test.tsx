@@ -109,7 +109,7 @@ describe("EnquiryForm prefill from the address", () => {
       />,
     );
     await waitFor(() =>
-      expect(screen.getByLabelText("Ceremony")).toHaveValue("80th wedding (Sadabishekam)"),
+      expect(screen.getByLabelText("Ceremony")).toHaveValue("80th wedding (Sathabhishekam)"),
     );
     expect(screen.getByLabelText("Number of guests")).toHaveValue("50 to 100");
     expect(screen.getByLabelText("Your Message")).toHaveValue(

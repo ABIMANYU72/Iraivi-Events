@@ -20,8 +20,8 @@ test.describe("zone 2 about", () => {
     }
     await expect(page.getByRole("heading", { name: "Our ceremonies" })).toBeVisible();
     await expect(
-      page.getByRole("link", { name: /Sadabishekam \(80th wedding ceremony\)/ }),
-    ).toHaveAttribute("href", `${base}/services#sadabishekam`);
+      page.getByRole("link", { name: /Sathabhishekam \(80th wedding ceremony\)/ }),
+    ).toHaveAttribute("href", `${base}/services#sathabhishekam`);
     await expect(page.getByRole("heading", { name: "Why Families Trust Us" })).toBeVisible();
     await expect(page.getByText("250+", { exact: true }).first()).toBeVisible();
     await expect(page.getByText("Looking for general event planning or weddings?")).toBeVisible();
@@ -85,7 +85,7 @@ test.describe("zone 2 contact", () => {
       {
         name: marker,
         phone: "9962840408",
-        eventType: "80th wedding (Sadabishekam)",
+        eventType: "80th wedding (Sathabhishekam)",
       },
       ZONE2_LABELS,
     );

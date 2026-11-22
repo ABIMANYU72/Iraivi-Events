@@ -81,7 +81,7 @@ describe("EnquiryForm in Zone 2 mode", () => {
     renderZone2();
     await user.type(screen.getByLabelText("Your Name"), "Asha");
     await user.type(screen.getByLabelText("Your Phone Number"), "9962840408");
-    await user.selectOptions(screen.getByLabelText("Ceremony"), "80th wedding (Sadabishekam)");
+    await user.selectOptions(screen.getByLabelText("Ceremony"), "80th wedding (Sathabhishekam)");
     await user.selectOptions(screen.getByLabelText("Number of guests"), "50 to 100");
     await user.click(screen.getByLabelText("I agree to be contacted about my enquiry."));
     await user.click(screen.getByRole("button", { name: "Send Message" }));

@@ -40,7 +40,7 @@ test.describe("zone 3 our works", () => {
     // The same celebrations as the Celebrations page, each linking to its card
     await expect(section.getByRole("listitem")).toHaveCount(4);
     await expect(
-      section.getByRole("link", { name: "See their celebration: Function 2" }),
+      section.getByRole("link", { name: "See their celebration: K.Suthi & K.Yazhini" }),
     ).toHaveAttribute("href", "/weddings/ourworks#wedding-function-2");
     await expect(section.getByRole("link", { name: "View all celebrations" })).toHaveAttribute(
       "href",

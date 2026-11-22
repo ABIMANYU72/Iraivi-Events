@@ -9,7 +9,7 @@ test.describe("enquiry form", () => {
     await fillEnquiry(page, {
       name: marker,
       phone: "+91 99628 40408",
-      eventType: "80th wedding (Sadabishekam)",
+      eventType: "80th wedding (Sathabhishekam)",
       message: "Please call after 5 pm",
     });
     await page.getByRole("button", { name: "Send enquiry" }).click();
@@ -33,7 +33,7 @@ test.describe("enquiry form", () => {
       .toBe(1);
     const mail = readMails().find((m) => m.text.includes(marker));
     expect(mail?.to).toContain("owner@example.test");
-    expect(mail?.subject).toBe("New enquiry: 80th wedding (Sadabishekam)");
+    expect(mail?.subject).toBe("New enquiry: 80th wedding (Sathabhishekam)");
     expect(mail?.text).toContain("Phone: 9962840408");
     expect(mail?.text).toContain("Source: main-contact");
   });

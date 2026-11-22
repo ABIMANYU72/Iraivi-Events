@@ -186,9 +186,9 @@ describe("Zone 2 services parts", () => {
   it("CeremonyBlock shows the numeral, the bullets, the button and the anchor id", () => {
     const { container } = render(
       <CeremonyBlock
-        id="sadabishekam"
+        id="sathabhishekam"
         tag="80th wedding ceremony"
-        title="Sadabishekam"
+        title="Sathabhishekam"
         text="Arranged with care."
         coversHeading="What your plan covers"
         covers={["Venue options", "Rituals", "All arrangements"]}
@@ -198,7 +198,7 @@ describe("Zone 2 services parts", () => {
         imageFirst
       />,
     );
-    const section = container.querySelector("section#sadabishekam") as HTMLElement;
+    const section = container.querySelector("section#sathabhishekam") as HTMLElement;
     expect(section).toHaveAttribute("data-section", "z2.services.ceremonies");
     expect(within(section).getByText("80")).toBeInTheDocument();
     expect(within(section).getByText("Venue options")).toBeInTheDocument();
@@ -356,18 +356,18 @@ describe("Zone 2 about and FAQ parts", () => {
         text="We arrange them."
         items={[
           {
-            id: "sadabishekam",
+            id: "sathabhishekam",
             numeral: "80",
-            title: "Sadabishekam",
+            title: "Sathabhishekam",
             tag: "80th wedding ceremony",
-            href: "/60th-wedding-thirukadaiyur/services#sadabishekam",
+            href: "/60th-wedding-thirukadaiyur/services#sathabhishekam",
           },
         ]}
       />,
     );
     expect(
-      screen.getByRole("link", { name: "Sadabishekam (80th wedding ceremony)" }),
-    ).toHaveAttribute("href", "/60th-wedding-thirukadaiyur/services#sadabishekam");
+      screen.getByRole("link", { name: "Sathabhishekam (80th wedding ceremony)" }),
+    ).toHaveAttribute("href", "/60th-wedding-thirukadaiyur/services#sathabhishekam");
   });
 
   it("ValueRow shows four values and StatsBand hides when the flag is off", () => {

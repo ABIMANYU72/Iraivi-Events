@@ -136,16 +136,16 @@ Lives under `/60th-wedding-thirukadaiyur` (zone key `milestone`) with its own na
 content. Zone 1 links to it from `/services` and the footer; Zone 2 has a "Back to Iraivi Events"
 link. It reuses the Zone 1 components, tokens, logger, env validation and enquiry API.
 
-| Route                                               | Page                                                                                                            |
-| --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `/60th-wedding-thirukadaiyur`                       | Home (arrangement selector, gallery preview, testimonials, FAQ teaser, enquiry)                                 |
-| `/60th-wedding-thirukadaiyur/services`              | Three ceremony sections (`#shashtiapthapoorthi`, `#bheema-ratha-shanthi`, `#sadabishekam`), arrangement options |
-| `/60th-wedding-thirukadaiyur/ourworks`              | Basic / Premium photo gallery tabs (`?service=basic\|premium#gallery`), testimonials, case studies              |
-| `/60th-wedding-thirukadaiyur/ourworks/[slug]`       | Real milestone case studies (none yet, so none are generated)                                                   |
-| `/60th-wedding-thirukadaiyur/aboutus`, `/contactus` | About, Contact                                                                                                  |
-| `/60th-wedding-thirukadaiyur/blog`, `/blog/[slug]`  | Four posts                                                                                                      |
-| `/60th-wedding-thirukadaiyur/faqs`                  | 15 FAQs in four groups                                                                                          |
-| `/privacy-policy`                                   | Shared privacy page, linked from both zone footers                                                              |
+| Route                                               | Page                                                                                                             |
+| --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `/60th-wedding-thirukadaiyur`                       | Home (arrangement selector, gallery preview, testimonials, FAQ teaser, enquiry)                                  |
+| `/60th-wedding-thirukadaiyur/services`              | Three ceremony sections (`#shashtiabdapoorthi`, `#bheema-ratha-shanthi`, `#sathabhishekam`), arrangement options |
+| `/60th-wedding-thirukadaiyur/ourworks`              | Basic / Premium photo gallery tabs (`?service=basic\|premium#gallery`), testimonials, case studies               |
+| `/60th-wedding-thirukadaiyur/ourworks/[slug]`       | Real milestone case studies (none yet, so none are generated)                                                    |
+| `/60th-wedding-thirukadaiyur/aboutus`, `/contactus` | About, Contact                                                                                                   |
+| `/60th-wedding-thirukadaiyur/blog`, `/blog/[slug]`  | Four posts                                                                                                       |
+| `/60th-wedding-thirukadaiyur/faqs`                  | 15 FAQs in four groups                                                                                           |
+| `/privacy-policy`                                   | Shared privacy page, linked from both zone footers                                                               |
 
 Internal links are built with `zoneHref(zone, path)` (`src/lib/zoneHref.ts`); components never hardcode
 the base path (`MILESTONE_BASE` in `src/config/milestone.ts`).

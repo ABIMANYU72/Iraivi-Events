@@ -133,7 +133,7 @@ export const packageDetails: Record<string, PackageDetailSection[]> = Object.fro
 export const packageCopy = {
   heading: en("Ceremony Arrangement Options"),
   subheading: en(
-    "Flexible arrangements for Shashtiabdapoorthi and Sadabishekam ceremonies, based on guest count and preferences.",
+    "Flexible arrangements for Shashtiabdapoorthi and Sathabhishekam ceremonies, based on guest count and preferences.",
   ),
   groupLabels: { guests: en("Guests"), kaalam: en("Kaalam"), service: en("Service") },
   summaryTemplate: "{guests} · {kaalam} · {service}",

@@ -11,7 +11,7 @@ const BASES: Record<HrefZone, string> = {
 
 /**
  * Builds an internal link inside a zone, so components never hardcode a base path.
- * `path` may include a query string and hash, for example "/services#sadabishekam".
+ * `path` may include a query string and hash, for example "/services#sathabhishekam".
  * An empty path or "/" gives the zone home.
  */
 export function zoneHref(zone: HrefZone, path: string = "/"): string {

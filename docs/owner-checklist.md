@@ -48,7 +48,7 @@ These sections are built and hide themselves until you give them content.
 - [ ] Basic and Premium inclusions and pricing (`inclusions` in `src/content/milestone/packages.ts`; the pricing switch is in `src/config/milestone.ts`). Until then the site says the cost is shared when you talk.
 - [ ] Real case studies, blog posts, more testimonials, wedding photos, and team photos and names.
 - [ ] One consistent Instagram handle. The footer and contact pages show social links from `social` in `src/config/contact.ts`.
-- [ ] Confirm the spelling of the ceremony names with your priest: Shashtiabdapoorthi, Bheema Ratha Shanthi, Sadabishekam.
+- [ ] Confirm the spelling of the ceremony names with your priest: Shashtiabdapoorthi, Bheema Ratha Shanthi, Sathabhishekam.
 - [ ] Confirm that the email `hello@iraivievents.in` exists and is read.
 - [ ] Review the Privacy Policy (`src/content/main/privacy.ts`) before launch.
 

@@ -5,7 +5,7 @@ export const sample80thWeddingCeremony: CaseStudy = {
   slug: "sample-80th-wedding-ceremony",
   title: en("An 80th wedding ceremony with comfort at the centre"),
   zone: "milestone",
-  eventType: en("80th wedding (Sadabishekam)"),
+  eventType: en("80th wedding (Sathabhishekam)"),
   summary: en(
     "A family celebration for an 80th wedding anniversary, planned with rest, seating and timing designed for senior guests.",
   ),

@@ -198,8 +198,8 @@ test.describe("Zone 2 services", () => {
       .locator('[data-section="z2.services.hero"]')
       .getByRole("link", { name: "80th wedding ceremony" })
       .click();
-    await expect(page).toHaveURL(/#sadabishekam$/);
-    await expect(page.locator("section#sadabishekam")).toBeVisible();
+    await expect(page).toHaveURL(/#sathabhishekam$/);
+    await expect(page.locator("section#sathabhishekam")).toBeVisible();
     await expect(page.locator('[data-section="z2.services.ceremonies"]')).toHaveCount(3);
   });
 

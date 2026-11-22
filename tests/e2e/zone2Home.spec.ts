@@ -41,7 +41,7 @@ test.describe("zone 2 home", () => {
     await expect(cards).toHaveCount(3);
     await expect(cards.nth(0).getByRole("link")).toHaveAttribute(
       "href",
-      `${base}/services#shashtiapthapoorthi`,
+      `${base}/services#shashtiabdapoorthi`,
     );
     await expect(cards.nth(1).getByRole("link")).toHaveAttribute(
       "href",
@@ -49,7 +49,7 @@ test.describe("zone 2 home", () => {
     );
     await expect(cards.nth(2).getByRole("link")).toHaveAttribute(
       "href",
-      `${base}/services#sadabishekam`,
+      `${base}/services#sathabhishekam`,
     );
   });
 

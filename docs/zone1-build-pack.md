@@ -24,7 +24,7 @@ Phase 1 is a prerequisite for all others. Phases 2 to 9 depend on earlier phases
 
 ## 1. Project brief
 
-**Business:** Iraivi Events, event management company in Mayiladuthurai / Thirukadaiyur, Tamil Nadu. Core business: 60th and 80th wedding ceremonies (Shashtiabdapoorthi, Sadabishekam). Expanding into 70th weddings and regular weddings.
+**Business:** Iraivi Events, event management company in Mayiladuthurai / Thirukadaiyur, Tamil Nadu. Core business: 60th and 80th wedding ceremonies (Shashtiabdapoorthi, Sathabhishekam). Expanding into 70th weddings and regular weddings.
 
 **Domain:** iraivievents.in. **Stack:** Next.js (App Router, latest stable), TypeScript strict, one codebase, multipage, deployed later to Hostinger (Node.js) using `output: "standalone"`. Mobile first, fast, SEO friendly, accessible.
 
@@ -365,7 +365,7 @@ Acceptance: [ ] all unit and e2e tests pass; [ ] Lighthouse mobile >= 90 on ever
 - Text: `Call, WhatsApp or send an enquiry. We will get back to you.`
 - `source: "main-home"`
 
-**Home event type options:** `60th wedding`, `70th wedding`, `80th wedding (Sadabishekam)`, `Wedding`, `Other`
+**Home event type options:** `60th wedding`, `70th wedding`, `80th wedding (Sathabhishekam)`, `Wedding`, `Other`
 
 ### 7.2 Services `/services`
 
@@ -664,7 +664,7 @@ All three are **sample entries**: `isSample: true`, `consentGiven: true`, no ima
 
 **2. `sample-80th-wedding-ceremony`**
 - title `An 80th wedding ceremony with comfort at the centre`
-- zone `milestone`, eventType `80th wedding (Sadabishekam)`
+- zone `milestone`, eventType `80th wedding (Sathabhishekam)`
 - summary `A family celebration for an 80th wedding anniversary, planned with rest, seating and timing designed for senior guests.`
 - challenge `The couple being honoured and many of the guests were elderly, so comfort and pacing mattered more than anything else.`
 - arrangements `Step-free access and reserved seating`, `A quiet rest area`, `Simple, easily digestible catering options`, `Decoration and stage`, `On-the-day coordination`

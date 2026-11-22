@@ -41,6 +41,7 @@ export default function MilestoneAboutPage() {
         intro={t(milestoneAbout.tagline)}
         decor="kolam"
         align="start"
+        asideBleed
         aside={
           <AboutPortrait
             image={{
