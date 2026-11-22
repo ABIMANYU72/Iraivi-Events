@@ -46,6 +46,8 @@ const nextConfig: NextConfig = {
         statusCode: 301,
       },
       { source: "/weddings/gallery/:slug", destination: "/weddings/gallery", statusCode: 301 },
+      { source: "/index.php", destination: "/", statusCode: 301 },
+      { source: "/gallery.php", destination: "/gallery", statusCode: 301 },
     ];
   },
   // Frames: only this site, the privacy-enhanced YouTube player (after a click), the Google Maps
