@@ -60,10 +60,10 @@ describe("CtaBanner", () => {
     expect(container.querySelector("form")).toBeNull();
   });
 
-  it("links to each zone's own Contact page", () => {
+  it("links every zone to the one Contact page", () => {
     expect(enquiryHref("main")).toBe("/contactus#enquiry");
-    expect(enquiryHref("milestone")).toBe("/60th-wedding-thirukadaiyur/contactus#enquiry");
-    expect(enquiryHref("weddings")).toBe("/weddings/contactus#enquiry");
+    expect(enquiryHref("milestone")).toBe("/contactus?from=milestone#enquiry");
+    expect(enquiryHref("weddings")).toBe("/contactus?from=weddings#enquiry");
   });
 
   it("shows the decoration passed to it, hidden from assistive technology", () => {
@@ -87,7 +87,7 @@ describe("CtaBanner", () => {
 
 describe("CtaBannerGate", () => {
   it.each(zones)("%s: hidden on the Contact page, shown on other pages", (zone) => {
-    const contact = contactHref(zone);
+    const contact = contactHref(); // the same path in every zone
     pathname = contact;
     const { rerender } = render(
       <CtaBannerGate hideOnPath={contact}>
@@ -104,7 +104,7 @@ describe("CtaBannerGate", () => {
     );
     expect(screen.queryByText("banner")).not.toBeInTheDocument();
 
-    pathname = zone === "main" ? "/services" : `${contact.replace("/contactus", "")}/services`;
+    pathname = zone === "main" ? "/services" : `${zone}/services`;
     rerender(
       <CtaBannerGate hideOnPath={contact}>
         <p>banner</p>

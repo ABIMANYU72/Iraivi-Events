@@ -22,7 +22,7 @@ function renderNavbar(zone: "main" | "milestone" | "weddings", enableBlog = true
 }
 
 describe("Navbar", () => {
-  it("orders the links Home, About, Services, Celebrations, Gallery, Testimonials, Blog, FAQs", () => {
+  it("orders the links Home, About, Services, Celebrations, Gallery, Testimonials, Contact, Blog, FAQs", () => {
     renderNavbar("main");
     const nav = screen.getByRole("navigation", { name: "Main navigation" });
     const links = within(nav).getAllByRole("link");
@@ -33,6 +33,7 @@ describe("Navbar", () => {
       "Celebrations",
       "Gallery",
       "Testimonials",
+      "Contact",
       "Blog",
       "FAQs",
     ]);
@@ -43,14 +44,15 @@ describe("Navbar", () => {
       "/ourworks",
       "/gallery",
       "/testimonials",
+      "/contactus",
       "/blog",
       "/faqs",
     ]);
   });
 
-  it("has no Contact link and no WhatsApp button", () => {
+  it("has a Contact link and no WhatsApp button", () => {
     renderNavbar("main");
-    expect(screen.queryByRole("link", { name: "Contact" })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Contact" })).toHaveAttribute("href", "/contactus");
     expect(screen.queryByRole("link", { name: "WhatsApp" })).not.toBeInTheDocument();
   });
 
@@ -91,11 +93,12 @@ describe("Navbar", () => {
         .map((l) => l.getAttribute("href")),
     ).toEqual([
       base,
-      `${base}/aboutus`,
+      base ? `/aboutus?from=${base === "/weddings" ? "weddings" : "milestone"}` : "/aboutus",
       `${base}/services`,
       `${base}/ourworks`,
       `${base}/gallery`,
       `${base}/testimonials`,
+      `/contactus?from=${base === "/weddings" ? "weddings" : "milestone"}`,
       `${base}/blog`,
       `${base}/faqs`,
     ]);

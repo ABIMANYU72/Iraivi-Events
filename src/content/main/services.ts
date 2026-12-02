@@ -2,7 +2,7 @@ import { en } from "@/lib/utils";
 
 export const services = {
   seo: {
-    title: "Our Services",
+    title: "Services",
     description:
       "Milestone wedding ceremonies (60th, 70th, 80th) and weddings, planned by Iraivi Events in Mayiladuthurai and Thirukadaiyur.",
   },

@@ -14,6 +14,8 @@ import type { EnquiryPrefill, EnquiryQueryOptions } from "@/lib/enquiryQuery";
 import type { LocalizedString } from "@/lib/utils";
 import { cx, t } from "@/lib/utils";
 import { collectFieldErrors, enquirySchema, type EnquiryField } from "@/lib/validators";
+import { DateField } from "./DateField";
+import { SelectField } from "./SelectField";
 import styles from "./EnquiryForm.module.css";
 
 /**
@@ -106,6 +108,8 @@ function applyPrefill(form: HTMLFormElement, values: EnquiryPrefill): void {
     if (element instanceof HTMLSelectElement) {
       if (Array.from(element.options).some((option) => option.value === value)) {
         element.value = value;
+        // The drop-down drawn over the select follows this event
+        element.dispatchEvent(new Event("change", { bubbles: true }));
       }
     } else if (element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement) {
       element.value = value;
@@ -326,36 +330,29 @@ export function EnquiryForm({
           </div>
 
           <div className={styles.field}>
-            <select
+            <SelectField
               id={id("eventType")}
               name="eventType"
-              defaultValue=""
+              label={t(copy.labels.eventType)}
+              placeholder={t(copy.selectPlaceholder)}
+              options={eventTypeOptions}
               required
-              aria-invalid={errors.eventType ? true : undefined}
-              aria-describedby={describedBy("eventType")}
+              invalid={Boolean(errors.eventType)}
+              describedBy={describedBy("eventType")}
               disabled={sending}
-            >
-              <option value="">{t(copy.selectPlaceholder)}</option>
-              {eventTypeOptions.map((option) => (
-                <option key={option} value={option}>
-                  {option}
-                </option>
-              ))}
-            </select>
-            <label htmlFor={id("eventType")}>{t(copy.labels.eventType)}</label>
+            />
             {fieldError("eventType")}
           </div>
 
           <div className={styles.field}>
-            <input
+            <DateField
               id={id("preferredDate")}
               name="preferredDate"
-              type="date"
-              aria-invalid={errors.preferredDate ? true : undefined}
-              aria-describedby={describedBy("preferredDate")}
+              label={t(copy.labels.preferredDate)}
+              invalid={Boolean(errors.preferredDate)}
+              describedBy={describedBy("preferredDate")}
               disabled={sending}
             />
-            <label htmlFor={id("preferredDate")}>{t(copy.labels.preferredDate)}</label>
             {fieldError("preferredDate")}
           </div>
 

@@ -23,7 +23,7 @@ test.describe("contact page", () => {
     const main = page.locator("main");
     // the number is both the large hero link and the Call card button; the hero one comes first
     const call = main.getByRole("link", { name: "+91 99628 40408" }).first();
-    const whatsapp = main.getByRole("link", { name: "Chat on WhatsApp" });
+    const whatsapp = main.getByRole("link", { name: "WhatsApp" });
     await expect(call).toHaveAttribute("href", "tel:+919962840408");
     await expect(whatsapp).toHaveAttribute("href", /^https:\/\/wa\.me\/919962840408/);
     const callBox = await call.boundingBox();
@@ -50,7 +50,7 @@ test.describe("contact page", () => {
     await page.goto("/contactus");
     await page.getByLabel("Your name").fill("Asha Kumar");
     await page.getByLabel("Phone number").fill("99628 40408");
-    await page.getByLabel("Type of celebration").selectOption("60th wedding");
+    await page.getByLabel("Type of celebration").selectOption("60th wedding (Shashtiabdapoorthi)");
     await page.getByLabel("I agree to be contacted about my enquiry.").check();
     await page.getByRole("button", { name: "Send enquiry" }).click();
     await expect(page.getByRole("heading", { name: "Thank you." })).toBeVisible();

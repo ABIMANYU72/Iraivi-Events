@@ -81,8 +81,8 @@ export const weddingCelebrations: WeddingCelebration[] = [
   {
     id: "wedding-function-4",
     eventType: en("Church wedding"),
-    label: en("A.Gnanavel"),
-    couple: en("A.Gnanavel"),
+    label: en("A.Gnanavelraj & R.Steffi"),
+    couple: en("A.Gnanavelraj & R.Steffi"),
     summary: en("A church wedding in purple silk, from the veil to the blue-hour portraits."),
     story: {
       contact: en(

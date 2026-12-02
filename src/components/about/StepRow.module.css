@@ -1,0 +1,61 @@
+.list {
+  display: grid;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-4);
+  align-items: start;
+}
+/* The gold thread: downwards on phones, across on wide screens */
+.step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 3rem;
+  bottom: calc(-1 * var(--space-6));
+  left: calc(1.5rem - 1px);
+  width: 2px;
+  background: var(--color-accent);
+}
+.node {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.body h3 {
+  margin: var(--space-2) 0;
+}
+.body p {
+  margin: 0;
+}
+@media (min-width: 48rem) {
+  .list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .step {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    align-content: start;
+    text-align: center;
+  }
+  .step:not(:last-child)::after {
+    top: calc(1.5rem - 1px);
+    bottom: auto;
+    left: calc(50% + 2rem);
+    width: calc(100% - 4rem + var(--space-6));
+    height: 2px;
+  }
+}

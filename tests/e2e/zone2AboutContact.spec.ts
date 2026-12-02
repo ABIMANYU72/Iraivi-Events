@@ -54,7 +54,7 @@ test.describe("zone 2 contact", () => {
     await expect(main.getByText("Next to TRENDS").first()).toBeVisible();
     await expect(main.getByRole("link", { name: "Instagram" })).toHaveAttribute(
       "href",
-      "https://www.instagram.com/60th.80thwedding",
+      "https://www.instagram.com/iraivi_events/",
     );
     await expect(page.getByText(/9:00 AM/)).toHaveCount(0);
     await expect(page.getByRole("heading", { name: "Hours" })).toHaveCount(0);

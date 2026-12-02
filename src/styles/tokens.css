@@ -72,3 +72,10 @@
   --color-accent-text: #8a4650; /* Dark Rose: rose-coloured text on light backgrounds */
   --color-secondary: #14575c; /* Deep Teal: step numbers, badges, icon fills, one contrast band per page */
 }
+
+/* The shared Contact page keeps its own colours inside the Weddings navbar and footer */
+[data-zone="weddings"] [data-zone="main"] {
+  --color-accent: #c9962b;
+  --color-accent-text: #8a5f10;
+  --color-secondary: var(--color-primary);
+}

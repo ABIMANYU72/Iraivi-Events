@@ -41,7 +41,7 @@ Read docs/zone2-build-pack.md and docs/zone1-build-pack.md Section 2. Execute ON
 - Gallery caption typo "Seating Arear" corrected to "Seating Area".
 - Footer "© 2024" becomes a dynamic year. The "Designed by Webond Studios" credit is dropped.
 
-**Contact data.** The real address and social links are taken from the live site and replace the generic values in the shared Zone 1 `contact.ts` (Phase 1). The public Gmail on the live site (`atozthirukadaiyur@gmail.com`) is NOT displayed; the shared config shows `hello@iraivievents.in`. Make sure that mailbox exists, or change `email` in `src/config/contact.ts`. Enquiries are delivered to `ENQUIRY_TO_EMAIL` in `.env`, which can be any private address.
+**Contact data.** The real address and social links are taken from the live site and replace the generic values in the shared Zone 1 `contact.ts` (Phase 1). The public Gmail on the live site (`atozthirukadaiyur@gmail.com`) is NOT displayed; the shared config shows `atozthirukkadaiyur@gmail.com`. Make sure that mailbox exists, or change `email` in `src/config/contact.ts`. Enquiries are delivered to `ENQUIRY_TO_EMAIL` in `.env`, which can be any private address.
 
 **Hours** are not on the live site, so Zone 2 hides them (`showHours: false`).
 
@@ -126,7 +126,7 @@ addressLines: ["159-A, Pattamangala Street", "Next to TRENDS", "Mayiladuthurai",
 mapEmbedUrl: "https://www.google.com/maps?q=159-A+Pattamangala+Street,+Mayiladuthurai&output=embed"
 social: [
   { label: "Facebook",  href: "https://www.facebook.com/share/176TYKvp5G" },
-  { label: "Instagram", href: "https://www.instagram.com/60th.80thwedding" },
+  { label: "Instagram", href: "https://www.instagram.com/iraivi_events/" },
   { label: "WhatsApp",  href: "https://wa.me/message/2MJ7EXXHGXI7P1" },
   { label: "YouTube",   href: "https://m.youtube.com/%40iraivievents" }
 ]
@@ -251,7 +251,7 @@ Acceptance: [ ] all unit and e2e tests pass; [ ] Lighthouse mobile >= 90 per pag
 
 **SEO**
 
-- Title (absolute, bypass template): `Thirukadaiyur 60th & 80th Wedding Planner | Iraivi Events`
+- Title (absolute, bypass template): `Milestone Weddings by Iraivi Events | 60th & 80th Wedding Planner in Thirukadaiyur`
 - Description: `Iraivi Events arranges 60th, 70th and 80th wedding ceremonies at Thirukadaiyur with care, tradition and respect for elders. Call +91 99628 40408.`
 
 **Hero** (`TempleBorder` on top, `cover.webp`)

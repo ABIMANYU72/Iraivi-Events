@@ -49,7 +49,7 @@ These sections are built and hide themselves until you give them content.
 - [ ] Real case studies, blog posts, more testimonials, wedding photos, and team photos and names.
 - [ ] One consistent Instagram handle. The footer and contact pages show social links from `social` in `src/config/contact.ts`.
 - [ ] Confirm the spelling of the ceremony names with your priest: Shashtiabdapoorthi, Bheema Ratha Shanthi, Sathabhishekam.
-- [ ] Confirm that the email `hello@iraivievents.in` exists and is read.
+- [ ] Confirm that the email `atozthirukkadaiyur@gmail.com` exists and is read.
 - [ ] Review the Privacy Policy (`src/content/main/privacy.ts`) before launch.
 
 ## 4. Claims already public on the live site (check they are still true)

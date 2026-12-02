@@ -4,6 +4,7 @@ import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { PhraseStrip } from "@/components/sections/PhraseStrip";
 import { PostEndBand, PostLead, PostToc } from "@/components/sections/PostParts";
 import { about } from "@/content/main/about";
+import { ourStory } from "@/content/main/ourStory";
 import { blogContent } from "@/content/main/blog";
 import { contactPage } from "@/content/main/contact";
 import { errorContent } from "@/content/main/errors";
@@ -59,9 +60,9 @@ describe("docs/Content.md copy", () => {
       "Best for: families planning an engagement, wedding or reception.",
     ]);
     expect(t(services.compare.heading)).toBe("Which one is right for you?");
-    expect(about.journey.steps).toHaveLength(3);
+    expect(ourStory.chapters).toHaveLength(5);
     expect(about.promise.items).toHaveLength(4);
-    expect(about.team.members).toHaveLength(0);
+    expect(about.process.steps).toHaveLength(3);
     expect(contactPage.next.steps).toHaveLength(3);
     expect(t(privacy.summary)).toMatch(/^In short:/);
   });

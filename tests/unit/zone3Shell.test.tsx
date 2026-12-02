@@ -48,10 +48,10 @@ describe("weddings config and navigation", () => {
       "/weddings",
       "/weddings/services",
       "/weddings/ourworks",
-      "/weddings/aboutus",
+      "/aboutus?from=weddings",
       "/weddings/blog",
       "/weddings/faqs",
-      "/weddings/contactus",
+      "/contactus?from=weddings",
     ]);
     expect(backLinks.weddings).toEqual({ label: "Back to Iraivi Events", href: "/" });
     expect(isBlogEnabled("weddings", { ENABLE_BLOG: false })).toBe(false);

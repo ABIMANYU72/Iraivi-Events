@@ -79,7 +79,7 @@ const MAIN_STATIC_ROUTES = [
   "/privacy-policy",
 ];
 
-const ZONE_STATIC_ROUTES = ["", "/services", "/ourworks", "/aboutus", "/contactus", "/faqs"];
+const ZONE_STATIC_ROUTES = ["", "/services", "/ourworks", "/faqs"];
 
 /**
  * Zone 1 entries. Zones 2 and 3 add their own builder to ZONE_BUILDERS when they exist, so the
@@ -151,7 +151,7 @@ export function buildMilestoneZoneEntries(sources: SitemapSources = {}): Sitemap
 
 /**
  * Zone 3 (Weddings): its pages, consented case studies (samples only while the flag allows) and
- * posts. The ourworks page is left out while it has nothing to show, because it is noindex then.
+ * posts.
  */
 export function buildWeddingsZoneEntries(sources: SitemapSources = {}): SitemapEntry[] {
   const flags = sources.flags ?? features;
@@ -165,9 +165,7 @@ export function buildWeddingsZoneEntries(sources: SitemapSources = {}): SitemapE
     list: sources.caseStudies ?? allCaseStudies,
     flags,
   });
-  const entries = ZONE_STATIC_ROUTES.filter(
-    (path) => path !== "/ourworks" || caseStudies.length > 0,
-  ).map((path) => entry(path));
+  const entries = ZONE_STATIC_ROUTES.map((path) => entry(path));
   entries.push(...caseStudies.map((study) => entry(`/ourworks/${study.slug}`)));
   for (const path of [
     ...galleryPaths("weddings", sources, flags),

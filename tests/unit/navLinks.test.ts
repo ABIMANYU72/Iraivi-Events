@@ -9,7 +9,7 @@ const ZONES: Array<[Zone, string]> = [
 
 describe("navbar links with the Gallery", () => {
   it.each(ZONES)(
-    "%s: Home, About, Services, Celebrations, Gallery, Testimonials, Blog, FAQs",
+    "%s: Home, About, Services, Celebrations, Gallery, Testimonials, Contact, Blog, FAQs",
     (zone, base) => {
       const items = getNavbarItems(zone, {
         ENABLE_BLOG: true,
@@ -23,6 +23,7 @@ describe("navbar links with the Gallery", () => {
         "Celebrations",
         "Gallery",
         "Testimonials",
+        "Contact",
         "Blog",
         "FAQs",
       ]);
@@ -34,13 +35,14 @@ describe("navbar links with the Gallery", () => {
   );
 
   it.each(ZONES)(
-    "%s: Gallery sits right after Celebrations, Testimonials between Gallery and Blog",
+    "%s: Gallery sits right after Celebrations, then Testimonials, Contact and Blog",
     (zone) => {
       const labels = getNavbarItems(zone).map((item) => item.label);
       const gallery = labels.indexOf("Gallery");
       expect(labels[gallery - 1]).toBe("Celebrations");
       expect(labels[gallery + 1]).toBe("Testimonials");
-      expect(labels[gallery + 2]).toBe("Blog");
+      expect(labels[gallery + 2]).toBe("Contact");
+      expect(labels[gallery + 3]).toBe("Blog");
     },
   );
 
@@ -54,6 +56,7 @@ describe("navbar links with the Gallery", () => {
       "Services",
       "Celebrations",
       "Testimonials",
+      "Contact",
       "Blog",
       "FAQs",
     ]);
@@ -62,10 +65,19 @@ describe("navbar links with the Gallery", () => {
   it.each(ZONES)("%s: the Blog and Gallery flags work together", (zone) => {
     expect(
       getNavbarItems(zone, { ENABLE_BLOG: false, ENABLE_GALLERY: false }).map((i) => i.label),
-    ).toEqual(["Home", "About", "Services", "Celebrations", "Testimonials", "FAQs"]);
+    ).toEqual(["Home", "About", "Services", "Celebrations", "Testimonials", "Contact", "FAQs"]);
     expect(
       getNavbarItems(zone, { ENABLE_BLOG: false, ENABLE_GALLERY: true }).map((i) => i.label),
-    ).toEqual(["Home", "About", "Services", "Celebrations", "Gallery", "Testimonials", "FAQs"]);
+    ).toEqual([
+      "Home",
+      "About",
+      "Services",
+      "Celebrations",
+      "Gallery",
+      "Testimonials",
+      "Contact",
+      "FAQs",
+    ]);
   });
 
   it("leaves the Gallery on when only the blog flag is passed (the default is on)", () => {

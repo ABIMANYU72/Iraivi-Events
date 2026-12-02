@@ -16,7 +16,7 @@ This file is the single source of truth for **all page and section copy**. It ex
 4. **Never invent** prices, client names, statistics, ratings, temple facts or ritual sequences. The only numbers allowed are those already public on the live site: 15+ years, 250+ ceremonies, 100% satisfaction, Google 4.8 (Zone 2 only, behind flags), and 50/100 guests.
 5. Do not explain "Oru Kaalam" or "Irandu Kaalam". Show the labels exactly.
 6. Tone: warm, respectful, plain English. Short sentences. Speak to the family ("you"), refer to Iraivi Events as "we". Elders are honoured, never called "old".
-7. Phone: `+91 99628 40408`. WhatsApp: `wa.me/919962840408`. Email: `hello@iraivievents.in`.
+7. Phone: `+91 99628 40408`. WhatsApp: `wa.me/919962840408`. Email: `atozthirukkadaiyur@gmail.com`.
 
 ---
 
@@ -184,20 +184,17 @@ The home page has no enquiry form. Its closing call to action is the shared bann
 
 ### 2.4 About `/aboutus`
 
-**`z1.about.hero`** H1 `About Iraivi Events` · NEW sub `Event management rooted in family, faith and care.`
-**`z1.about.story`** (KEEP) two paragraphs.
-**`z1.about.journey`** (NEW, simple three-step timeline with no dates)
+The one About page of all three sites. Zones 2 and 3 link to it with `?from=`. The copy is in `src/content/main/about.ts`.
 
-- Heading: `How we grew`
-- `Milestone ceremonies first` / `We began by arranging 60th and 80th wedding ceremonies for families at Thirukadaiyur.`
-- `Then 70th ceremonies` / `Families asked us to plan the 70th as well, and we added it.`
-- `Now weddings too` / `Families who trusted us for their parents' ceremonies asked us to plan their own weddings, and we do.`
-  `[CONFIRM]` that this order of growth is accurate.
-  **`z1.about.values`** (KEEP) `What we stand for`: Devotion and respect, Care for elders, Clarity, Reliability.
-  **`z1.about.promise`** (NEW, "Our promises to you", four lines)
-  `We will answer your calls and messages.` · `We will tell you what is included before you commit.` · `We will plan around your customs and your priest.` · `We will be with you on the day.` `[CONFIRM]`
-  **`z1.about.team`** hidden (empty) `[OWNER]`. Placeholder card when filled: photo, name, role, one line.
-  **`z1.about.area`** (KEEP) `Where we work`.
+**`z1.about.hero`** H1 `Rooted in family, faith and care.` with the owner's father's portrait. Name, role and quote are `[OWNER]`.
+**`z1.about.stats`** (flag) 15+ Years, 250+ Milestone ceremonies, 100% Satisfaction `[CONFIRM 100%]`.
+**`z1.about.story`** `Our story`, five chapters on a hanging branch; the fourth is `How we grew` `[CONFIRM]`. The copy is in `src/content/main/ourStory.ts`.
+**`z1.about.services`** `What we do`: Milestone Weddings and Weddings.
+**`z1.about.process`** `How we work`: Listen, Plan, Be there.
+**`z1.about.values`** `What we stand for`: Respect for tradition, Care for elders, Clarity, Reliability.
+**`z1.about.promise`** `Our promises`, four cards `[CONFIRM]`.
+**`z1.about.area`** `Where we work`, with the contact card.
+**`z1.about.cta`** `Tell us about your celebration.` Each card has a call button and an enquiry button.
 
 ### 2.5 Contact `/contactus`
 
@@ -233,7 +230,7 @@ Copy rule: the live-site wording is kept wherever it exists. New sections reuse 
 
 ### 3.1 Home
 
-**SEO** (KEEP) Title `Thirukadaiyur 60th & 80th Wedding Planner | Iraivi Events`.
+**SEO** (KEEP) Title `Milestone Weddings by Iraivi Events | 60th & 80th Wedding Planner in Thirukadaiyur`.
 
 **`z2.home.hero`**
 
@@ -261,11 +258,11 @@ Copy rule: the live-site wording is kept wherever it exists. New sections reuse 
 
 **`z2.home.arrangements`** (KEEP) `Ceremony Arrangement Options` selector with groups `Guests` (50 Guests / 100 Guests), `Kaalam` (Oru Kaalam / Irandu Kaalam), `Service` (Basic / Premium). Footnote KEEP. NEW result-card heading: `Your selection`; NEW result-card body: `We will share what this arrangement includes and the cost when we talk. Call or send your details.`
 
-**`z2.home.compare`** (NEW, Basic vs Premium "as seen in our gallery". Uses only gallery captions, no invented inclusions)
+**`z2.home.compare`** (NEW, Basic vs Premium "as seen in our gallery". Each card is a window of slowly moving photos with its title and button, and no list of words; the photos are picked by gallery caption, so nothing is invented)
 
 - Heading: `See the difference in our gallery`
-- Basic column title `Basic service ceremonies`; chips: `Pooja Arrangement` · `Prasadam Setup` · `Altar Decoration` · `Function Hall` · `Seating Arrangement` · `Family Procession Ceremony` · `Guest Room` · `Dining Hall` · `South Indian Meals`
-- Premium column title `Premium service ceremonies`; chips: `Welcome Decoration` · `Lighted Entrance Path` · `Grand Mandapam Setup` · `Homam Ceremony` · `Abhishekam Ceremony` · `Traditional Music Program` · `Family Portrait` · `Premium Guest Room` · `Guest Dining`
+- Basic column title `Basic service ceremonies`; photos picked by these captions (not shown): `Pooja Arrangement` · `Prasadam Setup` · `Altar Decoration` · `Function Hall` · `Seating Arrangement` · `Family Procession Ceremony` · `Guest Room` · `Dining Hall` · `South Indian Meals`
+- Premium column title `Premium service ceremonies`; photos picked by these captions (not shown): `Welcome Decoration` · `Lighted Entrance Path` · `Grand Mandapam Setup` · `Homam Ceremony` · `Abhishekam Ceremony` · `Traditional Music Program` · `Family Portrait` · `Premium Guest Room` · `Guest Dining`
 - Footnote: `Exact inclusions depend on the arrangement you choose and are confirmed in your plan.`
 - Buttons: `See Basic photos` · `See Premium photos`
 
@@ -320,21 +317,11 @@ The home page has no enquiry form. Its closing call to action is the shared bann
 
 ### 3.4 About
 
-**`z2.about.hero`** H1 `About Iraivi Events` · tagline (KEEP).
-**`z2.about.story`** The long "Our story" chapters (Thirukadaiyur, why we began) and four promises; the welcome photo sits in the hero.
-**`z2.about.cta`** Closing band with call and enquiry buttons.
-**`z2.about.ceremonies`** (KEEP) `Our ceremonies` with links.
-**`z2.about.values`** (NEW, four small cards for this zone)
-`Respect` / `For the couple being honoured and for your family's customs.` · `Comfort` / `For elders and guests, from seating to meals.` · `Clarity` / `You know the plan and the cost before you decide.` · `Presence` / `We are with you through the ceremony.`
-**`z2.about.why`** (KEEP). **`z2.about.stats`** (flag). **`z2.about.backlink`** (KEEP).
+No separate About page: this site links to the one About page, `/aboutus?from=milestone` (see 2.4).
 
 ### 3.5 Contact
 
-**`z2.contact.hero`** H1 `Contact Us` · intro (KEEP).
-**`z2.contact.cards`** (KEEP) Call, WhatsApp, Visit, Follow us. NEW micro-lines: Call `Speak to us about your date and guests.` · WhatsApp `Share details and photos at your pace.` · Visit `159-A, Pattamangala Street, Next to TRENDS, Mayiladuthurai.`
-**`z2.contact.form`** `Share your details`. NEW helper above fields: `Tell us the date, the number of guests and any customs your family follows. If you do not know all of this yet, share what you have.`
-**`z2.contact.next`** (NEW) `What happens next`: `We call or message you` · `We send a personalised plan with venue options, rituals and all arrangements` · `You confirm, and we take care of everything` (adapted from the live "How it works").
-**`z2.contact.map`** (KEEP).
+No separate Contact page: this site links to the one Contact page, `/contactus` (see Zone 1).
 
 ### 3.6 Blog and FAQs
 
@@ -407,22 +394,11 @@ The home page has no enquiry form. Its closing call to action is the shared bann
 
 ### 4.4 About
 
-**`z3.about.hero`** H1 `About Weddings by Iraivi Events`.
-**`z3.about.story`** (KEEP) `Our approach`, two paragraphs.
-**`z3.about.values`** (KEEP) Warmth, Respect for tradition, Clarity, Reliability.
-**`z3.about.family`** (NEW, connects the milestone reputation to weddings)
-
-- Heading: `From our parents' ceremonies to your wedding`
-- Text: `We are known for milestone wedding ceremonies. Families who trusted us with their parents' celebration are often the ones who ask us to plan the next one. We bring that same patience and care to every wedding.` `[CONFIRM]`
-  **`z3.about.team`** hidden `[OWNER]`. **`z3.about.area`** (KEEP). **`z3.about.other`** (KEEP).
+No separate About page: this site links to the one About page, `/aboutus?from=weddings` (see 2.4).
 
 ### 4.5 Contact
 
-**`z3.contact.hero`** H1 `Contact Iraivi Events` · intro (KEEP).
-**`z3.contact.cards`** (KEEP) Call, WhatsApp, Visit, Follow.
-**`z3.contact.form`** `Tell us about your wedding`. NEW helper: `A rough idea is enough. Tell us the stage you are planning, the approximate date and the number of guests.`
-**`z3.contact.next`** (NEW) `What happens next`: `We call or message you` · `We discuss your plans, customs and budget` · `We send a clear plan and quote`.
-**`z3.contact.map`** (KEEP).
+No separate Contact page: this site links to the one Contact page, `/contactus` (see Zone 1).
 
 ### 4.6 Blog and FAQs
 
@@ -477,5 +453,5 @@ Services: `Venue and Hall` · `Decoration and Stage` · `Catering` · `Photograp
 1. Confirm every `[CONFIRM]` item above.
 2. Supply: Basic and Premium inclusions and pricing, real case studies, blog posts, more testimonials, wedding photos, team photos and names, one consistent Instagram handle.
 3. Confirm the spelling of ceremony names with your priest.
-4. Confirm that the email `hello@iraivievents.in` exists.
+4. Confirm that the email `atozthirukkadaiyur@gmail.com` exists.
 5. Review the Privacy Policy before launch.

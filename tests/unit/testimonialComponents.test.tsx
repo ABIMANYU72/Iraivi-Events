@@ -250,9 +250,8 @@ describe("TestimonialsView", () => {
         query={{ event: "all", zone: "all" }}
       />,
     );
-    const links = screen.getAllByRole("link", { name: "View their experience" });
-    expect(links).toHaveLength(1);
-    expect(links[0]).toHaveAttribute("href", "/weddings/ourworks/sample-family-wedding");
+    // No case studies are published, so no work is visible and no button shows.
+    expect(screen.queryAllByRole("link", { name: "View their experience" })).toHaveLength(0);
   });
 
   it("has no star ratings, counts or Review markup", () => {

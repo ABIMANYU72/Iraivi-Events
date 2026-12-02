@@ -4,7 +4,6 @@ import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CareTimeline } from "@/components/milestone/CareTimeline";
 import { CeremonyBlock } from "@/components/milestone/CeremonyBlock";
-import { CeremonyMedallions } from "@/components/milestone/CeremonyMedallions";
 import { DiyaProcess } from "@/components/milestone/DiyaProcess";
 import { GalleryCards } from "@/components/milestone/GalleryCards";
 import { GalleryTabs } from "@/components/milestone/GalleryTabs";
@@ -100,7 +99,7 @@ describe("Zone 2 home parts", () => {
     expect(container.querySelector('[data-wide="true"]')).not.toBeNull();
   });
 
-  it("MilestoneCompare shows three thumbnails and every chip, and marks the premium card", () => {
+  it("MilestoneCompare is photos, a title and a button, and marks the premium card", () => {
     const { container } = render(
       <MilestoneCompare
         section="z2.home.compare"
@@ -111,9 +110,6 @@ describe("Zone 2 home parts", () => {
           {
             id: "basic",
             title: "Basic service ceremonies",
-            chips: ["Pooja Arrangement", "Prasadam Setup", "Altar Decoration", "Guest Room"].map(
-              (label) => ({ label }),
-            ),
             thumbs: ["01", "02", "03"].map((n) => ({
               file: `gallery/basic/${n}.webp`,
               alt: `Basic ${n}`,
@@ -124,7 +120,6 @@ describe("Zone 2 home parts", () => {
           {
             id: "premium",
             title: "Premium service ceremonies",
-            chips: [{ label: "Welcome Decoration" }],
             thumbs: [],
             buttonLabel: "See Premium photos",
             href: "/y",
@@ -134,8 +129,13 @@ describe("Zone 2 home parts", () => {
       />,
     );
     const basic = container.querySelector('[data-group="basic"]') as HTMLElement;
+    // Each photo is shown twice so the drift has no seam; only the first copy is announced
     expect(within(basic).getAllByRole("img")).toHaveLength(3);
-    expect(within(basic).getByText("Guest Room")).toBeInTheDocument();
+    expect(basic.querySelectorAll('[aria-hidden="true"] img')).toHaveLength(3);
+    expect(within(basic).getByRole("heading", { level: 3 })).toHaveTextContent(
+      "Basic service ceremonies",
+    );
+    expect(within(basic).queryByRole("listitem")).toBeNull();
     expect(container.querySelector('[data-group="premium"]')).toHaveAttribute(
       "data-featured",
       "true",
@@ -347,29 +347,6 @@ describe("Zone 2 about and FAQ parts", () => {
     expect(container.querySelectorAll("li > article")).toHaveLength(3);
   });
 
-  it("CeremonyMedallions link to the service anchors with the full ceremony name", () => {
-    render(
-      <CeremonyMedallions
-        section="z2.about.ceremonies"
-        id="ceremonies-heading"
-        heading="Our ceremonies"
-        text="We arrange them."
-        items={[
-          {
-            id: "sathabhishekam",
-            numeral: "80",
-            title: "Sathabhishekam",
-            tag: "80th wedding ceremony",
-            href: "/60th-wedding-thirukadaiyur/services#sathabhishekam",
-          },
-        ]}
-      />,
-    );
-    expect(
-      screen.getByRole("link", { name: "Sathabhishekam (80th wedding ceremony)" }),
-    ).toHaveAttribute("href", "/60th-wedding-thirukadaiyur/services#sathabhishekam");
-  });
-
   it("ValueRow shows four values and StatsBand hides when the flag is off", () => {
     const { container, rerender } = render(
       <>
@@ -429,7 +406,7 @@ describe("Phase 3 acceptance: section IDs and reduced motion", () => {
   it("every Zone 2 section ID in docs/Content.md is a data-section marker in the source", () => {
     const content = readFileSync(path.join(root, "docs", "Content.md"), "utf8");
     const ids = [...new Set(content.match(/\bz2\.[a-z]+\.[a-z-]+\b/g) ?? [])];
-    expect(ids.length).toBeGreaterThan(35);
+    expect(ids.length).toBeGreaterThan(25);
     const source = [
       ...files(path.join(root, "src", "app", "60th-wedding-thirukadaiyur"), /\.tsx$/),
       ...files(path.join(root, "src", "components"), /\.tsx$/),

@@ -201,7 +201,7 @@ Acceptance: [ ] all unit and e2e tests pass; [ ] Lighthouse mobile >= 90 on ever
 
 **SEO**
 
-- Title (absolute): `Wedding Planner in Mayiladuthurai & Thirukadaiyur | Iraivi Events`
+- Title (absolute): `Weddings by Iraivi Events | Wedding Planner in Mayiladuthurai & Thirukadaiyur`
 - Description: `Iraivi Events plans weddings, engagements and receptions in Mayiladuthurai and Thirukadaiyur, Tamil Nadu. Call or WhatsApp to start planning.`
 
 **Hero** (`ArchFrame` image on the right on desktop, below text on mobile; `SprigDivider` under the eyebrow)

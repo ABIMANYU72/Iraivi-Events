@@ -46,6 +46,12 @@ const nextConfig: NextConfig = {
         statusCode: 301,
       },
       { source: "/weddings/gallery/:slug", destination: "/weddings/gallery", statusCode: 301 },
+      // There is one About page, in the same way.
+      { source: `${zone}/aboutus`, destination: "/aboutus?from=milestone", statusCode: 301 },
+      { source: "/weddings/aboutus", destination: "/aboutus?from=weddings", statusCode: 301 },
+      // There is one Contact page; the old zone addresses keep their site's navbar and footer.
+      { source: `${zone}/contactus`, destination: "/contactus?from=milestone", statusCode: 301 },
+      { source: "/weddings/contactus", destination: "/contactus?from=weddings", statusCode: 301 },
       { source: "/index.php", destination: "/", statusCode: 301 },
       { source: "/gallery.php", destination: "/gallery", statusCode: 301 },
     ];

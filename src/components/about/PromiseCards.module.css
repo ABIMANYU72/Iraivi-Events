@@ -1,0 +1,26 @@
+.grid {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 40rem) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.cell {
+  display: grid;
+}
+.card {
+  padding: var(--space-6);
+  border-top: 3px solid var(--color-accent);
+}
+.card h3 {
+  margin: 0 0 var(--space-2);
+  color: var(--color-primary);
+}
+.card p {
+  margin: 0;
+}

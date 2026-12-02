@@ -1,0 +1,62 @@
+/* Deepened WhatsApp green, so white words stay readable (WCAG AA) */
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: min(var(--space-2), 3cqi);
+  min-height: 3.5rem;
+  padding: 0.35rem 0.75rem 0.35rem 0.4rem;
+  color: white;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color-whatsapp) 62%, black),
+    color-mix(in srgb, var(--color-whatsapp) 46%, black)
+  );
+  border: 1.5px solid color-mix(in srgb, var(--color-whatsapp) 80%, white);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--color-whatsapp) 26%, transparent);
+  text-decoration: none;
+  --shine-strength: 0.35;
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+}
+.badge {
+  position: relative;
+  display: grid;
+  flex: none;
+  width: clamp(1.9rem, 22cqi, 2.6rem);
+  height: clamp(1.9rem, 22cqi, 2.6rem);
+  place-items: center;
+  color: color-mix(in srgb, var(--color-whatsapp) 55%, black);
+  background: white;
+  border-radius: 50%;
+}
+.handset {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+.name {
+  font-size: min(1.0625rem, 12cqi);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.button:focus-visible {
+  outline: 3px solid var(--color-on-primary);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .button:hover {
+    box-shadow: 0 12px 26px color-mix(in srgb, var(--color-whatsapp) 45%, transparent);
+    transform: translateY(-2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+  .button:hover {
+    transform: none;
+  }
+}

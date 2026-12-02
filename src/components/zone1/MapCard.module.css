@@ -334,3 +334,31 @@
     transition: none;
   }
 }
+
+/* Bare: fills the box it is put in, with Load map centred along the bottom */
+.frame[data-bare] {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.frame[data-bare] .stage {
+  height: 100%;
+  border-radius: 0;
+}
+.frame[data-bare] .load {
+  top: auto;
+  right: var(--space-4);
+  bottom: var(--space-6);
+  left: var(--space-4);
+  justify-items: center;
+  max-width: none;
+}
+/* A narrow box would cut the second town's name in half */
+.frame[data-bare] .place {
+  display: none;
+}
+.frame[data-bare] .note {
+  text-align: center;
+}

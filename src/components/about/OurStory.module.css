@@ -1,0 +1,345 @@
+/* A thin gold edge, as the section below shares this cream background */
+.section {
+  border-bottom: 1px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
+}
+
+.head {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: center;
+  margin-bottom: var(--space-8);
+  text-align: center;
+}
+.eyebrow {
+  margin: 0;
+  padding: 0.25rem 0.9rem;
+  color: var(--color-accent-text);
+  background: var(--color-background);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-small);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.intro {
+  max-width: 46rem;
+  margin: 0;
+  color: var(--color-accent-text);
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-style: italic;
+}
+
+/*
+ * Sizes, by screen. --middle is where the branch hangs inside the rail; the nodes swing --amp to
+ * either side of it. Phones first.
+ */
+.story {
+  --rail: 3rem;
+  --node: 2rem;
+  --amp: var(--amp-phone);
+  --middle: calc(var(--rail) / 2 - 2px);
+  --bark: color-mix(in srgb, var(--color-primary) 55%, var(--color-gold-deep));
+  position: relative;
+  max-width: calc(var(--rail) + 45rem);
+  margin-inline: auto;
+}
+@media (min-width: 48rem) {
+  .story {
+    --rail: 4rem;
+    --node: 2.25rem;
+    --amp: var(--amp-tablet);
+  }
+}
+@media (min-width: 64rem) {
+  .story {
+    --rail: 6rem;
+    --node: 2.75rem;
+    --amp: var(--amp-desktop);
+  }
+}
+
+.list {
+  position: relative;
+  margin: 0;
+  padding: var(--space-6) 0;
+  list-style: none;
+}
+/* The space between chapters is padding, so the plain branch runs on without a break */
+.item {
+  --side: -1;
+  --x: calc(var(--middle) + var(--side) * var(--amp));
+  position: relative;
+  padding: var(--space-3) 0 var(--space-3) var(--rail);
+}
+.item:nth-child(even) {
+  --side: 1;
+}
+/* A zero-width mark at the middle of the rail, for the script to measure */
+.rail {
+  position: absolute;
+  top: 0;
+  left: var(--middle);
+  width: 0;
+  height: 0;
+}
+
+/* ---- The branch ---- */
+.branch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.barkTop {
+  stop-color: color-mix(in srgb, var(--color-primary-dark) 45%, var(--color-gold-deep));
+}
+.barkMiddle {
+  stop-color: var(--bark);
+}
+.barkEnd {
+  stop-color: color-mix(in srgb, var(--color-primary) 80%, var(--color-gold-deep));
+}
+.ghost {
+  opacity: 0.2;
+}
+.stem {
+  position: absolute;
+  top: 0;
+  left: calc(var(--middle) - 2 * var(--amp));
+  width: calc(4 * var(--amp));
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--bark);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+/* Once the measured branch is drawn, the plain one steps aside */
+.list[data-enhanced] .stem {
+  display: none;
+}
+
+.stalk {
+  fill: none;
+  stroke: var(--bark);
+  stroke-width: 1.5;
+}
+.blade {
+  fill: color-mix(in srgb, var(--color-success) 55%, var(--color-gold));
+}
+.leaf[data-tone="gold"] .blade {
+  fill: color-mix(in srgb, var(--color-gold) 80%, var(--color-surface));
+}
+.rib {
+  fill: none;
+  stroke: color-mix(in srgb, var(--color-background) 60%, transparent);
+  stroke-width: 0.8;
+}
+@media (max-width: 47.99rem) {
+  .leaf {
+    scale: 0.6;
+  }
+}
+
+/* ---- Twig and node, both on the chapter's middle line ---- */
+.twig {
+  position: absolute;
+  top: calc(50% - 6px);
+  left: var(--x);
+  z-index: 1;
+  width: calc(var(--rail) - var(--x) + 2px);
+  height: 12px;
+  overflow: visible;
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.twigGhost {
+  stroke: color-mix(in srgb, var(--bark) 25%, transparent);
+}
+.twigLine {
+  stroke: var(--bark);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.node {
+  position: absolute;
+  top: calc(50% - var(--node) / 2);
+  left: calc(var(--x) - var(--node) / 2);
+  z-index: 2;
+  display: grid;
+  width: var(--node);
+  height: var(--node);
+  place-items: center;
+  color: var(--color-primary-dark);
+  background: var(--color-accent);
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--color-surface);
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+@media (min-width: 64rem) {
+  .node {
+    font-size: 1.25rem;
+  }
+}
+/* The glow ring of the chapter being read */
+.node::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border: 2px solid color-mix(in srgb, var(--color-accent) 70%, transparent);
+  border-radius: 50%;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--color-accent) 70%, transparent);
+  opacity: 0;
+}
+.numeral {
+  position: relative;
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+}
+
+/* ---- The card ---- */
+.pop {
+  transform-origin: left center;
+}
+.card {
+  position: relative;
+  max-width: 45rem;
+  padding: var(--space-4);
+  background: var(--color-background);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
+  border-radius: 1.25rem;
+  transform-origin: left center;
+}
+@media (min-width: 48rem) {
+  .card {
+    padding: var(--space-6) var(--space-8);
+  }
+}
+/* The full gold edge and the shadow, faded in as one layer */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 1.5px solid var(--color-accent);
+  border-radius: inherit;
+  box-shadow: var(--shadow-lift);
+  opacity: 0;
+  pointer-events: none;
+}
+.card h3 {
+  margin: 0 0 var(--space-3);
+}
+.card p {
+  max-width: 38rem;
+  margin: 0;
+  font-size: 1.0625rem;
+}
+.card p + p {
+  margin-top: var(--space-3);
+}
+.card:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* ---- Reading spotlight: only once the script has taken over ---- */
+.list[data-enhanced] .item[data-active="true"] .card::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .list[data-enhanced][data-motion="full"] .card {
+    opacity: var(--dim);
+    filter: saturate(0.7);
+    transform: scale(0.98);
+  }
+  .list[data-enhanced][data-motion="full"] .item[data-active="true"] .card,
+  .list[data-enhanced][data-motion="full"] .card:focus-within {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+  .list[data-enhanced] .card,
+  .list[data-enhanced] .card::after,
+  .list[data-enhanced] .node,
+  .list[data-enhanced] .node::after {
+    transition:
+      opacity 450ms var(--ease-out),
+      transform 450ms var(--ease-out);
+  }
+
+  .list[data-enhanced][data-motion="full"] .item[data-active="true"] .node {
+    transform: scale(1.12);
+  }
+  .list[data-enhanced][data-motion="full"] .item[data-active="true"] .node::after {
+    opacity: 1;
+  }
+  /* Chapters still to come: hollow rings and faint twigs */
+  .list[data-enhanced][data-motion="full"] .item[data-reached="false"] .node {
+    color: var(--color-primary);
+    background: var(--color-surface);
+  }
+  .list[data-enhanced][data-motion="full"] .item[data-active="false"] .twigLine {
+    opacity: 0.55;
+  }
+
+  /* Popping out of the branch: the twig draws first, then the card rises from its left edge */
+  .list[data-enhanced][data-motion="full"] .twigLine {
+    transition:
+      stroke-dashoffset 300ms var(--ease-out),
+      opacity 450ms var(--ease-out);
+  }
+  .list[data-enhanced][data-motion="full"] .pop {
+    transition:
+      opacity 500ms var(--ease-out) 300ms,
+      transform 500ms var(--ease-out) 300ms;
+  }
+  .list[data-enhanced][data-motion="full"] .item[data-shown="false"] .twigLine {
+    stroke-dashoffset: 1;
+  }
+  .list[data-enhanced][data-motion="full"] .item[data-shown="false"] .pop {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+
+  .leaf {
+    transform-origin: 0 0;
+    animation: sway 7s ease-in-out infinite alternate;
+    animation-delay: calc(var(--i) * -1.3s);
+  }
+  @keyframes sway {
+    from {
+      transform: rotate(-5deg);
+    }
+    to {
+      transform: rotate(5deg);
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 47.99rem) {
+  .list[data-enhanced][data-motion="full"] .card {
+    opacity: var(--dim-phone);
+  }
+  .list[data-enhanced][data-motion="full"] .item[data-active="true"] .card,
+  .list[data-enhanced][data-motion="full"] .card:focus-within {
+    opacity: 1;
+  }
+}
+
+@media print {
+  .list .card,
+  .list .pop {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}

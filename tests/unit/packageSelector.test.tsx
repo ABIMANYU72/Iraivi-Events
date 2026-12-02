@@ -90,14 +90,14 @@ describe("PackageSelector", () => {
     const ask = screen.getByRole("link", { name: "Ask about this arrangement" });
     expect(ask).toHaveAttribute(
       "href",
-      "/60th-wedding-thirukadaiyur/contactus?guests=g50&kaalam=oru&service=basic#enquiry",
+      "/contactus?from=milestone&guests=g50&kaalam=oru&service=basic#enquiry",
     );
     await user.click(screen.getByRole("radio", { name: "100 Guests" }));
     await user.click(screen.getByRole("radio", { name: "Irandu Kaalam" }));
     await user.click(screen.getByRole("radio", { name: "Premium" }));
     expect(screen.getByRole("link", { name: "Ask about this arrangement" })).toHaveAttribute(
       "href",
-      "/60th-wedding-thirukadaiyur/contactus?guests=g100&kaalam=irandu&service=premium#enquiry",
+      "/contactus?from=milestone&guests=g100&kaalam=irandu&service=premium#enquiry",
     );
   });
 });

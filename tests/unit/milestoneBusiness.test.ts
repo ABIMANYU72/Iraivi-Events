@@ -16,7 +16,7 @@ describe("buildMilestoneLocalBusinessJsonLd()", () => {
       addressCountry: "IN",
     });
     expect(data.areaServed).toEqual(["Thirukadaiyur", "Mayiladuthurai"]);
-    expect(data.sameAs).toContain("https://www.instagram.com/60th.80thwedding");
+    expect(data.sameAs).toContain("https://www.instagram.com/iraivi_events/");
     expect(data.sameAs).toHaveLength(4);
   });
 

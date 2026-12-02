@@ -5,17 +5,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CaseStudyFilter } from "@/components/sections/CaseStudyFilter";
 import { CaseStudyGrid } from "@/components/sections/CaseStudyGrid";
 import { PostCard } from "@/components/sections/PostCard";
-import { AreaBand } from "@/components/zone1/AreaBand";
+import { WhereWeWork } from "@/components/about/WhereWeWork";
 import { BigPhone } from "@/components/zone1/BigPhone";
 import { ComparePanel } from "@/components/zone1/ComparePanel";
 import { DetailsPanel } from "@/components/contact/DetailsPanel";
 import { FaqGroups } from "@/components/zone1/FaqGroups";
-import { JourneyTimeline } from "@/components/zone1/JourneyTimeline";
 import { NextStepper } from "@/components/zone1/NextStepper";
 import { NoteBand } from "@/components/zone1/NoteBand";
-import { PromisePanel } from "@/components/zone1/PromisePanel";
-import { TeamGrid } from "@/components/zone1/TeamGrid";
-import { ValueCards } from "@/components/zone1/ValueCards";
 import { WorksEmpty } from "@/components/zone1/WorksEmpty";
 import { unguardedAnimations } from "./cssMotion";
 
@@ -132,81 +128,39 @@ describe("Our Works parts", () => {
 });
 
 describe("About page parts", () => {
-  it("JourneyTimeline lists the steps in order with a decorative line", () => {
+  it("WhereWeWork shows the details beside the map, which loads Google only on request", () => {
     const { container } = render(
-      <JourneyTimeline
-        section="z1.about.journey"
-        id="journey-heading"
-        heading="How we grew"
-        steps={[
-          { title: "One", text: "First" },
-          { title: "Two", text: "Second" },
-          { title: "Three", text: "Third" },
-        ]}
-      />,
-    );
-    const headings = screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
-    expect(headings).toEqual(["One", "Two", "Three"]);
-    expect(container.querySelector("ol")?.style.getPropertyValue("--progress")).not.toBe("");
-  });
-
-  it("ValueCards numbers four cards and keeps each sentence in the page", () => {
-    render(
-      <ValueCards
-        section="z1.about.values"
-        id="values-heading"
-        heading="What we stand for"
-        items={["A", "B", "C", "D"].map((title) => ({ title, text: `${title} text` }))}
-      />,
-    );
-    expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(4);
-    expect(screen.getByText("D text")).toBeInTheDocument();
-    expect(screen.getByText("04")).toBeInTheDocument();
-  });
-
-  it("PromisePanel lists every promise with a tick", () => {
-    const { container } = render(
-      <PromisePanel
-        section="z1.about.promise"
-        id="promise-heading"
-        heading="Our promises to you"
-        items={["One", "Two", "Three", "Four"]}
-      />,
-    );
-    expect(screen.getAllByRole("listitem")).toHaveLength(4);
-    expect(container.querySelectorAll("li svg")).toHaveLength(4);
-  });
-
-  it("TeamGrid hides itself while there are no members and shows them when added", () => {
-    const { container, rerender } = render(
-      <TeamGrid section="z1.about.team" id="team-heading" heading="Our team" members={[]} />,
-    );
-    expect(container.querySelector("section")).toBeNull();
-    rerender(
-      <TeamGrid
-        section="z1.about.team"
-        id="team-heading"
-        heading="Our team"
-        members={[{ name: "Asha", role: "Coordinator" }]}
-      />,
-    );
-    expect(screen.getByRole("heading", { name: "Asha" })).toBeInTheDocument();
-    expect(screen.getByText("Coordinator")).toBeInTheDocument();
-  });
-
-  it("AreaBand shows the text beside a decorative map with a pin", () => {
-    const { container } = render(
-      <AreaBand
+      <WhereWeWork
         section="z1.about.area"
         id="area-heading"
         heading="Where we work"
-        text="Mayiladuthurai."
+        intro="Mayiladuthurai."
+        remote={["Another country?", "Another city?"]}
+        labels={{
+          visit: "Visit",
+          address: "Address",
+          hours: "Hours",
+          call: "Call us",
+          whatsapp: "Chat on WhatsApp",
+        }}
+        map={{
+          title: "Map",
+          button: "Load map",
+          note: "n",
+          directions: "Directions",
+          open: "Open",
+        }}
       />,
     );
     expect(screen.getByText("Mayiladuthurai.")).toBeInTheDocument();
-    expect(
-      container.querySelector('[data-section="z1.about.area"] svg[aria-hidden="true"]'),
-    ).not.toBeNull();
+    expect(screen.getByRole("link", { name: /Call us/ })).toHaveAttribute(
+      "href",
+      "tel:+919962840408",
+    );
+    // the address is shown once, beside the map and not on it
+    expect(container.querySelectorAll("address")).toHaveLength(1);
+    expect(screen.getByRole("button", { name: "Load map" })).toBeInTheDocument();
+    expect(container.querySelector("iframe")).toBeNull();
   });
 });
 
@@ -337,6 +291,9 @@ describe("Phase 2 acceptance: section IDs and reduced motion", () => {
     expect(ids.length).toBeGreaterThan(25);
     const source = [
       ...files(path.join(root, "src", "app", "(main)"), /\.tsx$/),
+      ...files(path.join(root, "src", "app", "contactus"), /\.tsx$/),
+      ...files(path.join(root, "src", "app", "aboutus"), /\.tsx$/),
+      ...files(path.join(root, "src", "app", "privacy-policy"), /\.tsx$/),
       ...files(path.join(root, "src", "components"), /\.tsx$/),
       ...files(path.join(root, "src", "content", "main"), /\.ts$/),
     ]

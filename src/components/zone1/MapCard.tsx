@@ -18,6 +18,11 @@ type MapCardProps = {
   /** The two plain links to Google Maps; no API key and nothing loads from Google for them */
   directionsLabel?: string;
   openLabel?: string;
+  /**
+   * Only the map and Load map, filling the box it is put in: no frame and no address card, for a
+   * panel that shows the address and the links itself
+   */
+  bare?: boolean;
 };
 
 const FRAMES: Record<ZoneId, "plain" | "scallop" | "arch"> = {
@@ -31,8 +36,8 @@ const TOWN = contact.addressLines[2] ?? "";
 const OTHER_PLACE = site.areaServed.find((place) => place !== TOWN && place !== "Tamil Nadu") ?? "";
 
 const DESTINATION = encodeURIComponent(contact.addressLines.join(", "));
-const DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${DESTINATION}`;
-const OPEN_URL = `https://www.google.com/maps/search/?api=1&query=${DESTINATION}`;
+export const DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${DESTINATION}`;
+export const OPEN_URL = `https://www.google.com/maps/search/?api=1&query=${DESTINATION}`;
 
 /**
  * "Find us": a wide feature card. Until the visitor presses "Load map" it shows a drawn map (token
@@ -48,11 +53,12 @@ export function MapCard({
   zone = "main",
   directionsLabel = "Get directions",
   openLabel = "Open in Google Maps",
+  bare = false,
 }: MapCardProps) {
   const [loaded, setLoaded] = useState(false);
   const entry = zones.find((item) => item.id === zone) ?? zones[0]!;
   return (
-    <div className={styles.frame} data-frame={FRAMES[zone]}>
+    <div className={styles.frame} data-frame={FRAMES[zone]} data-bare={bare || undefined}>
       <div className={styles.stage} data-loaded={loaded}>
         <svg
           className={styles.art}
@@ -132,34 +138,36 @@ export function MapCard({
         ) : null}
         <span className={styles.shadow} aria-hidden="true" />
 
-        <div className={styles.address}>
-          <Image
-            src={entry.logo.src}
-            alt=""
-            width={88}
-            height={88}
-            sizes="44px"
-            className={styles.logo}
-          />
-          <div className={styles.addressText}>
-            <address>
-              {contact.addressLines.map((line) => (
-                <span key={line}>{line}</span>
-              ))}
-            </address>
-            <a className={styles.phone} href={`tel:${contact.phoneTel}`}>
-              {contact.phoneDisplay}
-            </a>
+        {bare ? null : (
+          <div className={styles.address}>
+            <Image
+              src={entry.logo.src}
+              alt=""
+              width={88}
+              height={88}
+              sizes="44px"
+              className={styles.logo}
+            />
+            <div className={styles.addressText}>
+              <address>
+                {contact.addressLines.map((line) => (
+                  <span key={line}>{line}</span>
+                ))}
+              </address>
+              <a className={styles.phone} href={`tel:${contact.phoneTel}`}>
+                {contact.phoneDisplay}
+              </a>
+            </div>
+            <div className={styles.links}>
+              <Button href={DIRECTIONS_URL} variant="primary">
+                {directionsLabel}
+              </Button>
+              <Button href={OPEN_URL} variant="secondary">
+                {openLabel}
+              </Button>
+            </div>
           </div>
-          <div className={styles.links}>
-            <Button href={DIRECTIONS_URL} variant="primary">
-              {directionsLabel}
-            </Button>
-            <Button href={OPEN_URL} variant="secondary">
-              {openLabel}
-            </Button>
-          </div>
-        </div>
+        )}
 
         {!loaded ? (
           <div className={styles.load}>

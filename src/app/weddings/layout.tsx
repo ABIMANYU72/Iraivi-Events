@@ -4,7 +4,13 @@ import { CtaBannerGate } from "@/components/layout/CtaBannerGate";
 import { LotusLine } from "@/components/graphics/LotusLine";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { telHref, whatsappHref } from "@/config/contact";
-import { enquiryHref, contactHref, getNavbarItems, getFooterLinks } from "@/config/navigation";
+import {
+  enquiryHref,
+  contactHref,
+  getNavbarItems,
+  getFooterLinks,
+  privacyHref,
+} from "@/config/navigation";
 import { weddings } from "@/config/weddings";
 import { layoutContent } from "@/content/main/layout";
 import { weddingsLayout } from "@/content/weddings/layout";
@@ -37,6 +43,7 @@ export default function WeddingsLayout({ children }: { children: ReactNode }) {
         announcement={t(weddingsLayout.announcement)}
         navbar={{
           items: navbarItems,
+          zone: "weddings",
           navLabel: t(layoutContent.navLabel),
           menuOpenLabel: t(layoutContent.menuOpen),
           menuCloseLabel: t(layoutContent.menuClose),
@@ -46,7 +53,7 @@ export default function WeddingsLayout({ children }: { children: ReactNode }) {
           zoneLogo,
         }}
         cta={
-          <CtaBannerGate hideOnPath={contactHref("weddings")}>
+          <CtaBannerGate hideOnPath={contactHref()}>
             <CtaBanner
               section={sharedCta.section}
               heading={t(sharedCta.heading)}
@@ -74,7 +81,7 @@ export default function WeddingsLayout({ children }: { children: ReactNode }) {
             })),
             { label: t(layoutContent.footer.milestoneLink), href: MILESTONE_BASE },
           ],
-          legalLinks: [{ label: t(footer.legalPrivacy), href: "/privacy-policy" }],
+          legalLinks: [{ label: t(footer.legalPrivacy), href: privacyHref("weddings") }],
           showHours: weddings.showHours,
           copyright: footer.copyright.replace("{year}", String(new Date().getFullYear())),
         }}

@@ -51,10 +51,10 @@ describe("milestone navigation", () => {
       "Contact",
     ]);
     expect(items[0]?.href).toBe("/60th-wedding-thirukadaiyur");
-    expect(items[6]?.href).toBe("/60th-wedding-thirukadaiyur/contactus");
+    expect(items[6]?.href).toBe("/contactus?from=milestone");
   });
 
-  it("orders the navbar Home, About, Services, Celebrations, Gallery, Testimonials, Blog, FAQs under the zone path", () => {
+  it("orders the navbar Home, About, Services, Celebrations, Gallery, Testimonials, Contact, Blog, FAQs under the zone path", () => {
     const items = getNavbarItems("milestone", { ENABLE_BLOG: true });
     expect(items.map((i) => i.label)).toEqual([
       "Home",
@@ -63,20 +63,22 @@ describe("milestone navigation", () => {
       "Celebrations",
       "Gallery",
       "Testimonials",
+      "Contact",
       "Blog",
       "FAQs",
     ]);
     expect(items.map((i) => i.href)).toEqual([
       "/60th-wedding-thirukadaiyur",
-      "/60th-wedding-thirukadaiyur/aboutus",
+      "/aboutus?from=milestone",
       "/60th-wedding-thirukadaiyur/services",
       "/60th-wedding-thirukadaiyur/ourworks",
       "/60th-wedding-thirukadaiyur/gallery",
       "/60th-wedding-thirukadaiyur/testimonials",
+      "/contactus?from=milestone",
       "/60th-wedding-thirukadaiyur/blog",
       "/60th-wedding-thirukadaiyur/faqs",
     ]);
-    expect(enquiryHref("milestone")).toBe("/60th-wedding-thirukadaiyur/contactus#enquiry");
+    expect(enquiryHref("milestone")).toBe("/contactus?from=milestone#enquiry");
   });
 
   it("hides Blog when the global flag is off", () => {

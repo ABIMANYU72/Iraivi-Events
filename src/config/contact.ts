@@ -4,7 +4,7 @@ export const contact = {
   whatsappNumber: "919962840408",
   whatsappLink: "https://wa.me/919962840408",
   whatsappDefaultMessage: "Hello Iraivi Events, I would like to know more about your services.",
-  email: "hello@iraivievents.in",
+  email: "atozthirukkadaiyur@gmail.com",
   addressLines: [
     "159-A, Pattamangala Street",
     "Next to TRENDS",
@@ -22,7 +22,7 @@ export const contact = {
     "https://www.google.com/maps?q=159-A+Pattamangala+Street,+Mayiladuthurai&output=embed",
   social: [
     { label: "Facebook", href: "https://www.facebook.com/share/176TYKvp5G" },
-    { label: "Instagram", href: "https://www.instagram.com/60th.80thwedding" },
+    { label: "Instagram", href: "https://www.instagram.com/iraivi_events/" },
     { label: "WhatsApp", href: "https://wa.me/message/2MJ7EXXHGXI7P1" },
     { label: "YouTube", href: "https://m.youtube.com/%40iraivievents" },
   ] as Array<{ label: string; href: string }>,

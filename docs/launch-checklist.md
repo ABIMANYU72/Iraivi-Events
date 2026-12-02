@@ -38,7 +38,7 @@ decision or an account the developer does not have.
 - [ ] **Privacy Policy** (`src/content/main/privacy.ts`): review the text for accuracy
 - [ ] **Hours**: they are hidden in Zones 2 and 3 and shown in Zone 1 (`src/config/contact.ts`). Decide the
       real hours, then update or remove them
-- [ ] **Email address**: the site shows `hello@iraivievents.in`. Make sure that mailbox exists, or change
+- [ ] **Email address**: the site shows `atozthirukkadaiyur@gmail.com`. Make sure that mailbox exists, or change
       `email` in `src/config/contact.ts`
 - [ ] **Instagram handle**: pick one handle for the whole brand and update `social` in
       `src/config/contact.ts`

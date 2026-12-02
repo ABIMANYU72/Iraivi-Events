@@ -39,7 +39,7 @@ test.describe("seo", () => {
   test("exact titles for the main pages", async ({ page }) => {
     const expected: Record<string, string> = {
       "/": "Iraivi Events | Event Management in Mayiladuthurai & Thirukadaiyur",
-      "/services": "Our Services | Iraivi Events",
+      "/services": "Services | Iraivi Events",
       "/ourworks": "Celebrations | Iraivi Events",
       "/aboutus": "About Us | Iraivi Events",
       "/contactus": "Contact Us | Iraivi Events",

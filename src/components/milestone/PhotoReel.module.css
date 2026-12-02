@@ -1,0 +1,112 @@
+/*
+ * The window of drifting photos. It has a fixed height from the first paint, so nothing moves the
+ * page while it loads. Only transforms animate.
+ */
+.reel {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+  height: 21rem;
+  overflow: hidden;
+  padding-inline: var(--space-2);
+  background: var(--color-surface);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 60%, transparent);
+  border-radius: var(--radius-lg);
+  box-shadow: inset 0 0 22px color-mix(in srgb, var(--color-primary-dark) 12%, transparent);
+  /* The photos melt into the card at the top and the bottom */
+  mask-image: linear-gradient(to bottom, transparent, black 14%, black 86%, transparent);
+}
+@media (min-width: 64rem) {
+  .reel {
+    height: 24rem;
+  }
+}
+.column {
+  position: relative;
+  min-width: 0;
+}
+.track {
+  display: grid;
+  gap: var(--space-2);
+  will-change: transform;
+}
+.photo {
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  background: var(--color-background);
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) ease;
+}
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Still: the first photos of each column, side by side */
+.photo[data-copy] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .photo[data-copy] {
+    display: block;
+  }
+  /* One full set of photos, then the loop starts over with the identical second set */
+  @keyframes drift-up {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(calc(-50% - var(--space-1)));
+    }
+  }
+  @keyframes drift-down {
+    from {
+      transform: translateY(calc(-50% - var(--space-1)));
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+  .track {
+    animation: drift-up var(--drift, 40s) linear infinite;
+  }
+  .column[data-column="0"] {
+    --drift: 38s;
+  }
+  .column[data-column="1"] {
+    --drift: 46s;
+  }
+  .column[data-column="2"] {
+    --drift: 42s;
+  }
+  .column[data-column="1"] .track {
+    animation-name: drift-down;
+  }
+  /* A third of the way in, so the three columns never line up */
+  .column[data-column="2"] .track {
+    animation-delay: -14s;
+  }
+  .reel[data-active="false"] .track {
+    animation-play-state: paused;
+  }
+}
+
+/* With a mouse: the drift stops under the pointer and the photo being looked at comes forward */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :global(.card-surface):hover .track {
+    animation-play-state: paused;
+  }
+  .photo:hover {
+    z-index: 1;
+    box-shadow: var(--shadow-lift);
+    transform: scale(1.05);
+  }
+}

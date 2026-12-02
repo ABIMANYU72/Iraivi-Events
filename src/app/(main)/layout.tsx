@@ -5,7 +5,13 @@ import { LotusLine } from "@/components/graphics/LotusLine";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { contact, telHref, whatsappHref } from "@/config/contact";
 import { getCrossZone } from "@/config/crossZone";
-import { enquiryHref, contactHref, getNavbarItems, getFooterLinks } from "@/config/navigation";
+import {
+  enquiryHref,
+  contactHref,
+  getNavbarItems,
+  getFooterLinks,
+  privacyHref,
+} from "@/config/navigation";
 import { layoutContent } from "@/content/main/layout";
 import { sharedCta } from "@/content/main/shared-cta";
 import { t } from "@/lib/utils";
@@ -26,6 +32,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
         announcement={t(layoutContent.announcement)}
         navbar={{
           items: navbarItems,
+          zone: "main",
           navLabel: t(layoutContent.navLabel),
           menuOpenLabel: t(layoutContent.menuOpen),
           menuCloseLabel: t(layoutContent.menuClose),
@@ -35,7 +42,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
           coinLogo: true,
         }}
         cta={
-          <CtaBannerGate hideOnPath={contactHref("main")}>
+          <CtaBannerGate hideOnPath={contactHref()}>
             <CtaBanner
               section={sharedCta.section}
               heading={t(sharedCta.heading)}
@@ -57,7 +64,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
           resources: footerLinks.resources,
           backToTopLabel: t(layoutContent.footer.backToTop),
           services: cross.links.map((link) => ({ label: t(link.label), href: link.href })),
-          legalLinks: [{ label: t(footer.legalPrivacy), href: "/privacy-policy" }],
+          legalLinks: [{ label: t(footer.legalPrivacy), href: privacyHref("main") }],
           copyright: footer.copyright.replace("{year}", String(new Date().getFullYear())),
         }}
         floatingWhatsapp={{

@@ -6,7 +6,13 @@ import { SiteShell } from "@/components/layout/SiteShell";
 import { telHref, whatsappHref } from "@/config/contact";
 import { getCrossZone } from "@/config/crossZone";
 import { milestone } from "@/config/milestone";
-import { enquiryHref, contactHref, getNavbarItems, getFooterLinks } from "@/config/navigation";
+import {
+  enquiryHref,
+  contactHref,
+  getNavbarItems,
+  getFooterLinks,
+  privacyHref,
+} from "@/config/navigation";
 import { layoutContent } from "@/content/main/layout";
 import { milestoneLayout } from "@/content/milestone/layout";
 import { sharedCta } from "@/content/milestone/shared-cta";
@@ -38,6 +44,7 @@ export default function MilestoneLayout({ children }: { children: ReactNode }) {
         announcement={t(milestoneLayout.announcement)}
         navbar={{
           items: navbarItems,
+          zone: "milestone",
           navLabel: t(layoutContent.navLabel),
           menuOpenLabel: t(layoutContent.menuOpen),
           menuCloseLabel: t(layoutContent.menuClose),
@@ -47,7 +54,7 @@ export default function MilestoneLayout({ children }: { children: ReactNode }) {
           zoneLogo,
         }}
         cta={
-          <CtaBannerGate hideOnPath={contactHref("milestone")}>
+          <CtaBannerGate hideOnPath={contactHref()}>
             <CtaBanner
               section={sharedCta.section}
               heading={t(sharedCta.heading)}
@@ -75,7 +82,7 @@ export default function MilestoneLayout({ children }: { children: ReactNode }) {
             })),
             ...cross.links.map((link) => ({ label: t(link.label), href: link.href })),
           ],
-          legalLinks: [{ label: t(footer.legalPrivacy), href: "/privacy-policy" }],
+          legalLinks: [{ label: t(footer.legalPrivacy), href: privacyHref("milestone") }],
           showHours: milestone.showHours,
           copyright: footer.copyright.replace("{year}", String(new Date().getFullYear())),
         }}

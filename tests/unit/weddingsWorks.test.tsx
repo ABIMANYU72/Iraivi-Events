@@ -85,23 +85,10 @@ describe("Zone 3 Celebrations page", () => {
 });
 
 describe("Zone 3 case study detail pages", () => {
-  it("generate a page for each visible sample, with the Sample badge", async () => {
+  it("generate no pages now that the sample case studies are removed", async () => {
     mockSamples(true);
     const mod = await import("@/app/weddings/ourworks/[slug]/page");
-    expect(mod.generateStaticParams().map((p) => p.slug)).toEqual([
-      "sample-family-wedding",
-      "sample-traditional-wedding",
-      "sample-engagement-and-reception",
-    ]);
-    render(await mod.default({ params: Promise.resolve({ slug: "sample-traditional-wedding" }) }));
-    expect(
-      screen.getByRole("heading", {
-        level: 1,
-        name: "A traditional wedding, arranged around both families' customs",
-      }),
-    ).toBeInTheDocument();
-    expect(screen.getByText("Sample")).toBeInTheDocument();
-    expect(screen.getByText("Coordination with the families and priest")).toBeInTheDocument();
+    expect(mod.generateStaticParams()).toEqual([]);
   });
 
   it("404 for hidden samples, other zones and unknown slugs", async () => {

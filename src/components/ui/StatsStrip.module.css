@@ -38,5 +38,5 @@
   color: var(--color-on-primary);
 }
 .strip[data-layout="band"] .label {
-  color: var(--color-accent);
+  color: var(--color-gold-light);
 }

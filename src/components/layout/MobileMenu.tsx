@@ -9,12 +9,14 @@ import { ZoneLogoMark, type ZoneLogo } from "@/components/ui/ZoneLogoMark";
 import { site } from "@/config/site";
 import type { NavItem } from "@/config/navigation";
 import { zoneSwitcherCopy, zones } from "@/config/zones";
+import type { ZoneId } from "@/config/zones";
 import { zoneFromPathname } from "@/lib/zoneFromPath";
 import { announceOverlay, closeOnOtherOverlay } from "./overlayBus";
 import { ZoneRow } from "./ZoneRow";
 import styles from "./MobileMenu.module.css";
 
 export type MobileMenuProps = {
+  zone?: ZoneId;
   items: NavItem[];
   openLabel: string;
   closeLabel: string;
@@ -42,7 +44,7 @@ export function MobileMenu(props: MobileMenuProps) {
   const toggleRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
   const open = openPath === pathname;
-  const currentZone = zoneFromPathname(pathname);
+  const currentZone = props.zone ?? zoneFromPathname(pathname);
   const setOpen = useCallback((value: boolean) => setOpenPath(value ? pathname : null), [pathname]);
 
   // Another overlay (the zone switcher) opened: close
@@ -148,7 +150,7 @@ export function MobileMenu(props: MobileMenuProps) {
                     <Link
                       className={styles.link}
                       href={item.href}
-                      aria-current={pathname === item.href ? "page" : undefined}
+                      aria-current={pathname === item.href.split("?")[0] ? "page" : undefined}
                       onClick={() => setOpen(false)}
                     >
                       {item.label}

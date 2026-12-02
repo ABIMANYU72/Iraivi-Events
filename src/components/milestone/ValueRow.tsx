@@ -14,16 +14,25 @@ type ValueRowProps = {
   section: string;
   id: string;
   heading: string;
+  /** One line under the heading */
+  intro?: string;
   items: Array<{ title: string; text: string }>;
   variant?: SectionVariant;
 };
 
 /** Four icon badges in one row, separated by long hairlines, appearing one after another. */
-export function ValueRow({ section, id, heading, items, variant = "sandal" }: ValueRowProps) {
+export function ValueRow({
+  section,
+  id,
+  heading,
+  intro,
+  items,
+  variant = "sandal",
+}: ValueRowProps) {
   if (items.length === 0) return null;
   return (
     <Section variant={variant} labelledBy={id} dataSection={section}>
-      <SectionHeader id={id} heading={heading} ornament />
+      <SectionHeader id={id} heading={heading} subheading={intro} ornament />
       <Stagger as="ul" itemAs="li" step={110} className={styles.row} itemClassName={styles.cell}>
         {items.map((item, index) => (
           <div key={item.title} className={styles.item}>

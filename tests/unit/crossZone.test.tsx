@@ -25,11 +25,8 @@ describe("crossZone config", () => {
     ]);
   });
 
-  it("has the specified About blocks for Zone 2 and Zone 3", () => {
-    const milestone = crossZone.milestone.aboutBlock!;
-    expect(t(milestone.heading)).toBe("Looking for general event planning or weddings?");
-    expect(t(milestone.buttonLabel)).toBe("Visit Iraivi Events");
-    expect(milestone.href).toBe("/");
+  it("has the specified cross-promo block for the Zone 3 home only", () => {
+    expect(crossZone.milestone.aboutBlock).toBeUndefined();
 
     const weddings = crossZone.weddings.aboutBlock!;
     expect(t(weddings.heading)).toBe("Planning a 60th, 70th or 80th wedding ceremony?");

@@ -4,7 +4,7 @@ import { en } from "@/lib/utils";
 export default defineTestimonial({
   id: "wedding-function-4",
   zone: "weddings",
-  name: en("A.Gnanavel"),
+  name: en("A.Gnanavelraj & R.Steffi"),
   eventType: en("Church wedding"),
   quote: en(
     "We were worried about so many things, but from the moment you stepped in, we stopped worrying and just enjoyed it. Standing outside the church at dusk, with the sky turning that deep blue, felt like a scene from a movie. Even now, whenever we look at those photos, we get goosebumps. The petals, the family, the dinner that ran late into the night were all perfect.",

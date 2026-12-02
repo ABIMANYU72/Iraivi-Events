@@ -1,4 +1,5 @@
-import { zoneHref, type HrefZone } from "@/lib/zoneHref";
+import { contactHref } from "@/config/navigation";
+import type { HrefZone } from "@/lib/zoneHref";
 
 /** Values the enquiry form can be asked to fill in. */
 export type EnquiryPrefill = {
@@ -63,17 +64,18 @@ export function parseEnquiryQuery(
 }
 
 /**
- * The link to a zone's Contact page at the form, with the choices as query parameters, for
- * example /60th-wedding-thirukadaiyur/contactus?ceremony=60th&guests=g50#enquiry
+ * The link to the Contact page at the form, with the choices as query parameters, for
+ * example /contactus?from=milestone&ceremony=60th&guests=g50#enquiry
  */
 export function enquiryQueryHref(
   zone: HrefZone,
   params: Partial<Record<EnquiryQueryParam, string>> = {},
 ): string {
-  const search = new URLSearchParams();
+  const [path, from] = contactHref(zone).split("?");
+  const search = new URLSearchParams(from);
   for (const [key, value] of Object.entries(params)) {
     if (value) search.set(key, value);
   }
   const query = search.toString();
-  return `${zoneHref(zone, "/contactus")}${query ? `?${query}` : ""}#enquiry`;
+  return `${path}${query ? `?${query}` : ""}#enquiry`;
 }

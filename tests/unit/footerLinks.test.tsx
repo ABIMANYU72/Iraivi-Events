@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { Footer } from "@/components/layout/Footer";
-import { getFooterLinks, type Zone } from "@/config/navigation";
+import { aboutHref, contactHref, getFooterLinks, type Zone } from "@/config/navigation";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/" }));
 
@@ -29,8 +29,8 @@ describe("footer link lists", () => {
       ]);
       expect(company.map((item) => item.href)).toEqual([
         base || "/",
-        `${base}/aboutus`,
-        `${base}/contactus`,
+        aboutHref(zone),
+        contactHref(zone),
         `${base}/ourworks`,
         `${base}/gallery`,
         `${base}/testimonials`,
@@ -41,11 +41,10 @@ describe("footer link lists", () => {
   it.each(["main", "milestone", "weddings"] as const)(
     "%s: RESOURCES has Blog, FAQs and Free Enquiry (and the way back in Zones 2 and 3)",
     (zone) => {
-      const base = BASES[zone];
       const { resources } = getFooterLinks(zone, on);
       const labels = resources.map((item) => item.label);
       expect(labels.slice(0, 3)).toEqual(["Blog", "FAQs", "Free Enquiry"]);
-      expect(resources[2]?.href).toBe(`${base}/contactus#enquiry`);
+      expect(resources[2]?.href).toBe(`${contactHref(zone)}#enquiry`);
       if (zone === "main") {
         expect(labels).toEqual(["Blog", "FAQs", "Free Enquiry"]);
       } else {
@@ -109,7 +108,7 @@ describe("Footer renders the lists it is given", () => {
     ]);
     expect(screen.getByRole("link", { name: "Free Enquiry" })).toHaveAttribute(
       "href",
-      "/weddings/contactus#enquiry",
+      "/contactus?from=weddings#enquiry",
     );
   });
 });

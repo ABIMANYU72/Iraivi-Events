@@ -7,7 +7,9 @@ test.describe("zone 2 home", () => {
   test("has one H1 and the sections in the specified order", async ({ page }) => {
     await page.goto(base);
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
-    await expect(page).toHaveTitle("Thirukadaiyur 60th & 80th Wedding Planner | Iraivi Events");
+    await expect(page).toHaveTitle(
+      "Milestone Weddings by Iraivi Events | 60th & 80th Wedding Planner in Thirukadaiyur",
+    );
     const headings = await page.locator("main h2").allTextContents();
     expect(headings).toEqual([
       "About Us",

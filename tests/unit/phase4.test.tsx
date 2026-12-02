@@ -6,15 +6,12 @@ import { CaseStudyGrid } from "@/components/sections/CaseStudyGrid";
 import { ServiceGrid } from "@/components/sections/ServiceGrid";
 import { WhyUs } from "@/components/sections/WhyUs";
 import { ExpectBand } from "@/components/weddings/ExpectBand";
-import { FamilyBand } from "@/components/weddings/FamilyBand";
 import { GuestJourney } from "@/components/weddings/GuestJourney";
 import { ModeCards } from "@/components/weddings/ModeCards";
 import { ModesBand } from "@/components/weddings/ModesBand";
 import { PlanningNotes } from "@/components/weddings/PlanningNotes";
 import { StageSection } from "@/components/weddings/StageSection";
-import { StoryPull } from "@/components/weddings/StoryPull";
 import { StylePills } from "@/components/weddings/StylePills";
-import { ValuePills } from "@/components/weddings/ValuePills";
 import { WeddingProcess } from "@/components/weddings/WeddingProcess";
 import { WeddingStageCards } from "@/components/weddings/WeddingStageCards";
 import { WeddingsHero } from "@/components/weddings/WeddingsHero";
@@ -315,43 +312,6 @@ describe("Zone 3 works, about and shared parts", () => {
     expect(screen.getAllByText("Sample")).toHaveLength(2);
   });
 
-  it("StoryPull opens with a drop-cap paragraph and sets the last one apart as a quote", () => {
-    const { container } = render(
-      <StoryPull
-        section="z3.about.story"
-        id="story-heading"
-        heading="Our approach"
-        paragraphs={["First paragraph.", "Second paragraph."]}
-      />,
-    );
-    expect(screen.getByText("First paragraph.").className).toMatch(/first/);
-    expect(container.querySelector("blockquote")).toHaveTextContent("Second paragraph.");
-  });
-
-  it("ValuePills shows four pill cards and FamilyBand the family text", () => {
-    render(
-      <>
-        <ValuePills
-          section="z3.about.values"
-          id="values-heading"
-          heading="What we stand for"
-          items={["Warmth", "Respect for tradition", "Clarity", "Reliability"].map((title) => ({
-            title,
-            text: `${title} text`,
-          }))}
-        />
-        <FamilyBand
-          section="z3.about.family"
-          id="family-heading"
-          heading="From our parents' ceremonies"
-          text="Families who trusted us."
-        />
-      </>,
-    );
-    expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(4);
-    expect(screen.getByText("Families who trusted us.")).toBeInTheDocument();
-  });
-
   it("NextStepper can use teal circles and no diya", () => {
     const { container } = render(
       <section>
@@ -395,7 +355,7 @@ describe("Phase 4 acceptance: section IDs, reduced motion and colours", () => {
   it("every Zone 3 section ID in docs/Content.md is a data-section marker in the source", () => {
     const content = readFileSync(path.join(root, "docs", "Content.md"), "utf8");
     const ids = [...new Set(content.match(/\bz3\.[a-z]+\.[a-z-]+\b/g) ?? [])];
-    expect(ids.length).toBeGreaterThan(30);
+    expect(ids.length).toBeGreaterThan(25);
     const source = [
       ...files(path.join(root, "src", "app", "weddings"), /\.tsx$/),
       ...files(path.join(root, "src", "components"), /\.tsx$/),

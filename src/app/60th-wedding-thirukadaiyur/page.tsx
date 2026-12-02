@@ -66,7 +66,7 @@ function getMoments(): Moment[] {
   });
 }
 
-/** Caption chips with the first three real thumbnails of their gallery level. */
+/** The photos of a gallery level, picked by the captions in the content file (the captions themselves are not shown). */
 function getCompareGroup(
   group: typeof milestoneCompare.basic | typeof milestoneCompare.premium,
   level: GalleryLevel,
@@ -82,8 +82,7 @@ function getCompareGroup(
   return {
     id: group.id,
     title: t(group.title),
-    chips,
-    thumbs: thumbs.slice(0, 3),
+    thumbs: thumbs.slice(0, 9),
     buttonLabel: t(group.buttonLabel),
     href: zoneHref("milestone", group.path),
     featured: level === "premium",

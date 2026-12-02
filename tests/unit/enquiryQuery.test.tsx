@@ -40,7 +40,7 @@ describe("enquiryQueryHref()", () => {
   it("points at the zone's Contact page form", () => {
     expect(enquiryQueryHref("main")).toBe("/contactus#enquiry");
     expect(enquiryQueryHref("weddings", { event: "reception" })).toBe(
-      "/weddings/contactus?event=reception#enquiry",
+      "/contactus?from=weddings&event=reception#enquiry",
     );
     expect(
       enquiryQueryHref("milestone", {
@@ -49,9 +49,7 @@ describe("enquiryQueryHref()", () => {
         kaalam: "oru",
         service: "premium",
       }),
-    ).toBe(
-      "/60th-wedding-thirukadaiyur/contactus?ceremony=60th&guests=g50&kaalam=oru&service=premium#enquiry",
-    );
+    ).toBe("/contactus?from=milestone&ceremony=60th&guests=g50&kaalam=oru&service=premium#enquiry");
   });
 });
 

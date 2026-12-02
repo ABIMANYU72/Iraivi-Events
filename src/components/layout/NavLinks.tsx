@@ -15,7 +15,7 @@ function trim(path: string): string {
 /** The first item is the zone home and matches exactly; the others also match their sub pages. */
 export function isActive(href: string, pathname: string, homeHref: string): boolean {
   const here = trim(pathname);
-  const target = trim(href);
+  const target = trim(href.split(/[?#]/)[0] ?? href);
   if (here === target) return true;
   return target !== trim(homeHref) && here.startsWith(`${target}/`);
 }

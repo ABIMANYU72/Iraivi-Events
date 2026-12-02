@@ -19,7 +19,7 @@ export type CrossZoneEntry = {
   footerHeading: LocalizedString;
   /** Links shown in the footer column of this zone */
   links: CrossZoneLink[];
-  /** "Looking for ..." block shown on the About page (and the Zone 3 home) */
+  /** "Looking for ..." block shown on the Zone 3 home */
   aboutBlock?: CrossZoneBlock;
 };
 
@@ -30,8 +30,8 @@ const MILESTONE_LINK: CrossZoneLink = {
 const WEDDINGS_LINK: CrossZoneLink = { label: en("Weddings"), href: WEDDINGS_BASE };
 
 /**
- * Where each zone points visitors who are looking for something else. Footers and About pages
- * read this, so adding a zone or changing a target needs no component change.
+ * Where each zone points visitors who are looking for something else. Footers and the Zone 3
+ * home read this, so adding a zone or changing a target needs no component change.
  */
 export const crossZone: Record<CrossZoneKey, CrossZoneEntry> = {
   main: {
@@ -41,11 +41,6 @@ export const crossZone: Record<CrossZoneKey, CrossZoneEntry> = {
   milestone: {
     footerHeading: en("Other services"),
     links: [WEDDINGS_LINK],
-    aboutBlock: {
-      heading: en("Looking for general event planning or weddings?"),
-      buttonLabel: en("Visit Iraivi Events"),
-      href: "/",
-    },
   },
   weddings: {
     footerHeading: en("Other services"),

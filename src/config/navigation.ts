@@ -19,25 +19,25 @@ const navigation: Record<Zone, NavItem[]> = {
     { label: "Home", href: zoneHref("milestone", "/") },
     { label: "Services", href: zoneHref("milestone", "/services") },
     { label: "Celebrations", href: zoneHref("milestone", "/ourworks") },
-    { label: "About Us", href: zoneHref("milestone", "/aboutus") },
+    { label: "About Us", href: "/aboutus?from=milestone" },
     { label: "Blog", href: zoneHref("milestone", "/blog") },
     { label: "FAQs", href: zoneHref("milestone", "/faqs") },
-    { label: "Contact", href: zoneHref("milestone", "/contactus") },
+    { label: "Contact", href: "/contactus?from=milestone" },
   ],
   weddings: [
     { label: "Home", href: zoneHref("weddings", "/") },
     { label: "Services", href: zoneHref("weddings", "/services") },
     { label: "Celebrations", href: zoneHref("weddings", "/ourworks") },
-    { label: "About Us", href: zoneHref("weddings", "/aboutus") },
+    { label: "About Us", href: "/aboutus?from=weddings" },
     { label: "Blog", href: zoneHref("weddings", "/blog") },
     { label: "FAQs", href: zoneHref("weddings", "/faqs") },
-    { label: "Contact", href: zoneHref("weddings", "/contactus") },
+    { label: "Contact", href: "/contactus?from=weddings" },
   ],
 };
 
 /**
- * Navbar order for every zone: Home, About, Services, Celebrations, Gallery, Testimonials, Blog, FAQs
- * (Contact lives in the footer). `flag` hides a link while that feature is off.
+ * Navbar order for every zone: Home, About, Services, Celebrations, Gallery, Testimonials, Contact,
+ * Blog, FAQs. `flag` hides a link while that feature is off.
  */
 const NAVBAR_PATHS: Array<{
   label: string;
@@ -50,13 +50,27 @@ const NAVBAR_PATHS: Array<{
   { label: "Celebrations", path: "/ourworks" },
   { label: "Gallery", path: "/gallery", flag: "ENABLE_GALLERY" },
   { label: "Testimonials", path: "/testimonials", flag: "ENABLE_TESTIMONIALS" },
+  { label: "Contact", path: "/contactus" },
   { label: "Blog", path: "/blog", flag: "ENABLE_BLOG" },
   { label: "FAQs", path: "/faqs" },
 ];
 
-/** The zone's Contact page, whose form has the id "enquiry". */
+/**
+ * The one Contact page of the whole site, whose form has the id "enquiry". Zones 2 and 3 add
+ * `?from=`, so the page keeps that site's navbar and footer.
+ */
 export function contactHref(zone: Zone = "main"): string {
-  return zoneHref(zone, "/contactus");
+  return zone === "main" ? "/contactus" : `/contactus?from=${zone}`;
+}
+
+/** The one Privacy Policy page; like Contact, `?from=` keeps the site's navbar and footer. */
+export function privacyHref(zone: Zone = "main"): string {
+  return zone === "main" ? "/privacy-policy" : `/privacy-policy?from=${zone}`;
+}
+
+/** The one About page of the whole site; Zones 2 and 3 add `?from=`, like the Contact page. */
+export function aboutHref(zone: Zone = "main"): string {
+  return zone === "main" ? "/aboutus" : `/aboutus?from=${zone}`;
 }
 
 /** Where every "Send an Enquiry" and "Book a Free Enquiry Call" button goes. */
@@ -85,6 +99,13 @@ export function getNavItems(
   return navigation[zone].filter((item) => blogOn || !item.href.endsWith("/blog"));
 }
 
+/** About and Contact are one page each for the whole site; every other link stays in its zone. */
+function sharedHref(zone: Zone, path: string): string | undefined {
+  if (path === "/aboutus") return aboutHref(zone);
+  if (path === "/contactus") return contactHref(zone);
+  return undefined;
+}
+
 /**
  * The links of the top navbar and the mobile menu. The Blog, Gallery and Testimonials links are
  * hidden when their feature is off. A flag left out falls back to the site config.
@@ -104,7 +125,7 @@ export function getNavbarItems(
   };
   return NAVBAR_PATHS.filter((item) => !item.flag || on[item.flag]).map((item) => ({
     label: item.label,
-    href: zoneHref(zone, item.path),
+    href: sharedHref(zone, item.path) ?? zoneHref(zone, item.path),
   }));
 }
 
@@ -149,8 +170,8 @@ function footerLists(zone: Zone): { company: FooterEntry[]; resources: FooterEnt
   return {
     company: [
       { label: "Home", path: "/" },
-      { label: "About", path: "/aboutus" },
-      { label: "Contact", path: "/contactus" },
+      { label: "About", href: aboutHref(zone) },
+      { label: "Contact", href: contactHref(zone) },
       { label: "Celebrations", path: "/ourworks" },
       { label: "Gallery", path: "/gallery", flag: "ENABLE_GALLERY" },
       { label: "Testimonials", path: "/testimonials", flag: "ENABLE_TESTIMONIALS" },

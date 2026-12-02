@@ -138,7 +138,10 @@ export const milestoneMoments = {
   linkLabel: en("Visit Our Celebrations!"),
 } as const;
 
-/** Basic and Premium side by side, using only captions that appear in the gallery. */
+/**
+ * Basic and Premium side by side. The chips only pick which gallery photos each card shows, by
+ * caption; they are not displayed.
+ */
 export const milestoneCompare = {
   heading: en("See the difference in our gallery"),
   basic: {
@@ -191,7 +194,7 @@ export const milestoneDistance = {
 
 export const milestoneHome = {
   seo: {
-    title: "Thirukadaiyur 60th & 80th Wedding Planner | Iraivi Events",
+    title: "Milestone Weddings by Iraivi Events | 60th & 80th Wedding Planner in Thirukadaiyur",
     description:
       "Iraivi Events arranges 60th, 70th and 80th wedding ceremonies at Thirukadaiyur with care, tradition and respect for elders. Call +91 99628 40408.",
   },

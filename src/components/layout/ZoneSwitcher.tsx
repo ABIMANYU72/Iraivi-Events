@@ -4,6 +4,7 @@ import { ChevronDown } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { zoneSwitcherCopy, zones } from "@/config/zones";
+import type { ZoneId } from "@/config/zones";
 import { zoneFromPathname } from "@/lib/zoneFromPath";
 import { announceOverlay, closeOnOtherOverlay } from "./overlayBus";
 import { ZoneRow } from "./ZoneRow";
@@ -20,9 +21,9 @@ const PULSE_KEY = "zone-switcher-pulsed";
  * site is found from the route and marked "You are here". Desktop only: the mobile menu has its
  * own "Switch site" section.
  */
-export function ZoneSwitcher() {
+export function ZoneSwitcher({ zone }: { zone?: ZoneId }) {
   const pathname = usePathname();
-  const current = zoneFromPathname(pathname);
+  const current = zone ?? zoneFromPathname(pathname);
   const panelId = useId();
   const headingId = useId();
   const rootRef = useRef<HTMLDivElement>(null);

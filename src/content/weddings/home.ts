@@ -92,7 +92,7 @@ export const weddingProcess = {
 
 export const weddingsHome = {
   seo: {
-    title: "Wedding Planner in Mayiladuthurai & Thirukadaiyur | Iraivi Events",
+    title: "Weddings by Iraivi Events | Wedding Planner in Mayiladuthurai & Thirukadaiyur",
     description:
       "Iraivi Events plans weddings, engagements and receptions in Mayiladuthurai and Thirukadaiyur, Tamil Nadu. Call or WhatsApp to start planning.",
   },

@@ -26,7 +26,7 @@ const baseSchema = z.object({
     .enum(["true", "false"])
     .default("true")
     .transform((v) => v === "true"),
-  ENQUIRY_TO_EMAIL: z.string().email().default("hello@iraivievents.in"),
+  ENQUIRY_TO_EMAIL: z.string().email().default("atozthirukkadaiyur@gmail.com"),
   ENQUIRY_FROM_EMAIL: z.string().email().default("no-reply@iraivievents.in"),
   /** Development only: shows the clearly labelled dev fixtures in the gallery and testimonials. */
   SHOW_DEV_FIXTURES: booleanString,

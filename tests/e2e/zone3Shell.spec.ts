@@ -82,7 +82,7 @@ test.describe("zone 3 shell and theme", () => {
   test("has a metadata title that bypasses the template", async ({ page }) => {
     await page.goto("/weddings");
     await expect(page).toHaveTitle(
-      "Wedding Planner in Mayiladuthurai & Thirukadaiyur | Iraivi Events",
+      "Weddings by Iraivi Events | Wedding Planner in Mayiladuthurai & Thirukadaiyur",
     );
   });
 });

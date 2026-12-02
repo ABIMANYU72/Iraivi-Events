@@ -21,7 +21,7 @@ describe("buildLocalBusinessJsonLd()", () => {
     expect(data["@type"]).toBe("LocalBusiness");
     expect(data.name).toBe("Iraivi Events");
     expect(data.telephone).toBe("+919962840408");
-    expect(data.email).toBe("hello@iraivievents.in");
+    expect(data.email).toBe("atozthirukkadaiyur@gmail.com");
     expect(data.areaServed).toEqual(["Mayiladuthurai", "Thirukadaiyur", "Tamil Nadu"]);
     expect(data.address).toEqual({
       "@type": "PostalAddress",

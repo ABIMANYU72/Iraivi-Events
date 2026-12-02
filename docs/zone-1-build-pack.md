@@ -136,7 +136,7 @@ phoneTel: "+919962840408"
 whatsappNumber: "919962840408"
 whatsappLink: "https://wa.me/919962840408"
 whatsappDefaultMessage: "Hello Iraivi Events, I would like to know more about your services."
-email: "hello@iraivievents.in"
+email: "atozthirukkadaiyur@gmail.com"
 addressLines: ["Thirukadaiyur", "Mayiladuthurai", "Tamil Nadu, India"]
 hours: "Monday to Sunday, 9:00 AM to 8:00 PM"
 mapEmbedUrl: "https://www.google.com/maps?q=Thirukadaiyur,+Mayiladuthurai&output=embed"
@@ -185,7 +185,7 @@ SMTP_PORT=465
 SMTP_USER=
 SMTP_PASS=
 SMTP_SECURE=true
-ENQUIRY_TO_EMAIL=hello@iraivievents.in
+ENQUIRY_TO_EMAIL=atozthirukkadaiyur@gmail.com
 ENQUIRY_FROM_EMAIL=no-reply@iraivievents.in
 LOG_LEVEL=info
 ```
@@ -422,7 +422,7 @@ Acceptance: [ ] all unit and e2e tests pass; [ ] Lighthouse mobile >= 90 on ever
 
 - H1: `Contact Iraivi Events`
 - Intro: `The quickest way to reach us is by phone or WhatsApp. You can also send an enquiry and we will get back to you.`
-- Cards: `Call us` (number, tel link), `WhatsApp` (wa.me link, button `Chat on WhatsApp`), `Email` (`hello@iraivievents.in`), `Visit` (address lines), `Hours` (hours string)
+- Cards: `Call us` (number, tel link), `WhatsApp` (wa.me link, button `Chat on WhatsApp`), `Email` (`atozthirukkadaiyur@gmail.com`), `Visit` (address lines), `Hours` (hours string)
 - Form heading: `Send us your enquiry`; `source: "main-contact"`
 - Map heading: `Find us`; button `Load map`; note `The map loads from Google when you click.`
 

@@ -55,9 +55,9 @@ describe("WeddingStageCards", () => {
     );
     const plan = screen.getAllByRole("link", { name: "Plan this" });
     expect(plan.map((l) => l.getAttribute("href"))).toEqual([
-      "/weddings/contactus?event=engagement#enquiry",
-      "/weddings/contactus?event=wedding#enquiry",
-      "/weddings/contactus?event=reception#enquiry",
+      "/contactus?from=weddings&event=engagement#enquiry",
+      "/contactus?from=weddings&event=wedding#enquiry",
+      "/contactus?from=weddings&event=reception#enquiry",
     ]);
     const details = screen.getAllByRole("link", { name: /Details/ });
     expect(details.map((l) => l.getAttribute("href"))).toEqual([

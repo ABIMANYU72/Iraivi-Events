@@ -13,7 +13,7 @@ export const contactPage = {
   cards: {
     call: en("Call us"),
     whatsapp: en("WhatsApp"),
-    whatsappButton: en("Chat on WhatsApp"),
+    whatsappButton: en("WhatsApp"),
     email: en("Email"),
     visit: en("Visit"),
     hours: en("Hours"),

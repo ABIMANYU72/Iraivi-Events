@@ -149,12 +149,13 @@ test.describe("Zone 2 home", () => {
     ).toHaveCount(3);
   });
 
-  test("the compare cards show three photos each and the premium card is marked", async ({
+  test("the compare cards drift their photos (each shown twice for a seamless loop) and the premium card is marked", async ({
     page,
   }) => {
     await page.goto(base);
     const compare = page.locator('[data-section="z2.home.compare"]');
-    await expect(compare.locator('[data-group="basic"] img')).toHaveCount(3);
+    await expect(compare.locator('[data-group="basic"] img').first()).toBeVisible();
+    await expect(compare.locator('[data-group="basic"] li')).toHaveCount(0);
     await expect(compare.locator('[data-group="premium"]')).toHaveAttribute(
       "data-featured",
       "true",

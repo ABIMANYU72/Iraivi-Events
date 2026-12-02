@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Logo";
 import type { ZoneLogo } from "@/components/ui/ZoneLogoMark";
 import type { NavItem } from "@/config/navigation";
+import type { ZoneId } from "@/config/zones";
 import { HeaderShell } from "./HeaderShell";
 import { MobileMenu } from "./MobileMenu";
 import { NavLinks } from "./NavLinks";
@@ -10,6 +11,8 @@ import styles from "./Navbar.module.css";
 
 export type NavbarProps = {
   items: NavItem[];
+  /** The site this navbar belongs to; the shared Contact page's address does not say */
+  zone?: ZoneId;
   navLabel: string;
   menuOpenLabel: string;
   menuCloseLabel: string;
@@ -33,7 +36,7 @@ export function Navbar(props: NavbarProps) {
     <HeaderShell>
       <div className={styles.brand}>
         <Logo coin={props.coinLogo} zoneLogo={props.zoneLogo} />
-        <ZoneSwitcher />
+        <ZoneSwitcher zone={props.zone} />
       </div>
       <NavLinks items={items} label={navLabel} />
       <div className={styles.cta}>
@@ -42,6 +45,7 @@ export function Navbar(props: NavbarProps) {
         </Button>
       </div>
       <MobileMenu
+        zone={props.zone}
         items={items}
         openLabel={props.menuOpenLabel}
         closeLabel={props.menuCloseLabel}

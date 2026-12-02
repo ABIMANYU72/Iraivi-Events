@@ -1,20 +1,17 @@
 import { Gem } from "lucide-react";
-import type { CSSProperties } from "react";
-import { Stagger } from "@/components/motion/Stagger";
+import { Reveal } from "@/components/motion/Reveal";
 import { SectionHeader } from "@/components/sections/SectionHeader";
 import { Button } from "@/components/ui/Button";
 import { Heading } from "@/components/ui/Heading";
-import { ManifestPicture } from "@/components/ui/ManifestPicture";
 import { Section, type SectionVariant } from "@/components/ui/Section";
+import { PhotoReel } from "./PhotoReel";
 import styles from "./MilestoneCompare.module.css";
 
 export type CompareThumb = { file: string; alt: string };
-export type CompareChip = { label: string };
 export type CompareGroup = {
   id: string;
   title: string;
-  /** Captions from the gallery; the first three that have a photo are shown as thumbnails */
-  chips: CompareChip[];
+  /** Real gallery photos of this level; up to nine drift past in the card */
   thumbs: CompareThumb[];
   buttonLabel: string;
   href: string;
@@ -33,9 +30,9 @@ type MilestoneCompareProps = {
 };
 
 /**
- * Basic and Premium side by side as two tall cards. Each shows three real gallery thumbnails above
- * its caption chips; hovering one of the first three chips lights the matching thumbnail. Only
- * captions that appear in the gallery are used.
+ * Basic and Premium side by side as two tall cards. Each is a window of real gallery photos drifting
+ * slowly past, then its title and one button: the photos do the talking, so there is no list of
+ * words. Only photos that are in the gallery are used.
  */
 export function MilestoneCompare({
   section,
@@ -48,51 +45,36 @@ export function MilestoneCompare({
   return (
     <Section variant={variant} labelledBy={id} dataSection={section}>
       <SectionHeader id={id} heading={heading} ornament />
-      <div className={styles.columns}>
-        {groups.map((group) => (
-          <article
+      <ul className={styles.columns}>
+        {groups.map((group, index) => (
+          <Reveal
             key={group.id}
-            className={`card-surface ${styles.card}`}
-            data-group={group.id}
-            data-featured={group.featured ? "true" : "false"}
+            as="li"
+            direction={index === 0 ? "left" : "right"}
+            distance={36}
+            className={styles.item}
           >
-            {group.featured ? (
-              <span className={styles.ribbon} aria-hidden="true">
-                <Gem size={18} />
-              </span>
-            ) : null}
-            <div className={styles.thumbs}>
-              {group.thumbs.slice(0, 3).map((thumb, index) => (
-                <div key={thumb.file} className={styles.thumb} data-thumb={index}>
-                  <ManifestPicture
-                    name={thumb.file}
-                    alt={thumb.alt}
-                    sizes="(min-width: 64rem) 12vw, 28vw"
-                  />
-                </div>
-              ))}
-            </div>
-            <Heading level={3}>{group.title}</Heading>
-            <Stagger as="ul" itemAs="li" step={60} direction="scale" className={styles.chips}>
-              {group.chips.map((chip, index) => (
-                <span
-                  key={chip.label}
-                  className={styles.chip}
-                  data-thumb={index < 3 ? index : undefined}
-                  style={{ "--i": index } as CSSProperties}
-                >
-                  {chip.label}
+            <article
+              className={`card-surface ${styles.card}`}
+              data-group={group.id}
+              data-featured={group.featured ? "true" : "false"}
+            >
+              {group.featured ? (
+                <span className={styles.ribbon} aria-hidden="true">
+                  <Gem size={18} />
                 </span>
-              ))}
-            </Stagger>
-            <div className={styles.action}>
-              <Button href={group.href} variant="secondary">
-                {group.buttonLabel}
-              </Button>
-            </div>
-          </article>
+              ) : null}
+              <PhotoReel photos={group.thumbs} />
+              <Heading level={3}>{group.title}</Heading>
+              <div className={styles.action}>
+                <Button href={group.href} variant="secondary" arrow>
+                  {group.buttonLabel}
+                </Button>
+              </div>
+            </article>
+          </Reveal>
         ))}
-      </div>
+      </ul>
       {footnote ? <p className={styles.footnote}>{footnote}</p> : null}
     </Section>
   );

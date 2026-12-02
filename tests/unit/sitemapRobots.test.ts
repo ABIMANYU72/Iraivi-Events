@@ -108,8 +108,6 @@ describe("buildSitemap(): Zone 2", () => {
       z,
       `${z}/services`,
       `${z}/ourworks`,
-      `${z}/aboutus`,
-      `${z}/contactus`,
       `${z}/faqs`,
       `${z}/blog`,
       `${z}/blog/m1`,
@@ -152,8 +150,6 @@ describe("buildSitemap(): Zone 3", () => {
       w,
       `${w}/services`,
       `${w}/ourworks`,
-      `${w}/aboutus`,
-      `${w}/contactus`,
       `${w}/faqs`,
       `${w}/blog`,
       `${w}/blog/w1`,
@@ -170,7 +166,7 @@ describe("buildSitemap(): Zone 3", () => {
     expect(list).toContain(`${w}/ourworks/real-wedding`);
   });
 
-  it("omits hidden samples, and the empty ourworks page that is noindex", () => {
+  it("omits hidden samples, but keeps the ourworks page with its celebration stories", () => {
     const onlySamples = [study({ slug: "s", zone: "weddings", isSample: true })];
     const list = buildSitemap({
       flags: { ENABLE_BLOG: true, SHOW_SAMPLE_CONTENT: false },
@@ -181,7 +177,7 @@ describe("buildSitemap(): Zone 3", () => {
       base,
     }).map((e) => e.url.replace(base, ""));
     expect(list).not.toContain(`${w}/ourworks/s`);
-    expect(list).not.toContain(`${w}/ourworks`);
+    expect(list).toContain(`${w}/ourworks`);
     expect(list).toContain(`${w}/services`);
   });
 
@@ -194,7 +190,7 @@ describe("buildSitemap(): Zone 3", () => {
   it("uses the real posts on disk by default", () => {
     const list = buildSitemap({ base }).map((e) => e.url.replace(base, ""));
     expect(list).toContain(`${w}/blog/wedding-planner-mayiladuthurai-cost-how-to-choose`);
-    expect(list).toContain(`${w}/ourworks/sample-traditional-wedding`);
+    expect(list.some((u) => u.includes("/ourworks/sample-"))).toBe(false);
   });
 });
 
